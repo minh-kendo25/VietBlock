@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { zipSync, unzipSync, strToU8 } from "fflate";
 import * as UI from "./blocks/index";
-import { Icon } from "./blocks/shared";
+import { Icon, normalize } from "./blocks/shared";
 import { StudioScene } from "./studio-scene";
 // @ts-ignore build-time metadata
 import {
@@ -21,6 +21,7 @@ import "./gallery.css";
 import "./typography.css";
 import "./motion.css";
 import "./studio.css";
+import "./shelf.css";
 type Block = {
   id: string;
   blockId: string;
@@ -56,6 +57,14 @@ const motionBlocks = new Set([
   "pricing-table",
   "feature-grid",
 ]);
+const categoryGroups = [
+  { label: "Trang web", names: ["Landing", "SaaS", "Marketing"] },
+  { label: "Kinh doanh", names: ["Bán hàng", "Dịch vụ", "Sự kiện"] },
+  {
+    label: "Ứng dụng",
+    names: ["Dashboard", "Biểu mẫu", "Tài khoản", "Cộng đồng"],
+  },
+];
 function Demo({
   id,
   theme = "clean",
@@ -120,6 +129,7 @@ function App() {
   const [sort, setSort] = useState("featured");
   const [onlySaved, setOnlySaved] = useState(false);
   const [onlyMotion, setOnlyMotion] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [reduced, setReduced] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
@@ -158,6 +168,29 @@ function App() {
   const [message, setMessage] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const docs = useRef<HTMLDialogElement>(null);
+  const searchField = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    function focusSearch(event: KeyboardEvent) {
+      const target = event.target;
+      if (
+        event.key !== "/" ||
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        dialog.current?.open ||
+        docs.current?.open ||
+        (target instanceof HTMLElement &&
+          (target.isContentEditable ||
+            target.matches("input, textarea, select")))
+      )
+        return;
+      event.preventDefault();
+      searchField.current?.focus();
+    }
+    window.addEventListener("keydown", focusSearch);
+    return () => window.removeEventListener("keydown", focusSearch);
+  }, []);
   const backdropPress = useRef<HTMLDialogElement | null>(null);
   const backdropHandlers = {
     onPointerDown(event: React.PointerEvent<HTMLDialogElement>) {
@@ -175,28 +208,45 @@ function App() {
       if (beganOutside && isBackdrop(event)) event.currentTarget.close();
     },
   };
-  const norm = (s: string) =>
-    s
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replaceAll("đ", "d");
+  const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
   const categories = [
     "Tất cả",
     ...new Set(blocks.map((b: { category: string }) => b.category)),
   ] as string[];
+  const countCategory = (name: string) =>
+    name === "Tất cả"
+      ? presets.length
+      : presets.filter((preset: Block) => preset.category === name).length;
+  const knownCategories = new Set(
+    categoryGroups.flatMap((group) => group.names),
+  );
+  const otherCategories = categories.filter(
+    (name) => name !== "Tất cả" && !knownCategories.has(name),
+  );
+  const filterCount =
+    Number(styleFilter !== "all") +
+    Number(colorFilter !== "all") +
+    Number(onlyMotion);
+  const hasFilters =
+    filterCount > 0 ||
+    onlySaved ||
+    category !== "Tất cả" ||
+    query.trim() !== "" ||
+    sort !== "featured";
   const visible = (presets as Block[])
-    .filter(
-      (b) =>
+    .filter((b) => {
+      const index = normalize(
+        `${b.name} ${b.tag} ${b.category} ${styleName(b.theme)} ${colorName(b.color)}`,
+      );
+      return (
         (category === "Tất cả" || b.category === category) &&
         (styleFilter === "all" || b.theme === styleFilter) &&
         (colorFilter === "all" || b.color === colorFilter) &&
         (!onlySaved || saved.includes(b.id)) &&
         (!onlyMotion || motionBlocks.has(b.blockId)) &&
-        norm(
-          `${b.name} ${b.tag} ${b.category} ${styleName(b.theme)} ${colorName(b.color)}`,
-        ).includes(norm(query)),
-    )
+        terms.every((term) => index.includes(term))
+      );
+    })
     .sort((a, b) => (sort === "az" ? a.name.localeCompare(b.name, "vi") : 0));
   useEffect(() => {
     setLimit(12);
@@ -304,6 +354,20 @@ function App() {
     setColorFilter("all");
     setOnlySaved(false);
     setOnlyMotion(false);
+    setSort("featured");
+  }
+  function categoryButton(name: string) {
+    return (
+      <button
+        key={name}
+        type="button"
+        aria-pressed={category === name}
+        onClick={() => setCategory(name)}
+      >
+        <span>{name}</span>
+        <span>{countCategory(name)}</span>
+      </button>
+    );
   }
   async function copy(text: string) {
     try {
@@ -353,7 +417,7 @@ function App() {
   }
   return (
     <div
-      className="motion-app reveal-ready studio-app"
+      className="motion-app reveal-ready studio-app shelf-app"
       data-motion={motion ? "on" : "off"}
       data-site-theme={siteTheme}
     >
@@ -367,10 +431,12 @@ function App() {
           </span>
           viet<span>blocks</span>
         </a>
-        <nav>
-          <a href="#blocks">Khám phá</a>
+        <nav aria-label="Điều hướng chính">
+          <a href="#blocks">Bộ sưu tập</a>
           <button
+            aria-pressed={onlySaved}
             onClick={() => {
+              clear();
               setOnlySaved(!onlySaved);
               document
                 .getElementById("blocks")
@@ -379,9 +445,7 @@ function App() {
           >
             Đã lưu <span className="saved-count">{saved.length}</span>
           </button>
-          <button onClick={() => docs.current?.showModal()}>
-            Cách sử dụng
-          </button>
+          <button onClick={() => docs.current?.showModal()}>Hướng dẫn</button>
           <div
             className="site-theme-picker"
             role="group"
@@ -407,20 +471,16 @@ function App() {
       <main className="library-main">
         <section className="library-hero studio-hero">
           <div className="hero-copy">
-            <span className="hero-kicker">THƯ VIỆN GIAO DIỆN REACT</span>
             <h1>
-              Giao diện
-              <br />
-              <em>có cá tính.</em>
+              Thư viện <em>giao diện React.</em>
             </h1>
             <p>
-              Từ landing page đến dashboard. Xem mẫu chạy thật, phối lại theo gu
-              của bạn rồi mang code về dùng.
+              {presets.length} mẫu giao diện từ landing page đến dashboard. Thử
+              tương tác, đổi phong cách và lấy code cho dự án của bạn.
             </p>
             <div className="hero-actions">
               <a className="site-button solid" href="#blocks">
-                Khám phá mẫu{" "}
-                <span className="button-count">{presets.length}</span>
+                Duyệt bộ sưu tập
               </a>
               <a
                 className="site-button"
@@ -431,11 +491,6 @@ function App() {
                 Tải thư viện
               </a>
             </div>
-            <div className="hero-tech">
-              <span>React + TypeScript</span>
-              <i />
-              MIT
-            </div>
           </div>
           <StudioScene
             motion={motion}
@@ -444,319 +499,319 @@ function App() {
             }
           />
         </section>
-        <div className="library-strip">
-          <p>
-            <strong>{blocks.length}</strong> loại block độc lập
-          </p>
-          <p>
-            <strong>{presets.length}</strong> mẫu phối sẵn
-          </p>
-          <p>
-            <strong>{styles.length}</strong> phong cách thiết kế
-          </p>
-          <p>
-            <strong>{colors.length}</strong> bảng màu có thể tùy chỉnh
-          </p>
-        </div>
-        <section id="blocks" className="block-library">
+        <section
+          id="blocks"
+          className="block-library"
+          aria-labelledby="collection-title"
+        >
           <div className="library-heading">
-            <div>
-              <h2>
-                Bộ sưu tập<span>.</span>
-              </h2>
-            </div>
+            <h2 id="collection-title">Bộ sưu tập</h2>
             <label className="catalog-search">
               <Icon name="search" />
               <input
+                ref={searchField}
                 aria-label="Tìm mẫu giao diện"
+                aria-keyshortcuts="/"
+                type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Tìm hero, hồ sơ, đăng nhập…"
+                placeholder="Tìm mẫu, ví dụ: dashboard"
               />
+              <kbd aria-hidden="true">/</kbd>
             </label>
           </div>
-          <div className="catalog-categories" aria-label="Thể loại">
-            {categories.map((c) => (
-              <button
-                key={c}
-                className={category === c ? "active" : ""}
-                aria-pressed={category === c}
-                onClick={() => setCategory(c)}
-              >
-                {c}
-                <span>
-                  {c === "Tất cả"
-                    ? presets.length
-                    : presets.filter((p: Block) => p.category === c).length}
-                </span>
-              </button>
-            ))}
+          <div className="shelf-mobile-filters">
+            <select
+              aria-label="Lọc danh mục"
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+            >
+              {categories.map((name) => (
+                <option key={name} value={name}>
+                  {name === "Tất cả" ? "Mọi danh mục" : name}
+                </option>
+              ))}
+            </select>
+            <button
+              className="site-button"
+              type="button"
+              aria-expanded={filtersOpen}
+              aria-controls="collection-filters"
+              onClick={() => setFiltersOpen(!filtersOpen)}
+            >
+              Bộ lọc{filterCount > 0 && ` (${filterCount})`}
+            </button>
           </div>
-          <div className="gallery-filterbar">
-            <label>
-              Phong cách
-              <select
-                aria-label="Lọc phong cách"
-                value={styleFilter}
-                onChange={(e) => setStyleFilter(e.target.value)}
-              >
-                <option value="all">Tất cả phong cách</option>
-                {styles.map((s: { id: string; name: string }) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                  </option>
+          <div className="shelf-layout">
+            <aside className="shelf-rail" aria-label="Danh mục và bộ lọc">
+              <div className="shelf-categories">
+                <h3>Danh mục</h3>
+                {categoryButton("Tất cả")}
+                {categoryGroups.map((group) => (
+                  <div
+                    className="shelf-category-group"
+                    role="group"
+                    aria-label={group.label}
+                    key={group.label}
+                  >
+                    <p>{group.label}</p>
+                    {group.names
+                      .filter((name) => categories.includes(name))
+                      .map(categoryButton)}
+                  </div>
                 ))}
-              </select>
-            </label>
-            <div className="gallery-color-filter">
-              <span>Màu sắc</span>
-              <div>
+                {otherCategories.length > 0 && (
+                  <div className="shelf-category-group">
+                    {otherCategories.map(categoryButton)}
+                  </div>
+                )}
+              </div>
+              <div
+                className="gallery-filterbar shelf-filters"
+                id="collection-filters"
+                data-open={filtersOpen}
+              >
+                <label>
+                  Phong cách
+                  <select
+                    aria-label="Lọc phong cách"
+                    value={styleFilter}
+                    onChange={(e) => setStyleFilter(e.target.value)}
+                  >
+                    <option value="all">Tất cả phong cách</option>
+                    {styles.map((s: { id: string; name: string }) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <div className="gallery-color-filter">
+                  <span>Màu sắc</span>
+                  <div>
+                    <button
+                      className={`all-colors ${colorFilter === "all" ? "selected" : ""}`}
+                      aria-label="Tất cả màu"
+                      aria-pressed={colorFilter === "all"}
+                      onClick={() => setColorFilter("all")}
+                    />
+                    {colors.map(
+                      (c: { id: string; name: string; hex: string }) => (
+                        <button
+                          key={c.id}
+                          title={c.name}
+                          style={{ "--swatch": c.hex } as React.CSSProperties}
+                          className={colorFilter === c.id ? "selected" : ""}
+                          aria-label={`Lọc màu ${c.name}`}
+                          aria-pressed={colorFilter === c.id}
+                          onClick={() =>
+                            setColorFilter(colorFilter === c.id ? "all" : c.id)
+                          }
+                        />
+                      ),
+                    )}
+                  </div>
+                </div>
                 <button
-                  className={`all-colors ${colorFilter === "all" ? "selected" : ""}`}
-                  aria-label="Tất cả màu"
-                  aria-pressed={colorFilter === "all"}
-                  onClick={() => setColorFilter("all")}
-                />
-                {colors.map((c: { id: string; name: string; hex: string }) => (
-                  <button
-                    key={c.id}
-                    title={c.name}
-                    style={{ "--swatch": c.hex } as React.CSSProperties}
-                    className={colorFilter === c.id ? "selected" : ""}
-                    aria-label={`Lọc màu ${c.name}`}
-                    aria-pressed={colorFilter === c.id}
-                    onClick={() =>
-                      setColorFilter(colorFilter === c.id ? "all" : c.id)
+                  className="gallery-motion-filter"
+                  aria-pressed={onlyMotion}
+                  onClick={() => setOnlyMotion(!onlyMotion)}
+                >
+                  Có chuyển động{" "}
+                  <span>
+                    {
+                      presets.filter((p: Block) => motionBlocks.has(p.blockId))
+                        .length
                     }
-                  />
+                  </span>
+                </button>
+              </div>
+            </aside>
+            <div className="shelf-results">
+              <div className="gallery-results shelf-results-bar">
+                <p role="status">
+                  <strong>{visible.length}</strong> mẫu
+                  {onlySaved
+                    ? " đã lưu"
+                    : category !== "Tất cả"
+                      ? ` · ${category}`
+                      : ""}
+                </p>
+                {hasFilters && (
+                  <button type="button" onClick={clear}>
+                    Xóa bộ lọc
+                  </button>
+                )}
+                <label className="gallery-sort">
+                  <span className="vb-sr-only">Sắp xếp mẫu</span>
+                  <select
+                    aria-label="Sắp xếp mẫu"
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value)}
+                  >
+                    <option value="featured">Đề xuất</option>
+                    <option value="az">Tên A–Z</option>
+                  </select>
+                </label>
+              </div>
+              <div className="catalog-grid gallery-grid">
+                {visible.slice(0, limit).map((b, index) => (
+                  <article
+                    className="catalog-card"
+                    key={b.id}
+                    style={
+                      {
+                        "--enter-delay": `${(index % 3) * 55}ms`,
+                      } as React.CSSProperties
+                    }
+                    onPointerMove={(e) => {
+                      if (!motion || e.pointerType !== "mouse") return;
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const x = (e.clientX - rect.left) / rect.width;
+                      const y = (e.clientY - rect.top) / rect.height;
+                      e.currentTarget.style.setProperty(
+                        "--tilt-x",
+                        `${(x - 0.5) * 9}deg`,
+                      );
+                      e.currentTarget.style.setProperty(
+                        "--tilt-y",
+                        `${(0.5 - y) * 7}deg`,
+                      );
+                      e.currentTarget.style.setProperty(
+                        "--pointer-x",
+                        `${x * 100}%`,
+                      );
+                      e.currentTarget.style.setProperty(
+                        "--pointer-y",
+                        `${y * 100}%`,
+                      );
+                    }}
+                    onPointerLeave={(e) => {
+                      e.currentTarget.style.setProperty("--tilt-x", "0deg");
+                      e.currentTarget.style.setProperty("--tilt-y", "0deg");
+                    }}
+                  >
+                    <div
+                      className={`card-stage gallery-stage theme-stage-${b.theme}`}
+                    >
+                      <div className="mini-demo" inert aria-hidden="true">
+                        <Demo
+                          id={b.blockId}
+                          theme={b.theme}
+                          color={b.color}
+                          motion={motion}
+                        />
+                      </div>
+                      <button
+                        className="stage-open"
+                        aria-label={`Xem ${b.name} ${styleName(b.theme)} ${colorName(b.color)}`}
+                        onClick={() => open(b)}
+                      >
+                        <span className="preview-hover">Xem & tùy chỉnh</span>
+                      </button>
+                      <button
+                        className={`save-card ${saved.includes(b.id) ? "is-saved" : ""}`}
+                        aria-label={`${saved.includes(b.id) ? "Bỏ lưu" : "Lưu"} ${b.name} ${styleName(b.theme)}`}
+                        aria-pressed={saved.includes(b.id)}
+                        onClick={() => toggleSave(b.id)}
+                      >
+                        {saved.includes(b.id) ? "♥" : "♡"}
+                      </button>
+                    </div>
+                    <div className="catalog-card-body">
+                      <div>
+                        <span className="card-category">
+                          {b.category} · {styleName(b.theme)}
+                        </span>
+                        <span className="color-label">
+                          <i
+                            style={{
+                              background: colors.find(
+                                (c: { id: string }) => c.id === b.color,
+                              )?.hex,
+                            }}
+                          />
+                          {colorName(b.color)}
+                        </span>
+                      </div>
+                      <h3>
+                        <button onClick={() => open(b)}>{b.name}</button>
+                      </h3>
+                      <p>{b.tag}</p>
+                      <div className="card-footer">
+                        <button
+                          type="button"
+                          aria-label={`Xem mẫu ${b.name} ${styleName(b.theme)}`}
+                          onClick={() => open(b)}
+                        >
+                          Xem mẫu
+                        </button>
+                        <button
+                          aria-label={`Lấy code ${b.name} ${styleName(b.theme)}`}
+                          onClick={() => open(b, "code")}
+                        >
+                          <Icon name="code" size={15} />
+                          Lấy code
+                        </button>
+                      </div>
+                    </div>
+                  </article>
                 ))}
               </div>
-            </div>
-            <button
-              className={`saved-filter ${onlySaved ? "selected" : ""}`}
-              aria-pressed={onlySaved}
-              onClick={() => setOnlySaved(!onlySaved)}
-            >
-              <span aria-hidden="true">{onlySaved ? "♥" : "♡"}</span>Đã lưu (
-              {saved.length})
-            </button>
-            <button
-              className="gallery-motion-filter"
-              aria-pressed={onlyMotion}
-              onClick={() => setOnlyMotion(!onlyMotion)}
-            >
-              Có chuyển động{" "}
-              <span>
-                {
-                  presets.filter((p: Block) => motionBlocks.has(p.blockId))
-                    .length
-                }
-              </span>
-            </button>
-            <label className="gallery-sort">
-              <span className="vb-sr-only">Sắp xếp mẫu</span>
-              <select
-                aria-label="Sắp xếp mẫu"
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-              >
-                <option value="featured">Đề xuất</option>
-                <option value="az">Tên A–Z</option>
-              </select>
-            </label>
-          </div>
-          <div className="gallery-results">
-            <p>
-              <strong>{visible.length}</strong> mẫu phù hợp{" "}
-              <span>
-                · {new Set(visible.map((p) => p.blockId)).size} loại block
-              </span>
-            </p>
-            <button onClick={clear}>Xóa bộ lọc</button>
-          </div>
-          <div className="catalog-grid gallery-grid">
-            {visible.slice(0, limit).map((b, index) => (
-              <article
-                className="catalog-card"
-                key={b.id}
-                style={
-                  {
-                    "--enter-delay": `${(index % 3) * 55}ms`,
-                  } as React.CSSProperties
-                }
-                onPointerMove={(e) => {
-                  if (!motion || e.pointerType !== "mouse") return;
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  const x = (e.clientX - rect.left) / rect.width;
-                  const y = (e.clientY - rect.top) / rect.height;
-                  e.currentTarget.style.setProperty(
-                    "--tilt-x",
-                    `${(x - 0.5) * 9}deg`,
-                  );
-                  e.currentTarget.style.setProperty(
-                    "--tilt-y",
-                    `${(0.5 - y) * 7}deg`,
-                  );
-                  e.currentTarget.style.setProperty(
-                    "--pointer-x",
-                    `${x * 100}%`,
-                  );
-                  e.currentTarget.style.setProperty(
-                    "--pointer-y",
-                    `${y * 100}%`,
-                  );
-                }}
-                onPointerLeave={(e) => {
-                  e.currentTarget.style.setProperty("--tilt-x", "0deg");
-                  e.currentTarget.style.setProperty("--tilt-y", "0deg");
-                }}
-              >
-                <div
-                  className={`card-stage gallery-stage theme-stage-${b.theme}`}
-                >
-                  <div className="mini-demo" inert aria-hidden="true">
-                    <Demo
-                      id={b.blockId}
-                      theme={b.theme}
-                      color={b.color}
-                      motion={motion}
-                    />
-                  </div>
+              {visible.length > limit && (
+                <div className="load-more">
                   <button
-                    className="stage-open"
-                    aria-label={`Xem ${b.name} ${styleName(b.theme)} ${colorName(b.color)}`}
-                    onClick={() => open(b)}
+                    className="site-button"
+                    onClick={() => setLimit((n) => n + 12)}
                   >
-                    <span className="preview-hover">Xem & tùy chỉnh</span>
+                    Xem thêm {Math.min(12, visible.length - limit)} mẫu
                   </button>
-                  <button
-                    className={`save-card ${saved.includes(b.id) ? "is-saved" : ""}`}
-                    aria-label={`${saved.includes(b.id) ? "Bỏ lưu" : "Lưu"} ${b.name} ${styleName(b.theme)}`}
-                    aria-pressed={saved.includes(b.id)}
-                    onClick={() => toggleSave(b.id)}
-                  >
-                    {saved.includes(b.id) ? "♥" : "♡"}
-                  </button>
-                  {motionBlocks.has(b.blockId) && (
-                    <span className="motion-badge">Motion</span>
-                  )}
-                  <span className="preview-style-tag">
-                    {styleName(b.theme)}
+                  <span>
+                    Đang xem {Math.min(limit, visible.length)} /{" "}
+                    {visible.length} mẫu
                   </span>
                 </div>
-                <div className="catalog-card-body">
-                  <div>
-                    <span className="card-category">{b.category}</span>
-                    <span className="color-label">
-                      <i
-                        style={{
-                          background: colors.find(
-                            (c: { id: string }) => c.id === b.color,
-                          )?.hex,
-                        }}
-                      />
-                      {colorName(b.color)}
-                    </span>
-                  </div>
+              )}
+              {!visible.length && (
+                <div className="catalog-empty">
+                  <Icon name="search" size={28} />
                   <h3>
-                    <button onClick={() => open(b)}>{b.name}</button>
+                    {onlySaved
+                      ? "Chưa có mẫu đã lưu phù hợp"
+                      : "Chưa tìm thấy mẫu phù hợp"}
                   </h3>
-                  <p>{b.tag}</p>
-                  <div className="card-footer">
-                    <span>{styleName(b.theme)} / React</span>
-                    <button
-                      aria-label={`Lấy code ${b.name} ${styleName(b.theme)}`}
-                      onClick={() => open(b, "code")}
-                    >
-                      <Icon name="code" size={15} />
-                      Lấy code
-                    </button>
-                  </div>
+                  <p>
+                    Thử màu hoặc phong cách khác, hoặc lưu mẫu bằng nút trái
+                    tim.
+                  </p>
+                  <button className="site-button" onClick={clear}>
+                    Xem tất cả mẫu
+                  </button>
                 </div>
-              </article>
-            ))}
+              )}
+            </div>
           </div>
-          {visible.length > limit && (
-            <div className="load-more">
-              <button
-                className="site-button"
-                onClick={() => setLimit((n) => n + 12)}
-              >
-                Xem thêm {Math.min(12, visible.length - limit)} mẫu
-              </button>
-              <span>
-                Đang xem {Math.min(limit, visible.length)} / {visible.length}{" "}
-                mẫu
-              </span>
-            </div>
-          )}
-          {!visible.length && (
-            <div className="catalog-empty">
-              <Icon name="search" size={28} />
-              <h3>
-                {onlySaved
-                  ? "Chưa có mẫu đã lưu phù hợp"
-                  : "Chưa tìm thấy mẫu phù hợp"}
-              </h3>
-              <p>
-                Thử màu hoặc phong cách khác, hoặc lưu mẫu bằng nút trái tim.
-              </p>
-              <button className="site-button" onClick={clear}>
-                Xem tất cả mẫu
-              </button>
-            </div>
-          )}
         </section>
-        <section className="style-guide">
+        <section className="shelf-install" aria-labelledby="install-title">
           <div>
-            <span className="section-kicker">MỘT BLOCK, NHIỀU CÁ TÍNH</span>
-            <h2>
-              Phong cách là lựa chọn.
-              <br />
-              Code vẫn là của bạn.
-            </h2>
-            <p>
-              48 mẫu là các phối sẵn để bắt đầu. Trong mỗi mẫu, bạn còn có thể
-              đổi phong cách và màu rồi tải đúng phiên bản đang xem.
-            </p>
+            <h2 id="install-title">Dùng trong dự án</h2>
+            <p>Lấy ZIP của từng mẫu hoặc tải cả thư viện React.</p>
+            <button
+              className="site-button small"
+              onClick={() => docs.current?.showModal()}
+            >
+              Xem hướng dẫn
+            </button>
           </div>
-          <div className="style-guide-grid">
-            {styles.map(
-              (s: { id: string; name: string; description: string }) => (
-                <button
-                  key={s.id}
-                  className={`style-chip chip-${s.id}`}
-                  onClick={() => {
-                    setStyleFilter(s.id);
-                    setCategory("Tất cả");
-                    setColorFilter("all");
-                    setOnlySaved(false);
-                    document.getElementById("blocks")?.scrollIntoView({
-                      behavior: motion ? "smooth" : "instant",
-                    });
-                  }}
-                >
-                  <span>Aa</span>
-                  <strong>{s.name}</strong>
-                  <small>{s.description}</small>
-                </button>
-              ),
-            )}
+          <div>
+            <a href="./downloads/viet-ui-blocks-0.4.0.tgz" download>
+              <Icon name="download" /> Tải gói thư viện
+            </a>
+            <CopyCode
+              text="npm install ./viet-ui-blocks-0.4.0.tgz"
+              copy={copy}
+            />
           </div>
-        </section>
-        <section className="library-note">
-          <Icon name="code" />
-          <p>
-            <strong>Thích mẫu nào, mang mẫu đó về.</strong> ZIP chạy độc lập,
-            component React có kiểu dữ liệu, CSS và ThemeFrame đi kèm. Các giao
-            dịch và dữ liệu demo chỉ để minh họa.
-          </p>
-          <button
-            className="site-button small"
-            onClick={() => docs.current?.showModal()}
-          >
-            Cách sử dụng
-          </button>
         </section>
       </main>
       <footer className="site-footer">

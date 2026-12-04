@@ -230,7 +230,6 @@ export function StudioScene({
             </button>
           ))}
         </div>
-        <span>Kéo để xoay</span>
         {onToggleMotion && (
           <button
             type="button"
