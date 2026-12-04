@@ -9,7 +9,7 @@ import * as library from "../lib/index.js";
 import { blocks } from "../src/catalog-data.mjs";
 
 test("All component exports render without the catalogue or browser globals", () => {
-  assert.equal(blocks.length, 30);
+  assert.equal(blocks.length, 32);
   for (const block of blocks) {
     const html = renderToString(React.createElement(library[block.component]));
     assert.ok(html.length > 300, block.id);
@@ -30,6 +30,7 @@ test("Every downloadable block has actual source and a buildable standalone exam
       "dev.mjs",
       "README.md",
       "LICENSE",
+      ...(block.sourceDependencies ?? []).map((name) => `src/${name}`),
     ])
       assert.ok(zip[name], `${block.id}: missing ${name}`);
     const pkg = JSON.parse(strFromU8(zip["package.json"]));

@@ -21,7 +21,7 @@
   <a href="docs/README.en.md">English</a>
 </p>
 
-<p align="center"><strong>30 block</strong> · <strong>60 mẫu phối sẵn</strong> · React &amp; TypeScript · MIT</p>
+<p align="center"><strong>32 block</strong> · <strong>64 mẫu phối sẵn</strong> · React &amp; TypeScript · MIT</p>
 
 ---
 
@@ -75,9 +75,10 @@ Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tư
 | **Dashboard** | [Tổng quan số liệu](src/blocks/analytics-overview.tsx), [Kanban](src/blocks/kanban-board.tsx), [dòng hoạt động](src/blocks/activity-feed.tsx) |
 | **Tài khoản và cộng đồng** | [Đăng nhập](src/blocks/login-form.tsx), [đăng ký](src/blocks/signup-form.tsx), [hồ sơ](src/blocks/profile-card.tsx), [đội ngũ](src/blocks/team-grid.tsx) |
 | **Thử nghiệm** | [Mèo phán](src/blocks/meme-caption.tsx), [phòng isometric](src/blocks/isometric-desk.tsx), [đài đĩa than](src/blocks/vinyl-deck.tsx), [vé hologram](src/blocks/prism-pass.tsx), [bưu thiếp địa hình](src/blocks/terrain-postcards.tsx), [xưởng vật liệu](src/blocks/material-lab.tsx) |
+| **Nền toàn màn hình** | [Bản đồ sao](src/blocks/star-atlas.tsx), [dòng chảy thiên hà](src/blocks/galactic-current.tsx) |
 
 <details>
-<summary>Xem cả 30 block</summary>
+<summary>Xem cả 32 block</summary>
 
 | Block | Component | Tương tác |
 | --- | --- | --- |
@@ -108,9 +109,11 @@ Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tư
 | Mèo phán | `MemeCaption` | Mèo 3D · Sửa lời thoại |
 | Phòng isometric | `IsometricDesk` | Không gian 3D · Đổi ánh sáng |
 | Đài đĩa than | `VinylDeck` | Đĩa xoay · Chọn bản thu |
-| Vé hologram | `PrismPass` | Giấy ánh kim · Lật hai mặt |
+| Vé hologram | `PrismPass` | Phản quang · Lật vé 3D |
 | Bưu thiếp địa hình | `TerrainPostcards` | Giấy cắt lớp · Đổi điểm đến |
-| Xưởng vật liệu | `MaterialLab` | Ánh phản chiếu · Mã màu |
+| Xưởng vật liệu | `MaterialLab` | Bong bóng · Đổi hình · Màu sắc |
+| Bản đồ sao | `StarAtlas` | Nền toàn màn hình · Chòm sao |
+| Dòng chảy thiên hà | `GalacticCurrent` | Nền toàn màn hình · Dòng hạt |
 
 </details>
 

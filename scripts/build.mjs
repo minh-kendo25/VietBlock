@@ -61,6 +61,9 @@ const css = (
       "src/typography.css",
       "src/motion.css",
       "src/experiments.css",
+      "src/prism-pass.css",
+      "src/material-lab.css",
+      "src/space-scenes.css",
     ].map((path) => readFile(path, "utf8")),
   )
 ).join("\n");
@@ -90,9 +93,16 @@ for (const notice of fontNotices)
 const dev = `import {context} from 'esbuild';\nimport {mkdir,copyFile} from 'node:fs/promises';\nawait mkdir('dist',{recursive:true});\nawait copyFile('index.html','dist/index.html');\nconst ctx=await context({entryPoints:['src/main.tsx'],outfile:'dist/app.js',bundle:true,format:'esm',jsx:'automatic',sourcemap:true});\nawait ctx.watch();\nconst server=await ctx.serve({servedir:'dist',host:'127.0.0.1',port:5187});\nconsole.log('Demo: http://127.0.0.1:'+server.port);\n`;
 for (const block of blocks) {
   const component = await readFile(`src/blocks/${block.id}.tsx`, "utf8");
+  const dependencies = await Promise.all(
+    (block.sourceDependencies ?? []).map(async (name) => ({
+      name,
+      content: await readFile(`src/blocks/${name}`, "utf8"),
+    })),
+  );
   const readme = `# ${block.name}\n\n${block.description}\n\n## Chạy ví dụ\n\nNode.js 22.12+. Giải nén, chạy npm install rồi npm run dev. Mở http://127.0.0.1:5187. Nếu cổng đang dùng, đổi port trong dev.mjs.\n\n## Copy vào dự án React\n\nCopy src/${block.id}.tsx, shared.tsx, theme-frame.tsx, motion-scene.tsx và styles.css vào cùng thư mục. Giữ thư mục FONT-LICENSES khi phân phối font đi kèm. Xem App.tsx để import và dùng ThemeFrame.\n\n## Tùy chỉnh\n\nThemeFrame nhận theme: clean, midnight, brutal, glass, editorial, soft. Màu color: emerald, indigo, rose, amber, cyan, violet, slate, lime. Các phong cách thay cả typography, đường nét, độ bo góc và bề mặt, không chỉ màu nút. Font tiếng Việt đã nhúng trong CSS. Dùng motion={false} trên ThemeFrame để tắt chuyển động; các mẫu cũng tôn trọng prefers-reduced-motion.\n\n## Props\n\n${block.props.map(([name, type, description]) => `- ${name} (${type}): ${description}`).join("\n")}\n\n## Giới hạn\n\nDữ liệu, nhân vật, số liệu và giao dịch mẫu chỉ phục vụ minh họa. Backend của bạn chịu trách nhiệm xác thực, dữ liệu thật, giá và thanh toán. Form demo không lưu mật khẩu.\n\n## License\n\nCode MIT — xem LICENSE. Font dùng SIL Open Font License — xem FONT-LICENSES.\n`;
   const sourceFiles = [
     { name: `${block.id}.tsx`, content: component },
+    ...dependencies,
     { name: "shared.tsx", content: shared },
     { name: "theme-frame.tsx", content: frame },
     { name: "motion-scene.tsx", content: motionScene },
@@ -108,7 +118,7 @@ for (const block of blocks) {
     `import React from 'react';\nimport {createRoot} from 'react-dom/client';\nimport App from './App';\ncreateRoot(document.getElementById('root')!).render(<App/>);\n`,
   );
   files["index.html"] = strToU8(
-    `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${block.name} · Viet UI Blocks</title><link rel="stylesheet" href="/app.css"><body style="margin:0;background:#f2f3f6"><div id="root"></div><script type="module" src="/app.js"></script></body></html>`,
+    `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${block.name} · Viet UI Blocks</title><link rel="stylesheet" href="/app.css"><body style="margin:0;background:${block.fullscreen ? "#080b15" : "#f2f3f6"}"><div id="root"></div><script type="module" src="/app.js"></script></body></html>`,
   );
   files["package.json"] = strToU8(
     JSON.stringify(

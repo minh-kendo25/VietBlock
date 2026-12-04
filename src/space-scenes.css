@@ -1,0 +1,324 @@
+.vb-theme:has(> .vb-cosmos) {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.vb-root.vb-cosmos {
+  --cosmos-ink: #f3eff7;
+  --cosmos-muted: #c2c3d6;
+  --cosmos-accent: #c5b8f8;
+  --cosmos-highlight: #e9defe;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  padding: clamp(22px, 6vw, 112px);
+  color: var(--cosmos-ink);
+  background: #080916;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.vb-root.vb-cosmos-atlas {
+  --cosmos-ink: #eef2f1;
+  --cosmos-muted: #b9cbd5;
+  --cosmos-accent: #accfdd;
+  --cosmos-highlight: #e5e7d4;
+  background: #071522;
+}
+
+.vb-cosmos .vb-cosmos-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.vb-cosmos::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      #080916fa 0%,
+      #080916c7 20%,
+      #08091626 48%,
+      transparent 68%
+    ),
+    linear-gradient(
+      0deg,
+      #070711a8,
+      transparent 25%,
+      transparent 80%,
+      #07071185
+    );
+}
+
+.vb-cosmos-atlas::before {
+  background:
+    linear-gradient(
+      90deg,
+      #06131efa 0%,
+      #06131ecd 21%,
+      #06131e21 46%,
+      transparent 65%
+    ),
+    linear-gradient(
+      0deg,
+      #06131ea0,
+      transparent 26%,
+      transparent 79%,
+      #06131e6f
+    );
+}
+
+.vb-cosmos::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: clamp(10px, 1.6vw, 26px);
+  border: 1px solid #b2bed01b;
+  pointer-events: none;
+  mask-image: linear-gradient(133deg, #000, #0004 36%, transparent 72%, #0005);
+}
+
+.vb-cosmos-content {
+  position: relative;
+  z-index: 2;
+  width: min(32rem, 45vw);
+}
+
+.vb-root.vb-cosmos .vb-cosmos-content h2 {
+  max-width: 9em;
+  color: var(--cosmos-ink);
+  font-family: var(--vb-font-sans, system-ui, sans-serif);
+  font-size: clamp(3.25rem, 6.4vw, 7.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.062em;
+  text-wrap: balance;
+}
+
+.vb-root.vb-cosmos-atlas .vb-cosmos-content h2 {
+  font-family: var(--vb-font-serif, Georgia, serif);
+  font-weight: 600;
+  line-height: 1.09;
+}
+
+.vb-cosmos .vb-cosmos-content p {
+  max-width: 27ch;
+  margin-top: clamp(9px, 1.7vw, 24px);
+  color: var(--cosmos-muted);
+  font-size: clamp(0.875rem, 1vw + 0.335rem, 1.175rem);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.vb-cosmos-tools {
+  display: grid;
+  justify-items: start;
+  gap: 15px;
+  margin-top: clamp(22px, 3.3vw, 48px);
+}
+
+.vb-atlas-choices,
+.vb-current-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vb-root.vb-cosmos .vb-cosmos-tools button {
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid #afc0e169;
+  border-radius: 6px;
+  color: var(--cosmos-ink);
+  background: #101421e8;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s,
+    color 0.18s;
+}
+
+.vb-cosmos-atlas .vb-cosmos-tools button {
+  background: #0d2235ec;
+}
+
+.vb-cosmos .vb-cosmos-tools button[aria-pressed="true"],
+.vb-cosmos .vb-cosmos-tools button:hover {
+  border-color: var(--cosmos-accent);
+  background: #2d3257;
+}
+
+.vb-cosmos-atlas .vb-cosmos-tools button[aria-pressed="true"],
+.vb-cosmos-atlas .vb-cosmos-tools button:hover {
+  background: #284459;
+}
+
+.vb-cosmos .vb-cosmos-tools button:focus-visible {
+  outline: 2px solid var(--cosmos-accent);
+  outline-offset: 3px;
+}
+
+.vb-root.vb-cosmos .vb-cosmos-tools .vb-cosmos-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 15px;
+  border-color: var(--cosmos-highlight);
+  background: var(--cosmos-highlight);
+  color: #15152a;
+}
+
+.vb-cosmos .vb-cosmos-action span {
+  font-size: 1.18em;
+  line-height: 1;
+}
+
+.vb-root.vb-cosmos .vb-cosmos-tools .vb-cosmos-action:hover {
+  background: #fff;
+}
+
+.vb-root.vb-cosmos[data-preview="true"],
+.mini-demo .vb-root.vb-cosmos {
+  min-height: 430px;
+  padding: 45px;
+}
+
+.vb-cosmos[data-preview="true"] .vb-cosmos-content,
+.mini-demo .vb-cosmos .vb-cosmos-content {
+  width: 16rem;
+}
+
+.vb-root.vb-cosmos[data-preview="true"] .vb-cosmos-content h2,
+.mini-demo .vb-root.vb-cosmos .vb-cosmos-content h2 {
+  font-size: 3.875rem;
+}
+
+.vb-cosmos[data-preview="true"] .vb-cosmos-content p,
+.vb-cosmos[data-preview="true"] .vb-cosmos-tools,
+.mini-demo .vb-cosmos .vb-cosmos-content p,
+.mini-demo .vb-cosmos .vb-cosmos-tools {
+  display: none;
+}
+
+.vb-theme-glass .vb-root.vb-cosmos-atlas {
+  --cosmos-accent: #c5b8fa;
+  --cosmos-highlight: #eee4ff;
+}
+
+.vb-theme-glass .vb-cosmos-atlas .vb-cosmos-canvas {
+  filter: hue-rotate(30deg) saturate(1.2);
+}
+
+.vb-theme-editorial .vb-root.vb-cosmos-current {
+  --cosmos-accent: #e8b78d;
+  --cosmos-highlight: #ffe2bf;
+}
+
+.vb-theme-editorial .vb-cosmos-current .vb-cosmos-canvas {
+  filter: hue-rotate(105deg) saturate(0.8);
+}
+
+.vb-theme-editorial .vb-root.vb-cosmos-current .vb-cosmos-content h2 {
+  font-family: var(--vb-font-serif, Georgia, serif);
+  font-weight: 600;
+}
+
+@media (max-width: 650px) {
+  .vb-root.vb-cosmos {
+    align-items: end;
+    padding: 76px clamp(18px, 5vw, 36px) max(24px, env(safe-area-inset-bottom));
+  }
+
+  .vb-cosmos-content {
+    width: 100%;
+  }
+
+  .vb-root.vb-cosmos .vb-cosmos-content h2 {
+    font-size: clamp(2.65rem, 9.7vw, 4rem);
+    text-wrap: pretty;
+  }
+
+  .vb-cosmos .vb-cosmos-content p {
+    max-width: 34ch;
+    margin-top: 8px;
+  }
+
+  .vb-cosmos-tools {
+    gap: 9px;
+    margin-top: 16px;
+  }
+
+  .vb-cosmos::before {
+    background: linear-gradient(
+      0deg,
+      #080916 0%,
+      #080916df 18%,
+      #0809169e 39%,
+      transparent 63%,
+      transparent 82%,
+      #080916a3
+    );
+  }
+
+  .vb-cosmos-atlas::before {
+    background: linear-gradient(
+      0deg,
+      #06131e 0%,
+      #06131ee8 18%,
+      #06131ea1 39%,
+      transparent 63%,
+      transparent 82%,
+      #06131eae
+    );
+  }
+
+  .vb-root.vb-cosmos[data-preview="true"],
+  .mini-demo .vb-root.vb-cosmos {
+    align-items: center;
+  }
+
+  .vb-cosmos[data-preview="true"]::before,
+  .mini-demo .vb-cosmos::before {
+    background: linear-gradient(
+      90deg,
+      #080916ed,
+      #0809169b 27%,
+      transparent 64%
+    );
+  }
+}
+
+@media (max-height: 470px) and (min-width: 651px) {
+  .vb-root.vb-cosmos[data-preview="false"] {
+    padding-block: 66px 20px;
+  }
+
+  .vb-root.vb-cosmos[data-preview="false"] .vb-cosmos-content h2 {
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+  }
+
+  .vb-cosmos[data-preview="false"] .vb-cosmos-tools {
+    gap: 9px;
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-cosmos .vb-cosmos-tools button {
+    transition: none;
+  }
+}

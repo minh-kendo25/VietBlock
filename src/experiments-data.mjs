@@ -42,9 +42,9 @@ export const experimentBlocks = [
     id: "prism-pass",
     component: "PrismPass",
     name: "Vé hologram",
-    tag: "Giấy ánh kim · Lật hai mặt",
+    tag: "Phản quang · Lật vé 3D",
     description:
-      "Vé sự kiện ánh kim với hai mặt. Lật để xem địa điểm, cổng vào và ghế.",
+      "Vé triển lãm lơ lửng với mặt foil phản quang theo góc nhìn. Lật vé để xem địa điểm, cổng vào và ghế.",
     props: [["eventName", "string", "Tên sự kiện in ở mặt trước."]],
     pair: ["glass", "indigo", "midnight", "violet"],
   },
@@ -64,17 +64,42 @@ export const experimentBlocks = [
     id: "material-lab",
     component: "MaterialLab",
     name: "Xưởng vật liệu",
-    tag: "Ánh phản chiếu · Mã màu",
+    tag: "Bong bóng · Đổi hình · Màu sắc",
     description:
-      "Một vật thể nổi đổi hình và bề mặt giữa thạch mơ, chrome tím và men ngọc. Hiển thị mã màu tương ứng.",
+      "Bong bóng phản sắc thay đổi hình dáng, màu và bề mặt. Hiển thị mã màu tương ứng.",
     props: [
       ["onSelect", "(hex) => void", "Nhận mã HEX của vật liệu được chọn."],
     ],
     pair: ["midnight", "rose", "glass", "violet"],
   },
+  {
+    id: "star-atlas",
+    component: "StarAtlas",
+    name: "Bản đồ sao",
+    category: "Vũ trụ",
+    tag: "Nền toàn màn hình · Chòm sao",
+    description:
+      "Nền bản đồ thiên văn, nơi các điểm sáng trôi qua trường sao rồi hội tụ thành chòm sao có đường nối.",
+    props: [["preview", "boolean", "Hiển thị phiên bản nhẹ để dùng làm ảnh xem trước."]],
+    pair: ["midnight", "cyan", "glass", "violet"],
+    fullscreen: true,
+  },
+  {
+    id: "galactic-current",
+    component: "GalacticCurrent",
+    name: "Dòng chảy thiên hà",
+    category: "Vũ trụ",
+    tag: "Nền toàn màn hình · Dòng hạt",
+    description:
+      "Một thiên hà chuyển động phủ toàn màn hình. Các hạt sáng tản ra rồi tụ về thành dòng xoáy.",
+    props: [["preview", "boolean", "Hiển thị phiên bản nhẹ để dùng làm ảnh xem trước."]],
+    pair: ["midnight", "violet", "editorial", "amber"],
+    fullscreen: true,
+    sourceDependencies: ["star-atlas.tsx"],
+  },
 ].map((block) => ({
   ...block,
-  category: collection,
+  category: block.category ?? collection,
   size: "wide",
   props: [["locale", '"vi" | "en"', "Ngôn ngữ của demo."], ...block.props],
 }));

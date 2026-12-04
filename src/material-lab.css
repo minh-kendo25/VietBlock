@@ -1,0 +1,427 @@
+@property --vb-bubble-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff955f;
+}
+
+@property --vb-film-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 12deg;
+}
+
+.vb-root.vb-materials {
+  --vb-bubble-color: var(--material);
+  --bubble-surface: #171220;
+  --bubble-ink: #f9edf6;
+  --bubble-muted: #c6b7cb;
+  --bubble-line: #e4c6e82d;
+  --bubble-button: #211829;
+  --bubble-button-active: #f5eaf1;
+  --bubble-button-ink: #281b2c;
+  --bubble-outline: 49% 51% 48% 52% / 49% 51% 49% 51%;
+  --bubble-profile: rotate(0deg) scale(1);
+  --bubble-film-start: #ffbbac;
+  --bubble-film-end: #fff0a2;
+  --bubble-depth: #37233b3b;
+  position: relative;
+  isolation: isolate;
+  color: var(--bubble-ink);
+  padding: clamp(16px, 4%, 36px);
+  background:
+    radial-gradient(
+      ellipse at 51% 49%,
+      color-mix(in srgb, var(--vb-bubble-color) 20%, var(--bubble-surface)),
+      transparent 62%
+    ),
+    radial-gradient(ellipse at 73% 0%, #76537f27, transparent 47%),
+    var(--bubble-surface);
+  transition: --vb-bubble-color 0.52s ease;
+}
+
+.vb-root.vb-materials[data-shape="drop"] {
+  --bubble-outline: 18% 82% 51% 49% / 19% 54% 46% 81%;
+  --bubble-profile: rotate(35deg) scale(0.91, 1.02);
+}
+
+.vb-root.vb-materials[data-shape="lens"] {
+  --bubble-outline: 48% 52% 48% 52% / 54% 49% 51% 46%;
+  --bubble-profile: rotate(-14deg) scale(1.12, 0.64);
+}
+
+.vb-root.vb-materials[data-material="chrome"] {
+  --bubble-film-start: #f3bcff;
+  --bubble-film-end: #a5bbff;
+  --bubble-depth: #332e5f54;
+}
+
+.vb-root.vb-materials[data-material="ceramic"] {
+  --bubble-film-start: #c5ffe5;
+  --bubble-film-end: #fff3bf;
+  --bubble-depth: #26483b48;
+}
+
+.vb-theme-glass .vb-root.vb-materials {
+  --bubble-surface: #ede6f4;
+  --bubble-ink: #30223a;
+  --bubble-muted: #594962;
+  --bubble-line: #634c7450;
+  --bubble-button: #f8f1fa;
+  --bubble-button-active: #34253f;
+  --bubble-button-ink: #fef8ff;
+  --bubble-depth: #745b9838;
+}
+
+.vb-material-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.vb-materials .vb-material-header h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4.6cqi, 3.2rem);
+}
+
+.vb-material-header output {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  background: var(--bubble-button);
+  border: 1px solid var(--bubble-line);
+  border-radius: 999px;
+  color: var(--bubble-ink);
+  font: 600 0.78rem/1.4 ui-monospace, Consolas, monospace;
+  text-transform: uppercase;
+}
+
+.vb-material-header output span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vb-bubble-color);
+  box-shadow: 0 0 9px var(--vb-bubble-color);
+}
+
+.vb-material-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  height: clamp(230px, 42cqi, 422px);
+  perspective: 900px;
+}
+
+.vb-material-scene::before {
+  position: absolute;
+  inset: 2% 8% 6%;
+  content: "";
+  background:
+    radial-gradient(circle at 24% 30%, #f5d9eaa0 0 1px, transparent 2px),
+    radial-gradient(circle at 80% 33%, #deccff85 0 1.5px, transparent 3px),
+    radial-gradient(circle at 34% 70%, #fdf3d8a0 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 73%, #f3d6ff5f 0 1px, transparent 3px),
+    radial-gradient(
+      ellipse at 47% 58%,
+      color-mix(in srgb, var(--vb-bubble-color) 17%, transparent),
+      transparent 64%
+    );
+  pointer-events: none;
+}
+
+.vb-material-caustic {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  width: clamp(110px, 34cqi, 290px);
+  height: clamp(20px, 4.3cqi, 44px);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 40% 54%, #fdc8c65c, transparent 46%),
+    radial-gradient(ellipse at 64% 48%, #ad9cff5f, transparent 51%),
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--vb-bubble-color) 35%, transparent),
+      transparent 70%
+    );
+  filter: blur(10px);
+  transform: translateX(-50%);
+  opacity: 0.73;
+  animation: vb-bubble-caustic 7.5s ease-in-out infinite;
+}
+
+.vb-material-float {
+  width: min(73cqi, 78%, 338px);
+  aspect-ratio: 1;
+  transform: translateY(-10px);
+  animation: vb-bubble-float 7.5s ease-in-out infinite;
+}
+
+.vb-material-orb-track {
+  width: 100%;
+  height: 100%;
+  transform: rotateX(var(--bubble-pitch, 0deg)) rotateY(var(--bubble-yaw, 0deg));
+  transition: transform 0.38s cubic-bezier(0.2, 0.76, 0.3, 1);
+}
+
+.vb-material-orb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--bubble-outline);
+  border: 1px solid #fff7;
+  background:
+    radial-gradient(ellipse at 19% 65%, #fdd0f973, transparent 32%),
+    radial-gradient(ellipse at 80% 78%, #8cefe14f, transparent 27%),
+    radial-gradient(ellipse at 74% 22%, #e4cfff33, transparent 34%),
+    radial-gradient(ellipse at 51% 50%, transparent 31%, var(--bubble-depth) 71%, #fbe8ff50);
+  box-shadow:
+    inset 0 0 1px 1px #fcf0ff9c,
+    inset 0 0 17px 2px #ffe5fd38,
+    0 0 34px color-mix(in srgb, var(--vb-bubble-color) 15%, transparent);
+  backdrop-filter: blur(1.5px) saturate(1.16);
+  transform: var(--bubble-profile);
+  transition:
+    border-radius 0.9s cubic-bezier(0.2, 0.76, 0.3, 1),
+    transform 0.9s cubic-bezier(0.2, 0.76, 0.3, 1),
+    box-shadow 0.52s ease;
+}
+
+.vb-material-film {
+  --vb-film-angle: 12deg;
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--vb-film-angle) at 51% 49%,
+    #fbddf34f,
+    var(--bubble-film-start) 35deg,
+    color-mix(in srgb, var(--vb-bubble-color) 54%, transparent) 72deg,
+    #b097fc 112deg,
+    #91e6ff50 142deg,
+    #8bebcde0 173deg,
+    #99a8ff36 216deg,
+    #e6a2e7dd 259deg,
+    var(--bubble-film-end) 307deg,
+    #fbddf34f
+  );
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    transparent 31%,
+    #0002 58%,
+    #0008 78%,
+    #000c 92%,
+    #000 100%
+  );
+  opacity: 0.72;
+  animation: vb-bubble-film 23s linear infinite;
+}
+
+.vb-material-orb::before,
+.vb-material-orb::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.vb-material-orb::before {
+  background:
+    radial-gradient(
+      ellipse at var(--bubble-light-x, 32%) var(--bubble-light-y, 21%),
+      #fff 0 1.1%,
+      #fffbe5d0 1.8%,
+      #ffede89e 3.1%,
+      #ffe9db21 9%,
+      transparent 16%
+    ),
+    radial-gradient(ellipse at 24% 32%, #ffe1ec70, #ffdccb1c 12%, transparent 22%),
+    radial-gradient(ellipse at 75% 82%, #c4fff661, #aefad52d 11%, transparent 19%);
+}
+
+.vb-material-orb::after {
+  border-top: 1px solid #fff9;
+  border-right: 1px solid #faf4ff42;
+  box-shadow:
+    inset 3px 6px 12px -5px #ffe5fdcc,
+    inset -8px -6px 17px -8px #a7bbffd9,
+    inset 12px -14px 23px -16px #ffbf9dac;
+}
+
+.vb-materials[data-material="chrome"] .vb-material-orb {
+  background:
+    radial-gradient(ellipse at 52% 8%, #dccbff72, transparent 39%),
+    linear-gradient(155deg, #957fff8c 0%, #281d4e24 28%, #ced3ff7d 49%, #372e624d 66%, #b5b9ff8a);
+}
+
+.vb-materials[data-material="chrome"] .vb-material-film {
+  opacity: 0.95;
+}
+
+.vb-materials[data-material="ceramic"] .vb-material-orb {
+  background:
+    radial-gradient(ellipse at 31% 72%, #c7ffe26b, transparent 48%),
+    radial-gradient(ellipse at 67% 45%, #859fb044, transparent 46%),
+    radial-gradient(ellipse at 51% 44%, transparent 6%, #30655246 58%, #d3ffe576);
+}
+
+.vb-materials[data-material="ceramic"] .vb-material-film {
+  opacity: 0.55;
+}
+
+.vb-material-controls {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--bubble-line);
+}
+
+.vb-material-control {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.vb-material-label {
+  color: var(--bubble-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.vb-material-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vb-root.vb-materials .vb-material-options button {
+  display: inline-flex;
+  min-height: 39px;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--bubble-line);
+  border-radius: 8px;
+  background: var(--bubble-button);
+  color: var(--bubble-ink);
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 650;
+  line-height: 1.25;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.vb-root.vb-materials .vb-material-options button[aria-pressed="true"] {
+  border-color: var(--bubble-button-active);
+  background: var(--bubble-button-active);
+  color: var(--bubble-button-ink);
+}
+
+.vb-root.vb-materials .vb-material-options button:hover:not([aria-pressed="true"]) {
+  border-color: var(--bubble-muted);
+  box-shadow: none;
+}
+
+.vb-material-options button:focus-visible {
+  outline: 2px solid var(--bubble-ink);
+  outline-offset: 2px;
+}
+
+.vb-material-form-icon,
+.vb-material-swatch {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.vb-material-form-icon {
+  border: 1px solid currentColor;
+}
+
+.vb-material-form-icon[data-profile="drop"] {
+  border-radius: 18% 82% 52% 48% / 18% 52% 48% 82%;
+  transform: rotate(38deg);
+}
+
+.vb-material-form-icon[data-profile="lens"] {
+  transform: rotate(-22deg) scaleY(0.65);
+}
+
+.vb-material-swatch {
+  box-shadow: inset 0 1px 3px #fff9, inset 0 0 0 1px #271b3925;
+}
+
+@keyframes vb-bubble-float {
+  0%, 100% { transform: translate3d(-4px, -10px, 0) scale(1); }
+  38% { transform: translate3d(6px, -25px, 0) scale(1.028, 0.972); }
+  70% { transform: translate3d(-2px, -16px, 0) scale(0.98, 1.018); }
+}
+
+@keyframes vb-bubble-caustic {
+  0%, 100% { opacity: 0.73; transform: translateX(-50%) scale(1); }
+  38% { opacity: 0.45; transform: translateX(-49%) scale(1.17, 0.86); }
+}
+
+@keyframes vb-bubble-film {
+  to { --vb-film-angle: 372deg; }
+}
+
+@container (max-width: 470px) {
+  .vb-material-controls {
+    gap: 10px;
+  }
+
+  .vb-material-control {
+    gap: 5px;
+  }
+
+  .vb-root.vb-materials .vb-material-options button {
+    padding-inline: 8px;
+    min-height: 42px;
+  }
+}
+
+.vb-theme[data-motion="off"] .vb-materials,
+.vb-theme[data-motion="off"] .vb-materials * {
+  animation: none;
+  transition: none;
+}
+
+.vb-theme[data-motion="off"] .vb-material-orb-track {
+  transform: none;
+}
+
+.vb-theme[data-motion="off"] .vb-material-orb::before {
+  --bubble-light-x: 32%;
+  --bubble-light-y: 21%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-materials,
+  .vb-materials * {
+    animation: none;
+    transition: none;
+  }
+
+  .vb-material-orb-track {
+    transform: none;
+  }
+
+  .vb-material-orb::before {
+    --bubble-light-x: 32%;
+    --bubble-light-y: 21%;
+  }
+}

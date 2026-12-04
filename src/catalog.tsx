@@ -31,6 +31,10 @@ import "./studio.css";
 import "./shelf.css";
 import "./experiments.css";
 import "./meme-portrait.css";
+import "./prism-pass.css";
+import "./material-lab.css";
+import "./space-scenes.css";
+import "./fullscreen-preview.css";
 type Block = {
   id: string;
   blockId: string;
@@ -40,6 +44,7 @@ type Block = {
   tag: string;
   description: string;
   size: string;
+  fullscreen?: boolean;
   props: string[][];
   theme: UI.ThemeStyle;
   color: UI.ThemeColor;
@@ -79,8 +84,15 @@ const motionBlocks = new Set([
   "prism-pass",
   "terrain-postcards",
   "material-lab",
+  "star-atlas",
+  "galactic-current",
 ]);
 const categoryGroups = [
+  {
+    label: "Hiệu ứng",
+    english: "Motion",
+    names: ["Vũ trụ", "Thử nghiệm"],
+  },
   {
     label: "Trang web",
     english: "Websites",
@@ -94,7 +106,7 @@ const categoryGroups = [
   {
     label: "Ứng dụng",
     english: "Apps",
-    names: ["Dashboard", "Biểu mẫu", "Tài khoản", "Cộng đồng", "Thử nghiệm"],
+    names: ["Dashboard", "Biểu mẫu", "Tài khoản", "Cộng đồng"],
   },
 ];
 function Demo({
@@ -103,24 +115,31 @@ function Demo({
   theme = "clean",
   color = "emerald",
   motion = true,
+  preview = false,
 }: {
   id: string;
   locale?: Locale;
   theme?: UI.ThemeStyle;
   color?: UI.ThemeColor;
   motion?: boolean;
+  preview?: boolean;
 }) {
   const [status, setStatus] = useState<UI.OrderStatus>("shipping");
   const metadata = blocks.find((b: { id: string }) => b.id === id);
   const Component =
     metadata &&
-    (UI as unknown as Record<string, React.ComponentType<{ locale?: Locale }>>)[metadata.component];
+    (
+      UI as unknown as Record<
+        string,
+        React.ComponentType<{ locale?: Locale; preview?: boolean }>
+      >
+    )[metadata.component];
   return (
     <UI.ThemeFrame theme={theme} color={color} motion={motion}>
       {id === "order-tracker" ? (
         <UI.OrderTracker status={status} onStatusChange={setStatus} />
       ) : Component ? (
-        <Component locale={locale} />
+        <Component locale={locale} preview={preview} />
       ) : null}
     </UI.ThemeFrame>
   );
@@ -218,6 +237,9 @@ function App() {
   );
   const [motionPaused, setMotionPaused] = useState(false);
   const motion = !motionPaused && !reduced;
+  const motionLabel = motionPaused
+    ? t("Tiếp tục chuyển động", "Resume motion")
+    : t("Tạm dừng chuyển động", "Pause motion");
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const change = () => setReduced(media.matches);
@@ -414,7 +436,20 @@ function App() {
     limit,
     motion,
   ]);
-  const demoLocale = active?.category === "Thử nghiệm" ? locale : "vi";
+  const demoLocale = active?.props.some(([name]) => name === "locale")
+    ? locale
+    : "vi";
+  const fullscreen = active?.fullscreen && mode === "preview";
+  const liveDemo = active && (
+    <Demo
+      key={active.blockId}
+      id={active.blockId}
+      locale={demoLocale}
+      theme={theme}
+      color={color}
+      motion={motion}
+    />
+  );
   const usage = active
     ? exampleCode(active.component, active.blockId, theme, color, true, motion, demoLocale)
     : "";
@@ -891,6 +926,7 @@ function App() {
                           theme={b.theme}
                           color={b.color}
                           motion={motion}
+                          preview
                         />
                       </div>
                       <button
@@ -1031,7 +1067,7 @@ function App() {
         <span>React · TypeScript · MIT</span>
       </footer>
       <dialog
-        className="block-dialog"
+        className={`block-dialog${fullscreen ? " block-dialog-fullscreen" : ""}`}
         ref={dialog}
         aria-label={
           active ? blockName(active) : t("Chi tiết mẫu", "Template details")
@@ -1039,7 +1075,74 @@ function App() {
         onClose={() => setActive(null)}
         {...backdropHandlers}
       >
-        {active && (
+        {fullscreen ? (
+          <>
+            <div className="fullscreen-scene" lang={demoLocale}>
+              {liveDemo}
+            </div>
+            <div
+              className="fullscreen-controls"
+              role="group"
+              aria-label={t("Tùy chọn xem cảnh", "Scene preview options")}
+            >
+              {!reduced && (
+                <button
+                  type="button"
+                  aria-label={motionLabel}
+                  title={motionLabel}
+                  onClick={() => setMotionPaused((paused) => !paused)}
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    {motionPaused
+                      ? <path d="m9 5 11 7-11 7z" />
+                      : <path d="M9 5v14m6-14v14" />}
+                  </svg>
+                </button>
+              )}
+              <button
+                type="button"
+                aria-label={t("Mã nguồn", "Source code")}
+                title={t("Mã nguồn", "Source code")}
+                onClick={() => setMode("code")}
+              >
+                <Icon name="code" />
+              </button>
+              <button
+                type="button"
+                aria-label={t("Tải mẫu ZIP", "Download ZIP")}
+                title={t("Tải mẫu ZIP", "Download ZIP")}
+                onClick={download}
+                disabled={downloading}
+              >
+                <Icon name="download" />
+              </button>
+              <button
+                type="button"
+                aria-label={t("Đóng mẫu", "Close template")}
+                title={t("Đóng mẫu", "Close template")}
+                onClick={() => dialog.current?.close()}
+                autoFocus
+              >
+                <Icon name="close" />
+              </button>
+            </div>
+            {message && (
+              <p className="fullscreen-feedback" role="status">
+                {message}
+              </p>
+            )}
+          </>
+        ) : active && (
           <>
             <header className="block-dialog-head">
               <div>
@@ -1074,6 +1177,7 @@ function App() {
                       key={key}
                       className={mode === key ? "active" : ""}
                       aria-pressed={mode === key}
+                      autoFocus={active.fullscreen && mode === key}
                       onClick={() => setMode(key)}
                     >
                       {label}
@@ -1155,14 +1259,7 @@ function App() {
                       className={`live-frame ${mobile ? "mobile" : ""}`}
                       lang={demoLocale}
                     >
-                      <Demo
-                        key={active.blockId}
-                        id={active.blockId}
-                        locale={locale}
-                        theme={theme}
-                        color={color}
-                        motion={motion}
-                      />
+                      {liveDemo}
                     </div>
                   </div>
                 </>

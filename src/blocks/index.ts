@@ -31,3 +31,5 @@ export * from "./vinyl-deck";
 export * from "./prism-pass";
 export * from "./terrain-postcards";
 export * from "./material-lab";
+export { StarAtlas, type StarAtlasProps } from "./star-atlas";
+export { GalacticCurrent, type GalacticCurrentProps } from "./galactic-current";

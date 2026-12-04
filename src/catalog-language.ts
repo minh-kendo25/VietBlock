@@ -10,6 +10,7 @@ export const englishCategories: Readonly<Record<string, string>> = {
   "Tài khoản": "Accounts",
   "Cộng đồng": "Community",
   "Thử nghiệm": "Experiments",
+  "Vũ trụ": "Cosmic backgrounds",
 };
 
 export const englishColors: Readonly<Record<string, string>> = {
@@ -27,6 +28,16 @@ export const englishColors: Readonly<Record<string, string>> = {
 export const englishBlocks: Readonly<
   Record<string, readonly [string, string, string]>
 > = {
+  "star-atlas": [
+    "Star atlas",
+    "Fullscreen background · Constellations",
+    "An animated star map where drifting points gather into connected constellations.",
+  ],
+  "galactic-current": [
+    "Galactic current",
+    "Fullscreen background · Particle flow",
+    "A viewport-filling galaxy. Light particles drift apart and come together in a rotating current.",
+  ],
   "meme-caption": [
     "Meow Press",
     "3D cat · Caption editor",
@@ -44,8 +55,8 @@ export const englishBlocks: Readonly<
   ],
   "prism-pass": [
     "Holographic pass",
-    "Foil · Two-sided ticket",
-    "Flip a holographic event pass to reveal the venue, gate, and seat.",
+    "Directional foil · 3D ticket flip",
+    "A floating exhibition pass with light that shifts with your viewing angle. Flip it to reveal the venue, gate, and seat.",
   ],
   "terrain-postcards": [
     "Terrain postcards",
@@ -54,8 +65,8 @@ export const englishBlocks: Readonly<
   ],
   "material-lab": [
     "Material lab",
-    "Specular lighting · Hex swatches",
-    "Switch a floating object between apricot jelly, violet chrome, and celadon glaze.",
+    "Bubble optics · Morphing shapes · Hex swatches",
+    "Change the shape and finish of a floating iridescent bubble and see its base color.",
   ],
   "orders-table": [
     "Order management",
@@ -182,6 +193,14 @@ export const englishBlocks: Readonly<
 export const englishProps: Readonly<
   Record<string, Readonly<Record<string, string>>>
 > = {
+  "star-atlas": {
+    locale: "Demo language.",
+    preview: "Render a lightweight thumbnail.",
+  },
+  "galactic-current": {
+    locale: "Demo language.",
+    preview: "Render a lightweight thumbnail.",
+  },
   "meme-caption": {
     locale: "Demo language.",
     defaultCaption: "Initial reaction caption.",

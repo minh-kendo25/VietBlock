@@ -286,12 +286,14 @@ export function makePresets(blocks) {
     }));
   });
   const rank = [
-    "meme-caption",
+    "star-atlas",
+    "galactic-current",
     "prism-pass",
+    "material-lab",
+    "meme-caption",
     "isometric-desk",
     "vinyl-deck",
     "terrain-postcards",
-    "material-lab",
     "hero-split",
     "analytics-overview",
     "product-card",

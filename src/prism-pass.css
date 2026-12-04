@@ -1,0 +1,450 @@
+.vb-root.vb-pass {
+  --pass-accent: color-mix(in srgb, var(--exp-accent, #746dff) 64%, #8daaff);
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 4cqi, 32px);
+  padding: clamp(22px, 6%, 55px) clamp(16px, 6%, 64px);
+  color: #f4f5ff;
+  background:
+    radial-gradient(ellipse at 76% 9%, #4657a04d, transparent 50%),
+    radial-gradient(ellipse at 18% 80%, #281841, transparent 65%),
+    linear-gradient(155deg, #11152b, #080912 76%);
+}
+
+.vb-pass::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, #adc0ff12 0 1px, transparent 1px 45px),
+    repeating-linear-gradient(#adc0ff12 0 1px, transparent 1px 45px);
+  content: "";
+  mask-image: radial-gradient(ellipse at 50% 70%, #0009, transparent 76%);
+  pointer-events: none;
+}
+
+.vb-pass-perspective {
+  position: relative;
+  inline-size: min(100%, 58rem);
+  padding-block: 14px 18px;
+  perspective: 950px;
+}
+
+.vb-pass-perspective::before {
+  position: absolute;
+  right: 11%;
+  bottom: 0;
+  left: 11%;
+  height: 44%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 50%, #060810 14%, transparent 73%),
+    radial-gradient(ellipse at 50% 42%, var(--pass-accent), transparent 63%);
+  content: "";
+  filter: blur(20px);
+  opacity: 0.76;
+  pointer-events: none;
+  transform: translateY(18%);
+}
+
+.vb-pass-float,
+.vb-pass-tilt,
+.vb-pass-ticket {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.vb-pass-float {
+  animation: vb-pass-drift 7s ease-in-out infinite;
+}
+
+.vb-pass-tilt {
+  transform: rotateX(calc(7deg + var(--pass-pitch, 0deg)))
+    rotateY(calc(-8deg + var(--pass-yaw, 0deg))) rotateZ(-2.5deg);
+  transition: transform 240ms cubic-bezier(0.22, 0.74, 0.3, 1);
+}
+
+.vb-pass-perspective[data-tracking="true"] .vb-pass-tilt {
+  transition-duration: 155ms;
+}
+
+.vb-pass-ticket {
+  display: grid;
+  transition: transform 860ms cubic-bezier(0.23, 0.76, 0.29, 1);
+}
+
+.vb-pass-ticket[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+/* The edge stays visible even when both faces turn away from the viewer. */
+.vb-pass-ticket::before,
+.vb-pass-ticket::after {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    #252944,
+    #d8e4fc 45%,
+    #666a97 75%,
+    #242944
+  );
+  content: "";
+  transform: translateX(-50%) rotateY(90deg);
+}
+
+.vb-pass-ticket::before {
+  left: 0;
+}
+
+.vb-pass-ticket::after {
+  left: 100%;
+}
+
+.vb-pass-face {
+  isolation: isolate;
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(2.6rem, 27%);
+  align-items: center;
+  gap: clamp(8px, 4cqi, 34px);
+  min-block-size: clamp(10.75rem, 32cqi, 19rem);
+  overflow: hidden;
+  padding: clamp(12px, 4.4cqi, 44px);
+  border: 1px solid #d1daf7bb;
+  border-radius: clamp(9px, 1.9cqi, 17px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.vb-pass-front {
+  color: #14152e;
+  background:
+    linear-gradient(95deg, #f6f5ff8c 0%, #eef0fa13 52%, transparent 70%),
+    repeating-linear-gradient(109deg, #fbfcff44 0 1px, #6b8dc011 1px 3px),
+    linear-gradient(
+      113deg,
+      #e2e6f6 8%,
+      #c3d5ef 33%,
+      #ebd6ff 57%,
+      #adcef5 78%,
+      #defbf8 98%
+    );
+  box-shadow:
+    inset 0 1px 1px #fff,
+    inset 0 -2px 2px #141f5826,
+    0 4px 0 #727b9a,
+    0 18px 40px #01020c75;
+  transform: translateZ(4px);
+}
+
+.vb-pass-front::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at var(--pass-light-x, 74%) var(--pass-light-y, 38%),
+      #ffffffb0,
+      #ffffff1a 30%,
+      transparent 53%
+    ),
+    linear-gradient(115deg, transparent 42%, #fff7 50%, transparent 58%);
+  background-size:
+    100% 100%,
+    245% 100%;
+  content: "";
+  animation: vb-pass-glint 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.vb-pass-content {
+  min-width: 0;
+}
+
+.vb-pass-front .vb-pass-event,
+.vb-pass-front time {
+  font-size: clamp(0.68rem, 2.2cqi, 1.03rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.vb-root.vb-pass .vb-pass-front h2 {
+  margin-block: 4px 5px;
+  padding-block: 0.08em;
+  font-size: clamp(1.55rem, 9.5cqi, 6.15rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.077em;
+  overflow-wrap: anywhere;
+}
+
+.vb-pass-front time {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.vb-pass-foil {
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+  max-width: 13rem;
+  justify-self: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #edf7ffcc;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 23%, #faffffdf, transparent 46%),
+    repeating-conic-gradient(
+      from 20deg,
+      #c1f7ff44 0 1deg,
+      transparent 1deg 2.4deg
+    ),
+    conic-gradient(
+      from 172deg,
+      #afbadf,
+      #e2efff,
+      #7479b1,
+      #b9ffed,
+      #b998ef,
+      #eff6ff,
+      #747fac,
+      #afbadf
+    );
+  box-shadow:
+    inset 0 0 0 4px #f3fbff3d,
+    inset 1px 2px 6px #fff,
+    inset -6px -8px 13px #3b437751,
+    0 6px 0 #59688c3d,
+    0 9px 16px #2637614a;
+}
+
+.vb-pass-foil::before,
+.vb-pass-foil::after {
+  position: absolute;
+  content: "";
+}
+
+.vb-pass-foil::before {
+  inset: 12%;
+  border: 1px solid #eaf6ffb8;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #39437a2b,
+    inset 0 0 0 4px #eefaff3d;
+}
+
+.vb-pass-foil::after {
+  inset: 24%;
+  background: conic-gradient(
+    from 46deg,
+    #f8fdff,
+    #6d77ad,
+    #f2fff7,
+    #8569b0,
+    #f6eaff,
+    #5e7bad,
+    #f8fdff
+  );
+  clip-path: polygon(
+    50% 0,
+    58% 36%,
+    84% 16%,
+    64% 42%,
+    100% 50%,
+    64% 58%,
+    84% 84%,
+    58% 64%,
+    50% 100%,
+    42% 64%,
+    16% 84%,
+    36% 58%,
+    0 50%,
+    36% 42%,
+    16% 16%,
+    42% 36%
+  );
+}
+
+.vb-pass-back {
+  color: #f4f5ff;
+  background:
+    radial-gradient(ellipse at 95% 0%, #475c8c, transparent 65%),
+    linear-gradient(140deg, #26243f, #101529 85%);
+  box-shadow:
+    inset 0 0 0 3px #1c2645,
+    0 4px 0 #7b86a8,
+    0 18px 40px #01020c75;
+  transform: rotateY(180deg) translateZ(4px);
+}
+
+.vb-root.vb-pass .vb-pass-back h2 {
+  font-size: clamp(1.15rem, 4.65cqi, 2.9rem);
+  font-weight: 800;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+
+.vb-pass-back dl {
+  display: grid;
+  gap: clamp(5px, 0.9cqi, 10px);
+  margin: 10px 0 0;
+  font-size: clamp(0.67rem, 1.95cqi, 0.99rem);
+}
+
+.vb-pass-back dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding-top: 4px;
+  border-top: 1px solid #d8e6ff37;
+}
+
+.vb-pass-back dt {
+  color: #cdd5f1;
+}
+
+.vb-pass-back dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.vb-pass-barcode {
+  min-height: clamp(24px, 6cqi, 74px);
+  padding: 6px;
+  border: 1px solid #dbe4fb80;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+      90deg,
+      #14172c 0 2px,
+      #e9efff 2px 4px,
+      #14172c 4px 7px,
+      #e9efff 7px 10px,
+      #14172c 10px 11px,
+      #e9efff 11px 15px
+    )
+    padding-box;
+  box-shadow: inset 0 0 0 5px #e9efff;
+}
+
+.vb-root.vb-experiment.vb-pass .vb-pass-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 10px 17px;
+  border: 1px solid #f0efff;
+  border-radius: 999px;
+  color: #17182c;
+  background: #eceeff;
+  box-shadow: 0 4px 12px #02051550;
+  font-size: 0.875rem;
+  font-weight: 750;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.vb-root.vb-experiment.vb-pass .vb-pass-action:hover {
+  color: #17182c;
+  background: #fff;
+  box-shadow: 0 0 0 3px #8e9fe36b;
+}
+
+.vb-pass .vb-pass-action:focus-visible {
+  outline-color: #cad8ff;
+}
+
+.vb-pass-action::before {
+  width: 13px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  box-shadow: -2.5px 2.5px 0 #929cc6;
+  content: "";
+  transform: rotate(-12deg);
+}
+
+.vb-theme-midnight .vb-pass-front {
+  color: #f8f7ff;
+  background:
+    linear-gradient(94deg, #111731 3%, #191a35ef 28%, #17203500 72%),
+    repeating-linear-gradient(112deg, #c3ddff22 0 1px, transparent 1px 3px),
+    linear-gradient(112deg, #1c2449, #333663 52%, #394664 74%, #506785);
+  box-shadow:
+    inset 0 1px 1px #e1edff7a,
+    inset 0 -2px 2px #7890bb59,
+    0 4px 0 #6a779a,
+    0 18px 40px #01020c75;
+}
+
+.vb-theme-midnight .vb-pass-front::before {
+  opacity: 0.34;
+}
+
+@keyframes vb-pass-drift {
+  0%,
+  100% {
+    transform: translateY(2px) rotateZ(-0.65deg);
+  }
+
+  50% {
+    transform: translateY(-7px) rotateZ(0.65deg) rotateX(3deg);
+  }
+}
+
+@keyframes vb-pass-glint {
+  0%,
+  18% {
+    background-position:
+      center,
+      108% center;
+  }
+
+  74%,
+  100% {
+    background-position:
+      center,
+      -8% center;
+  }
+}
+
+@container (max-width: 430px) {
+  .vb-pass-tilt {
+    transform: rotateX(4deg) rotateY(-4deg) rotateZ(-1.2deg);
+  }
+
+  .vb-pass-back dl {
+    margin-top: 6px;
+  }
+}
+
+.vb-theme[data-motion="off"]
+  :is(.vb-pass-float, .vb-pass-tilt, .vb-pass-ticket),
+.vb-theme[data-motion="off"] .vb-pass-front::before {
+  animation: none;
+  transition: none;
+}
+
+.vb-theme[data-motion="off"] .vb-pass-tilt {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.vb-pass-float, .vb-pass-tilt, .vb-pass-ticket),
+  .vb-pass-front::before {
+    animation: none;
+    transition: none;
+  }
+
+  .vb-pass-tilt {
+    transform: none;
+  }
+}

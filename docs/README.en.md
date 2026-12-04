@@ -19,7 +19,7 @@
   <a href="../README.md">Tiếng Việt</a>
 </p>
 
-<p align="center"><strong>30 blocks</strong> · <strong>60 style presets</strong> · React &amp; TypeScript · MIT</p>
+<p align="center"><strong>32 blocks</strong> · <strong>64 style presets</strong> · React &amp; TypeScript · MIT</p>
 
 ---
 
@@ -73,6 +73,7 @@ Open [127.0.0.1:5186](http://127.0.0.1:5186). The gallery has Vietnamese and Eng
 | **Dashboards** | [Analytics](../src/blocks/analytics-overview.tsx), [Kanban](../src/blocks/kanban-board.tsx), [activity feed](../src/blocks/activity-feed.tsx) |
 | **Accounts and community** | [Sign-in](../src/blocks/login-form.tsx), [signup](../src/blocks/signup-form.tsx), [profile card](../src/blocks/profile-card.tsx), [team grid](../src/blocks/team-grid.tsx) |
 | **Experiments** | [Meow Press](../src/blocks/meme-caption.tsx), [isometric desk](../src/blocks/isometric-desk.tsx), [vinyl deck](../src/blocks/vinyl-deck.tsx), [holographic pass](../src/blocks/prism-pass.tsx), [terrain postcards](../src/blocks/terrain-postcards.tsx), [material lab](../src/blocks/material-lab.tsx) |
+| **Fullscreen backgrounds** | [Star atlas](../src/blocks/star-atlas.tsx), [galactic current](../src/blocks/galactic-current.tsx) |
 
 ## Use it in a React project
 
