@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { createStudioRenderer } from "./studio-renderer";
+import type { Locale } from "./catalog-language";
 
-const objects = ["Dải lụa", "Quỹ đạo", "Tinh thể"];
+const names = {
+  vi: ["Dải lụa", "Quỹ đạo", "Tinh thể"],
+  en: ["Ribbon", "Orbit", "Crystal"],
+};
 const angles = [
   [0.38, -0.32, -0.25],
   [0.42, 0.12, -0.29],
@@ -12,10 +16,20 @@ const angles = [
 export function StudioScene({
   motion,
   onToggleMotion,
+  locale = "vi",
 }: {
   motion: boolean;
   onToggleMotion?: () => void;
+  locale?: Locale;
 }) {
+  const objects = names[locale];
+  const toggleLabel = motion
+    ? locale === "en"
+      ? "Pause motion"
+      : "Tạm dừng hiệu ứng"
+    : locale === "en"
+      ? "Play motion"
+      : "Phát hiệu ứng";
   const [selected, setSelected] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -187,7 +201,11 @@ export function StudioScene({
         ref={stageRef}
         role="img"
         tabIndex={0}
-        aria-label={`Đồ họa 3D ${objects[selected]}. Kéo hoặc dùng phím mũi tên để xoay.`}
+        aria-label={
+          locale === "en"
+            ? `${objects[selected]} 3D artwork. Drag or use the arrow keys to rotate.`
+            : `Đồ họa 3D ${objects[selected]}. Kéo hoặc dùng phím mũi tên để xoay.`
+        }
         onKeyDown={onKey}
         onPointerDown={(event) => {
           if (!event.isPrimary || event.button !== 0) return;
@@ -218,7 +236,10 @@ export function StudioScene({
         <canvas ref={canvasRef} aria-hidden="true" />
       </div>
       <figcaption className="studio-scene-controls">
-        <div role="group" aria-label="Chọn đồ họa 3D">
+        <div
+          role="group"
+          aria-label={locale === "en" ? "Choose 3D artwork" : "Chọn đồ họa 3D"}
+        >
           {objects.map((name, index) => (
             <button
               key={name}
@@ -234,8 +255,8 @@ export function StudioScene({
           <button
             type="button"
             className="studio-motion-button"
-            aria-label={motion ? "Tạm dừng hiệu ứng" : "Phát hiệu ứng"}
-            title={motion ? "Tạm dừng hiệu ứng" : "Phát hiệu ứng"}
+            aria-label={toggleLabel}
+            title={toggleLabel}
             data-playing={motion}
             onClick={onToggleMotion}
           />

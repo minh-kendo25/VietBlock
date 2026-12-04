@@ -4,6 +4,13 @@ import { zipSync, unzipSync, strToU8 } from "fflate";
 import * as UI from "./blocks/index";
 import { Icon, normalize } from "./blocks/shared";
 import { StudioScene } from "./studio-scene";
+import {
+  englishBlocks,
+  englishCategories,
+  englishColors,
+  englishProps,
+} from "./catalog-language";
+import type { Locale } from "./catalog-language";
 // @ts-ignore build-time metadata
 import {
   blocks,
@@ -43,9 +50,17 @@ function isBackdrop(event: React.MouseEvent<HTMLDialogElement>) {
   const { left, right, top, bottom } = currentTarget.getBoundingClientRect();
   return clientX < left || clientX > right || clientY < top || clientY > bottom;
 }
-const styleName = (id: string) =>
+function standaloneReadme(block: Block) {
+  const [name, , description] = englishBlocks[block.blockId] ?? [
+    block.name,
+    block.tag,
+    block.description,
+  ];
+  return `# ${name}\n\n${description}\n\n## Run locally\n\nUse Node.js 22.12 or later. Unzip the template, run \`npm install\`, and then run \`npm run dev\`. Open http://127.0.0.1:5187. If that port is in use, change it in \`dev.mjs\`.\n\n## Use in another React project\n\nCopy the component and its imports from \`src\` into your project. See \`src/App.tsx\` for the ThemeFrame settings and CSS import. Keep the notices in \`FONT-LICENSES\` when distributing the fonts. The demo includes Vietnamese sample content.\n\n## License\n\nThe code is MIT licensed. The bundled fonts use the SIL Open Font License.\n`;
+}
+const vietnameseStyle = (id: string) =>
   styles.find((s: { id: string }) => s.id === id)?.name || id;
-const colorName = (id: string) =>
+const vietnameseColor = (id: string) =>
   colors.find((s: { id: string }) => s.id === id)?.name || id;
 const motionBlocks = new Set([
   "hero-split",
@@ -58,10 +73,19 @@ const motionBlocks = new Set([
   "feature-grid",
 ]);
 const categoryGroups = [
-  { label: "Trang web", names: ["Landing", "SaaS", "Marketing"] },
-  { label: "Kinh doanh", names: ["Bán hàng", "Dịch vụ", "Sự kiện"] },
+  {
+    label: "Trang web",
+    english: "Websites",
+    names: ["Landing", "SaaS", "Marketing"],
+  },
+  {
+    label: "Kinh doanh",
+    english: "Business",
+    names: ["Bán hàng", "Dịch vụ", "Sự kiện"],
+  },
   {
     label: "Ứng dụng",
+    english: "Apps",
     names: ["Dashboard", "Biểu mẫu", "Tài khoản", "Cộng đồng"],
   },
 ];
@@ -78,9 +102,9 @@ function Demo({
 }) {
   const [status, setStatus] = useState<UI.OrderStatus>("shipping");
   const metadata = blocks.find((b: { id: string }) => b.id === id);
-  const Component = (UI as unknown as Record<string, React.ComponentType>)[
-    metadata?.component
-  ];
+  const Component =
+    metadata &&
+    (UI as unknown as Record<string, React.ComponentType>)[metadata.component];
   return (
     <UI.ThemeFrame theme={theme} color={color} motion={motion}>
       {id === "order-tracker" ? (
@@ -92,6 +116,55 @@ function Demo({
   );
 }
 function App() {
+  const [locale, setLocale] = useState<Locale>(() => {
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    if (requested === "en" || requested === "vi") return requested;
+    try {
+      return localStorage.getItem("vietblocks-language") === "en" ? "en" : "vi";
+    } catch {
+      return "vi";
+    }
+  });
+  const english = locale === "en";
+  const t = (vi: string, en: string) => (english ? en : vi);
+  const styleName = (id: string) =>
+    english && id === "clean" ? "Minimal" : vietnameseStyle(id);
+  const colorName = (id: string) =>
+    english ? (englishColors[id] ?? vietnameseColor(id)) : vietnameseColor(id);
+  const categoryName = (name: string) =>
+    english ? (englishCategories[name] ?? name) : name;
+  const blockName = (block: Block) =>
+    english ? (englishBlocks[block.blockId]?.[0] ?? block.name) : block.name;
+  const blockTag = (block: Block) =>
+    english ? (englishBlocks[block.blockId]?.[1] ?? block.tag) : block.tag;
+  const blockDescription = (block: Block) =>
+    english
+      ? (englishBlocks[block.blockId]?.[2] ?? block.description)
+      : block.description;
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.title =
+      locale === "en"
+        ? "Viet UI Blocks · React component gallery"
+        : "Viet UI Blocks · Gallery giao diện React";
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        "content",
+        locale === "en"
+          ? "Browse interactive React blocks, customize their styles, and download source code for your project."
+          : "Xem thử, tùy chỉnh và tải mã nguồn các mẫu giao diện React để dùng trong dự án của bạn.",
+      );
+    try {
+      localStorage.setItem("vietblocks-language", locale);
+    } catch {}
+    const url = new URL(window.location.href);
+    if (locale === "en" || url.searchParams.has("lang")) {
+      url.searchParams.set("lang", locale);
+      if (url.href !== window.location.href)
+        window.history.replaceState(window.history.state, "", url);
+    }
+  }, [locale]);
   const [sitePreference, setSitePreference] = useState<SiteTheme | null>(() => {
     try {
       const saved = localStorage.getItem("vietblocks-site-theme");
@@ -236,7 +309,18 @@ function App() {
   const visible = (presets as Block[])
     .filter((b) => {
       const index = normalize(
-        `${b.name} ${b.tag} ${b.category} ${styleName(b.theme)} ${colorName(b.color)}`,
+        [
+          b.name,
+          b.tag,
+          b.category,
+          b.component,
+          vietnameseStyle(b.theme),
+          vietnameseColor(b.color),
+          ...(englishBlocks[b.blockId]?.slice(0, 2) ?? []),
+          englishCategories[b.category] ?? "",
+          englishColors[b.color] ?? "",
+          b.theme === "clean" ? "Minimal" : "",
+        ].join(" "),
       );
       return (
         (category === "Tất cả" || b.category === category) &&
@@ -247,7 +331,9 @@ function App() {
         terms.every((term) => index.includes(term))
       );
     })
-    .sort((a, b) => (sort === "az" ? a.name.localeCompare(b.name, "vi") : 0));
+    .sort((a, b) =>
+      sort === "az" ? blockName(a).localeCompare(blockName(b), locale) : 0,
+    );
   useEffect(() => {
     setLimit(12);
   }, [query, category, styleFilter, colorFilter, onlySaved, onlyMotion, sort]);
@@ -277,8 +363,7 @@ function App() {
         setFile(data[0]?.name || "");
       })
       .catch((e) => {
-        if (e.name !== "AbortError")
-          setError("Chưa tải được mã nguồn. Hãy thử lại hoặc tải lại trang.");
+        if (e.name !== "AbortError") setError("source");
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
@@ -332,7 +417,9 @@ function App() {
           false,
           motion,
         )
-      : sources.find((s) => s.name === file)?.content || "";
+      : file === "README.md" && active && english
+        ? standaloneReadme(active)
+        : sources.find((s) => s.name === file)?.content || "";
   function open(block: Block, view = "preview") {
     setActive(block);
     setMode(view);
@@ -364,7 +451,7 @@ function App() {
         aria-pressed={category === name}
         onClick={() => setCategory(name)}
       >
-        <span>{name}</span>
+        <span>{categoryName(name)}</span>
         <span>{countCategory(name)}</span>
       </button>
     );
@@ -372,10 +459,13 @@ function App() {
   async function copy(text: string) {
     try {
       await navigator.clipboard.writeText(text);
-      setMessage("Đã sao chép.");
+      setMessage(t("Đã sao chép.", "Copied."));
     } catch {
       setMessage(
-        "Không thể truy cập clipboard. Bạn có thể chọn code hoặc tải ZIP.",
+        t(
+          "Không thể truy cập clipboard. Bạn có thể chọn code hoặc tải ZIP.",
+          "Clipboard unavailable. Select the code manually or download the ZIP.",
+        ),
       );
     }
   }
@@ -397,8 +487,9 @@ function App() {
         ),
       );
       files["SELECTED-STYLE.md"] = strToU8(
-        `# ${active.name}\n\nPhong cách: ${styleName(theme)} (${theme})\nMàu: ${colorName(color)} (${color})\n\nApp.tsx đã dùng đúng lựa chọn này. Có thể thay theme và color trong ThemeFrame.\n`,
+        `# ${blockName(active)}\n\n${t("Phong cách", "Style")}: ${styleName(theme)} (${theme})\n${t("Màu", "Color")}: ${colorName(color)} (${color})\n\n${t("App.tsx đã dùng đúng lựa chọn này. Có thể thay theme và color trong ThemeFrame.", "App.tsx uses the selected style and color. Change them on ThemeFrame.")}\n`,
       );
+      if (english) files["README.md"] = strToU8(standaloneReadme(active));
       const blob = new Blob([zipSync(files) as unknown as BlobPart], {
         type: "application/zip",
       });
@@ -408,9 +499,19 @@ function App() {
       link.download = `${active.blockId}-${theme}-${color}.zip`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setMessage("Đã tải ZIP đúng phong cách và màu đang chọn.");
+      setMessage(
+        t(
+          "Đã tải ZIP đúng phong cách và màu đang chọn.",
+          "Downloaded the ZIP with your selected style and color.",
+        ),
+      );
     } catch {
-      setMessage("Chưa tải được gói. Vui lòng thử lại.");
+      setMessage(
+        t(
+          "Chưa tải được gói. Vui lòng thử lại.",
+          "Couldn't download the ZIP. Please try again.",
+        ),
+      );
     } finally {
       setDownloading(false);
     }
@@ -431,9 +532,14 @@ function App() {
           </span>
           viet<span>blocks</span>
         </a>
-        <nav aria-label="Điều hướng chính">
-          <a href="#blocks">Bộ sưu tập</a>
+        <nav aria-label={t("Điều hướng chính", "Main navigation")}>
+          <a href="#blocks">{t("Bộ sưu tập", "Collection")}</a>
           <button
+            className="nav-saved"
+            aria-label={t(
+              `Đã lưu ${saved.length}`,
+              `Saved templates ${saved.length}`,
+            )}
             aria-pressed={onlySaved}
             onClick={() => {
               clear();
@@ -443,27 +549,75 @@ function App() {
                 ?.scrollIntoView({ behavior: motion ? "smooth" : "instant" });
             }}
           >
-            Đã lưu <span className="saved-count">{saved.length}</span>
+            <span className="nav-saved-label">{t("Đã lưu", "Saved")}</span>
+            <span className="nav-saved-icon" aria-hidden="true">
+              {onlySaved ? "♥" : "♡"}
+            </span>{" "}
+            <span className="saved-count">{saved.length}</span>
           </button>
-          <button onClick={() => docs.current?.showModal()}>Hướng dẫn</button>
+          <button onClick={() => docs.current?.showModal()}>
+            {t("Hướng dẫn", "Guide")}
+          </button>
           <div
             className="site-theme-picker"
             role="group"
-            aria-label="Giao diện trang"
+            aria-label={t("Giao diện trang", "Color scheme")}
           >
             <button
               type="button"
+              className="site-theme-choice"
               aria-pressed={siteTheme === "light"}
               onClick={() => setSitePreference("light")}
             >
-              Sáng
+              {t("Sáng", "Light")}
             </button>
             <button
               type="button"
+              className="site-theme-choice"
               aria-pressed={siteTheme === "dark"}
               onClick={() => setSitePreference("dark")}
             >
-              Tối
+              {t("Tối", "Dark")}
+            </button>
+            <button
+              type="button"
+              className="site-theme-compact"
+              aria-label={
+                siteTheme === "dark"
+                  ? t("Chuyển sang nền sáng", "Switch to light mode")
+                  : t("Chuyển sang nền tối", "Switch to dark mode")
+              }
+              onClick={() =>
+                setSitePreference(siteTheme === "dark" ? "light" : "dark")
+              }
+            >
+              <span aria-hidden="true">
+                {siteTheme === "dark" ? "☀" : "☾"}
+              </span>
+            </button>
+          </div>
+          <div
+            className="site-theme-picker site-language-picker"
+            role="group"
+            aria-label={t("Ngôn ngữ", "Language")}
+          >
+            <button
+              type="button"
+              lang="vi"
+              aria-label="Tiếng Việt"
+              aria-pressed={!english}
+              onClick={() => setLocale("vi")}
+            >
+              VI
+            </button>
+            <button
+              type="button"
+              lang="en"
+              aria-label="English"
+              aria-pressed={english}
+              onClick={() => setLocale("en")}
+            >
+              EN
             </button>
           </div>
         </nav>
@@ -472,15 +626,18 @@ function App() {
         <section className="library-hero studio-hero">
           <div className="hero-copy">
             <h1>
-              Thư viện <em>giao diện React.</em>
+              {t("Thư viện", "A library of")}{" "}
+              <em>{t("giao diện React.", "React blocks.")}</em>
             </h1>
             <p>
-              {presets.length} mẫu giao diện từ landing page đến dashboard. Thử
-              tương tác, đổi phong cách và lấy code cho dự án của bạn.
+              {t(
+                `${presets.length} mẫu giao diện từ landing page đến dashboard. Thử tương tác, đổi phong cách và lấy code cho dự án của bạn.`,
+                `${presets.length} templates for everything from landing pages to dashboards. Try them, make them yours, and take the code into your project.`,
+              )}
             </p>
             <div className="hero-actions">
               <a className="site-button solid" href="#blocks">
-                Duyệt bộ sưu tập
+                {t("Duyệt bộ sưu tập", "Browse templates")}
               </a>
               <a
                 className="site-button"
@@ -488,11 +645,12 @@ function App() {
                 download
               >
                 <Icon name="download" />
-                Tải thư viện
+                {t("Tải thư viện", "Download library")}
               </a>
             </div>
           </div>
           <StudioScene
+            locale={locale}
             motion={motion}
             onToggleMotion={
               reduced ? undefined : () => setMotionPaused((paused) => !paused)
@@ -505,30 +663,35 @@ function App() {
           aria-labelledby="collection-title"
         >
           <div className="library-heading">
-            <h2 id="collection-title">Bộ sưu tập</h2>
+            <h2 id="collection-title">{t("Bộ sưu tập", "Collection")}</h2>
             <label className="catalog-search">
               <Icon name="search" />
               <input
                 ref={searchField}
-                aria-label="Tìm mẫu giao diện"
+                aria-label={t("Tìm mẫu giao diện", "Search templates")}
                 aria-keyshortcuts="/"
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Tìm mẫu, ví dụ: dashboard"
+                placeholder={t(
+                  "Tìm mẫu, ví dụ: dashboard",
+                  "Search templates, e.g. dashboard",
+                )}
               />
               <kbd aria-hidden="true">/</kbd>
             </label>
           </div>
           <div className="shelf-mobile-filters">
             <select
-              aria-label="Lọc danh mục"
+              aria-label={t("Lọc danh mục", "Filter by category")}
               value={category}
               onChange={(event) => setCategory(event.target.value)}
             >
               {categories.map((name) => (
                 <option key={name} value={name}>
-                  {name === "Tất cả" ? "Mọi danh mục" : name}
+                  {name === "Tất cả"
+                    ? t("Mọi danh mục", "All categories")
+                    : categoryName(name)}
                 </option>
               ))}
             </select>
@@ -539,22 +702,26 @@ function App() {
               aria-controls="collection-filters"
               onClick={() => setFiltersOpen(!filtersOpen)}
             >
-              Bộ lọc{filterCount > 0 && ` (${filterCount})`}
+              {t("Bộ lọc", "Filters")}
+              {filterCount > 0 && ` (${filterCount})`}
             </button>
           </div>
           <div className="shelf-layout">
-            <aside className="shelf-rail" aria-label="Danh mục và bộ lọc">
+            <aside
+              className="shelf-rail"
+              aria-label={t("Danh mục và bộ lọc", "Categories and filters")}
+            >
               <div className="shelf-categories">
-                <h3>Danh mục</h3>
+                <h3>{t("Danh mục", "Categories")}</h3>
                 {categoryButton("Tất cả")}
                 {categoryGroups.map((group) => (
                   <div
                     className="shelf-category-group"
                     role="group"
-                    aria-label={group.label}
+                    aria-label={t(group.label, group.english)}
                     key={group.label}
                   >
-                    <p>{group.label}</p>
+                    <p>{t(group.label, group.english)}</p>
                     {group.names
                       .filter((name) => categories.includes(name))
                       .map(categoryButton)}
@@ -572,26 +739,28 @@ function App() {
                 data-open={filtersOpen}
               >
                 <label>
-                  Phong cách
+                  {t("Phong cách", "Style")}
                   <select
-                    aria-label="Lọc phong cách"
+                    aria-label={t("Lọc phong cách", "Filter by style")}
                     value={styleFilter}
                     onChange={(e) => setStyleFilter(e.target.value)}
                   >
-                    <option value="all">Tất cả phong cách</option>
+                    <option value="all">
+                      {t("Tất cả phong cách", "All styles")}
+                    </option>
                     {styles.map((s: { id: string; name: string }) => (
                       <option key={s.id} value={s.id}>
-                        {s.name}
+                        {styleName(s.id)}
                       </option>
                     ))}
                   </select>
                 </label>
                 <div className="gallery-color-filter">
-                  <span>Màu sắc</span>
+                  <span>{t("Màu sắc", "Color")}</span>
                   <div>
                     <button
                       className={`all-colors ${colorFilter === "all" ? "selected" : ""}`}
-                      aria-label="Tất cả màu"
+                      aria-label={t("Tất cả màu", "All colors")}
                       aria-pressed={colorFilter === "all"}
                       onClick={() => setColorFilter("all")}
                     />
@@ -599,10 +768,10 @@ function App() {
                       (c: { id: string; name: string; hex: string }) => (
                         <button
                           key={c.id}
-                          title={c.name}
+                          title={colorName(c.id)}
                           style={{ "--swatch": c.hex } as React.CSSProperties}
                           className={colorFilter === c.id ? "selected" : ""}
-                          aria-label={`Lọc màu ${c.name}`}
+                          aria-label={`${t("Lọc màu", "Filter by")} ${colorName(c.id)}`}
                           aria-pressed={colorFilter === c.id}
                           onClick={() =>
                             setColorFilter(colorFilter === c.id ? "all" : c.id)
@@ -617,7 +786,7 @@ function App() {
                   aria-pressed={onlyMotion}
                   onClick={() => setOnlyMotion(!onlyMotion)}
                 >
-                  Có chuyển động{" "}
+                  {t("Có chuyển động", "Animated")}{" "}
                   <span>
                     {
                       presets.filter((p: Block) => motionBlocks.has(p.blockId))
@@ -630,27 +799,30 @@ function App() {
             <div className="shelf-results">
               <div className="gallery-results shelf-results-bar">
                 <p role="status">
-                  <strong>{visible.length}</strong> mẫu
+                  <strong>{visible.length}</strong>{" "}
+                  {t("mẫu", visible.length === 1 ? "template" : "templates")}
                   {onlySaved
-                    ? " đã lưu"
+                    ? t(" đã lưu", " saved")
                     : category !== "Tất cả"
-                      ? ` · ${category}`
+                      ? ` · ${categoryName(category)}`
                       : ""}
                 </p>
                 {hasFilters && (
                   <button type="button" onClick={clear}>
-                    Xóa bộ lọc
+                    {t("Xóa bộ lọc", "Clear filters")}
                   </button>
                 )}
                 <label className="gallery-sort">
-                  <span className="vb-sr-only">Sắp xếp mẫu</span>
+                  <span className="vb-sr-only">
+                    {t("Sắp xếp mẫu", "Sort templates")}
+                  </span>
                   <select
-                    aria-label="Sắp xếp mẫu"
+                    aria-label={t("Sắp xếp mẫu", "Sort templates")}
                     value={sort}
                     onChange={(e) => setSort(e.target.value)}
                   >
-                    <option value="featured">Đề xuất</option>
-                    <option value="az">Tên A–Z</option>
+                    <option value="featured">{t("Đề xuất", "Featured")}</option>
+                    <option value="az">{t("Tên A–Z", "Name A–Z")}</option>
                   </select>
                 </label>
               </div>
@@ -704,14 +876,16 @@ function App() {
                       </div>
                       <button
                         className="stage-open"
-                        aria-label={`Xem ${b.name} ${styleName(b.theme)} ${colorName(b.color)}`}
+                        aria-label={`${t("Xem", "Preview")} ${blockName(b)} ${styleName(b.theme)} ${colorName(b.color)}`}
                         onClick={() => open(b)}
                       >
-                        <span className="preview-hover">Xem & tùy chỉnh</span>
+                        <span className="preview-hover">
+                          {t("Xem & tùy chỉnh", "Preview & customize")}
+                        </span>
                       </button>
                       <button
                         className={`save-card ${saved.includes(b.id) ? "is-saved" : ""}`}
-                        aria-label={`${saved.includes(b.id) ? "Bỏ lưu" : "Lưu"} ${b.name} ${styleName(b.theme)}`}
+                        aria-label={`${saved.includes(b.id) ? t("Bỏ lưu", "Unsave") : t("Lưu", "Save")} ${blockName(b)} ${styleName(b.theme)}`}
                         aria-pressed={saved.includes(b.id)}
                         onClick={() => toggleSave(b.id)}
                       >
@@ -721,7 +895,7 @@ function App() {
                     <div className="catalog-card-body">
                       <div>
                         <span className="card-category">
-                          {b.category} · {styleName(b.theme)}
+                          {categoryName(b.category)} · {styleName(b.theme)}
                         </span>
                         <span className="color-label">
                           <i
@@ -735,23 +909,23 @@ function App() {
                         </span>
                       </div>
                       <h3>
-                        <button onClick={() => open(b)}>{b.name}</button>
+                        <button onClick={() => open(b)}>{blockName(b)}</button>
                       </h3>
-                      <p>{b.tag}</p>
+                      <p>{blockTag(b)}</p>
                       <div className="card-footer">
                         <button
                           type="button"
-                          aria-label={`Xem mẫu ${b.name} ${styleName(b.theme)}`}
+                          aria-label={`${t("Xem mẫu", "View template")} ${blockName(b)} ${styleName(b.theme)}`}
                           onClick={() => open(b)}
                         >
-                          Xem mẫu
+                          {t("Xem mẫu", "Preview")}
                         </button>
                         <button
-                          aria-label={`Lấy code ${b.name} ${styleName(b.theme)}`}
+                          aria-label={`${t("Lấy code", "Get code for")} ${blockName(b)} ${styleName(b.theme)}`}
                           onClick={() => open(b, "code")}
                         >
                           <Icon name="code" size={15} />
-                          Lấy code
+                          {t("Lấy code", "Get code")}
                         </button>
                       </div>
                     </div>
@@ -764,11 +938,14 @@ function App() {
                     className="site-button"
                     onClick={() => setLimit((n) => n + 12)}
                   >
-                    Xem thêm {Math.min(12, visible.length - limit)} mẫu
+                    {t(
+                      `Xem thêm ${Math.min(12, visible.length - limit)} mẫu`,
+                      `Show ${Math.min(12, visible.length - limit)} more`,
+                    )}
                   </button>
                   <span>
-                    Đang xem {Math.min(limit, visible.length)} /{" "}
-                    {visible.length} mẫu
+                    {t("Đang xem", "Showing")} {Math.min(limit, visible.length)}{" "}
+                    / {visible.length}
                   </span>
                 </div>
               )}
@@ -777,15 +954,20 @@ function App() {
                   <Icon name="search" size={28} />
                   <h3>
                     {onlySaved
-                      ? "Chưa có mẫu đã lưu phù hợp"
-                      : "Chưa tìm thấy mẫu phù hợp"}
+                      ? t(
+                          "Chưa có mẫu đã lưu phù hợp",
+                          "No saved templates match",
+                        )
+                      : t("Chưa tìm thấy mẫu phù hợp", "No matching templates")}
                   </h3>
                   <p>
-                    Thử màu hoặc phong cách khác, hoặc lưu mẫu bằng nút trái
-                    tim.
+                    {t(
+                      "Thử màu hoặc phong cách khác, hoặc lưu mẫu bằng nút trái tim.",
+                      "Try a different color or style, or use the heart button to save templates.",
+                    )}
                   </p>
                   <button className="site-button" onClick={clear}>
-                    Xem tất cả mẫu
+                    {t("Xem tất cả mẫu", "Show all templates")}
                   </button>
                 </div>
               )}
@@ -794,22 +976,31 @@ function App() {
         </section>
         <section className="shelf-install" aria-labelledby="install-title">
           <div>
-            <h2 id="install-title">Dùng trong dự án</h2>
-            <p>Lấy ZIP của từng mẫu hoặc tải cả thư viện React.</p>
+            <h2 id="install-title">
+              {t("Dùng trong dự án", "Use in your project")}
+            </h2>
+            <p>
+              {t(
+                "Lấy ZIP của từng mẫu hoặc tải cả thư viện React.",
+                "Download a standalone ZIP or install the full React library.",
+              )}
+            </p>
             <button
               className="site-button small"
               onClick={() => docs.current?.showModal()}
             >
-              Xem hướng dẫn
+              {t("Xem hướng dẫn", "Read the guide")}
             </button>
           </div>
           <div>
             <a href="./downloads/viet-ui-blocks-0.4.0.tgz" download>
-              <Icon name="download" /> Tải gói thư viện
+              <Icon name="download" />{" "}
+              {t("Tải gói thư viện", "Download the package")}
             </a>
             <CopyCode
               text="npm install ./viet-ui-blocks-0.4.0.tgz"
               copy={copy}
+              locale={locale}
             />
           </div>
         </section>
@@ -823,7 +1014,9 @@ function App() {
       <dialog
         className="block-dialog"
         ref={dialog}
-        aria-label={active?.name || "Chi tiết mẫu"}
+        aria-label={
+          active ? blockName(active) : t("Chi tiết mẫu", "Template details")
+        }
         onClose={() => setActive(null)}
         {...backdropHandlers}
       >
@@ -832,13 +1025,13 @@ function App() {
             <header className="block-dialog-head">
               <div>
                 <span className="section-kicker">
-                  {active.category} / {active.component}
+                  {categoryName(active.category)} / {active.component}
                 </span>
-                <h2>{active.name}</h2>
+                <h2>{blockName(active)}</h2>
               </div>
               <button
                 className="close-button"
-                aria-label="Đóng mẫu"
+                aria-label={t("Đóng mẫu", "Close template")}
                 onClick={() => dialog.current?.close()}
               >
                 <Icon name="close" />
@@ -848,15 +1041,15 @@ function App() {
               className="site-dialog-body"
               tabIndex={0}
               role="region"
-              aria-label="Nội dung mẫu"
+              aria-label={t("Nội dung mẫu", "Template content")}
             >
-              <p className="block-description">{active.description}</p>
+              <p className="block-description">{blockDescription(active)}</p>
               <div className="block-dialog-toolbar">
                 <div className="view-tabs">
                   {[
-                    ["preview", "Xem thử"],
-                    ["code", "Mã nguồn"],
-                    ["install", "Cách sử dụng"],
+                    ["preview", t("Xem thử", "Preview")],
+                    ["code", t("Mã nguồn", "Source code")],
+                    ["install", t("Cách sử dụng", "Usage")],
                   ].map(([key, label]) => (
                     <button
                       key={key}
@@ -874,33 +1067,35 @@ function App() {
                   disabled={downloading}
                 >
                   <Icon name="download" size={16} />
-                  {downloading ? "Đang đóng gói…" : "Tải mẫu ZIP"}
+                  {downloading
+                    ? t("Đang đóng gói…", "Preparing ZIP…")
+                    : t("Tải mẫu ZIP", "Download ZIP")}
                 </button>
               </div>
               <div className="customize-bar">
                 <label>
-                  Thiết kế
+                  {t("Thiết kế", "Style")}
                   <select
-                    aria-label="Phong cách mẫu đang xem"
+                    aria-label={t("Phong cách mẫu đang xem", "Preview style")}
                     value={theme}
                     onChange={(e) => setTheme(e.target.value as UI.ThemeStyle)}
                   >
                     {styles.map((s: { id: string; name: string }) => (
                       <option key={s.id} value={s.id}>
-                        {s.name}
+                        {styleName(s.id)}
                       </option>
                     ))}
                   </select>
                 </label>
                 <div className="customize-colors">
-                  <span>Màu</span>
+                  <span>{t("Màu", "Color")}</span>
                   {colors.map(
                     (c: { id: string; name: string; hex: string }) => (
                       <button
                         key={c.id}
-                        title={c.name}
+                        title={colorName(c.id)}
                         style={{ "--swatch": c.hex } as React.CSSProperties}
-                        aria-label={`Dùng màu ${c.name}`}
+                        aria-label={`${t("Dùng màu", "Use")} ${colorName(c.id)}`}
                         aria-pressed={color === c.id}
                         className={color === c.id ? "selected" : ""}
                         onClick={() => setColor(c.id as UI.ThemeColor)}
@@ -915,7 +1110,12 @@ function App() {
               {mode === "preview" && (
                 <>
                   <div className="preview-options">
-                    <span>Demo tương tác · Dữ liệu mẫu</span>
+                    <span>
+                      {t(
+                        "Demo tương tác · Dữ liệu mẫu",
+                        "Interactive preview · Vietnamese sample content",
+                      )}
+                    </span>
                     <div>
                       <button
                         aria-pressed={!mobile}
@@ -932,7 +1132,10 @@ function App() {
                     </div>
                   </div>
                   <div className={`block-live-stage live-stage-${theme}`}>
-                    <div className={`live-frame ${mobile ? "mobile" : ""}`}>
+                    <div
+                      className={`live-frame ${mobile ? "mobile" : ""}`}
+                      lang="vi"
+                    >
                       <Demo
                         key={active.blockId}
                         id={active.blockId}
@@ -947,9 +1150,14 @@ function App() {
               {mode === "code" && (
                 <div className="code-section">
                   {loading ? (
-                    <p>Đang tải mã nguồn…</p>
+                    <p>{t("Đang tải mã nguồn…", "Loading source code…")}</p>
                   ) : error ? (
-                    <p role="alert">{error}</p>
+                    <p role="alert">
+                      {t(
+                        "Chưa tải được mã nguồn. Hãy thử lại hoặc tải lại trang.",
+                        "Couldn't load the source code. Try again or reload the page.",
+                      )}
+                    </p>
                   ) : (
                     <>
                       <div className="file-tabs">
@@ -965,11 +1173,14 @@ function App() {
                       </div>
                       <div className="code-actions">
                         <span>
-                          App.tsx cập nhật theo lựa chọn thiết kế và màu.
+                          {t(
+                            "App.tsx cập nhật theo lựa chọn thiết kế và màu.",
+                            "App.tsx reflects the selected style and color.",
+                          )}
                         </span>
                         <button onClick={() => copy(sourceText)}>
                           <Icon name="copy" size={15} />
-                          Sao chép file
+                          {t("Sao chép file", "Copy file")}
                         </button>
                       </div>
                       <pre className="source-code">
@@ -981,28 +1192,43 @@ function App() {
               )}
               {mode === "install" && (
                 <div className="install-section">
-                  <h3>Dùng trong dự án React</h3>
-                  <p>Tải gói thư viện từ trang chủ, đặt vào dự án và chạy:</p>
+                  <h3>
+                    {t("Dùng trong dự án React", "Use in a React project")}
+                  </h3>
+                  <p>
+                    {t(
+                      "Tải gói thư viện, đặt vào thư mục dự án rồi cài đặt.",
+                      "Download the package, place it in your project folder, and install it.",
+                    )}
+                  </p>
                   <CopyCode
                     text="npm install ./viet-ui-blocks-0.4.0.tgz"
                     copy={copy}
+                    locale={locale}
                   />
-                  <CopyCode text={usage} copy={copy} />
-                  <h3>Hoặc lấy riêng đúng mẫu đang xem</h3>
+                  <CopyCode text={usage} copy={copy} locale={locale} />
+                  <h3>
+                    {t("Tải riêng mẫu đang xem", "Run the standalone template")}
+                  </h3>
                   <p>
-                    Nhấn “Tải mẫu ZIP”. Gói đã có <code>App.tsx</code> dùng đúng
-                    phong cách <strong>{styleName(theme)}</strong> và màu{" "}
-                    <strong>{colorName(color)}</strong>. Giải nén, chạy{" "}
-                    <code>npm install</code>, sau đó <code>npm run dev</code>.
+                    {t(
+                      "Tải ZIP và giải nén. File",
+                      "Download and unzip the template.",
+                    )}{" "}
+                    <code>App.tsx</code> {t("dùng phong cách", "uses")}{" "}
+                    <strong>{styleName(theme)}</strong> {t("và màu", "and")}{" "}
+                    <strong>{colorName(color)}</strong>. {t("Chạy", "Run")}{" "}
+                    <code>npm install</code> {t("rồi", "and then")}{" "}
+                    <code>npm run dev</code>.
                   </p>
-                  <h3>Dữ liệu và callback của block</h3>
+                  <h3>{t("Dữ liệu và callback", "Data and callbacks")}</h3>
                   <div className="props-scroll">
                     <table className="props-table">
                       <thead>
                         <tr>
                           <th>Prop</th>
-                          <th>Kiểu</th>
-                          <th>Công dụng</th>
+                          <th>{t("Kiểu", "Type")}</th>
+                          <th>{t("Công dụng", "Description")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1014,16 +1240,22 @@ function App() {
                             <td>
                               <code>{type}</code>
                             </td>
-                            <td>{description}</td>
+                            <td>
+                              {english
+                                ? (englishProps[active.blockId]?.[name] ??
+                                  "Data or callback supplied by your app. See the TypeScript interface for the full list of props.")
+                                : description}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
                   <p className="install-note">
-                    Thư viện riêng tư, chưa phát hành npm registry. Dùng file
-                    .tgz đã tải. Mọi giao dịch, tài khoản và số liệu trong demo
-                    đều mô phỏng.
+                    {t(
+                      "Cài thư viện từ file .tgz. Giao dịch, tài khoản và số liệu trong demo đều mô phỏng.",
+                      "Install the library from the downloaded .tgz file. Demo transactions, accounts, and metrics are simulated.",
+                    )}
                   </p>
                 </div>
               )}
@@ -1044,12 +1276,11 @@ function App() {
       >
         <header className="block-dialog-head">
           <div>
-            <span className="section-kicker">LẤY VỀ DÙNG</span>
-            <h2 id="docs-title">Chọn mẫu. Giữ code. Tự do chỉnh.</h2>
+            <h2 id="docs-title">{t("Hướng dẫn sử dụng", "Getting started")}</h2>
           </div>
           <button
             className="close-button"
-            aria-label="Đóng hướng dẫn"
+            aria-label={t("Đóng hướng dẫn", "Close guide")}
             onClick={() => docs.current?.close()}
           >
             <Icon name="close" />
@@ -1059,27 +1290,42 @@ function App() {
           className="site-dialog-body"
           tabIndex={0}
           role="region"
-          aria-label="Nội dung hướng dẫn"
+          aria-label={t("Nội dung hướng dẫn", "Guide content")}
         >
           <div className="install-section">
-            <h3>Tải một mẫu độc lập</h3>
+            <h3>
+              {t("Tải một mẫu độc lập", "Download a standalone template")}
+            </h3>
             <p>
-              Mở mẫu → chọn thiết kế và màu → Tải mẫu ZIP. Giải nén, chạy{" "}
-              <code>npm install</code> rồi <code>npm run dev</code>. Component,
-              CSS, ThemeFrame và hướng dẫn đều có trong gói.
+              {t(
+                "Mở mẫu, chọn phong cách và màu rồi tải ZIP. Giải nén và chạy",
+                "Open a template, choose a style and color, then download the ZIP. Extract it and run",
+              )}{" "}
+              <code>npm install</code> {t("rồi", "followed by")}{" "}
+              <code>npm run dev</code>.{" "}
+              {t(
+                "Gói có component, CSS, ThemeFrame và hướng dẫn.",
+                "The ZIP includes the component, CSS, ThemeFrame, and a README.",
+              )}
             </p>
-            <h3>Cài cả thư viện trong dự án React</h3>
+            <h3>
+              {t(
+                "Cài cả thư viện trong dự án React",
+                "Install the full React library",
+              )}
+            </h3>
             <a
               className="site-button solid"
               href="./downloads/viet-ui-blocks-0.4.0.tgz"
               download
             >
               <Icon name="download" />
-              Tải thư viện .tgz
+              {t("Tải thư viện .tgz", "Download library (.tgz)")}
             </a>
             <CopyCode
               text="npm install ./viet-ui-blocks-0.4.0.tgz"
               copy={copy}
+              locale={locale}
             />
             <CopyCode
               text={exampleCode(
@@ -1090,15 +1336,26 @@ function App() {
                 true,
               )}
               copy={copy}
+              locale={locale}
             />
-            <h3>Typography tiếng Việt và chuyển động</h3>
+            <h3>
+              {t(
+                "Typography tiếng Việt và chuyển động",
+                "Vietnamese typography and motion",
+              )}
+            </h3>
             <p>
-              Font được nhúng trong CSS, có đủ dấu tiếng Việt và không cần gọi
-              Google Fonts. Mẫu Editorial dùng font serif riêng. ThemeFrame nhận{" "}
-              <code>motion={false}</code> để tắt hiệu ứng; toàn bộ mẫu tôn trọng
-              cài đặt giảm chuyển động của hệ thống.
+              {t(
+                "Font tiếng Việt được nhúng trong CSS. Mẫu Editorial dùng font serif riêng. Truyền",
+                "Vietnamese fonts are embedded in the CSS. Editorial uses a separate serif font. Set",
+              )}{" "}
+              <code>motion={false}</code>{" "}
+              {t(
+                "vào ThemeFrame để tắt hiệu ứng. Các mẫu tôn trọng cài đặt giảm chuyển động của thiết bị.",
+                "on ThemeFrame to disable animation. Samples also respect the device's reduced motion setting.",
+              )}
             </p>
-            <div className="font-proof">
+            <div className="font-proof" lang="vi">
               <strong>
                 Tiếng Việt trọn vẹn dấu.
                 <br />
@@ -1114,20 +1371,26 @@ function App() {
                 Ử Ữ Ự · Đ đ ₫
               </p>
             </div>
-            <h3>Đổi thiết kế mà không đổi dữ liệu</h3>
+            <h3>{t("Tùy chỉnh thiết kế", "Customize the design")}</h3>
             <p>
-              <code>ThemeFrame</code> có 6 giá trị theme và 8 màu. Bạn vẫn
-              truyền dữ liệu và callback vào component như bình thường.
+              <code>ThemeFrame</code>{" "}
+              {t(
+                "có 6 phong cách và 8 bảng màu. Truyền dữ liệu và callback qua props của component.",
+                "offers six styles and eight palettes. Pass your data and callbacks through the component props.",
+              )}
             </p>
-            <h3>Lưu mẫu yêu thích</h3>
+            <h3>{t("Lưu mẫu yêu thích", "Save your favorites")}</h3>
             <p>
-              Nút trái tim lưu lựa chọn trong trình duyệt này. Bộ sưu tập đã lưu
-              không được gửi lên server và không đồng bộ giữa thiết bị.
+              {t(
+                "Nút trái tim lưu mẫu trong trình duyệt. Danh sách đã lưu chỉ có trên thiết bị này.",
+                "Use the heart button to save a template. Your saved collection is stored in this browser.",
+              )}
             </p>
             <p className="install-note">
-              Cần React 18+; project ZIP dùng Node.js 22.12+. Thư viện không bắt
-              buộc Tailwind hoặc shadcn. Callback mẫu không thay thế backend xác
-              thực, thanh toán và lưu dữ liệu thật.
+              {t(
+                "Cần React 18+. Mẫu ZIP dùng Node.js 22.12+. Ứng dụng của bạn phụ trách xác thực, thanh toán và lưu dữ liệu.",
+                "Requires React 18+. Standalone ZIPs use Node.js 22.12+. Your app handles authentication, payments, and data storage.",
+              )}
             </p>
             <a
               className="site-button"
@@ -1135,7 +1398,7 @@ function App() {
               download
             >
               <Icon name="download" />
-              Tải toàn bộ mã nguồn
+              {t("Tải toàn bộ mã nguồn", "Download full source")}
             </a>
             <a
               className="license-link"
@@ -1143,7 +1406,7 @@ function App() {
               target="_blank"
               rel="noreferrer"
             >
-              Giấy phép MIT
+              {t("Giấy phép MIT", "MIT license")}
             </a>
           </div>
         </div>
@@ -1159,13 +1422,18 @@ function App() {
 function CopyCode({
   text,
   copy,
+  locale,
 }: {
   text: string;
   copy: (text: string) => void;
+  locale: Locale;
 }) {
   return (
     <div className="copy-code">
-      <button aria-label="Sao chép đoạn mã" onClick={() => copy(text)}>
+      <button
+        aria-label={locale === "en" ? "Copy snippet" : "Sao chép đoạn mã"}
+        onClick={() => copy(text)}
+      >
         <Icon name="copy" size={16} />
       </button>
       <pre>

@@ -18,6 +18,19 @@
 .shelf-app .site-header nav > button[aria-pressed="true"] {
   color: var(--accent);
 }
+.nav-saved-icon {
+  display: none;
+}
+.site-theme-compact {
+  display: none;
+}
+.shelf-app .site-header .site-language-picker {
+  margin-inline-start: -12px;
+}
+.site-language-picker > button {
+  min-width: 34px;
+  font-variant-numeric: tabular-nums;
+}
 .shelf-app .site-brand {
   font-size: clamp(1.27rem, 2.2vw, 1.56rem);
 }
@@ -466,6 +479,45 @@
   }
 }
 @media (max-width: 610px) {
+  .site-theme-choice {
+    display: none;
+  }
+  .shelf-app .site-theme-picker .site-theme-compact {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    font-size: 1rem;
+  }
+  .shelf-app .site-header nav {
+    gap: 7px;
+  }
+  .shelf-app .site-header .site-language-picker {
+    margin-inline-start: 0;
+  }
+  .shelf-app .site-theme-picker > button {
+    padding-inline: 6px;
+    font-size: 0.74rem;
+  }
+  .site-language-picker > button {
+    min-width: 29px;
+  }
+  .shelf-app .nav-saved {
+    display: flex;
+    align-items: center;
+  }
+  .nav-saved-icon {
+    display: inline;
+    font-size: 1.15rem;
+  }
+  .nav-saved-label {
+    display: none;
+  }
+  .shelf-app .site-header .site-brand-icon {
+    width: 26px;
+    height: 26px;
+    margin-inline-end: 6px;
+    padding: 6px;
+  }
   .shelf-app .catalog-search kbd {
     display: none;
   }
@@ -474,6 +526,15 @@
   }
   .shelf-app .shelf-results .gallery-stage {
     aspect-ratio: 1.67;
+  }
+}
+@media (max-width: 345px) {
+  .shelf-app .site-header {
+    min-height: 68px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 8px;
   }
 }
 @media (max-width: 380px) {
