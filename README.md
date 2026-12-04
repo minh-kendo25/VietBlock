@@ -1,8 +1,52 @@
-# Viet UI Blocks
+<p align="center">
+  <img src="docs/assets/vietblock-ribbon.png" width="960" alt="Dải lụa 3D tím, hồng và xanh từ gallery VietBlock">
+</p>
 
-**Giao diện React cho sản phẩm Việt. Xem thử, lấy code, tùy chỉnh thành sản phẩm của bạn.**
+<h1 align="center">VietBlock</h1>
 
-Thư viện gồm 24 block độc lập, viết bằng React + TypeScript và CSS có sẵn. Mỗi block có mã nguồn, kiểu props, callback tích hợp và project ví dụ riêng. Website là nơi duyệt thư viện; bạn không cần mang cả website vào dự án.
+<p align="center">
+  <strong>Thư viện giao diện React cho sản phẩm Việt.</strong><br>
+  Xem mẫu chạy thật, phối lại theo gu của bạn rồi lấy code về dùng.
+</p>
+
+<p align="center">
+  <a href="https://viet-ui-orders-minh.minh-4915.chatgpt.site/?lang=vi">Xem demo</a>
+  &nbsp;·&nbsp;
+  <a href="#chạy-thử">Chạy trên máy</a>
+  &nbsp;·&nbsp;
+  <a href="#bộ-sưu-tập">Bộ sưu tập</a>
+  &nbsp;·&nbsp;
+  <a href="docs/README.en.md">English</a>
+</p>
+
+<p align="center"><strong>24 block</strong> · <strong>48 mẫu phối sẵn</strong> · React &amp; TypeScript · MIT</p>
+
+---
+
+## Chạy thử
+
+Mở [demo riêng tư](https://viet-ui-orders-minh.minh-4915.chatgpt.site/?lang=vi) bằng tài khoản có quyền, hoặc chạy gallery trên máy với **Node.js 22.12+**:
+
+```bash
+git clone https://github.com/minh-kendo25/VietBlock.git
+cd VietBlock
+npm ci
+npm run dev
+```
+
+Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tương tác và đổi phong cách, rồi nhấn **Lấy code** hoặc **Tải mẫu ZIP**. Gallery có giao diện sáng/tối, VI/EN và tìm kiếm bằng cả hai tiếng.
+
+## Bộ sưu tập
+
+| Bạn đang làm | Mẫu để bắt đầu |
+| --- | --- |
+| **Bán hàng** | [Bảng đơn hàng](src/blocks/orders-table.tsx), [form đặt hàng](src/blocks/checkout-form.tsx), [theo dõi giao hàng](src/blocks/order-tracker.tsx), [giỏ hàng](src/blocks/cart-drawer.tsx) |
+| **Landing page** | [Hero chia đôi](src/blocks/hero-split.tsx), [lưới tính năng](src/blocks/feature-grid.tsx), [bảng giá](src/blocks/pricing-table.tsx), [FAQ](src/blocks/faq-accordion.tsx) |
+| **Dashboard** | [Tổng quan số liệu](src/blocks/analytics-overview.tsx), [Kanban](src/blocks/kanban-board.tsx), [dòng hoạt động](src/blocks/activity-feed.tsx) |
+| **Tài khoản và cộng đồng** | [Đăng nhập](src/blocks/login-form.tsx), [đăng ký](src/blocks/signup-form.tsx), [hồ sơ](src/blocks/profile-card.tsx), [đội ngũ](src/blocks/team-grid.tsx) |
+
+<details>
+<summary>Xem cả 24 block</summary>
 
 | Block | Component | Tương tác |
 | --- | --- | --- |
@@ -31,115 +75,44 @@ Thư viện gồm 24 block độc lập, viết bằng React + TypeScript và CS
 | Giỏ hàng gọn | `CartDrawer` | Số lượng · Tạm tính · Checkout |
 | Thẻ sự kiện | `EventCard` | Poster · Thông tin · Đăng ký |
 
-## Gallery nhiều phong cách
+</details>
 
-24 loại component, 48 mẫu phối sẵn, 6 phong cách (clean, midnight, brutal, glass, editorial, soft) và 8 bảng màu. Gallery có lọc thể loại, phong cách, màu, tìm kiếm không dấu và lưu mẫu yêu thích trên trình duyệt. Thay đổi phong cách và màu trong cửa sổ mẫu rồi tải ZIP: App.tsx sẽ khớp chính xác lựa chọn hiện tại.
+## Dùng trong dự án React
 
-Các nhóm gồm Landing, Dashboard, Bán hàng, Tài khoản, Cộng đồng, Marketing, Biểu mẫu, Dịch vụ, SaaS và Sự kiện. Số preset được tính riêng với số loại component.
+**Lấy một mẫu:** Chọn phong cách và màu trong gallery, tải ZIP, giải nén rồi chạy `npm install` và `npm run dev`. File `App.tsx` trong ZIP dùng đúng cấu hình đã chọn.
 
-```tsx
-import { ThemeFrame, HeroSplit } from "viet-ui-blocks";
-import "viet-ui-blocks/styles.css";
-
-<ThemeFrame theme="brutal" color="amber">
-  <HeroSplit />
-</ThemeFrame>;
-```
-
-## Typography và motion
-
-Font Vietblocks Sans được nhúng trong CSS ở các độ đậm 400–800, font Vietblocks Serif dùng cho Editorial. Hai font được tạo từ Be Vietnam Pro và Noto Serif theo SIL Open Font License; giấy phép gốc đi kèm gói tải. Font đã được kiểm tra glyph tiếng Việt NFC/NFD. Không cần kết nối Google Fonts và không cần dựa vào font có sẵn trên máy.
-
-ThemeFrame nhận `motion={false}` để tắt animation. Các mẫu và đồ họa Canvas tôn trọng `prefers-reduced-motion`. Vòng lặp Canvas tạm dừng khi ngoài màn hình hoặc tab bị ẩn. `MotionScene` được export riêng cho đồ họa hạt ba chiều với ba chế độ: constellation, wave và orbit.
-
-Các mẫu hero, sản phẩm, hồ sơ, sự kiện, tính năng, biểu đồ và bảng giá có motion. Component mang hiệu ứng theo khi tải ZIP; không cần cài thư viện animation. Giảm chuyển động không ảnh hưởng thao tác form hoặc trạng thái dữ liệu.
-
-## Lấy về dùng
-
-### Cài gói thư viện đã tải
-
-Tải `viet-ui-blocks-0.4.0.tgz` từ website, đặt trong thư mục dự án React rồi chạy:
+**Dùng cả thư viện:** Tải tệp `viet-ui-blocks-0.4.0.tgz` từ gallery, đặt vào thư mục dự án React 18+ rồi cài:
 
 ```bash
 npm install ./viet-ui-blocks-0.4.0.tgz
 ```
 
 ```tsx
-import { OrdersTable } from "viet-ui-blocks";
+import { OrdersTable, ThemeFrame } from "viet-ui-blocks";
 import "viet-ui-blocks/styles.css";
 
 export default function App() {
-  return <OrdersTable />;
+  return (
+    <ThemeFrame theme="midnight" color="violet">
+      <OrdersTable />
+    </ThemeFrame>
+  );
 }
 ```
 
-Gói này chưa phát hành trên npm registry. Dùng đường dẫn đến tệp `.tgz`; không chạy `npm install viet-ui-blocks` từ registry. Cần React 18 trở lên. Không bắt buộc Tailwind, shadcn hoặc thư viện UI khác.
+- **Tùy chỉnh.** `ThemeFrame` có 6 phong cách, 8 bảng màu và tùy chọn `motion={false}`. Font tiếng Việt được nhúng trong CSS, và animation tôn trọng cài đặt giảm chuyển động.
+- **Nối dữ liệu.** Truyền dữ liệu và callback qua props. Ví dụ, `OrdersTable` nhận `orders` và `onStatusChange`. Ứng dụng của bạn kết nối API và xử lý xác thực, thanh toán, lưu dữ liệu.
 
-### Tải riêng một block
+## Phát triển
 
-Chọn block trên website và nhấn **Tải block .zip**. Giải nén rồi:
-
-```bash
-npm install
-npm run dev
-```
-
-Mở địa chỉ được in trong terminal, mặc định http://127.0.0.1:5187. Project ví dụ dùng Node.js 22.12+.
-
-### Copy code vào dự án hiện có
-
-Copy file component `.tsx`, `shared.tsx`, `theme-frame.tsx`, `motion-scene.tsx` và `styles.css` từ ZIP vào cùng thư mục. Import component và CSS như ví dụ `App.tsx` trong gói. CSS được giới hạn ở các lớp `vb-*`; không ghi đè style toàn cục của ứng dụng.
-
-## Nối dữ liệu và backend
-
-```tsx
-import { useState } from "react";
-import { OrdersTable, type Order, type OrderStatus } from "viet-ui-blocks";
-import "viet-ui-blocks/styles.css";
-
-export function MyOrders({ initialOrders }: { initialOrders: Order[] }) {
-  const [orders, setOrders] = useState(initialOrders);
-  function updateOrder(id: string, status: OrderStatus) {
-    // Gọi API của bạn và cập nhật state sau khi server xác nhận.
-    // Ví dụ dưới đây chỉ cập nhật state giao diện.
-    setOrders((current) =>
-      current.map((order) => (order.id === id ? { ...order, status } : order)),
-    );
-  }
-  return <OrdersTable orders={orders} onStatusChange={updateOrder} />;
-}
-```
-
-`CheckoutForm` và `BookingForm` nhận `onSubmit`, có thể trả Promise để xử lý trạng thái đang gửi/lỗi. `PricingTable` nhận `onSelect`. Interface đầy đủ nằm cạnh từng component và được cung cấp trong gói `.d.ts`.
-
-Đây là thư viện FE. Dữ liệu, giá và trạng thái mẫu không chứng minh giao dịch hoặc lịch hẹn thật. Backend của ứng dụng cần kiểm tra quyền, dữ liệu, tồn kho, giá chính thức, thanh toán và khung giờ. `InvoiceCard` chỉ là phiếu đơn mẫu, không phải hóa đơn điện tử.
-
-## Phát triển thư viện
+- [`src/blocks/`](src/blocks/) — Component và kiểu props.
+- [`src/catalog.tsx`](src/catalog.tsx) — Gallery, xem thử và tải mã nguồn.
+- [`tests/`](tests/) — Kiểm tra logic, bản phối và các ZIP chạy độc lập.
 
 ```bash
-npm ci
 npm run build
+npm run typecheck
 npm test
-npm run dev
 ```
 
-Catalogue: http://127.0.0.1:5186. Dashboard thử nghiệm ban đầu được giữ tại `/demo/orders/`.
-
-Build tạo bundle website, bundle thư viện, TypeScript declarations, 24 project ZIP độc lập, gói npm `.tgz`, mã nguồn để xem/copy và ZIP toàn bộ dự án. ZIP mã nguồn không chứa Git history, thông tin hosting hoặc dependency đã cài.
-
-## Cấu trúc
-
-```text
-src/blocks/       Component React độc lập và kiểu props
-src/styles.css   CSS dùng cùng component
-src/catalog.tsx  Website xem thử và lấy code
-scripts/         Build thư viện và tạo gói tải xuống
-tests/           Kiểm tra logic và khả năng dùng độc lập
-legacy/orders/   Dashboard demo đầu tiên
-dist/            Website sau build
-lib/             Thư viện và type declarations sau build
-```
-
-## License
-
-MIT © 2026 minh-kendo25 cho code. Các font nhúng theo SIL OFL — xem `src/assets/fonts` và các notice trong gói. Xem [LICENSE](LICENSE).
+Mã nguồn theo [MIT](LICENSE). Font nhúng theo [SIL Open Font License](src/assets/fonts/).

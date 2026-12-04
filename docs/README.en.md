@@ -1,0 +1,79 @@
+<p align="center">
+  <img src="assets/vietblock-ribbon.png" width="960" alt="VietBlock's purple, pink, and blue 3D ribbon">
+</p>
+
+<h1 align="center">VietBlock</h1>
+
+<p align="center">
+  <strong>Reusable React UI for Vietnamese products.</strong><br>
+  Try a live template, customize its look, and take the code into your project.
+</p>
+
+<p align="center">
+  <a href="https://viet-ui-orders-minh.minh-4915.chatgpt.site/?lang=en">Live demo</a>
+  &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a>
+  &nbsp;·&nbsp;
+  <a href="../README.md">Tiếng Việt</a>
+</p>
+
+<p align="center"><strong>24 blocks</strong> · <strong>48 style presets</strong> · React &amp; TypeScript · MIT</p>
+
+---
+
+## Quick start
+
+Open the [private gallery](https://viet-ui-orders-minh.minh-4915.chatgpt.site/?lang=en) with an authorized account, or start it locally with **Node.js 22.12+**:
+
+```bash
+git clone https://github.com/minh-kendo25/VietBlock.git
+cd VietBlock
+npm ci
+npm run dev
+```
+
+Open [127.0.0.1:5186](http://127.0.0.1:5186). The gallery has Vietnamese and English navigation and search, light and dark themes, and interactive previews with Vietnamese sample content.
+
+## Pick a starting point
+
+| Build | Try |
+| --- | --- |
+| **Commerce** | [Orders table](../src/blocks/orders-table.tsx), [checkout](../src/blocks/checkout-form.tsx), [order tracking](../src/blocks/order-tracker.tsx), [cart](../src/blocks/cart-drawer.tsx) |
+| **Landing pages** | [Split hero](../src/blocks/hero-split.tsx), [feature grid](../src/blocks/feature-grid.tsx), [pricing](../src/blocks/pricing-table.tsx), [FAQ](../src/blocks/faq-accordion.tsx) |
+| **Dashboards** | [Analytics](../src/blocks/analytics-overview.tsx), [Kanban](../src/blocks/kanban-board.tsx), [activity feed](../src/blocks/activity-feed.tsx) |
+| **Accounts and community** | [Sign-in](../src/blocks/login-form.tsx), [signup](../src/blocks/signup-form.tsx), [profile card](../src/blocks/profile-card.tsx), [team grid](../src/blocks/team-grid.tsx) |
+
+## Use it in a React project
+
+**One template:** Customize it in the gallery, download its ZIP, extract it, then run `npm install` and `npm run dev`. The included `App.tsx` uses your selected style and color.
+
+**The full library:** Download `viet-ui-blocks-0.4.0.tgz` from the gallery and install it in a React 18+ project:
+
+```bash
+npm install ./viet-ui-blocks-0.4.0.tgz
+```
+
+```tsx
+import { OrdersTable, ThemeFrame } from "viet-ui-blocks";
+import "viet-ui-blocks/styles.css";
+
+export default function App() {
+  return (
+    <ThemeFrame theme="midnight" color="violet">
+      <OrdersTable />
+    </ThemeFrame>
+  );
+}
+```
+
+`ThemeFrame` offers six styles, eight color palettes, and an optional `motion={false}` setting. Vietnamese fonts are bundled, and animations honor reduced motion. Components accept data and callbacks so you can connect your own API.
+
+## Develop
+
+```bash
+npm run build
+npm run typecheck
+npm test
+```
+
+Code is [MIT licensed](../LICENSE). The bundled fonts use the [SIL Open Font License](../src/assets/fonts/).

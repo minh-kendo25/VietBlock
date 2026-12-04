@@ -161,7 +161,7 @@ async function collect(folder) {
       source[path.replaceAll("\\", "/")] = new Uint8Array(await readFile(path));
   }
 }
-for (const dir of ["src", "scripts", "tests", "legacy"]) await collect(dir);
+for (const dir of ["src", "scripts", "tests", "legacy", "docs"]) await collect(dir);
 for (const file of [
   "package.json",
   "package-lock.json",
