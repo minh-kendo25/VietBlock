@@ -27,36 +27,29 @@
 
 Select any image to view it at full size. The interactive examples run in the browser with sample data.
 
-<table>
-  <tr>
-    <th align="left">Homepage · Light mode</th>
-    <th align="left">Gallery · Dark mode</th>
-  </tr>
-  <tr>
-    <td valign="top">
-      <a href="assets/screenshots/homepage.jpg"><img src="assets/screenshots/homepage.jpg" width="420" alt="VietBlock's light homepage with a purple 3D ribbon"></a><br>
-      Switch between the ribbon, orbit, and crystal 3D scenes.
-    </td>
-    <td valign="top">
-      <a href="assets/screenshots/gallery-dark.jpg"><img src="assets/screenshots/gallery-dark.jpg" width="420" alt="Dark gallery with sidebar filters and a grid of React presets"></a><br>
-      Search in Vietnamese or English and filter by category, style, and color.
-    </td>
-  </tr>
-  <tr>
-    <th align="left">Orders table · Clean</th>
-    <th align="left">Analytics overview · Midnight</th>
-  </tr>
-  <tr>
-    <td valign="top">
-      <a href="assets/screenshots/orders.jpg"><img src="assets/screenshots/orders.jpg" width="420" alt="Orders table with a search field, status filter, and pagination"></a><br>
-      Find an order by ID or customer name, filter by status, and page through results. <a href="../src/blocks/orders-table.tsx">Source</a>
-    </td>
-    <td valign="top">
-      <a href="assets/screenshots/analytics.jpg"><img src="assets/screenshots/analytics.jpg" width="420" alt="Midnight dashboard with three metrics, a date range picker, and a bar chart"></a><br>
-      Change the time range to update the metrics and chart. <a href="../src/blocks/analytics-overview.tsx">Source</a>
-    </td>
-  </tr>
-</table>
+### Homepage · Light mode
+
+[![VietBlock's light homepage with a purple 3D ribbon](assets/screenshots/homepage.jpg)](assets/screenshots/homepage.jpg)
+
+Switch between the ribbon, orbit, and crystal 3D scenes.
+
+### Gallery · Dark mode
+
+[![Dark gallery with sidebar filters and a grid of React presets](assets/screenshots/gallery-dark.jpg)](assets/screenshots/gallery-dark.jpg)
+
+Search in Vietnamese or English and filter by category, style, and color.
+
+### Orders table · Clean
+
+[![Orders table with a search field, status filter, and pagination](assets/screenshots/orders.jpg)](assets/screenshots/orders.jpg)
+
+Find an order by ID or customer name, filter by status, and page through results. [Source](../src/blocks/orders-table.tsx)
+
+### Analytics overview · Midnight
+
+[![Midnight dashboard with three metrics, a time range selector, and a bar chart](assets/screenshots/analytics.jpg)](assets/screenshots/analytics.jpg)
+
+Change the time range to update the metrics and chart. [Source](../src/blocks/analytics-overview.tsx)
 
 ## Quick start
 

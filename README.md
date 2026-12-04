@@ -29,36 +29,29 @@
 
 Bấm vào ảnh để xem rõ hơn. Các mẫu tương tác dùng dữ liệu minh họa và chạy ngay trong trình duyệt.
 
-<table>
-  <tr>
-    <th align="left">Trang chủ · Giao diện sáng</th>
-    <th align="left">Bộ sưu tập · Giao diện tối</th>
-  </tr>
-  <tr>
-    <td valign="top">
-      <a href="docs/assets/screenshots/homepage.jpg"><img src="docs/assets/screenshots/homepage.jpg" width="420" alt="Trang chủ VietBlock ở chế độ sáng với dải lụa 3D màu tím"></a><br>
-      Đổi giữa dải lụa, quỹ đạo và tinh thể 3D.
-    </td>
-    <td valign="top">
-      <a href="docs/assets/screenshots/gallery-dark.jpg"><img src="docs/assets/screenshots/gallery-dark.jpg" width="420" alt="Gallery tối với thanh lọc bên trái và lưới 48 mẫu React"></a><br>
-      Tìm mẫu bằng tiếng Việt hoặc tiếng Anh, lọc theo danh mục, phong cách và màu.
-    </td>
-  </tr>
-  <tr>
-    <th align="left">Quản lý đơn hàng · Tối giản</th>
-    <th align="left">Tổng quan số liệu · Midnight</th>
-  </tr>
-  <tr>
-    <td valign="top">
-      <a href="docs/assets/screenshots/orders.jpg"><img src="docs/assets/screenshots/orders.jpg" width="420" alt="Bảng đơn hàng với ô tìm kiếm, bộ lọc trạng thái và phân trang"></a><br>
-      Tìm theo mã đơn hoặc tên khách, lọc trạng thái và lật trang. <a href="src/blocks/orders-table.tsx">Mã nguồn</a>
-    </td>
-    <td valign="top">
-      <a href="docs/assets/screenshots/analytics.jpg"><img src="docs/assets/screenshots/analytics.jpg" width="420" alt="Dashboard Midnight với ba chỉ số, bộ chọn thời gian và biểu đồ cột"></a><br>
-      Đổi khoảng thời gian để cập nhật chỉ số và biểu đồ. <a href="src/blocks/analytics-overview.tsx">Mã nguồn</a>
-    </td>
-  </tr>
-</table>
+### Trang chủ · Giao diện sáng
+
+[![Trang chủ VietBlock ở chế độ sáng với dải lụa 3D màu tím](docs/assets/screenshots/homepage.jpg)](docs/assets/screenshots/homepage.jpg)
+
+Đổi giữa dải lụa, quỹ đạo và tinh thể 3D.
+
+### Bộ sưu tập · Giao diện tối
+
+[![Gallery tối với thanh lọc bên trái và lưới 48 mẫu React](docs/assets/screenshots/gallery-dark.jpg)](docs/assets/screenshots/gallery-dark.jpg)
+
+Tìm mẫu bằng tiếng Việt hoặc tiếng Anh, lọc theo danh mục, phong cách và màu.
+
+### Quản lý đơn hàng · Tối giản
+
+[![Bảng đơn hàng với ô tìm kiếm, bộ lọc trạng thái và phân trang](docs/assets/screenshots/orders.jpg)](docs/assets/screenshots/orders.jpg)
+
+Tìm theo mã đơn hoặc tên khách, lọc trạng thái và chuyển trang. [Mã nguồn](src/blocks/orders-table.tsx)
+
+### Tổng quan số liệu · Midnight
+
+[![Dashboard Midnight với ba chỉ số, bộ chọn thời gian và biểu đồ cột](docs/assets/screenshots/analytics.jpg)](docs/assets/screenshots/analytics.jpg)
+
+Đổi khoảng thời gian để cập nhật chỉ số và biểu đồ. [Mã nguồn](src/blocks/analytics-overview.tsx)
 
 ## Chạy thử
 
