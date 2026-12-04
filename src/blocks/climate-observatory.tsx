@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useMotionEnabled } from "./theme-frame";
 
 const metrics = [
   {
@@ -36,13 +37,61 @@ const months = {
 };
 
 const axisTicks = [1, 0.75, 0.5, 0.25, 0] as const;
+type Weather = (typeof metrics)[number]["id"];
+
+const rain = Array.from({ length: 26 }, (_, index) => ({
+  left: (index * 37 + 7) % 101,
+  top: -16 + ((index * 53 + 11) % 122),
+  length: 12 + ((index * 17 + 2) % 23),
+  speed: 0.8 + ((index * 13 + 4) % 16) / 20,
+  phase: -((index * 19 + 3) % 31) / 13,
+}));
+
+function WeatherScene({ weather, strength }: { weather: Weather; strength: number }) {
+  return (
+    <div
+      className="vb-weather-scene"
+      aria-hidden="true"
+      style={{ "--weather-strength": strength } as React.CSSProperties}
+    >
+      {weather === "temperature" && (
+        <>
+          <i className="vb-weather-rays" />
+          <i className="vb-weather-sun" />
+        </>
+      )}
+      <div className="vb-weather-ridge"><i /><i /></div>
+      {weather === "rain" && (
+        <div className="vb-weather-rain">
+          {rain.map(({ left, top, length, speed, phase }) => (
+            <i
+              key={left}
+              style={
+                {
+                  "--drop-left": `${left}%`,
+                  "--drop-top": `${top}%`,
+                  "--drop-length": `${length}px`,
+                  "--drop-speed": `${speed}s`,
+                  "--drop-phase": `${phase}s`,
+                } as React.CSSProperties
+              }
+            />
+          ))}
+        </div>
+      )}
+      {weather === "humidity" && <div className="vb-weather-mist"><i /><i /><i /></div>}
+    </div>
+  );
+}
 
 export interface ClimateObservatoryProps {
   locale?: "vi" | "en";
+  preview?: boolean;
 }
 
-export function ClimateObservatory({ locale = "vi" }: ClimateObservatoryProps) {
+export function ClimateObservatory({ locale = "vi", preview = false }: ClimateObservatoryProps) {
   const en = locale === "en";
+  const motion = useMotionEnabled();
   const [metricIndex, setMetricIndex] = useState(0);
   const [month, setMonth] = useState(6);
   const [half, setHalf] = useState<0 | 1>(1);
@@ -58,19 +107,21 @@ export function ClimateObservatory({ locale = "vi" }: ClimateObservatoryProps) {
     <section
       className="vb-root vb-academic vb-climate"
       data-metric={metric.id}
+      data-weather-motion={motion && !preview ? "on" : "off"}
       lang={locale}
     >
       <header className="vb-climate-header">
-        <div>
+        <WeatherScene key={metric.id} weather={metric.id} strength={metric.values[month] / metric.max} />
+        <div className="vb-climate-heading">
           <p className="vb-academic-kicker">
             {en ? "Climate observatory" : "Đài quan sát khí hậu"}
           </p>
           <h2>{en ? "A year in weather" : "Một năm thời tiết"}</h2>
+          <p className="vb-climate-station">
+            <strong>{en ? "Station 07" : "Trạm 07"}</strong>
+            <span>{en ? "Simulated data" : "Dữ liệu mô phỏng"}</span>
+          </p>
         </div>
-        <p className="vb-climate-station">
-          <strong>{en ? "Station 07" : "Trạm 07"}</strong>
-          <span>{en ? "Simulated data" : "Dữ liệu mô phỏng"}</span>
-        </p>
       </header>
       <div className="vb-climate-metrics" role="group" aria-label={en ? "Metric" : "Chỉ số"}>
         {metrics.map((entry, index) => (

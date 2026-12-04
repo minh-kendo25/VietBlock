@@ -288,6 +288,7 @@
 .shelf-app .gallery-stage:is(
     [data-block="laser-console"],
     [data-block="api-workbench"],
+    [data-block="network-atlas"],
     [data-block="climate-observatory"]
   ) .mini-demo > .vb-theme {
   min-height: 0;
