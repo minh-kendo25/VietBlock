@@ -963,6 +963,7 @@ function App() {
                   >
                     <div
                       className={`card-stage gallery-stage theme-stage-${b.theme}${b.fullscreen ? " scene-stage" : ""}`}
+                      data-block={b.blockId}
                     >
                       <div className="mini-demo" inert aria-hidden="true">
                         <Demo

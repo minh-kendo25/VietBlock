@@ -361,15 +361,43 @@
 }
 
 .vb-climate {
-  --academic-ink: #ecfaf5;
-  --academic-muted: #b0c9c2;
-  --academic-accent: #adf2ba;
-  --academic-paper: #0f2929;
-  --academic-line: #c9f2e73c;
+  --academic-ink: #f1f5fb;
+  --academic-muted: #b6c7da;
+  --academic-paper: #101b2b;
+  --academic-line: #6e819953;
+  --academic-accent: var(--climate-glint);
+  --climate-panel: #162537;
+  --climate-inset: #121e2e;
+  --climate-grid: #96b5ce26;
+  --climate-glint: #ffd5a3;
+  --climate-fill: #f0a65e;
+  --climate-depth: #8b4f51;
+  --climate-dial-ink: #202136;
 }
 
-.vb-climate[data-metric="rain"] { --academic-accent: #a4e5ff; }
-.vb-climate[data-metric="humidity"] { --academic-accent: #dddcff; }
+.vb-climate[data-metric="rain"] {
+  --climate-glint: #b2edff;
+  --climate-fill: #5bc8f4;
+  --climate-depth: #3365ac;
+}
+
+.vb-climate[data-metric="humidity"] {
+  --climate-glint: #ddd7ff;
+  --climate-fill: #aa99f3;
+  --climate-depth: #6558a5;
+}
+
+.vb-theme-editorial .vb-climate {
+  --academic-ink: #1d2e3d;
+  --academic-muted: #4f6270;
+  --academic-paper: #f8f7f0;
+  --academic-line: #cdd6db;
+  --academic-accent: var(--climate-depth);
+  --climate-panel: #fffefa;
+  --climate-inset: #eff4f3;
+  --climate-grid: #75899c27;
+  --climate-dial-ink: #fffdf8;
+}
 
 .vb-climate-header {
   display: flex;
@@ -377,13 +405,33 @@
   align-items: end;
   justify-content: space-between;
   gap: 8px 18px;
-  padding: clamp(18px, 4.2cqi, 46px) clamp(16px, 4cqi, 44px) 12px;
-  background: radial-gradient(ellipse at 96% 16%, #3566526e, transparent 65%);
+  padding: clamp(18px, 3.7cqi, 38px) clamp(14px, 4cqi, 40px) 14px;
+  background:
+    linear-gradient(90deg, var(--academic-paper) 33%, transparent),
+    radial-gradient(ellipse at 93% -20%, var(--climate-grid), transparent 65%);
 }
 
-.vb-climate-header > p {
+.vb-climate .vb-climate-header h2 {
+  font-family: var(--vb-font-serif, Georgia, serif);
+  font-size: clamp(1.68rem, 5cqi, 3.35rem);
+  font-weight: 600;
+  letter-spacing: -0.046em;
+  line-height: 1.18;
+  padding-block: 0.14em;
+}
+
+.vb-climate .vb-climate-station {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 9px;
   color: var(--academic-muted);
-  font-size: 0.83rem;
+  font-size: 0.8rem;
+}
+
+.vb-climate-station strong {
+  color: var(--academic-ink);
+  font-weight: 650;
 }
 
 .vb-climate-metrics,
@@ -395,7 +443,7 @@
 }
 
 .vb-climate-metrics {
-  padding: 0 clamp(16px, 4cqi, 44px) 13px;
+  padding: 0 clamp(14px, 4cqi, 40px) 13px;
 }
 
 .vb-academic :is(.vb-climate-metrics, .vb-climate-range, .vb-field-filter) button {
@@ -417,24 +465,52 @@
 .vb-climate :is(.vb-climate-metrics, .vb-climate-range) button[aria-pressed="true"] {
   border-color: var(--academic-accent);
   background: var(--academic-accent);
-  color: #112a24;
+  color: var(--climate-dial-ink);
   font-weight: 700;
 }
 
+.vb-climate .vb-climate-metrics button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: var(--climate-inset);
+}
+
+.vb-climate-metrics button::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background-color: var(--climate-channel);
+  content: "";
+}
+
+.vb-climate-metrics [data-channel="temperature"] { --climate-channel: #d67743; }
+.vb-climate-metrics [data-channel="rain"] { --climate-channel: #37a7d8; }
+.vb-climate-metrics [data-channel="humidity"] { --climate-channel: #9583df; }
+.vb-climate-metrics button[aria-pressed="true"]::before { background: currentColor; }
+
 .vb-climate-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(126px, 0.67fr);
-  gap: clamp(10px, 2cqi, 20px);
-  padding: 0 clamp(16px, 4cqi, 44px) clamp(17px, 4cqi, 42px);
+  grid-template-columns: minmax(0, 1fr) minmax(136px, 0.33fr);
+  gap: clamp(8px, 1.8cqi, 20px);
+  padding: 0 clamp(14px, 4cqi, 40px) clamp(16px, 3.7cqi, 38px);
 }
 
 .vb-climate-figure,
 .vb-climate-readout {
   margin: 0;
-  padding: clamp(9px, 2.2cqi, 24px);
+  min-width: 0;
+  padding: clamp(10px, 2.2cqi, 20px);
   border: 1px solid var(--academic-line);
   border-radius: 12px;
-  background: #123433;
+  background: var(--climate-panel);
+}
+
+.vb-climate-readout {
+  display: grid;
+  align-content: center;
+  background: var(--climate-inset);
 }
 
 .vb-climate-figure figcaption {
@@ -442,16 +518,22 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 10px;
-  margin-bottom: 9px;
+  gap: 8px 14px;
+  margin-bottom: 23px;
   font-weight: 650;
+}
+
+.vb-climate .vb-climate-range button {
+  padding-inline: 8px;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .vb-climate-plot {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 8px;
-  --chart-height: clamp(100px, 25cqi, 212px);
+  gap: clamp(4px, 1.5cqi, 11px);
+  --chart-height: clamp(112px, 24cqi, 218px);
 }
 
 .vb-climate .vb-climate-axis,
@@ -468,36 +550,52 @@
   height: var(--chart-height);
   color: var(--academic-muted);
   line-height: 1;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   text-align: end;
 }
 
 .vb-climate-bars {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 2px;
-  background: repeating-linear-gradient(to bottom, var(--academic-line) 0 1px, transparent 1px 25%) top / 100% var(--chart-height) no-repeat;
+  background: repeating-linear-gradient(to bottom, var(--climate-grid) 0 1px, transparent 1px 25%) top / 100% var(--chart-height) no-repeat;
+}
+
+.vb-climate-bars::after {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  top: calc(var(--chart-height) * (1 - var(--climate-average)));
+  border-top: 1px dashed color-mix(in srgb, var(--academic-ink) 59%, transparent);
+  pointer-events: none;
+  content: "";
 }
 
 .vb-climate-bars button {
   display: grid;
   grid-template-rows: var(--chart-height) auto;
   justify-items: center;
+  gap: 4px;
   width: 100%;
   padding: 0;
   border: none;
   background: none;
   color: var(--academic-muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .vb-climate-bars button:hover,
-.vb-climate-bars button[aria-pressed="true"] { color: var(--academic-ink); }
+.vb-climate-bars button[aria-pressed="true"] {
+  color: var(--academic-ink);
+  font-weight: 750;
+}
 
 .vb-climate-track {
   position: relative;
   display: block;
-  width: clamp(9px, 75%, 42px);
+  width: clamp(9px, 76%, 42px);
   height: 100%;
   border-bottom: 1px solid var(--academic-line);
 }
@@ -506,46 +604,82 @@
   position: absolute;
   inset: auto 0 0;
   height: var(--bar-height);
-  border-radius: 4px 4px 0 0;
-  background: linear-gradient(var(--academic-accent), color-mix(in srgb, var(--academic-accent) 32%, #16584d));
-  opacity: 0.55;
+  border-top: 1px solid var(--climate-glint);
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(var(--climate-fill), var(--climate-depth));
+  opacity: 0.66;
   transition: height 0.28s ease, opacity 0.18s ease;
 }
 
 .vb-climate-bars button:is(:hover, [aria-pressed="true"]) i {
   opacity: 1;
-  box-shadow: 0 0 16px color-mix(in srgb, var(--academic-accent) 32%, transparent);
+  background: linear-gradient(var(--climate-glint), var(--climate-fill) 55%, var(--climate-depth));
+}
+
+.vb-climate-track b {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 50%;
+  inset-block-end: calc(var(--bar-height) + 4px);
+  padding: 1px 5px;
+  border-radius: 4px;
+  translate: -50%;
+  background: var(--academic-accent);
+  color: var(--climate-dial-ink);
+  font-size: 0.73rem;
+  line-height: 1.4;
+  opacity: 0;
+}
+
+.vb-climate-bars button:is(:hover, :focus-visible, [aria-pressed="true"]) b {
+  opacity: 1;
 }
 
 .vb-climate-readout dl {
   display: grid;
-  gap: 12px;
+  gap: clamp(13px, 3.3cqi, 27px);
   margin: 0;
 }
 
-.vb-climate-readout dl > div + div {
-  padding-top: 11px;
+.vb-climate-readout .vb-climate-period {
+  padding-top: clamp(11px, 2cqi, 18px);
   border-top: 1px solid var(--academic-line);
 }
 
 .vb-climate-readout dt {
   color: var(--academic-muted);
   font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.vb-climate-period dt::before {
+  display: inline-block;
+  width: 13px;
+  margin-inline-end: 5px;
+  border-top: 1px dashed currentColor;
+  vertical-align: 0.25em;
+  content: "";
 }
 
 .vb-climate-readout dd {
   margin: 0;
-  color: var(--academic-accent);
-  font-size: clamp(1.3rem, 4.2cqi, 3.2rem);
+  color: var(--academic-ink);
+  font-size: clamp(1.25rem, 3.5cqi, 2.6rem);
   font-weight: 750;
   font-variant-numeric: tabular-nums;
   line-height: 1.38;
   letter-spacing: -0.06em;
 }
 
+.vb-climate-current dd {
+  color: var(--academic-accent);
+  font-size: clamp(1.75rem, 5.1cqi, 3.55rem);
+  line-height: 1.25;
+}
+
 .vb-climate-readout dd span {
-  color: var(--academic-ink);
-  font-size: 0.9rem;
+  color: var(--academic-muted);
+  font-size: clamp(0.74rem, 1.75cqi, 0.95rem);
   letter-spacing: 0;
 }
 
@@ -806,10 +940,21 @@
   .vb-roadmap-cover { gap: 9px; }
   .vb-roadmap-progress { max-width: 85px; }
   .vb-climate-readout dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vb-climate-readout dl > div + div {
+  .vb-climate-readout .vb-climate-period {
     padding: 0 0 0 8px;
     border: 0;
     border-inline-start: 1px solid var(--academic-line);
+  }
+}
+
+@container (max-width: 350px) {
+  .vb-climate .vb-climate-metrics button {
+    gap: 4px;
+    padding-inline: 7px;
+  }
+
+  .vb-climate :is(.vb-climate-axis, .vb-climate-bars button) {
+    font-size: 0.7rem;
   }
 }
 

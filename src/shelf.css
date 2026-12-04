@@ -285,6 +285,15 @@
   transform-origin: top center;
   transition: transform 0.54s var(--ease-studio);
 }
+.shelf-app .gallery-stage:is(
+    [data-block="laser-console"],
+    [data-block="api-workbench"],
+    [data-block="climate-observatory"]
+  ) .mini-demo > .vb-theme {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
 @media (hover: hover) {
   .shelf-app[data-motion="on"]
     .gallery-stage:is(:hover, :focus-within)

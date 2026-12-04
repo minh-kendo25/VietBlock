@@ -34,7 +34,21 @@ test("VietBlock MCP searches and returns an exact preset and selected source ove
   const source = await call("read_block_file", { id: "laser-console" });
   assert.equal(source.isError, undefined);
   assert.match(text(source), /^src\/blocks\/laser-console\.tsx · lines 1–/);
-  assert.match(text(source), /LaserConsole/);
+  const chunks = [];
+  let page = source;
+  for (;;) {
+    assert.equal(page.isError, undefined);
+    const output = text(page);
+    const split = output.indexOf("\n\n");
+    assert.ok(split > 0);
+    chunks.push(output.slice(split + 2));
+    const next = output.slice(0, split).match(/Next startLine: (\d+)/);
+    if (!next) break;
+    assert.ok(chunks.length < 20, "source pagination should reach the last line");
+    page = await call("read_block_file", { id: "laser-console", startLine: Number(next[1]) });
+  }
+  const expectedSource = await readFile("src/blocks/laser-console.tsx", "utf8");
+  assert.equal(chunks.join("\n"), expectedSource.replaceAll("\r\n", "\n"));
   assert.equal((await call("read_block_file", { id: "laser-console", path: "../.env" })).isError, true);
   assert.equal((await call("get_block", { id: "missing-block" })).isError, true);
 });
