@@ -9,6 +9,7 @@ export const englishCategories: Readonly<Record<string, string>> = {
   "Biểu mẫu": "Forms",
   "Tài khoản": "Accounts",
   "Cộng đồng": "Community",
+  "Thử nghiệm": "Experiments",
 };
 
 export const englishColors: Readonly<Record<string, string>> = {
@@ -26,6 +27,36 @@ export const englishColors: Readonly<Record<string, string>> = {
 export const englishBlocks: Readonly<
   Record<string, readonly [string, string, string]>
 > = {
+  "meme-caption": [
+    "Meow Press",
+    "3D cat · Caption editor",
+    "Write a reaction caption on an off-register meme print with an original 3D cat portrait.",
+  ],
+  "isometric-desk": [
+    "Isometric desk",
+    "CSS 3D room · Lighting modes",
+    "Change the lighting in a small isometric workspace built from layered CSS 3D planes.",
+  ],
+  "vinyl-deck": [
+    "Vinyl deck",
+    "Spinning record · Record selection",
+    "A 2.5D turntable with a tonearm and a spinning label that changes with your selected record.",
+  ],
+  "prism-pass": [
+    "Holographic pass",
+    "Foil · Two-sided ticket",
+    "Flip a holographic event pass to reveal the venue, gate, and seat.",
+  ],
+  "terrain-postcards": [
+    "Terrain postcards",
+    "Layered paper · Destinations",
+    "Browse three stacked paper-cut landscapes inspired by Đà Lạt, Ninh Bình, and Quy Nhơn.",
+  ],
+  "material-lab": [
+    "Material lab",
+    "Specular lighting · Hex swatches",
+    "Switch a floating object between apricot jelly, violet chrome, and celadon glaze.",
+  ],
   "orders-table": [
     "Order management",
     "Search · Filters · Pagination",
@@ -151,6 +182,31 @@ export const englishBlocks: Readonly<
 export const englishProps: Readonly<
   Record<string, Readonly<Record<string, string>>>
 > = {
+  "meme-caption": {
+    locale: "Demo language.",
+    defaultCaption: "Initial reaction caption.",
+    onCaptionChange: "Receives the caption after an edit or a preset selection.",
+  },
+  "isometric-desk": {
+    locale: "Demo language.",
+    onSelect: "Receives the selected lighting mode.",
+  },
+  "vinyl-deck": {
+    locale: "Demo language.",
+    onSelect: "Receives the title of the selected record.",
+  },
+  "prism-pass": {
+    locale: "Demo language.",
+    eventName: "The event name printed on the front face.",
+  },
+  "terrain-postcards": {
+    locale: "Demo language.",
+    onSelect: "Receives the name of the displayed destination.",
+  },
+  "material-lab": {
+    locale: "Demo language.",
+    onSelect: "Receives the selected material's hex color.",
+  },
   "orders-table": {
     orders: "Orders controlled by the parent app.",
     defaultOrders: "Initial orders for the component's local state.",

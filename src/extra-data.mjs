@@ -276,7 +276,7 @@ export const curatedPairs = [
 ];
 export function makePresets(blocks) {
   const all = blocks.flatMap((block, i) => {
-    const pair = curatedPairs[i % curatedPairs.length];
+    const pair = block.pair ?? curatedPairs[i % curatedPairs.length];
     return [0, 2].map((n) => ({
       ...block,
       blockId: block.id,
@@ -286,6 +286,12 @@ export function makePresets(blocks) {
     }));
   });
   const rank = [
+    "meme-caption",
+    "prism-pass",
+    "isometric-desk",
+    "vinyl-deck",
+    "terrain-postcards",
+    "material-lab",
     "hero-split",
     "analytics-overview",
     "product-card",
@@ -315,6 +321,8 @@ export function exampleCode(
   color = "emerald",
   packageMode = false,
   motion = true,
+  locale = "vi",
 ) {
-  return `import React from 'react';\n${packageMode ? `import { ${component}, ThemeFrame } from 'viet-ui-blocks';\nimport 'viet-ui-blocks/styles.css';` : `import { ${component} } from './${id}';\nimport { ThemeFrame } from './theme-frame';\nimport './styles.css';`}\n\nexport default function App() {\n  return (\n    <ThemeFrame theme="${theme}" color="${color}" motion={${motion}}>\n      <${component} />\n    </ThemeFrame>\n  );\n}\n`;
+  const language = locale === "en" ? ' locale="en"' : "";
+  return `import React from 'react';\n${packageMode ? `import { ${component}, ThemeFrame } from 'viet-ui-blocks';\nimport 'viet-ui-blocks/styles.css';` : `import { ${component} } from './${id}';\nimport { ThemeFrame } from './theme-frame';\nimport './styles.css';`}\n\nexport default function App() {\n  return (\n    <ThemeFrame theme="${theme}" color="${color}" motion={${motion}}>\n      <${component}${language} />\n    </ThemeFrame>\n  );\n}\n`;
 }

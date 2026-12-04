@@ -6,13 +6,13 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import * as library from "../lib/index.js";
 import { blocks, presets, styles, colors } from "../src/catalog-data.mjs";
-test("Gallery distinguishes 24 layouts from 48 curated style presets", () => {
-  assert.equal(blocks.length, 24);
-  assert.equal(presets.length, 48);
-  assert.equal(new Set(presets.map((p) => p.id)).size, 48);
+test("Gallery distinguishes 30 layouts from 60 curated style presets", () => {
+  assert.equal(blocks.length, 30);
+  assert.equal(presets.length, 60);
+  assert.equal(new Set(presets.map((p) => p.id)).size, 60);
   assert.equal(styles.length, 6);
   assert.equal(colors.length, 8);
-  assert.equal(new Set(blocks.map((b) => b.category)).size, 10);
+  assert.equal(new Set(blocks.map((b) => b.category)).size, 11);
   for (const b of blocks)
     assert.equal(presets.filter((p) => p.blockId === b.id).length, 2, b.id);
   for (const p of presets) {

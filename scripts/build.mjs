@@ -44,6 +44,7 @@ await build({
   jsx: "automatic",
   target: "es2022",
   minify: true,
+  loader: { ".webp": "dataurl" },
 });
 await copyFile("src/site.html", "dist/index.html");
 await copyFile("LICENSE", "dist/LICENSE");
@@ -59,10 +60,19 @@ const css = (
       "src/themes.css",
       "src/typography.css",
       "src/motion.css",
+      "src/experiments.css",
     ].map((path) => readFile(path, "utf8")),
   )
 ).join("\n");
-await writeFile("lib/styles.css", css);
+const { outputFiles: [portraitStyles] } = await build({
+  entryPoints: ["src/meme-portrait.css"],
+  bundle: true,
+  write: false,
+  minify: true,
+  loader: { ".webp": "dataurl" },
+});
+const memeCss = css + "\n" + portraitStyles.text;
+await writeFile("lib/styles.css", memeCss);
 const shared = await readFile("src/blocks/shared.tsx", "utf8");
 const frame = await readFile("src/blocks/theme-frame.tsx", "utf8");
 const motionScene = await readFile("src/blocks/motion-scene.tsx", "utf8");
@@ -86,7 +96,7 @@ for (const block of blocks) {
     { name: "shared.tsx", content: shared },
     { name: "theme-frame.tsx", content: frame },
     { name: "motion-scene.tsx", content: motionScene },
-    { name: "styles.css", content: css },
+    { name: "styles.css", content: block.id === "meme-caption" ? memeCss : css },
     { name: "App.tsx", content: exampleCode(block.component, block.id) },
     { name: "README.md", content: readme },
   ];

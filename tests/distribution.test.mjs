@@ -9,7 +9,7 @@ import * as library from "../lib/index.js";
 import { blocks } from "../src/catalog-data.mjs";
 
 test("All component exports render without the catalogue or browser globals", () => {
-  assert.equal(blocks.length, 24);
+  assert.equal(blocks.length, 30);
   for (const block of blocks) {
     const html = renderToString(React.createElement(library[block.component]));
     assert.ok(html.length > 300, block.id);
@@ -39,6 +39,8 @@ test("Every downloadable block has actual source and a buildable standalone exam
         pkg.devDependencies.esbuild,
     );
     const component = strFromU8(zip[`src/${block.id}.tsx`]);
+    const styles = strFromU8(zip["src/styles.css"]);
+    assert.equal(styles.includes("data:image/webp;base64,"), block.id === "meme-caption");
     assert.equal(
       component,
       await readFile(`src/blocks/${block.id}.tsx`, "utf8"),

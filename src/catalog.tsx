@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { zipSync, unzipSync, strToU8 } from "fflate";
+import { zipSync, unzipSync, strToU8, strFromU8 } from "fflate";
 import * as UI from "./blocks/index";
 import { Icon, normalize } from "./blocks/shared";
 import { StudioScene } from "./studio-scene";
@@ -29,6 +29,8 @@ import "./typography.css";
 import "./motion.css";
 import "./studio.css";
 import "./shelf.css";
+import "./experiments.css";
+import "./meme-portrait.css";
 type Block = {
   id: string;
   blockId: string;
@@ -71,6 +73,12 @@ const motionBlocks = new Set([
   "product-card",
   "pricing-table",
   "feature-grid",
+  "meme-caption",
+  "isometric-desk",
+  "vinyl-deck",
+  "prism-pass",
+  "terrain-postcards",
+  "material-lab",
 ]);
 const categoryGroups = [
   {
@@ -86,16 +94,18 @@ const categoryGroups = [
   {
     label: "Ứng dụng",
     english: "Apps",
-    names: ["Dashboard", "Biểu mẫu", "Tài khoản", "Cộng đồng"],
+    names: ["Dashboard", "Biểu mẫu", "Tài khoản", "Cộng đồng", "Thử nghiệm"],
   },
 ];
 function Demo({
   id,
+  locale = "vi",
   theme = "clean",
   color = "emerald",
   motion = true,
 }: {
   id: string;
+  locale?: Locale;
   theme?: UI.ThemeStyle;
   color?: UI.ThemeColor;
   motion?: boolean;
@@ -104,13 +114,13 @@ function Demo({
   const metadata = blocks.find((b: { id: string }) => b.id === id);
   const Component =
     metadata &&
-    (UI as unknown as Record<string, React.ComponentType>)[metadata.component];
+    (UI as unknown as Record<string, React.ComponentType<{ locale?: Locale }>>)[metadata.component];
   return (
     <UI.ThemeFrame theme={theme} color={color} motion={motion}>
       {id === "order-tracker" ? (
         <UI.OrderTracker status={status} onStatusChange={setStatus} />
       ) : Component ? (
-        <Component />
+        <Component locale={locale} />
       ) : null}
     </UI.ThemeFrame>
   );
@@ -404,8 +414,9 @@ function App() {
     limit,
     motion,
   ]);
+  const demoLocale = active?.category === "Thử nghiệm" ? locale : "vi";
   const usage = active
-    ? exampleCode(active.component, active.blockId, theme, color, true, motion)
+    ? exampleCode(active.component, active.blockId, theme, color, true, motion, demoLocale)
     : "";
   const sourceText =
     file === "App.tsx" && active
@@ -416,6 +427,7 @@ function App() {
           color,
           false,
           motion,
+          demoLocale,
         )
       : file === "README.md" && active && english
         ? standaloneReadme(active)
@@ -484,12 +496,18 @@ function App() {
           color,
           false,
           motion,
+          demoLocale,
         ),
       );
       files["SELECTED-STYLE.md"] = strToU8(
         `# ${blockName(active)}\n\n${t("Phong cách", "Style")}: ${styleName(theme)} (${theme})\n${t("Màu", "Color")}: ${colorName(color)} (${color})\n\n${t("App.tsx đã dùng đúng lựa chọn này. Có thể thay theme và color trong ThemeFrame.", "App.tsx uses the selected style and color. Change them on ThemeFrame.")}\n`,
       );
       if (english) files["README.md"] = strToU8(standaloneReadme(active));
+      if (demoLocale === "en") {
+        files["index.html"] = strToU8(
+          strFromU8(files["index.html"]).replace('lang="vi"', 'lang="en"'),
+        );
+      }
       const blob = new Blob([zipSync(files) as unknown as BlobPart], {
         type: "application/zip",
       });
@@ -869,6 +887,7 @@ function App() {
                       <div className="mini-demo" inert aria-hidden="true">
                         <Demo
                           id={b.blockId}
+                          locale={locale}
                           theme={b.theme}
                           color={b.color}
                           motion={motion}
@@ -1134,11 +1153,12 @@ function App() {
                   <div className={`block-live-stage live-stage-${theme}`}>
                     <div
                       className={`live-frame ${mobile ? "mobile" : ""}`}
-                      lang="vi"
+                      lang={demoLocale}
                     >
                       <Demo
                         key={active.blockId}
                         id={active.blockId}
+                        locale={locale}
                         theme={theme}
                         color={color}
                         motion={motion}

@@ -1,0 +1,1082 @@
+.vb-experiment {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  --exp-accent: var(--vba, #9b56e7);
+}
+.vb-experiment h2 {
+  font-size: clamp(1.65rem, 5.4cqi, 3.5rem);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+.vb-experiment .vb-exp-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vb-exp-options button,
+.vb-exp-action {
+  min-height: 42px;
+  padding: 7px 13px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 700;
+}
+.vb-exp-options button[aria-pressed="true"],
+.vb-experiment .vb-exp-action {
+  color: #15121b;
+  background: var(--exp-active, #fff);
+  border-color: var(--exp-active, #fff);
+}
+.vb-experiment button:hover {
+  box-shadow: 0 0 0 2px currentColor;
+}
+.vb-experiment :is(button, input):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Risograph colors and a sculpted portrait in an off-register print. */
+.vb-root.vb-meme {
+  color: #1a1422;
+  background:
+    repeating-linear-gradient(-22deg, #21182d13 0 1px, transparent 1px 7px),
+    color-mix(in srgb, #f7ec67 86%, var(--exp-accent));
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(18px, 4%, 36px);
+  --exp-active: #fff9db;
+}
+.vb-meme-editor {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+}
+.vb-meme-editor .vb-meme-studio {
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  font-size: 0.85rem;
+}
+.vb-meme-editor h2 {
+  font-size: clamp(2.25rem, 8cqi, 5.25rem);
+}
+.vb-meme-editor label {
+  font-weight: 700;
+}
+.vb-meme-editor input {
+  min-width: 0;
+  width: 100%;
+  min-height: 42px;
+  background: #fffbe4;
+  border: 2px solid #1c1626;
+  border-radius: 5px;
+  padding: 7px 11px;
+}
+.vb-meme-print {
+  display: grid;
+  margin: 8px 7px 14px 0;
+  padding: 7px;
+  min-width: 0;
+  border: 2px solid #21182d;
+  border-radius: 5px;
+  background: #fffbe4;
+  box-shadow: 8px 9px 0 #21182d;
+  transform: rotate(-3deg);
+  transition: transform 0.38s ease;
+}
+.vb-meme-print:hover {
+  transform: rotate(0deg);
+}
+.vb-meme-cat {
+  aspect-ratio: 1.26;
+  border-radius: 2px;
+  background-color: #45335c;
+  background-image:
+    radial-gradient(circle, #e7ceef40 1px, transparent 1.4px),
+    radial-gradient(ellipse at 55% 65%, #eeab88, #79558d 70%, #33264b 100%);
+  background-size:
+    10px 10px,
+    cover;
+  position: relative;
+  overflow: hidden;
+}
+.vb-meme-cat::after {
+  content: "";
+  position: absolute;
+  inset: 5% 3% -9%;
+  background: var(--vb-meme-image) center bottom / contain no-repeat;
+  filter: drop-shadow(0 8px 12px #25172d70);
+}
+.vb-meme-print figcaption {
+  min-height: 2.1em;
+  padding: 8px 6px 2px;
+  font-weight: 800;
+  text-align: center;
+  font-size: clamp(1.05rem, 3.3cqi, 2rem);
+  line-height: 1.33;
+  overflow-wrap: anywhere;
+}
+
+/* An isometric floor, wall and furniture built with CSS 3D planes. */
+.vb-root.vb-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  align-items: center;
+  padding: clamp(17px, 3.8%, 34px);
+  color: #f6f7ff;
+  background:
+    radial-gradient(
+      ellipse at 68% 30%,
+      color-mix(in srgb, var(--desk-light) 35%, #211735),
+      transparent 58%
+    ),
+    linear-gradient(145deg, #2b244d, #100f24 72%);
+  --exp-active: var(--desk-light);
+  transition: background 0.45s ease;
+}
+.vb-desk-title {
+  display: grid;
+  gap: 16px;
+  z-index: 1;
+}
+.vb-desk-world {
+  height: clamp(230px, 43cqi, 430px);
+  position: relative;
+  perspective: 850px;
+}
+.vb-desk-room {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: min(60cqi, 260px);
+  aspect-ratio: 1.12;
+  transform: translate(-50%, -44%) rotateX(56deg) rotateZ(-38deg);
+  transform-style: preserve-3d;
+  animation: vb-desk-hover 7s ease-in-out infinite alternate;
+}
+@keyframes vb-desk-hover {
+  to {
+    transform: translate(-50%, -47%) rotateX(54deg) rotateZ(-34deg);
+  }
+}
+.vb-desk-floor {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, #bd8b6b58 0 2px, transparent 2px 25px),
+    linear-gradient(135deg, #f5cba4, #b78b95);
+  border-radius: 5px;
+  box-shadow:
+    0 9px 0 #6b516e,
+    0 17px 0 #493855,
+    8px 26px 28px #05041aa0;
+}
+.vb-desk-wall {
+  position: absolute;
+  bottom: 100%;
+  width: 100%;
+  height: 117px;
+  transform-origin: center bottom;
+  transform: rotateX(-90deg);
+  display: flex;
+  gap: 6px;
+  padding: 20px 22px;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--desk-light) 28%, #a89fcb),
+    #68658c
+  );
+  border-top: 7px solid #d0c1de;
+  box-shadow: -5px 0 #685576;
+}
+.vb-desk-wall i {
+  width: 22%;
+  height: 50%;
+  border: 3px solid #433456;
+  background: linear-gradient(
+    -35deg,
+    #676798 24%,
+    #8ea0bd 26% 44%,
+    var(--desk-light) 45%
+  );
+  box-shadow: 2px 3px 0 #4a3a59b0;
+}
+.vb-desk-table {
+  position: absolute;
+  width: 68%;
+  height: 33%;
+  left: 14%;
+  top: 19%;
+  background: linear-gradient(125deg, #f4c292, #aa776e);
+  border: 2px solid #ac7467;
+  border-radius: 4px;
+  transform: translateZ(43px);
+  transform-style: preserve-3d;
+  box-shadow: 0 6px 0 #755363;
+}
+.vb-desk-table::before,
+.vb-desk-table::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 43px;
+  width: 7px;
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+  background: linear-gradient(90deg, #6c4a52, #a07368);
+}
+.vb-desk-table::before {
+  left: 7%;
+}
+.vb-desk-table::after {
+  right: 7%;
+}
+.vb-desk-display {
+  position: absolute;
+  left: 22%;
+  bottom: 74%;
+  width: 50%;
+  height: 47px;
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--desk-light) 48%, #252b4b),
+    #272443
+  );
+  box-shadow:
+    3px 3px #4c3f65,
+    0 0 18px color-mix(in srgb, var(--desk-light) 48%, transparent);
+  border: 4px solid #39324e;
+  border-radius: 5px;
+  padding: 7px;
+  display: grid;
+  gap: 4px;
+}
+.vb-desk-display i {
+  width: 82%;
+  height: 3px;
+  background: var(--desk-light);
+  border-radius: 9px;
+}
+.vb-desk-display i:nth-child(2) {
+  width: 57%;
+}
+.vb-desk-display i:nth-child(3) {
+  width: 70%;
+}
+.vb-desk-keyboard {
+  position: absolute;
+  bottom: 17%;
+  left: 29%;
+  width: 41%;
+  height: 26%;
+  background: repeating-linear-gradient(90deg, #eeebf6 0 6px, #a9a0b7 6px 7px);
+  box-shadow: 0 2px 0 #6b627d;
+  border: 1px solid #fff;
+  border-radius: 2px;
+}
+.vb-desk-lamp {
+  position: absolute;
+  right: 4%;
+  bottom: 75%;
+  width: 24px;
+  height: 33px;
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+  background: linear-gradient(
+    90deg,
+    transparent 44%,
+    #4d3959 44% 57%,
+    transparent 57%
+  );
+}
+.vb-desk-lamp::before {
+  content: "";
+  display: block;
+  height: 16px;
+  background: linear-gradient(#f9e6ce, var(--desk-light));
+  border-radius: 100% 100% 20% 20%;
+  box-shadow: 0 6px 15px var(--desk-light);
+}
+.vb-desk-chair {
+  position: absolute;
+  top: 59%;
+  left: 33%;
+  width: 24%;
+  height: 23%;
+  border-radius: 9px;
+  transform: translateZ(27px);
+  transform-style: preserve-3d;
+  background: linear-gradient(130deg, #bca0ed, #7567ac);
+  box-shadow: 0 6px 0 #5a4a91;
+}
+.vb-desk-chair::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 35px;
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+  background: linear-gradient(130deg, #bfa9f8, #6b599f);
+  border-radius: 12px 12px 5px 5px;
+}
+.vb-desk-plant {
+  position: absolute;
+  right: 9%;
+  bottom: 14%;
+  width: 27px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #d18e72, #733548 73%);
+  box-shadow: 0 6px 0 #63374e;
+  transform-style: preserve-3d;
+}
+.vb-desk-plant i {
+  position: absolute;
+  bottom: 48%;
+  left: 1px;
+  width: 20px;
+  height: 38px;
+  transform-origin: center bottom;
+  transform: rotateX(-91deg) rotate(-29deg);
+  border-radius: 10% 90% 0 90%;
+  background: linear-gradient(140deg, #b0c976, #43816d);
+}
+.vb-desk-plant i:nth-child(2) {
+  transform: rotateX(-91deg) rotate(21deg);
+}
+.vb-desk-plant i:nth-child(3) {
+  transform: rotateX(-91deg) rotate(47deg) scale(0.8);
+}
+
+/* Machined aluminum platter, vinyl grooves and a raised tonearm. */
+.vb-root.vb-vinyl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(12px, 4%, 40px);
+  align-items: center;
+  padding: clamp(18px, 4%, 36px);
+  color: #fdf2e6;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #3a211f 86%, var(--exp-accent)),
+    #190e12 66%
+  );
+  --exp-active: var(--record-label);
+}
+.vb-vinyl-turntable {
+  position: relative;
+  aspect-ratio: 1.18;
+  padding: 7%;
+  border-radius: 14px;
+  border: 1px solid #ffc49b70;
+  background:
+    repeating-linear-gradient(0deg, #ffffff0b 0 1px, transparent 1px 4px),
+    linear-gradient(140deg, #ae7d68, #432c35);
+  box-shadow:
+    inset 2px 2px 0 #ffe2c099,
+    inset -2px -2px 0 #140c17,
+    0 12px 0 #281824,
+    0 18px 28px #0d0718cc;
+  transform: perspective(660px) rotateX(11deg) rotateZ(-7deg);
+}
+.vb-vinyl-disc {
+  width: 91%;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  border: 1px solid #a99498;
+  background:
+    conic-gradient(
+      from 38deg,
+      #191820 0deg,
+      #aba0ac75 54deg,
+      transparent 92deg 190deg,
+      #aab0bb70 234deg,
+      #171521 277deg
+    ),
+    repeating-radial-gradient(circle, #0d0c14 0 2px, #302936 3px, #15121a 4px);
+  box-shadow:
+    0 5px 0 #151119,
+    0 9px 15px #120a15e0;
+  animation: vb-disc-spin 9s linear infinite;
+  animation-play-state: paused;
+}
+.vb-vinyl-disc[data-spinning="true"] {
+  animation-play-state: running;
+}
+.vb-vinyl-disc i {
+  width: 35%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      #150d19 0 5%,
+      transparent 6% 43%,
+      #23162255 44% 45%,
+      transparent 46%
+    ),
+    linear-gradient(34deg, transparent 45%, #20101d50 46% 49%, transparent 50%),
+    var(--record-label);
+}
+.vb-vinyl-arm {
+  position: absolute;
+  right: 9%;
+  top: 16%;
+  width: 9px;
+  height: 53%;
+  transform-origin: center 0;
+  transform: rotate(25deg);
+  border-radius: 999px 999px 4px 4px;
+  background: linear-gradient(90deg, #5d4858, #fff1d6 40%, #816d79);
+  box-shadow: 5px 4px 7px #10081999;
+}
+.vb-vinyl-arm::before,
+.vb-vinyl-arm::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #352b3b;
+}
+.vb-vinyl-arm::before {
+  width: 21px;
+  height: 21px;
+  top: -9px;
+  border-radius: 50%;
+  border: 3px solid #c6aaa8;
+}
+.vb-vinyl-arm::after {
+  width: 14px;
+  height: 20px;
+  bottom: -8px;
+  border-radius: 3px;
+}
+.vb-vinyl-library {
+  display: grid;
+  gap: 12px;
+}
+.vb-vinyl-library > button {
+  justify-self: start;
+}
+.vb-vinyl-tracks {
+  display: grid;
+  gap: 5px;
+}
+.vb-vinyl-tracks button {
+  border: 0;
+  padding: 6px 9px;
+  background: #ffead612;
+  border-radius: 7px;
+  text-align: start;
+  display: grid;
+  line-height: 1.45;
+}
+.vb-vinyl-tracks button[aria-pressed="true"] {
+  background: #ffe7cf27;
+  border-inline-start: 4px solid var(--record-label);
+}
+.vb-vinyl-tracks small {
+  color: #e8c4b7;
+  font-size: 0.85rem;
+}
+@keyframes vb-disc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Holographic acrylic pass with two readable faces. */
+.vb-root.vb-pass {
+  display: grid;
+  justify-items: center;
+  gap: 21px;
+  padding: clamp(19px, 6%, 53px);
+  color: #f0e9ff;
+  background:
+    radial-gradient(
+      ellipse at 48% 0%,
+      color-mix(in srgb, var(--exp-accent) 68%, #150d33),
+      transparent 73%
+    ),
+    #140f28;
+  --exp-active: #f0e5ff;
+}
+.vb-pass-perspective {
+  width: 100%;
+  perspective: 1200px;
+}
+.vb-pass-ticket {
+  display: grid;
+  transform-style: preserve-3d;
+  transform: rotateX(9deg) rotateY(-9deg) rotateZ(-4deg);
+  transition: transform 0.65s cubic-bezier(0.24, 0.8, 0.32, 1);
+}
+.vb-pass-ticket[data-flipped="true"] {
+  transform: rotateY(180deg) rotateZ(2deg);
+}
+.vb-pass-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  border-radius: 13px;
+  padding: clamp(14px, 4cqi, 34px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(32px, 0.32fr);
+  align-items: center;
+  gap: 10px;
+  min-height: clamp(155px, 39cqi, 305px);
+  border: 2px solid #ffffffa0;
+  box-shadow:
+    0 8px 0 #8380a5,
+    0 17px 32px #09061cad;
+  color: #20112e;
+}
+.vb-pass-front {
+  background:
+    repeating-linear-gradient(105deg, #fff1 0 1px, transparent 1px 4px),
+    linear-gradient(
+      116deg,
+      #ebd5ff,
+      #fff3de 24%,
+      #d5b3fa 43%,
+      #b6f2fb 62%,
+      #fff0d4 79%,
+      #d1a8fa
+    );
+}
+.vb-pass-front h2 {
+  font-size: clamp(1.8rem, 10cqi, 6.25rem);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.vb-pass-face :is(p, time) {
+  font-weight: 700;
+}
+.vb-pass-foil {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 35deg,
+    #fdf2c8,
+    #74a4ef,
+    #fbe7fa,
+    #ac80d7,
+    #a7ffff,
+    #fdf2c8
+  );
+  box-shadow:
+    inset 3px 3px 10px #fff,
+    inset -6px -11px 16px #613e8750,
+    0 6px 18px #39205f55;
+  border: 1px solid #faf0ff;
+  animation: vb-foil 6s ease-in-out infinite alternate;
+}
+.vb-pass-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(128deg, #fff0e5, #e4ddff 75%);
+}
+.vb-pass-back h2 {
+  font-size: clamp(1.25rem, 5.2cqi, 2.65rem);
+}
+.vb-pass-back dl {
+  margin: 8px 0 0;
+}
+.vb-pass-back dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 7px;
+}
+.vb-pass-back dd {
+  margin: 0;
+  font-weight: 700;
+}
+.vb-pass-barcode {
+  min-height: 45px;
+  background: repeating-linear-gradient(
+    90deg,
+    #261831 0 2px,
+    transparent 2px 4px,
+    #261831 4px 5px,
+    transparent 5px 9px
+  );
+}
+@keyframes vb-foil {
+  to {
+    filter: hue-rotate(24deg) brightness(1.16);
+  }
+}
+
+/* A stack of printed cards with layered cut-paper landscapes. */
+.vb-root.vb-postcards {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: clamp(18px, 5%, 42px);
+  color: #203d39;
+  background:
+    repeating-linear-gradient(0deg, #2d605819 0 1px, transparent 1px 23px),
+    color-mix(in srgb, #e3eece 88%, var(--exp-accent));
+}
+.vb-postcard-stack {
+  position: relative;
+  width: min(100%, 590px);
+  margin-block: 10px 12px;
+  isolation: isolate;
+}
+.vb-postcard-stack::before,
+.vb-postcard-stack::after {
+  position: absolute;
+  content: "";
+  inset: 1px;
+  border-radius: 5px;
+  z-index: -1;
+  box-shadow: 0 7px 16px #20312630;
+}
+.vb-postcard-stack::before {
+  background: #ed9f90;
+  transform: rotate(5deg);
+}
+.vb-postcard-stack::after {
+  background: #e8bb64;
+  transform: rotate(-4deg);
+}
+.vb-postcard {
+  --sky: #e7e5bb;
+  --sun: #ffdb8b;
+  --far: #7aa8a4;
+  --mid: #538681;
+  --near: #2b574d;
+  --water: #b8d1ad;
+  margin: 0;
+  padding: 10px;
+  background: #f9f3e5;
+  border-radius: 5px;
+  box-shadow: 0 10px 20px #2c3a2b34;
+  animation: vb-postcard-deal 0.35s ease-out both;
+}
+@keyframes vb-postcard-deal {
+  from {
+    transform: translate(4%, -4%) rotate(4deg);
+    opacity: 0.45;
+  }
+}
+.vb-postcard[data-terrain="karst"] {
+  --sky: #c1dec1;
+  --sun: #ffed9a;
+  --far: #7caa83;
+  --mid: #427363;
+  --near: #315c49;
+  --water: #69a59d;
+}
+.vb-postcard[data-terrain="coast"] {
+  --sky: #ffbc9c;
+  --sun: #fff1a9;
+  --far: #ba769f;
+  --mid: #823f72;
+  --near: #4c3c65;
+  --water: #89caca;
+}
+.vb-postcard-landscape {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: clamp(128px, 32cqi, 276px);
+  background:
+    radial-gradient(circle at 70% 30%, var(--sun) 0 8%, transparent 8.5%),
+    linear-gradient(var(--sky), #fcf0cd);
+  border-radius: 2px;
+}
+.vb-postcard-landscape i {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 -3px 7px #20332766);
+}
+.vb-postcard-landscape i::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+}
+.vb-postcard-landscape i:nth-child(1)::after {
+  clip-path: polygon(
+    0 62%,
+    12% 39%,
+    18% 37%,
+    26% 57%,
+    46% 52%,
+    55% 46%,
+    65% 67%,
+    80% 57%,
+    90% 45%,
+    100% 58%,
+    100% 100%,
+    0 100%
+  );
+  background: linear-gradient(var(--far), #deead5);
+}
+.vb-postcard-landscape i:nth-child(2)::after {
+  clip-path: polygon(
+    0 46%,
+    13% 55%,
+    27% 72%,
+    39% 65%,
+    47% 78%,
+    60% 72%,
+    78% 66%,
+    100% 46%,
+    100% 100%,
+    0 100%
+  );
+  background: linear-gradient(var(--mid) 55%, var(--far));
+}
+.vb-postcard-landscape i:nth-child(3)::after {
+  clip-path: polygon(
+    0 85%,
+    16% 76%,
+    32% 87%,
+    47% 85%,
+    61% 78%,
+    73% 85%,
+    88% 76%,
+    100% 69%,
+    100% 100%,
+    0 100%
+  );
+  background: linear-gradient(var(--near), var(--mid));
+}
+.vb-postcard-landscape i:nth-child(4)::after {
+  clip-path: polygon(18% 100%, 44% 89%, 67% 85%, 88% 85%, 63% 92%, 50% 100%);
+  background: repeating-linear-gradient(
+    0deg,
+    var(--water) 0 4px,
+    #fff9dc7a 4px 6px
+  );
+}
+.vb-postcard[data-terrain="karst"] i:nth-child(1)::after {
+  clip-path: polygon(
+    0 71%,
+    5% 39%,
+    12% 26%,
+    18% 31%,
+    25% 63%,
+    33% 65%,
+    41% 43%,
+    48% 38%,
+    57% 68%,
+    69% 59%,
+    79% 28%,
+    86% 24%,
+    94% 55%,
+    100% 65%,
+    100% 100%,
+    0 100%
+  );
+}
+.vb-postcard[data-terrain="coast"] i:nth-child(2)::after {
+  clip-path: polygon(
+    0 54%,
+    11% 57%,
+    29% 73%,
+    49% 77%,
+    62% 71%,
+    73% 74%,
+    93% 60%,
+    100% 59%,
+    100% 100%,
+    0 100%
+  );
+}
+.vb-postcard figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 13px;
+  flex-wrap: wrap;
+  padding: 4px 5px;
+}
+.vb-postcard h2 {
+  font-family: var(--vb-font-serif);
+  font-size: clamp(1.5rem, 5.7cqi, 3.2rem);
+}
+.vb-postcard-nav {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-weight: 700;
+}
+.vb-postcard-nav button {
+  min-height: 44px;
+  padding-inline: 13px;
+  border: 1px solid #203d39;
+  background: #f9f3e5;
+  border-radius: 999px;
+}
+
+/* A lacquered object floats above a ceramic plinth. */
+.vb-root.vb-materials {
+  padding: clamp(16px, 4%, 32px);
+  color: #fff6fa;
+  background:
+    radial-gradient(
+      ellipse at 50% 67%,
+      color-mix(in srgb, var(--material) 32%, #201725),
+      transparent 64%
+    ),
+    #1b1420;
+}
+.vb-materials header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 15px;
+}
+.vb-materials output {
+  font: 600 1rem/1.6 monospace;
+  color: #fff0e5;
+}
+.vb-material-scene {
+  height: clamp(170px, 37cqi, 340px);
+  display: grid;
+  position: relative;
+  place-items: center;
+  isolation: isolate;
+}
+.vb-material-object {
+  height: 82%;
+  aspect-ratio: 1.1;
+  border-radius: 47% 29% 49% 36% / 36% 55% 38% 59%;
+  z-index: 1;
+  background:
+    radial-gradient(
+      ellipse at 31% 19%,
+      #fff0de 0%,
+      #fff1dcb0 8%,
+      transparent 26%
+    ),
+    radial-gradient(ellipse at 70% 81%, #ffc1ac90, transparent 34%),
+    radial-gradient(
+      ellipse at 40% 33%,
+      var(--material),
+      var(--material-shadow) 73%,
+      var(--material) 97%
+    );
+  box-shadow:
+    inset 2px 6px 12px #fff7,
+    inset -5px -7px 12px #31122a7a,
+    10px 16px 30px #110c1996;
+  transform: translateY(-11%) rotate(-24deg);
+  animation: vb-material-hover 5s ease-in-out infinite alternate;
+}
+.vb-materials[data-material="chrome"] .vb-material-object {
+  border-radius: 35% 49% 24% 47%;
+  background:
+    radial-gradient(ellipse at 25% 14%, #fff 0 3%, transparent 29%),
+    linear-gradient(
+      134deg,
+      #231646 7%,
+      #d1c8ff 29%,
+      #cec5ff 40%,
+      #271a4a 53%,
+      #9f98f2 65%,
+      #322359 77%,
+      #f0cfff 95%
+    );
+}
+.vb-materials[data-material="ceramic"] .vb-material-object {
+  border-radius: 55% 44% 45% 40%;
+  background:
+    radial-gradient(ellipse at 30% 18%, #e1ffe3, transparent 25%),
+    repeating-radial-gradient(
+      ellipse at 39% 43%,
+      #96e2bb24 0 2px,
+      transparent 2px 5px
+    ),
+    radial-gradient(ellipse at 40% 31%, #6fdabb, #1b635c 79%, #60b497);
+}
+.vb-material-plinth {
+  position: absolute;
+  bottom: 5%;
+  width: min(55%, 250px);
+  height: 17%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 42%, #1a0e2d52, transparent 61%),
+    linear-gradient(160deg, #a48299, #4e3d58);
+  box-shadow:
+    0 10px 0 #49374e,
+    0 16px 24px #0b0615c0;
+}
+.vb-material-swatches {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.vb-material-swatches button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff1;
+  min-height: 42px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #fff5;
+}
+.vb-material-swatches button[aria-pressed="true"] {
+  border-color: #fff;
+  background: #ffffff27;
+}
+.vb-material-swatches span {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 4px #fff8;
+}
+@keyframes vb-material-hover {
+  to {
+    transform: translateY(-18%) rotate(-15deg);
+  }
+}
+
+.vb-theme-soft .vb-meme {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  background:
+    radial-gradient(circle at 26% 20%, #fff6fe, transparent 48%), #efc4e6;
+  --exp-active: #fff7fc;
+}
+.vb-theme-soft .vb-meme-print {
+  order: -1;
+  transform: rotate(4deg);
+  border: 3px solid #fff;
+  border-radius: 20px;
+  box-shadow: 0 9px 20px #8c416644;
+}
+.vb-theme-soft .vb-meme-cat {
+  border-radius: 13px;
+}
+.vb-theme-soft .vb-meme-editor input {
+  border-color: #89577c;
+  background: #fff7fc;
+}
+.vb-theme-glass .vb-desk {
+  background:
+    radial-gradient(ellipse at 65% 36%, #899cda7a, transparent 60%),
+    linear-gradient(140deg, #283e61, #131b36 70%);
+}
+.vb-theme-glass .vb-desk-floor {
+  background:
+    repeating-linear-gradient(0deg, #748eaf52 0 1px, transparent 1px 19px),
+    linear-gradient(140deg, #e2e8fc, #849ec0);
+  box-shadow:
+    0 9px 0 #5f6f97,
+    0 17px 0 #425573,
+    8px 26px 28px #080d249c;
+}
+.vb-theme-midnight .vb-vinyl {
+  background:
+    radial-gradient(ellipse at 28% 30%, #385064, transparent 67%), #101522;
+}
+.vb-theme-midnight .vb-vinyl-turntable {
+  background:
+    repeating-linear-gradient(90deg, #ffffff0e 0 1px, transparent 1px 4px),
+    linear-gradient(145deg, #c1ccdb, #475b74 64%, #293545);
+  border-color: #b5c9dd;
+  box-shadow:
+    inset 2px 2px 0 #fff7,
+    0 12px 0 #1d2b42,
+    0 19px 21px #080c1c;
+}
+.vb-theme-midnight .vb-pass-front {
+  color: #efedff;
+  border-color: #d1a9ff;
+  background:
+    repeating-linear-gradient(115deg, #ddc9ff1c 0 1px, transparent 1px 7px),
+    linear-gradient(125deg, #101b33, #363774 44%, #372b63 63%, #14344d);
+  box-shadow:
+    0 8px 0 #4aafbc,
+    0 17px 32px #09061cad;
+}
+.vb-theme-midnight .vb-pass-foil {
+  background: conic-gradient(#abd8ff, #5941a6, #90feef, #9966d9, #abd8ff);
+}
+.vb-theme-soft .vb-postcards {
+  color: #482b3b;
+  background:
+    radial-gradient(ellipse at 50% 60%, #fff0db, transparent 66%), #e5bdc8;
+}
+.vb-theme-soft .vb-postcard {
+  border-radius: 16px;
+  padding: 13px;
+  box-shadow: 0 10px 22px #753f4b36;
+}
+.vb-theme-soft .vb-postcard-landscape {
+  border-radius: 9px;
+}
+.vb-theme-glass .vb-materials {
+  color: #34243a;
+  background:
+    radial-gradient(
+      ellipse at 46% 63%,
+      color-mix(in srgb, var(--material) 29%, #fff),
+      transparent 69%
+    ),
+    #e9e4f6;
+}
+.vb-theme-glass .vb-materials output {
+  color: #34243a;
+}
+.vb-theme-glass .vb-material-swatches button {
+  background: #fffc;
+  border-color: #805985;
+}
+.vb-theme-glass .vb-material-swatches button[aria-pressed="true"] {
+  background: #e5d5f5;
+  border-color: #45204d;
+}
+
+@container (max-width: 470px) {
+  .vb-meme > *,
+  .vb-vinyl > *,
+  .vb-desk > * {
+    grid-column: 1 / -1;
+  }
+  .vb-meme-print {
+    order: -1;
+    width: min(100% - 12px, 330px);
+    justify-self: center;
+  }
+  .vb-vinyl-turntable {
+    width: min(84%, 245px);
+    justify-self: center;
+    margin-block: 3px 10px;
+  }
+  .vb-desk-world {
+    min-height: 230px;
+  }
+  .vb-desk-room {
+    top: 60%;
+    width: min(68cqi, 205px);
+  }
+}
+.vb-theme[data-motion="off"] .vb-experiment *,
+.vb-theme[data-motion="off"] .vb-experiment *::after {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vb-experiment *,
+  .vb-experiment *::after {
+    animation: none;
+    transition: none;
+  }
+}
