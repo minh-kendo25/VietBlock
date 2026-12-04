@@ -125,22 +125,10 @@
 
 .vb-rave-ribbons[data-ready] {
   opacity: 1;
-  animation: vb-rave-arrive 0.42s ease-out both,
-    vb-rave-drift 6s 0.42s ease-in-out infinite;
 }
 
 .vb-rave-ribbons[data-ready] + .vb-rave-coil {
   visibility: hidden;
-}
-
-@keyframes vb-rave-arrive {
-  from { opacity: 0.2; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes vb-rave-drift {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -5px; }
 }
 
 .vb-rave-coil {

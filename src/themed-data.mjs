@@ -5,10 +5,12 @@ export const themedBlocks = [
     category: "EDM",
     name: "Áp phích rave",
     tag: "Áp phích tương tác · Nghệ sĩ",
-    description: "Đổi nghệ sĩ để xem nghệ thuật sợi theo ba dáng riêng cùng giờ diễn tương ứng.",
-    english: ["Rave poster", "Interactive poster · Artists", "Select an artist to see their ribbon sculpture and set time. Each act has its own geometry."],
+    description: "Chọn nghệ sĩ để xem ba dải sáng luồn qua nhau theo kiểu đan của từng set.",
+    english: ["Rave poster", "Interactive poster · Artists", "Select an artist to watch three luminous ribbons weave into that set’s pattern."],
     pair: ["brutal", "lime", "midnight", "violet"],
     stylesheet: "src/edm-collection.css",
+    sourceDependencies: ["rave-renderer.ts"],
+    extraProps: [["preview", "boolean", "Vẽ hình đan hoàn chỉnh, phù hợp cho ảnh xem trước."]],
     motion: true,
   },
   {
@@ -134,8 +136,8 @@ export const themedBlocks = [
     pair: ["editorial", "amber", "soft", "emerald"],
     stylesheet: "src/academic-collection.css",
   },
-].map((block) => ({
+].map(({ extraProps = [], ...block }) => ({
   ...block,
   size: "wide",
-  props: [["locale", '"vi" | "en"', "Ngôn ngữ của demo."]],
+  props: [["locale", '"vi" | "en"', "Ngôn ngữ của demo."], ...extraProps],
 }));

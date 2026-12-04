@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
+import { createRaveRenderer } from "./rave-renderer";
+import { useMotionEnabled } from "./theme-frame";
 
 const lineup = [
   {
@@ -7,6 +9,7 @@ const lineup = [
     sound: "Acid house",
     color: "#d8ff50",
     second: "#52ffdb",
+    third: "#a8ec79",
     shape: "braid",
   },
   {
@@ -15,6 +18,7 @@ const lineup = [
     sound: "Melodic techno",
     color: "#ff8bec",
     second: "#b0a3ff",
+    third: "#81dcff",
     shape: "tides",
   },
   {
@@ -23,165 +27,101 @@ const lineup = [
     sound: "Industrial",
     color: "#ff9a51",
     second: "#fff382",
+    third: "#ff7685",
     shape: "shards",
   },
 ] as const;
 
 type Act = (typeof lineup)[number];
-type Point = { x: number; y: number; z: number };
-type Ribbon = {
-  at: (progress: number) => Point;
-  width: number;
-  closed?: boolean;
-};
-const turn = Math.PI * 2;
-const folds = [
-  { x: -0.72, y: 0.65, z: -0.16 },
-  { x: -0.37, y: -0.69, z: 0.18 },
-  { x: 0.24, y: -0.12, z: 0.42 },
-  { x: -0.05, y: 0.44, z: -0.39 },
-  { x: 0.77, y: -0.55, z: -0.02 },
-];
 
-const sculptures: Record<Act["shape"], Ribbon[]> = {
-  braid: [
-    {
-      width: 0.22,
-      closed: true,
-      at(progress) {
-        const t = progress * turn;
-        const r = 0.63 + 0.2 * Math.cos(3 * t);
-        return {
-          x: r * Math.cos(2 * t + 0.52),
-          y: r * Math.sin(2 * t + 0.52) * 0.88,
-          z: 0.43 * Math.sin(3 * t),
-        };
-      },
-    },
-  ],
-  tides: [-1, 0, 1].map((lane) => ({
-    width: lane === 0 ? 0.16 : 0.2,
-    at(progress) {
-      const x = progress * 1.78 - 0.89;
-      const t = progress * turn + lane * 0.98;
-      return {
-        x,
-        y: lane * 0.36 + Math.sin(t) * 0.29 + x * 0.1,
-        z: 0.37 * Math.cos(t),
-      };
-    },
-  })),
-  shards: [-1, 1].map((side) => ({
-    width: side < 0 ? 0.2 : 0.17,
-    at(progress) {
-      const segment = progress * (folds.length - 1);
-      const index = Math.min(folds.length - 2, Math.floor(segment));
-      const t = segment - index;
-      const a = folds[index];
-      const b = folds[index + 1];
-      return {
-        x: side * (a.x + (b.x - a.x) * t) * 0.82 + side * 0.12,
-        y: a.y + (b.y - a.y) * t + side * 0.1,
-        z: side * (a.z + (b.z - a.z) * t),
-      };
-    },
-  })),
-};
-
-function drawSculpture(canvas: HTMLCanvasElement, act: Act) {
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  if (!width || !height) return false;
-  const context = canvas.getContext("2d");
-  if (!context) return false;
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.75, 960 / width);
-  canvas.width = Math.max(1, Math.round(width * dpr));
-  canvas.height = Math.max(1, Math.round(height * dpr));
-  context.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const size = Math.min(width * 0.47, height * 0.53);
-  const project = ({ x, y, z }: Point) => {
-    const lens = size / (1 - z * 0.26);
-    return { x: width * 0.52 + x * lens, y: height * 0.5 + y * lens };
-  };
-  const paths = sculptures[act.shape];
-  const segments = paths.flatMap((ribbon, lane) => {
-    const count = act.shape === "shards" ? 80 : 112;
-    const points = Array.from({ length: count + 1 }, (_, index) => {
-      const t = index / count;
-      const center = ribbon.at(t);
-      const a = ribbon.at(ribbon.closed ? (t - 1 / count + 1) % 1 : Math.max(0, t - 1 / count));
-      const b = ribbon.at(ribbon.closed ? (t + 1 / count) % 1 : Math.min(1, t + 1 / count));
-      const length = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-      const twist = Math.sin(t * turn * (act.shape === "braid" ? 2 : 1) + lane * 1.4);
-      const breadth = (ribbon.width / 2) * (0.67 + 0.33 * Math.abs(twist));
-      const nx = ((a.y - b.y) / length) * breadth;
-      const ny = ((b.x - a.x) / length) * breadth;
-      const nz = twist * breadth * 0.95;
-      const left = project({ x: center.x - nx, y: center.y - ny, z: center.z - nz });
-      const right = project({ x: center.x + nx, y: center.y + ny, z: center.z + nz });
-      return { center, left, right, twist };
-    });
-    return points.slice(1).map((end, index) => ({
-      start: points[index],
-      end,
-      depth: (end.center.z + points[index].center.z) / 2,
-      lane,
-      index,
-    }));
-  }).sort((a, b) => a.depth - b.depth);
-
-  context.lineJoin = "round";
-  context.lineCap = "round";
-  for (const { start, end, depth, lane, index } of segments) {
-    const { left: a, right: b } = start;
-    const { left: c, right: d } = end;
-    const near = Math.min(1, 0.54 + depth * 0.9 + start.twist * 0.12);
-    const color = lane % 2 ? act.second : act.color;
-    const glaze = context.createLinearGradient(a.x, a.y, b.x, b.y);
-    glaze.addColorStop(0, act.second);
-    glaze.addColorStop(0.14, color);
-    glaze.addColorStop(0.4, "#142524");
-    glaze.addColorStop(0.68, color);
-    glaze.addColorStop(0.85, "#fff5e4");
-    glaze.addColorStop(1, color);
-    context.globalAlpha = 0.38 + 0.62 * near;
-    context.fillStyle = glaze;
-    context.strokeStyle = glaze;
-    context.lineWidth = 0.55;
-    context.beginPath();
-    context.moveTo(a.x, a.y);
-    context.lineTo(b.x, b.y);
-    context.lineTo(d.x, d.y);
-    context.lineTo(c.x, c.y);
-    context.closePath();
-    context.fill();
-    context.stroke();
-    context.globalAlpha = 0.1 + 0.16 * near;
-    context.strokeStyle = index % 3 === 0 ? "#fff9df" : "#101615";
-    context.lineWidth = 0.85;
-    context.beginPath();
-    context.moveTo(a.x, a.y);
-    context.lineTo(b.x, b.y);
-    context.stroke();
-  }
-  context.globalAlpha = 1;
-  return true;
-}
-
-function RaveSculpture({ act }: { act: Act }) {
+function RaveSculpture({
+  act,
+  replay,
+  preview,
+}: {
+  act: Act;
+  replay: number;
+  preview: boolean;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const motion = useMotionEnabled();
+
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
+    const renderer = createRaveRenderer(canvas);
+    if (!renderer) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const palette = [act.color, act.second, act.third] as const;
+    let frame = 0;
+    let lastFrame = 0;
+    let elapsed = 0;
+    let visible = true;
+    let sized = false;
+
+    const animated = () => motion && !preview && !reduced.matches;
+    const running = () => animated() && visible && !document.hidden;
     function paint() {
-      if (canvas && drawSculpture(canvas, act)) canvas.dataset.ready = "true";
+      if (!sized) return;
+      const moving = animated();
+      renderer!.draw(
+        act.shape,
+        palette,
+        moving ? elapsed : 0,
+        moving ? Math.min(1, elapsed / 1.92) : 1,
+      );
+      canvas!.dataset.ready = "true";
     }
-    paint();
-    if (typeof ResizeObserver === "undefined") return;
-    const resize = new ResizeObserver(paint);
-    resize.observe(canvas);
-    return () => resize.disconnect();
-  }, [act]);
+
+    function step(now: number) {
+      frame = 0;
+      if (!running()) return;
+      if (!lastFrame || now - lastFrame >= 28) {
+        elapsed += lastFrame ? Math.min(0.06, (now - lastFrame) / 1000) : 0;
+        lastFrame = now;
+        paint();
+      }
+      frame = window.requestAnimationFrame(step);
+    }
+
+    function sync() {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      lastFrame = 0;
+      if (visible && !document.hidden) paint();
+      if (running()) frame = window.requestAnimationFrame(step);
+    }
+
+    function resize() {
+      sized = renderer!.resize();
+      if (visible && !document.hidden) paint();
+    }
+
+    resize();
+    sync();
+    const resizeObserver =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
+    resizeObserver?.observe(canvas);
+    const intersection = !preview && typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          sync();
+        })
+      : null;
+    intersection?.observe(canvas);
+    window.addEventListener("resize", resize);
+    reduced.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      resizeObserver?.disconnect();
+      intersection?.disconnect();
+      window.removeEventListener("resize", resize);
+      reduced.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [act, motion, preview, replay]);
 
   return (
     <div className="vb-rave-sculpture" aria-hidden="true">
@@ -198,12 +138,13 @@ function RaveSculpture({ act }: { act: Act }) {
 
 export interface RavePosterProps {
   locale?: "vi" | "en";
+  preview?: boolean;
 }
 
-export function RavePoster({ locale = "vi" }: RavePosterProps) {
+export function RavePoster({ locale = "vi", preview = false }: RavePosterProps) {
   const en = locale === "en";
-  const [selected, setSelected] = useState(0);
-  const act = lineup[selected];
+  const [selection, setSelection] = useState({ artist: 0, replay: 0 });
+  const act = lineup[selection.artist];
 
   return (
     <section
@@ -232,7 +173,7 @@ export function RavePoster({ locale = "vi" }: RavePosterProps) {
             <span>{act.sound}</span>
           </div>
         </div>
-        <RaveSculpture key={act.shape} act={act} />
+        <RaveSculpture act={act} preview={preview} replay={selection.replay} />
       </div>
       <div
         className="vb-rave-lineup"
@@ -243,8 +184,10 @@ export function RavePoster({ locale = "vi" }: RavePosterProps) {
           <button
             key={artist.name}
             type="button"
-            aria-pressed={selected === index}
-            onClick={() => setSelected(index)}
+            aria-pressed={selection.artist === index}
+            onClick={() =>
+              setSelection(({ replay }) => ({ artist: index, replay: replay + 1 }))
+            }
           >
             <span>{artist.name}</span>
             <time>{artist.time}</time>
