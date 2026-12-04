@@ -536,6 +536,14 @@
   --stroke: #e5e1ed;
   --accent: #65469f;
 }
+.studio-app :is(.block-dialog, .docs-dialog) .site-button {
+  color: #3f285f;
+  background: #f3ebff;
+  border-color: #d9c8ee;
+}
+.studio-app :is(.block-dialog, .docs-dialog) .site-button:hover {
+  background: #e9d9ff;
+}
 .studio-app .block-dialog[open],
 .studio-app .docs-dialog[open] {
   animation: studio-dialog-in 0.34s var(--ease-studio) both;
