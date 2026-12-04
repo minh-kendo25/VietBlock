@@ -2,3 +2,10 @@ node_modules/
 .sites-local/
 *.tar.gz
 work/
+lib/
+dist/catalog.js
+dist/catalog.css
+dist/downloads/
+dist/sources/
+dist/demo/
+dist/catalog.json

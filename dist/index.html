@@ -1,73 +1,24 @@
 <!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#147d64">
-  <meta name="description" content="Dùng thử bảng quản lý đơn hàng tiếng Việt: tìm kiếm, lọc, tạo đơn, xem chi tiết và xuất CSV. Một block giao diện của Viet UI Blocks.">
-  <title>Đơn hàng · Viet UI Blocks</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <a class="skip-link" href="#main">Đến nội dung chính</a>
-  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
-    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
-    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="17" r="2" fill="currentColor"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 5h11v12H3zM14 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 7H4a1 1 0 0 1-1-1V4h15v3M3 6v14h17V7"/><path d="M15 11h6v5h-6z"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
-    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
-  </svg>
-
-  <aside class="sidebar">
-    <a class="brand" href="./" aria-label="Viet UI Blocks, trang đơn hàng"><span class="brand-mark"><svg class="icon"><use href="#i-grid"/></svg></span><span>viet<span class="brand-light">blocks</span><small>GIAO DIỆN CHO SẢN PHẨM VIỆT</small></span></a>
-    <div class="workspace"><span class="store-icon">M</span><div><strong>Mộc Studio</strong><small>Cửa hàng mẫu</small></div><span class="workspace-label">DEMO</span></div>
-    <p class="nav-label">KHÔNG GIAN LÀM VIỆC</p>
-    <nav aria-label="Điều hướng"><a class="nav-item active" href="#main" aria-current="page"><svg class="icon"><use href="#i-bag"/></svg>Đơn hàng<span id="navCount" class="nav-count">0</span></a><button class="nav-item" id="guideButton"><svg class="icon"><use href="#i-code"/></svg>Hướng dẫn tích hợp</button></nav>
-    <div class="sidebar-bottom"><div class="demo-card"><span class="mini-icon"><svg class="icon"><use href="#i-grid"/></svg></span><strong>Một block. Nhiều khả năng.</strong><p>Dùng thử các thao tác với dữ liệu mẫu ngay trên trình duyệt.</p><button id="resetButton"><svg class="icon"><use href="#i-reset"/></svg>Đặt lại demo</button></div><div class="profile"><span class="avatar profile-avatar">MK</span><div><strong>Minh Kendo</strong><small>Không gian trải nghiệm</small></div></div></div>
-  </aside>
-
-  <div class="app-shell">
-    <header class="topbar"><div class="breadcrumb"><span>Mộc Studio</span><svg class="icon"><use href="#i-chevron"/></svg><strong>Đơn hàng</strong></div><div class="top-actions"><span class="demo-pill">Bản trải nghiệm</span><button class="icon-button" id="themeButton" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng tối"><svg class="icon"><use href="#i-sun"/></svg></button><span class="avatar top-avatar">MK</span></div></header>
-    <main id="main">
-      <div class="page-heading"><div><div class="eyebrow">VẬN HÀNH CỬA HÀNG</div><h1>Đơn hàng<span class="heading-dot">.</span></h1><p>Mọi đơn hàng, gọn trong một nơi.</p></div><div class="heading-actions"><button class="button" id="exportButton"><svg class="icon"><use href="#i-download"/></svg>Xuất CSV</button><button class="button primary" id="createButton"><svg class="icon"><use href="#i-plus"/></svg>Tạo đơn hàng</button></div></div>
-
-      <div class="demo-banner"><span class="banner-icon"><svg class="icon"><use href="#i-info"/></svg></span><p><strong>Thử thoải mái, đây là dữ liệu mẫu.</strong> Tạo đơn, đổi trạng thái hoặc xuất danh sách — mọi thay đổi chỉ lưu trong trình duyệt của bạn.</p><button id="bannerClose" class="icon-button" aria-label="Ẩn thông báo demo"><svg class="icon"><use href="#i-close"/></svg></button></div>
-
-      <section class="stats" aria-label="Tổng quan đơn hàng" id="stats"></section>
-
-      <section class="orders-panel" aria-labelledby="listTitle">
-        <div class="panel-heading"><div><h2 id="listTitle">Danh sách đơn hàng <span id="totalBadge" class="count-badge"></span></h2><p>Theo dõi và xử lý từng đơn hàng của cửa hàng.</p></div><span class="live-label">Dữ liệu demo</span></div>
-        <div class="tabs" role="tablist" aria-label="Trạng thái đơn hàng" id="statusTabs"></div>
-        <div class="toolbar"><div class="search"><svg class="icon"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Tìm mã đơn, tên hoặc số điện thoại…" aria-label="Tìm mã đơn, tên hoặc số điện thoại"><kbd>/</kbd></div><div class="toolbar-actions"><label class="select-wrap"><span class="sr-only">Sắp xếp đơn hàng</span><select id="sortSelect"><option value="newest">Mới nhất trước</option><option value="oldest">Cũ nhất trước</option><option value="highest">Giá trị cao nhất</option><option value="lowest">Giá trị thấp nhất</option></select><svg class="icon"><use href="#i-chevron"/></svg></label><button class="button" id="filterButton" aria-expanded="false" aria-controls="filterPanel"><svg class="icon"><use href="#i-filter"/></svg>Bộ lọc<span id="filterCount" hidden></span></button></div></div>
-        <div id="filterPanel" class="filter-panel" hidden><label>Thanh toán<span class="select-wrap"><select id="paymentFilter"><option value="all">Tất cả thanh toán</option><option value="paid">Đã thanh toán</option><option value="unpaid">Chưa thanh toán</option></select><svg class="icon"><use href="#i-chevron"/></svg></span></label><label>Kênh bán<span class="select-wrap"><select id="channelFilter"><option value="all">Tất cả kênh</option><option value="Website">Website</option><option value="Tại cửa hàng">Tại cửa hàng</option><option value="Facebook">Facebook</option></select><svg class="icon"><use href="#i-chevron"/></svg></span></label><label>Từ ngày<input id="dateFrom" type="date"></label><label>Đến ngày<input id="dateTo" type="date"></label><button id="clearFilters" class="text-button">Xóa bộ lọc</button></div>
-        <div class="bulk-bar" id="bulkBar" hidden><strong id="selectionText"></strong><button class="button small" id="bulkProcess">Chuyển sang đang xử lý</button><button class="text-button" id="clearSelection">Bỏ chọn</button></div>
-        <div class="table-scroll"><table><thead><tr><th class="checkbox-cell"><input type="checkbox" id="selectAll" aria-label="Chọn tất cả đơn trên trang"></th><th>Mã đơn hàng</th><th>Khách hàng</th><th>Trạng thái</th><th class="amount-cell">Tổng tiền</th><th>Thanh toán</th><th>Kênh bán</th><th><span class="sr-only">Xem chi tiết</span></th></tr></thead><tbody id="orderRows"></tbody></table><div id="emptyState" class="empty-state" hidden><span><svg class="icon"><use href="#i-search"/></svg></span><h3>Chưa tìm thấy đơn hàng</h3><p>Thử từ khóa khác hoặc bỏ bớt bộ lọc nhé.</p><button class="button" id="emptyReset">Xóa tìm kiếm và bộ lọc</button></div></div>
-        <footer class="table-footer"><p id="resultCount" aria-live="polite"></p><div class="pagination"><label class="select-wrap compact"><select id="pageSize" aria-label="Số đơn mỗi trang"><option value="8">8 / trang</option><option value="16">16 / trang</option><option value="32">32 / trang</option></select><svg class="icon"><use href="#i-chevron"/></svg></label><button id="previousPage" class="icon-button" aria-label="Trang trước"><svg class="icon rotate"><use href="#i-chevron"/></svg></button><div id="pageNumbers" class="page-numbers"></div><button id="nextPage" class="icon-button" aria-label="Trang sau"><svg class="icon"><use href="#i-chevron"/></svg></button></div></footer>
-      </section>
-      <footer class="page-footer"><span>Được tạo với sự chăm chút bởi <strong>Viet UI Blocks</strong></span><span>Giao diện mẫu · Chưa kết nối backend</span></footer>
-    </main>
-  </div>
-  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle"><div id="detailContent"></div></dialog>
-  <dialog id="createDialog" class="create-dialog" aria-labelledby="createTitle"><form id="createForm"><div class="dialog-heading"><div><span class="eyebrow">ĐƠN HÀNG MẪU</span><h2 id="createTitle">Tạo đơn hàng mới</h2></div><button type="button" class="icon-button close-dialog" aria-label="Đóng"><svg class="icon"><use href="#i-close"/></svg></button></div><p class="dialog-description">Thử tạo một đơn hàng. Dữ liệu được lưu trên trình duyệt này.</p><div class="form-grid"><label>Họ tên khách hàng<input name="customer" required maxlength="80" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="name"></label><label>Số điện thoại<input name="phone" required type="tel" pattern="[0-9+() .-]{8,20}" maxlength="20" placeholder="Ví dụ: 0900 000 000" autocomplete="tel"></label><label class="full-width">Địa chỉ nhận hàng<input name="address" required maxlength="200" placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố" autocomplete="street-address"></label><label>Sản phẩm<span class="select-wrap"><select name="product" id="productSelect"></select><svg class="icon"><use href="#i-chevron"/></svg></span></label><label>Số lượng<input name="quantity" type="number" min="1" max="99" required value="1"></label><label>Kênh bán<span class="select-wrap"><select name="channel"><option>Website</option><option>Tại cửa hàng</option><option>Facebook</option></select><svg class="icon"><use href="#i-chevron"/></svg></span></label><label>Thanh toán<span class="select-wrap"><select name="payment"><option value="unpaid">Chưa thanh toán</option><option value="paid">Đã thanh toán (mô phỏng)</option></select><svg class="icon"><use href="#i-chevron"/></svg></span></label></div><div class="create-total"><span>Tổng đơn mẫu · Miễn phí giao hàng</span><strong id="createTotal"></strong></div><div class="dialog-actions"><button type="button" class="button close-dialog">Để sau</button><button class="button primary" type="submit">Tạo đơn mẫu</button></div></form></dialog>
-  <dialog id="guideDialog" class="guide-dialog" aria-labelledby="guideTitle"><div class="dialog-heading"><div><span class="eyebrow">VIET UI BLOCKS</span><h2 id="guideTitle">Từ demo đến sản phẩm của bạn</h2></div><button class="icon-button close-dialog" aria-label="Đóng"><svg class="icon"><use href="#i-close"/></svg></button></div><p>Block này dùng HTML, CSS và JavaScript thuần, không cần cài thư viện để chạy.</p><div class="guide-step"><strong>Giao diện có sẵn</strong><p>Tìm kiếm không dấu, lọc trạng thái, sắp xếp, phân trang, chi tiết đơn, tạo đơn mẫu, chọn nhiều và xuất CSV.</p></div><div class="guide-step"><strong>Khi nối backend</strong><p>Thay dữ liệu mẫu trong <code>domain.mjs</code> bằng API của bạn. Các thao tác thay đổi đơn nằm trong <code>app.mjs</code>. Backend cần kiểm tra lại dữ liệu, quyền truy cập, giá tiền và trạng thái thanh toán.</p></div><div class="guide-step"><strong>Dữ liệu ở đâu?</strong><p>Demo lưu trong localStorage của trình duyệt. Nút “Đặt lại demo” khôi phục dữ liệu ban đầu. Trạng thái thanh toán chỉ là mô phỏng.</p></div><div class="dialog-actions"><button class="button primary close-dialog">Đã hiểu</button></div></dialog>
-  <dialog id="resetDialog" class="confirm-dialog" aria-labelledby="resetTitle"><h2 id="resetTitle">Bắt đầu lại với dữ liệu mẫu?</h2><p>Các đơn bạn tạo và thay đổi trên trình duyệt này sẽ được thay bằng bộ dữ liệu ban đầu.</p><div class="dialog-actions"><button class="button close-dialog">Giữ lại</button><button class="button primary" id="confirmReset">Đặt lại demo</button></div></dialog>
-  <div id="toast" class="toast" role="status" hidden></div>
-  <script type="module" src="app.mjs"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#176f50" />
+    <meta
+      name="description"
+      content="Thư viện block giao diện React cho sản phẩm Việt. Demo tương tác, mã nguồn TypeScript, gói ZIP độc lập và thư viện cài bằng npm."
+    />
+    <title>Viet UI Blocks · Giao diện đẹp, mang về dùng ngay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./catalog.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./catalog.js"></script>
+  </body>
 </html>
