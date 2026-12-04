@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { currency, Icon, Notice } from "./shared";
 export interface BookingValues {
   serviceId: string;
@@ -22,10 +22,12 @@ export function BookingForm({
   onSubmit,
 }: BookingFormProps) {
   const [serviceId, setService] = useState(services[0]?.id ?? "");
-  const [time, setTime] = useState("");
+  const [selectedTime, setTime] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const service = services.find((s) => s.id === serviceId);
+  const submitting = useRef(false);
+  const service = services.find((s) => s.id === serviceId) ?? services[0];
+  const time = timeSlots.includes(selectedTime) ? selectedTime : "";
   const today = new Intl.DateTimeFormat("sv-SE", {
     year: "numeric",
     month: "2-digit",
@@ -33,6 +35,7 @@ export function BookingForm({
   }).format(new Date());
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting.current) return;
     if (!time || !service) {
       setMessage("Vui lòng chọn dịch vụ và khung giờ.");
       return;
@@ -40,18 +43,25 @@ export function BookingForm({
     const f = new FormData(e.currentTarget);
     const name = String(f.get("name")).trim();
     const date = String(f.get("date"));
+    const phone = String(f.get("phone")).trim();
     if (!name || date < today) {
       setMessage("Kiểm tra lại họ tên và ngày hẹn.");
       return;
     }
+    if (!/^[0-9]{8,20}$/.test(phone.replaceAll(" ", ""))) {
+      setMessage("Vui lòng nhập số điện thoại có ít nhất 8 chữ số.");
+      return;
+    }
+    submitting.current = true;
+    setMessage("");
     setBusy(true);
     try {
       await onSubmit?.({
-        serviceId,
+        serviceId: service.id,
         date,
         time,
         name,
-        phone: String(f.get("phone")).trim(),
+        phone,
       });
       setMessage(
         onSubmit
@@ -61,6 +71,7 @@ export function BookingForm({
     } catch {
       setMessage("Không gửi được lịch hẹn. Vui lòng thử lại.");
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   }
@@ -77,9 +88,11 @@ export function BookingForm({
         <label className="vb-field">
           Dịch vụ
           <select
-            value={serviceId}
+            value={service?.id ?? ""}
+            disabled={!service}
             onChange={(e) => setService(e.target.value)}
           >
+            {!service && <option value="">Chưa có dịch vụ</option>}
             {services.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name} · {s.duration} phút
@@ -99,6 +112,7 @@ export function BookingForm({
         </label>
         <fieldset className="vb-time-field">
           <legend>Chọn khung giờ</legend>
+          {!timeSlots.length && <p>Chưa có khung giờ khả dụng.</p>}
           <div className="vb-time-slots">
             {timeSlots.map((slot) => (
               <label key={slot} className={time === slot ? "selected" : ""}>
@@ -144,7 +158,7 @@ export function BookingForm({
         </div>
         <button
           className="vb-button vb-primary vb-wide"
-          disabled={busy || !service}
+          disabled={busy || !service || !timeSlots.length}
         >
           {busy ? "Đang gửi…" : "Gửi yêu cầu đặt lịch"}
         </button>

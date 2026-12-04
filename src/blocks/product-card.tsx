@@ -32,13 +32,18 @@ export function ProductCard({
           <strong>{currency(price)}</strong>
         </div>
         <p>Mang một chút tươi mới theo bạn mỗi ngày.</p>
-        <div className="vb-product-colors" aria-label="Màu sản phẩm">
+        <div
+          className="vb-product-colors"
+          role="group"
+          aria-label="Màu sản phẩm"
+        >
           {[
             ["green", "Xanh"],
             ["blue", "Lam"],
             ["pink", "Hồng"],
           ].map(([key, label]) => (
             <button
+              type="button"
               key={key}
               className={`product-${key}`}
               aria-label={label}
@@ -48,6 +53,7 @@ export function ProductCard({
           ))}
         </div>
         <button
+          type="button"
           className="vb-button vb-primary vb-wide"
           onClick={() => {
             setQuantity(quantity + 1);

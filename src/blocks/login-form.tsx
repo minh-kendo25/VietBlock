@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useId, useRef, useState } from "react";
 import { Notice, Icon } from "./shared";
 export interface LoginFormProps {
   onLogin?: (values: {
@@ -10,6 +10,8 @@ export function LoginForm({ onLogin }: LoginFormProps) {
   const [show, setShow] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const passwordId = useId();
+  const submitting = useRef(false);
   return (
     <section className="vb-root vb-card vb-auth">
       <span className="vb-auth-logo">
@@ -21,7 +23,10 @@ export function LoginForm({ onLogin }: LoginFormProps) {
       <form
         onSubmit={async (e) => {
           e.preventDefault();
+          if (submitting.current) return;
           const f = new FormData(e.currentTarget);
+          submitting.current = true;
+          setMessage("");
           setBusy(true);
           try {
             await onLogin?.({
@@ -36,6 +41,7 @@ export function LoginForm({ onLogin }: LoginFormProps) {
           } catch {
             setMessage("Chưa đăng nhập được. Kiểm tra lại thông tin.");
           } finally {
+            submitting.current = false;
             setBusy(false);
           }
         }}
@@ -50,10 +56,11 @@ export function LoginForm({ onLogin }: LoginFormProps) {
             placeholder="ban@email.com"
           />
         </label>
-        <label className="vb-field">
-          Mật khẩu
+        <div className="vb-field">
+          <label htmlFor={passwordId}>Mật khẩu</label>
           <span className="vb-password">
             <input
+              id={passwordId}
               name="password"
               type={show ? "text" : "password"}
               required
@@ -65,11 +72,12 @@ export function LoginForm({ onLogin }: LoginFormProps) {
               type="button"
               onClick={() => setShow(!show)}
               aria-label={show ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+              aria-controls={passwordId}
             >
               {show ? "Ẩn" : "Hiện"}
             </button>
           </span>
-        </label>
+        </div>
         <button className="vb-button vb-primary vb-wide" disabled={busy}>
           {busy ? "Đang xử lý…" : "Đăng nhập"}
         </button>

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import {
   currency,
   normalize,
@@ -110,34 +110,52 @@ export function OrdersTable({
   const [filter, setFilter] = useState("all");
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState("recent");
-  const [active, setActive] = useState<Order | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const active = data.find((order) => order.id === activeId);
+  const hasActiveOrder = active !== undefined;
+  const search = normalize(query.trim()).replace(/^#/, "");
+  const phoneSearch = /^[\d().+\s-]+$/.test(search)
+    ? search.replace(/\D/g, "")
+    : "";
   const filtered = data
     .filter(
       (o) =>
         (filter === "all" || o.status === filter) &&
-        normalize(`${o.id} ${o.customer} ${o.phone}`).includes(
-          normalize(query),
-        ),
+        (normalize(`${o.id} ${o.customer} ${o.phone}`).includes(search) ||
+          (phoneSearch && o.phone.replace(/\D/g, "").includes(phoneSearch))),
     )
     .sort((a, b) => (sort === "amount" ? b.amount - a.amount : 0));
-  const safeSize = Math.max(1, Math.floor(pageSize) || 5);
+  const safeSize = Number.isFinite(pageSize)
+    ? Math.max(1, Math.floor(pageSize) || 5)
+    : 5;
   const max = Math.max(1, Math.ceil(filtered.length / safeSize));
   const current = Math.min(page, max);
   const rows = filtered.slice((current - 1) * safeSize, current * safeSize);
+
+  useEffect(() => {
+    setPage((previous) => Math.min(previous, max));
+  }, [max]);
+
+  useEffect(() => {
+    const modal = dialog.current;
+    if (!modal) return;
+    if (hasActiveOrder && !modal.open) modal.showModal();
+    if (!hasActiveOrder && modal.open) modal.close();
+  }, [activeId, hasActiveOrder]);
+
   function open(order: Order) {
     onOrderClick?.(order);
-    setActive(order);
-    dialog.current?.showModal();
+    setActiveId(order.id);
   }
   function update(status: OrderStatus) {
     if (!active) return;
-    if (onStatusChange) onStatusChange(active.id, status);
-    else
+    onStatusChange?.(active.id, status);
+    if (!orders) {
       setLocal((items) =>
         items.map((o) => (o.id === active.id ? { ...o, status } : o)),
       );
-    setActive({ ...active, status });
+    }
   }
   return (
     <section className="vb-root vb-card">
@@ -155,7 +173,7 @@ export function OrdersTable({
           <Icon name="search" />
           <input
             aria-label="Tìm đơn hàng"
-            placeholder="Tìm mã đơn hoặc tên khách…"
+            placeholder="Tìm mã đơn, tên khách, số điện thoại…"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -181,7 +199,10 @@ export function OrdersTable({
         <select
           aria-label="Sắp xếp"
           value={sort}
-          onChange={(e) => setSort(e.target.value)}
+          onChange={(e) => {
+            setSort(e.target.value);
+            setPage(1);
+          }}
         >
           <option value="recent">Thứ tự ban đầu</option>
           <option value="amount">Giá trị cao nhất</option>
@@ -202,7 +223,11 @@ export function OrdersTable({
             {rows.map((o) => (
               <tr key={o.id}>
                 <td>
-                  <button className="vb-link" onClick={() => open(o)}>
+                  <button
+                    type="button"
+                    className="vb-link"
+                    onClick={() => open(o)}
+                  >
                     #{o.id}
                   </button>
                   <small>{o.date}</small>
@@ -251,13 +276,18 @@ export function OrdersTable({
           / {filtered.length} đơn hàng
         </span>
         <div className="vb-page-controls">
-          <button disabled={current === 1} onClick={() => setPage(current - 1)}>
+          <button
+            type="button"
+            disabled={current === 1}
+            onClick={() => setPage(current - 1)}
+          >
             Trước
           </button>
           <span>
             {current}/{max}
           </span>
           <button
+            type="button"
             disabled={current === max}
             onClick={() => setPage(current + 1)}
           >
@@ -265,12 +295,18 @@ export function OrdersTable({
           </button>
         </div>
       </div>
-      <dialog className="vb-dialog" ref={dialog} aria-label="Chi tiết đơn hàng">
+      <dialog
+        className="vb-dialog"
+        ref={dialog}
+        aria-label="Chi tiết đơn hàng"
+        onClose={() => setActiveId(null)}
+      >
         {active && (
           <>
             <div className="vb-card-head">
               <h2>Đơn #{active.id}</h2>
               <button
+                type="button"
                 className="vb-icon-button"
                 aria-label="Đóng chi tiết"
                 onClick={() => dialog.current?.close()}

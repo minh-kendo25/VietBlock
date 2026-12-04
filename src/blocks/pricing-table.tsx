@@ -66,14 +66,16 @@ export function PricingTable({
         <span className="vb-eyebrow">GIÁ MẪU · TÙY CHỈNH THEO SẢN PHẨM</span>
         <h2>Một gói phù hợp với bạn.</h2>
         <p>Bắt đầu đơn giản. Mở rộng khi bạn sẵn sàng.</p>
-        <div className="vb-segment" aria-label="Chu kỳ thanh toán">
+        <div className="vb-segment" role="group" aria-label="Chu kỳ thanh toán">
           <button
+            type="button"
             aria-pressed={billing === "monthly"}
             onClick={() => setBilling("monthly")}
           >
             Hàng tháng
           </button>
           <button
+            type="button"
             aria-pressed={billing === "yearly"}
             onClick={() => setBilling("yearly")}
           >
@@ -101,6 +103,7 @@ export function PricingTable({
               <small>/{billing === "monthly" ? "tháng" : "năm"}</small>
             </div>
             <button
+              type="button"
               className={`vb-button vb-wide ${plan.featured ? "vb-primary" : ""}`}
               onClick={() => {
                 onSelect?.(plan, billing);

@@ -98,8 +98,17 @@
 }
 
 .vb-root.vb-cosmos-atlas[data-preview="true"] {
-  min-height: 0;
   padding: 0;
+}
+
+.vb-atlas-star-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .vb-cosmos-atlas[data-preview="true"]::before {

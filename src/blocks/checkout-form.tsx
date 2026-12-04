@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { currency, Icon, Notice } from "./shared";
 export interface CartItem {
   id: string;
@@ -43,9 +43,11 @@ export function CheckoutForm({
   const [method, setMethod] = useState<"cod" | "transfer">("cod");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const submitting = useRef(false);
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting.current || !items.length) return;
     const f = new FormData(event.currentTarget);
     const values = {
       name: String(f.get("name")).trim(),
@@ -58,6 +60,12 @@ export function CheckoutForm({
       setMessage("Vui lòng nhập họ tên và địa chỉ.");
       return;
     }
+    if (!/^[0-9]{8,20}$/.test(values.phone.replaceAll(" ", ""))) {
+      setMessage("Vui lòng nhập số điện thoại có ít nhất 8 chữ số.");
+      return;
+    }
+    submitting.current = true;
+    setMessage("");
     setBusy(true);
     try {
       if (onSubmit) {
@@ -68,6 +76,7 @@ export function CheckoutForm({
     } catch {
       setMessage("Chưa gửi được thông tin. Vui lòng thử lại.");
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   }

@@ -30,7 +30,10 @@ export function SignupForm({ onSignup }: SignupFormProps) {
             email: String(f.get("email")),
             password: String(f.get("password")),
           };
-          if (!values.name) return;
+          if (!values.name) {
+            setMessage("Vui lòng nhập tên của bạn.");
+            return;
+          }
           setBusy(true);
           try {
             await onSignup?.(values);

@@ -1,19 +1,22 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent, RefObject } from "react";
 import { createGalacticRenderer } from "./galactic-renderer";
 import type { GalacticFrame } from "./galactic-renderer";
 import { useMotionEnabled } from "./theme-frame";
 
 type Formation = "auto" | "gather" | "release";
+type TrackedPointer = NonNullable<GalacticFrame["pointer"]> & {
+  id: number;
+  until?: number;
+};
 
 interface GalacticCanvasProps {
   halo: boolean;
   formation: Formation;
   pulse: number;
   preview: boolean;
-  pointer: RefObject<
-    (NonNullable<GalacticFrame["pointer"]> & { until?: number }) | null
-  >;
+  pointer: RefObject<TrackedPointer | null>;
+  clearPointer: () => void;
 }
 
 function GalacticCanvas({
@@ -22,6 +25,7 @@ function GalacticCanvas({
   pulse,
   preview,
   pointer,
+  clearPointer,
 }: GalacticCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const motion = useMotionEnabled();
@@ -45,8 +49,9 @@ function GalacticCanvas({
     let frame = 0;
     let last = 0;
     let time = 0;
-    let ring = settings.current.halo ? 1 : 0;
-    let field = preview ? 0.52 : 0.13;
+    let applied = settings.current;
+    let ring = applied.halo ? 1 : 0;
+    let field = preview || !applied.motion || reduce.matches ? 0.52 : 0.13;
     let needsResize = true;
     let lastPulse = settings.current.pulse;
     let pulseStart = -Infinity;
@@ -90,9 +95,15 @@ function GalacticCanvas({
           : current.formation === "release"
             ? 0
             : auto;
-      const blend = moving ? 1 - Math.exp(-delta * 2.8) : 1;
-      ring += ((current.halo ? 1 : 0) - ring) * blend;
-      field += (amount - field) * blend;
+      const blend = 1 - Math.exp(-delta * 2.8);
+      if (moving) {
+        ring += ((current.halo ? 1 : 0) - ring) * blend;
+        field += (amount - field) * blend;
+      } else {
+        if (current.halo !== applied.halo) ring = current.halo ? 1 : 0;
+        if (current.formation !== applied.formation) field = amount;
+      }
+      applied = current;
       const point = pointer.current;
       renderer.draw({
         time,
@@ -112,7 +123,7 @@ function GalacticCanvas({
       if (!visible || document.hidden) {
         window.cancelAnimationFrame(frame);
         frame = 0;
-        pointer.current = null;
+        clearPointer();
       }
       last = 0;
       schedule();
@@ -144,7 +155,7 @@ function GalacticCanvas({
       refresh.current = () => {};
       delete stage.dataset.visual;
     };
-  }, [pointer, preview]);
+  }, [pointer, preview, clearPointer]);
 
   return (
     <canvas
@@ -165,37 +176,42 @@ export function GalacticCurrent({
   preview = false,
 }: GalacticCurrentProps) {
   const en = locale === "en";
-  const motion = useMotionEnabled();
   const [shape, setShape] = useState(0);
   const [formation, setFormation] = useState<Formation>("auto");
   const [pulse, setPulse] = useState(0);
-  const pointer = useRef<GalacticCanvasProps["pointer"]["current"]>(null);
+  const pointer = useRef<TrackedPointer | null>(null);
   const cursor = useRef<HTMLSpanElement>(null);
   const gathered = formation === "gather";
   const labels = en ? ["Spiral", "Halo"] : ["Xoắn ốc", "Vòng sáng"];
 
-  function clearPointer() {
+  const clearPointer = useCallback(() => {
     pointer.current = null;
     if (cursor.current) cursor.current.hidden = true;
-  }
+  }, []);
 
   function movePointer(event: PointerEvent<HTMLElement>) {
-    if ((event.target as HTMLElement).closest("button")) {
+    if (!event.isPrimary) return;
+    if (event.target instanceof Element && event.target.closest("button")) {
       clearPointer();
       return;
     }
     const element = event.currentTarget;
     const bounds = element.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
-    const previous = pointer.current;
+    const previous =
+      pointer.current?.id === event.pointerId ? pointer.current : null;
     const x =
       ((event.clientX - bounds.left) / bounds.width) * element.clientWidth;
     const y =
       ((event.clientY - bounds.top) / bounds.height) * element.clientHeight;
+    if (x < 0 || y < 0 || x > element.clientWidth || y > element.clientHeight) {
+      clearPointer();
+      return;
+    }
     const marker = cursor.current;
     if (marker) {
       marker.style.translate = `${x}px ${y}px`;
-      if (previous) {
+      if (previous && !previous.until) {
         const dx = previous.x - x;
         const dy = previous.y - y;
         const distance = Math.hypot(dx, dy);
@@ -209,31 +225,32 @@ export function GalacticCurrent({
       marker.hidden = false;
     }
     pointer.current = {
+      id: event.pointerId,
       x,
       y,
     };
   }
 
   function releasePointer(event: PointerEvent<HTMLElement>) {
-    if (event.pointerType !== "mouse" && pointer.current) {
+    if (
+      event.pointerType !== "mouse" &&
+      pointer.current?.id === event.pointerId
+    ) {
       pointer.current.until = performance.now() + 240;
       if (cursor.current) cursor.current.hidden = true;
     }
   }
 
   function leavePointer(event: PointerEvent<HTMLElement>) {
-    if (event.pointerType === "mouse") clearPointer();
+    if (
+      pointer.current?.id === event.pointerId &&
+      (event.pointerType !== "touch" || !pointer.current.until)
+    )
+      clearPointer();
   }
 
-  function scatter() {
-    if (
-      !motion ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setFormation("release");
-      return;
-    }
-    setPulse((value) => value + 1);
+  function cancelPointer(event: PointerEvent<HTMLElement>) {
+    if (pointer.current?.id === event.pointerId) clearPointer();
   }
 
   return (
@@ -241,10 +258,17 @@ export function GalacticCurrent({
       className="vb-root vb-cosmos vb-cosmos-current"
       data-preview={preview}
       lang={locale}
+      onPointerEnter={
+        preview
+          ? undefined
+          : (event) => {
+              if (event.pointerType !== "touch") movePointer(event);
+            }
+      }
       onPointerDown={preview ? undefined : movePointer}
       onPointerMove={preview ? undefined : movePointer}
       onPointerLeave={preview ? undefined : leavePointer}
-      onPointerCancel={preview ? undefined : clearPointer}
+      onPointerCancel={preview ? undefined : cancelPointer}
       onPointerUp={preview ? undefined : releasePointer}
       aria-label={
         en ? "Interactive galactic current" : "Dòng ngân hà tương tác"
@@ -256,6 +280,7 @@ export function GalacticCurrent({
         pulse={pulse}
         preview={preview}
         pointer={pointer}
+        clearPointer={clearPointer}
       />
       {!preview && (
         <span
@@ -303,7 +328,7 @@ export function GalacticCurrent({
               <button
                 className="vb-cosmos-action vb-current-scatter"
                 type="button"
-                onClick={scatter}
+                onClick={() => setPulse((value) => value + 1)}
               >
                 <span aria-hidden="true">✦</span>
                 {en ? "Scatter stars" : "Tạo sóng sao"}

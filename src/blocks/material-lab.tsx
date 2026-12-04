@@ -25,6 +25,7 @@ function followPointer(event: React.PointerEvent<HTMLDivElement>) {
   if (event.pointerType === "touch") return;
   const scene = event.currentTarget;
   const bounds = scene.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
   const x = (event.clientX - bounds.left) / bounds.width - 0.5;
   const y = (event.clientY - bounds.top) / bounds.height - 0.5;
   scene.style.setProperty("--bubble-yaw", `${x * 30}deg`);
@@ -70,6 +71,7 @@ export function MaterialLab({ locale = "vi", onSelect }: MaterialLabProps) {
         aria-hidden="true"
         onPointerMove={followPointer}
         onPointerLeave={resetLight}
+        onPointerCancel={resetLight}
       >
         <div className="vb-material-caustic" />
         <div className="vb-material-float">

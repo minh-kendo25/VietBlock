@@ -237,6 +237,7 @@ export function createGalacticRenderer(
       pixelScale === scale
     )
       return;
+    previousPointer = null;
     const compact = width < 650;
     layout = {
       width,

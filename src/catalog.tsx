@@ -53,6 +53,26 @@ type Block = {
 };
 type Source = { name: string; content: string };
 type SiteTheme = "light" | "dark";
+type SourceResult = { blockId: string; files: Source[] | null };
+type Feedback = { target: string; text: string };
+
+function initialTemplate() {
+  const id = new URLSearchParams(window.location.search).get("demo");
+  return (
+    (presets as Block[]).find(
+      (block) => block.id === id || block.blockId === id,
+    ) ?? null
+  );
+}
+
+function setTemplateUrl(id: string | null) {
+  const url = new URL(window.location.href);
+  if (id) url.searchParams.set("demo", id);
+  else url.searchParams.delete("demo");
+  if (url.href !== window.location.href)
+    window.history.replaceState(window.history.state, "", url);
+}
+
 function isBackdrop(event: React.MouseEvent<HTMLDialogElement>) {
   const { currentTarget, target, clientX, clientY } = event;
   if (target !== currentTarget) return false;
@@ -65,7 +85,7 @@ function standaloneReadme(block: Block) {
     block.tag,
     block.description,
   ];
-  return `# ${name}\n\n${description}\n\n## Run locally\n\nUse Node.js 22.12 or later. Unzip the template, run \`npm install\`, and then run \`npm run dev\`. Open http://127.0.0.1:5187. If that port is in use, change it in \`dev.mjs\`.\n\n## Use in another React project\n\nCopy the component and its imports from \`src\` into your project. See \`src/App.tsx\` for the ThemeFrame settings and CSS import. Keep the notices in \`FONT-LICENSES\` when distributing the fonts. The demo includes Vietnamese sample content.\n\n## License\n\nThe code is MIT licensed. The bundled fonts use the SIL Open Font License.\n`;
+  return `# ${name}\n\n${description}\n\n## Run locally\n\nUse Node.js 22.12 or later. Unzip the template, run \`npm install\`, and then run \`npm run dev\`. Open http://127.0.0.1:5187. If that port is in use, set the \`PORT\` environment variable before starting the server.\n\n## Use in another React project\n\nCopy the component and its imports from \`src\` into your project. See \`src/App.tsx\` for the ThemeFrame settings and CSS import. Keep the notices in \`FONT-LICENSES\` when distributing the fonts. The demo may include Vietnamese sample content.\n\n## License\n\nThe code is MIT licensed. The bundled fonts use the SIL Open Font License.\n`;
 }
 const vietnameseStyle = (id: string) =>
   styles.find((s: { id: string }) => s.id === id)?.name || id;
@@ -262,20 +282,30 @@ function App() {
       return [];
     }
   });
-  const [active, setActive] = useState<Block | null>(null);
+  const [active, setActive] = useState<Block | null>(initialTemplate);
   const [mode, setMode] = useState("preview");
   const [mobile, setMobile] = useState(false);
-  const [theme, setTheme] = useState<UI.ThemeStyle>("clean");
-  const [color, setColor] = useState<UI.ThemeColor>("emerald");
-  const [sources, setSources] = useState<Source[]>([]);
+  const [theme, setTheme] = useState<UI.ThemeStyle>(active?.theme ?? "clean");
+  const [color, setColor] = useState<UI.ThemeColor>(active?.color ?? "emerald");
+  const [sourceResult, setSourceResult] = useState<SourceResult | null>(null);
   const [file, setFile] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
   const [downloading, setDownloading] = useState(false);
-  const [message, setMessage] = useState("");
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const docs = useRef<HTMLDialogElement>(null);
   const searchField = useRef<HTMLInputElement>(null);
+  const sourceId = mode === "code" ? active?.blockId : undefined;
+  const requestedSource =
+    sourceResult?.blockId === sourceId ? sourceResult : null;
+  const sources = requestedSource?.files ?? [];
+  const activeTarget = active ? `template:${active.id}` : "";
+  const message = feedback?.target === activeTarget ? feedback.text : "";
+
+  useEffect(() => {
+    const modal = dialog.current;
+    if (active && modal && !modal.open) modal.showModal();
+  }, [active]);
+
   useEffect(() => {
     function focusSearch(event: KeyboardEvent) {
       const target = event.target;
@@ -377,36 +407,33 @@ function App() {
     } catch {}
   }, [saved]);
   useEffect(() => {
-    if (!message) return;
-    const t = setTimeout(() => setMessage(""), 3500);
-    return () => clearTimeout(t);
-  }, [message]);
+    if (!feedback) return;
+    const timer = setTimeout(() => setFeedback(null), 3500);
+    return () => clearTimeout(timer);
+  }, [feedback]);
   useEffect(() => {
-    if (!active) return;
+    if (!sourceId || requestedSource) return;
     const controller = new AbortController();
-    setLoading(true);
-    setError("");
-    setSources([]);
-    fetch(`./sources/${active.blockId}.json`, { signal: controller.signal })
+    fetch(`./sources/${sourceId}.json`, { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw Error();
         return r.json();
       })
-      .then((data) => {
-        setSources(data);
-        setFile(data[0]?.name || "");
+      .then((data: Source[]) => {
+        if (!Array.isArray(data) || !data.length) throw Error();
+        if (controller.signal.aborted) return;
+        setSourceResult({ blockId: sourceId, files: data });
+        setFile(data[0].name);
       })
-      .catch((e) => {
-        if (e.name !== "AbortError") setError("source");
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setSourceResult({ blockId: sourceId, files: null });
       });
     return () => controller.abort();
-  }, [active?.blockId]);
+  }, [sourceId, requestedSource]);
   useEffect(() => {
     const cards = document.querySelectorAll<HTMLElement>(".catalog-card");
-    if (!motion) {
+    if (!motion || !("IntersectionObserver" in window)) {
       cards.forEach((card) => (card.dataset.visible = "true"));
       return;
     }
@@ -475,8 +502,8 @@ function App() {
     setTheme(block.theme);
     setColor(block.color);
     setMobile(false);
-    setMessage("");
-    dialog.current?.showModal();
+    setFeedback(null);
+    setTemplateUrl(block.id);
   }
   function toggleSave(id: string) {
     setSaved((all) =>
@@ -506,16 +533,18 @@ function App() {
     );
   }
   async function copy(text: string) {
+    const target = docs.current?.open ? "guide" : activeTarget || "gallery";
     try {
       await navigator.clipboard.writeText(text);
-      setMessage(t("Đã sao chép.", "Copied."));
+      setFeedback({ target, text: t("Đã sao chép.", "Copied.") });
     } catch {
-      setMessage(
-        t(
-          "Không thể truy cập clipboard. Bạn có thể chọn code hoặc tải ZIP.",
-          "Clipboard unavailable. Select the code manually or download the ZIP.",
+      setFeedback({
+        target,
+        text: t(
+          "Không thể truy cập clipboard. Bạn có thể bôi đen đoạn mã để sao chép.",
+          "Clipboard unavailable. Select the code and copy it manually.",
         ),
-      );
+      });
     }
   }
   async function download() {
@@ -554,19 +583,21 @@ function App() {
       link.download = `${active.blockId}-${theme}-${color}.zip`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setMessage(
-        t(
+      setFeedback({
+        target: activeTarget,
+        text: t(
           "Đã tải ZIP đúng phong cách và màu đang chọn.",
           "Downloaded the ZIP with your selected style and color.",
         ),
-      );
+      });
     } catch {
-      setMessage(
-        t(
+      setFeedback({
+        target: activeTarget,
+        text: t(
           "Chưa tải được gói. Vui lòng thử lại.",
           "Couldn't download the ZIP. Please try again.",
         ),
-      );
+      });
     } finally {
       setDownloading(false);
     }
@@ -1074,7 +1105,10 @@ function App() {
         aria-label={
           active ? blockName(active) : t("Chi tiết mẫu", "Template details")
         }
-        onClose={() => setActive(null)}
+        onClose={() => {
+          setActive(null);
+          setTemplateUrl(null);
+        }}
         {...backdropHandlers}
       >
         {fullscreen ? (
@@ -1105,9 +1139,11 @@ function App() {
                     strokeLinejoin="round"
                     aria-hidden="true"
                   >
-                    {motionPaused
-                      ? <path d="m9 5 11 7-11 7z" />
-                      : <path d="M9 5v14m6-14v14" />}
+                    {motionPaused ? (
+                      <path d="m9 5 11 7-11 7z" />
+                    ) : (
+                      <path d="M9 5v14m6-14v14" />
+                    )}
                   </svg>
                 </button>
               )}
@@ -1203,7 +1239,9 @@ function App() {
                   <select
                     aria-label={t("Phong cách mẫu đang xem", "Preview style")}
                     value={theme}
-                    onChange={(e) => setTheme(e.target.value as UI.ThemeStyle)}
+                    onChange={(e) =>
+                      setTheme(e.target.value as UI.ThemeStyle)
+                    }
                   >
                     {styles.map((s: { id: string; name: string }) => (
                       <option key={s.id} value={s.id}>
@@ -1268,15 +1306,26 @@ function App() {
               )}
               {mode === "code" && (
                 <div className="code-section">
-                  {loading ? (
-                    <p>{t("Đang tải mã nguồn…", "Loading source code…")}</p>
-                  ) : error ? (
-                    <p role="alert">
-                      {t(
-                        "Chưa tải được mã nguồn. Hãy thử lại hoặc tải lại trang.",
-                        "Couldn't load the source code. Try again or reload the page.",
-                      )}
+                  {!requestedSource ? (
+                    <p role="status">
+                      {t("Đang tải mã nguồn…", "Loading source code…")}
                     </p>
+                  ) : !requestedSource.files ? (
+                    <div>
+                      <p role="alert">
+                        {t(
+                          "Chưa tải được mã nguồn.",
+                          "Couldn't load the source code.",
+                        )}
+                      </p>
+                      <button
+                        className="site-button small"
+                        type="button"
+                        onClick={() => setSourceResult(null)}
+                      >
+                        {t("Thử lại", "Retry")}
+                      </button>
+                    </div>
                   ) : (
                     <>
                       <div className="file-tabs">
@@ -1284,6 +1333,7 @@ function App() {
                           <button
                             key={s.name}
                             className={file === s.name ? "active" : ""}
+                            aria-pressed={file === s.name}
                             onClick={() => setFile(s.name)}
                           >
                             {s.name}
@@ -1327,7 +1377,10 @@ function App() {
                   />
                   <CopyCode text={usage} copy={copy} locale={locale} />
                   <h3>
-                    {t("Tải riêng mẫu đang xem", "Run the standalone template")}
+                    {t(
+                      "Tải riêng mẫu đang xem",
+                      "Run the standalone template",
+                    )}
                   </h3>
                   <p>
                     {t(
@@ -1391,6 +1444,11 @@ function App() {
         className="docs-dialog"
         ref={docs}
         aria-labelledby="docs-title"
+        onClose={() =>
+          setFeedback((current) =>
+            current?.target === "guide" ? null : current,
+          )
+        }
         {...backdropHandlers}
       >
         <header className="block-dialog-head">
@@ -1411,6 +1469,11 @@ function App() {
           role="region"
           aria-label={t("Nội dung hướng dẫn", "Guide content")}
         >
+          {feedback?.target === "guide" && (
+            <p className="dialog-feedback" role="status">
+              {feedback.text}
+            </p>
+          )}
           <div className="install-section">
             <h3>
               {t("Tải một mẫu độc lập", "Download a standalone template")}
@@ -1530,9 +1593,9 @@ function App() {
           </div>
         </div>
       </dialog>
-      {message && !active && (
+      {feedback?.target === "gallery" && !active && (
         <div className="site-toast" role="status">
-          {message}
+          {feedback.text}
         </div>
       )}
     </div>

@@ -47,6 +47,7 @@ export function CartDrawer({
                 <small>{currency(item.price)}</small>
                 <div className="vb-quantity">
                   <button
+                    type="button"
                     aria-label={`Giảm ${item.name}`}
                     onClick={() =>
                       setItems((all) =>
@@ -64,6 +65,7 @@ export function CartDrawer({
                   </button>
                   <span>{item.quantity}</span>
                   <button
+                    type="button"
                     aria-label={`Tăng ${item.name}`}
                     onClick={() =>
                       setItems((all) =>
@@ -85,7 +87,11 @@ export function CartDrawer({
         ) : (
           <div className="vb-empty">
             <h3>Giỏ hàng đang trống.</h3>
-            <button className="vb-link" onClick={() => setItems(initialItems)}>
+            <button
+              type="button"
+              className="vb-link"
+              onClick={() => setItems(initialItems)}
+            >
               Khôi phục sản phẩm mẫu
             </button>
           </div>
@@ -96,6 +102,7 @@ export function CartDrawer({
         </div>
         <small>Phí vận chuyển được tính khi đặt hàng.</small>
         <button
+          type="button"
           className="vb-button vb-primary vb-wide"
           disabled={!items.length}
           onClick={() => {

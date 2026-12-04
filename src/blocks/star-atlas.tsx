@@ -363,15 +363,15 @@ function paintDust(
   context: CanvasRenderingContext2D,
   dust: StarDust[][],
   view: View,
-  from: Chart,
-  to: Chart,
-  progress: number,
+  layers: ReadonlyArray<{ chart: Chart; weight: number }>,
   gathered: number,
   time: number,
 ) {
-  const current = to.stars.map((star) => starPosition(star, view));
-  const previous =
-    to === from ? current : from.stars.map((star) => starPosition(star, view));
+  const positions = layers.map(({ chart, weight }) => ({
+    connections: chart.connections,
+    stars: chart.stars.map((star) => starPosition(star, view)),
+    weight,
+  }));
   const { width, height, compact } = view;
   dust.forEach((group, colorIndex) => {
     context.fillStyle = starColors[colorIndex];
@@ -385,20 +385,14 @@ function paintDust(
       const freeY =
         mix(milkyWay(spark.x, compact), spark.y * 0.91, 0.66) * height +
         spreadY;
-      const [a, b] =
-        to.connections[Math.floor(spark.point * to.connections.length)];
-      const [c, d] =
-        from.connections[Math.floor(spark.point * from.connections.length)];
-      const tx = mix(
-        mix(previous[c][0], previous[d][0], spark.progress),
-        mix(current[a][0], current[b][0], spark.progress),
-        progress,
-      );
-      const ty = mix(
-        mix(previous[c][1], previous[d][1], spark.progress),
-        mix(current[a][1], current[b][1], spark.progress),
-        progress,
-      );
+      let tx = 0;
+      let ty = 0;
+      for (const { connections, stars, weight } of positions) {
+        const [a, b] =
+          connections[Math.floor(spark.point * connections.length)];
+        tx += mix(stars[a][0], stars[b][0], spark.progress) * weight;
+        ty += mix(stars[a][1], stars[b][1], spark.progress) * weight;
+      }
       const trailed = gathered * (0.81 + spark.point * 0.15);
       const x = mix(freeX, tx, trailed);
       const y = mix(freeY, ty, trailed);
@@ -438,7 +432,9 @@ function AtlasSky({ variant, formation, preview }: AtlasSkyProps) {
     const dust = makeDust(preview);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let active = settings.current.variant;
-    let prior = active;
+    let appliedFormation = settings.current.formation;
+    const weights = charts.map<number>((_, index) => (index === active ? 1 : 0));
+    let startingWeights = weights.slice();
     let interpolation = 1;
     let gathered =
       preview || !settings.current.motion || reduce.matches ? 1 : 0.61;
@@ -462,12 +458,14 @@ function AtlasSky({ variant, formation, preview }: AtlasSkyProps) {
       if (moving) time += delta;
 
       const { variant: selected, formation: action } = settings.current;
-      if (active !== selected) {
-        prior = active;
+      const selectionChanged = active !== selected;
+      if (selectionChanged) {
+        startingWeights = weights.slice();
         active = selected;
         interpolation = 0;
       }
-      interpolation = moving ? Math.min(1, interpolation + delta * 1.16) : 1;
+      if (moving) interpolation = Math.min(1, interpolation + delta * 1.16);
+      else if (selectionChanged) interpolation = 1;
       const phase = time % 15;
       const automatic = phase < 8.5 || phase > 12.7 ? 1 : 0.11;
       const destination =
@@ -478,32 +476,33 @@ function AtlasSky({ variant, formation, preview }: AtlasSkyProps) {
             : moving
               ? automatic
               : gathered;
-      gathered = moving
-        ? mix(gathered, destination, 1 - Math.exp(-delta * 1.8))
-        : destination;
+      if (moving)
+        gathered = mix(gathered, destination, 1 - Math.exp(-delta * 1.8));
+      else if (action !== appliedFormation) gathered = destination;
+      appliedFormation = action;
       const visibility = ease((gathered - 0.44) / 0.46);
       const morph = ease(interpolation);
+      const layers = charts.flatMap((chart, index) => {
+        const weight = mix(
+          startingWeights[index],
+          index === active ? 1 : 0,
+          morph,
+        );
+        weights[index] = weight;
+        return weight > 0 ? [{ chart, weight }] : [];
+      });
 
       target!.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
       target!.drawImage(sky, 0, 0, view.width, view.height);
-      paintDust(
-        target!,
-        dust,
-        view,
-        charts[prior],
-        charts[active],
-        morph,
-        gathered,
-        time,
-      );
-      if (prior !== active)
-        paintChart(target!, charts[prior], view, (1 - morph) * visibility);
-      paintChart(target!, charts[active], view, morph * visibility);
+      paintDust(target!, dust, view, layers, gathered, time);
+      for (const { chart, weight } of layers)
+        paintChart(target!, chart, view, weight * visibility);
       if (moving) schedule();
+      else last = 0;
     }
 
     function resize() {
-      if (!visible) return;
+      if (!visible || document.hidden) return;
       const width = Math.max(1, host!.clientWidth);
       const height = Math.max(1, host!.clientHeight);
       const scale = Math.min(
@@ -535,24 +534,26 @@ function AtlasSky({ variant, formation, preview }: AtlasSkyProps) {
         frame = 0;
       }
       last = 0;
+      resize();
       schedule();
     }
 
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      resize();
       onVisibility();
     });
     const resizeObserver = new ResizeObserver(resize);
     requestPaint.current = schedule;
     resizeObserver.observe(host);
     intersection.observe(host);
+    window.addEventListener("resize", resize);
     document.addEventListener("visibilitychange", onVisibility);
     reduce.addEventListener("change", onVisibility);
     return () => {
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       intersection.disconnect();
+      window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
       reduce.removeEventListener("change", onVisibility);
       requestPaint.current = () => {};
@@ -574,6 +575,7 @@ export function StarAtlas({ locale = "vi", preview = false }: StarAtlasProps) {
   const [variant, setVariant] = useState(0);
   const [formation, setFormation] = useState<Formation>("auto");
   const gathered = formation === "gather";
+  const namedStars = charts[variant].stars.flatMap(([, , name]) => name ?? []);
 
   return (
     <section
@@ -586,6 +588,9 @@ export function StarAtlas({ locale = "vi", preview = false }: StarAtlasProps) {
       {!preview && (
         <div className="vb-cosmos-content">
           <h2>{en ? "Star atlas" : "Bản đồ sao"}</h2>
+          <output className="vb-atlas-star-list">
+            {charts[variant].name[locale]} · {namedStars.join(", ")}
+          </output>
           <p>
             {en
               ? "Choose a constellation and watch the stars find their place."

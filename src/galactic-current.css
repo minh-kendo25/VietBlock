@@ -123,6 +123,13 @@
   display: none;
 }
 
+.vb-theme[data-motion="off"]
+  .vb-root.vb-cosmos-current
+  .vb-current-actions
+  .vb-current-scatter {
+  display: none;
+}
+
 .vb-current-actions {
   display: flex;
   flex-wrap: wrap;
@@ -139,6 +146,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .vb-root.vb-cosmos-current
+    .vb-cosmos-tools
+    .vb-current-actions
+    .vb-current-scatter {
+    display: none;
+  }
+
   .vb-galactic-comet i {
     display: none;
   }

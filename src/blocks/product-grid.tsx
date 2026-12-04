@@ -16,6 +16,7 @@ export function ProductGrid({
   const [filter, setFilter] = useState("Tất cả");
   const [message, setMessage] = useState("");
   const categories = ["Tất cả", ...new Set(products.map((p) => p.category))];
+  const activeFilter = categories.includes(filter) ? filter : "Tất cả";
   return (
     <section className="vb-root vb-card vb-product-grid">
       <div className="vb-card-head">
@@ -27,8 +28,9 @@ export function ProductGrid({
       <div className="vb-shop-filters">
         {categories.map((c) => (
           <button
+            type="button"
             key={c}
-            aria-pressed={filter === c}
+            aria-pressed={activeFilter === c}
             onClick={() => setFilter(c)}
           >
             {c}
@@ -37,7 +39,9 @@ export function ProductGrid({
       </div>
       <div className="vb-shop-grid">
         {products
-          .filter((p) => filter === "Tất cả" || p.category === filter)
+          .filter(
+            (p) => activeFilter === "Tất cả" || p.category === activeFilter,
+          )
           .map((p, i) => (
             <article key={p.id}>
               <div className={`vb-shop-art art-${i % 4}`}>
@@ -48,6 +52,7 @@ export function ProductGrid({
                 <strong>{p.name}</strong>
                 <small>{currency(p.price)}</small>
                 <button
+                  type="button"
                   className="vb-icon-button"
                   aria-label={`Thêm ${p.name}`}
                   onClick={() => {
