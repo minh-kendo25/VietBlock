@@ -12,6 +12,8 @@
 <p align="center">
   <a href="https://viet-ui-orders-minh.minh-4915.chatgpt.site/?lang=vi">Xem demo</a>
   &nbsp;·&nbsp;
+  <a href="#giao-diện-và-demo">Ảnh giao diện</a>
+  &nbsp;·&nbsp;
   <a href="#chạy-thử">Chạy trên máy</a>
   &nbsp;·&nbsp;
   <a href="#bộ-sưu-tập">Bộ sưu tập</a>
@@ -22,6 +24,41 @@
 <p align="center"><strong>24 block</strong> · <strong>48 mẫu phối sẵn</strong> · React &amp; TypeScript · MIT</p>
 
 ---
+
+## Giao diện và demo
+
+Bấm vào ảnh để xem rõ hơn. Các mẫu tương tác dùng dữ liệu minh họa và chạy ngay trong trình duyệt.
+
+<table>
+  <tr>
+    <th align="left">Trang chủ · Giao diện sáng</th>
+    <th align="left">Bộ sưu tập · Giao diện tối</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="docs/assets/screenshots/homepage.jpg"><img src="docs/assets/screenshots/homepage.jpg" width="420" alt="Trang chủ VietBlock ở chế độ sáng với dải lụa 3D màu tím"></a><br>
+      Đổi giữa dải lụa, quỹ đạo và tinh thể 3D.
+    </td>
+    <td valign="top">
+      <a href="docs/assets/screenshots/gallery-dark.jpg"><img src="docs/assets/screenshots/gallery-dark.jpg" width="420" alt="Gallery tối với thanh lọc bên trái và lưới 48 mẫu React"></a><br>
+      Tìm mẫu bằng tiếng Việt hoặc tiếng Anh, lọc theo danh mục, phong cách và màu.
+    </td>
+  </tr>
+  <tr>
+    <th align="left">Quản lý đơn hàng · Tối giản</th>
+    <th align="left">Tổng quan số liệu · Midnight</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="docs/assets/screenshots/orders.jpg"><img src="docs/assets/screenshots/orders.jpg" width="420" alt="Bảng đơn hàng với ô tìm kiếm, bộ lọc trạng thái và phân trang"></a><br>
+      Tìm theo mã đơn hoặc tên khách, lọc trạng thái và lật trang. <a href="src/blocks/orders-table.tsx">Mã nguồn</a>
+    </td>
+    <td valign="top">
+      <a href="docs/assets/screenshots/analytics.jpg"><img src="docs/assets/screenshots/analytics.jpg" width="420" alt="Dashboard Midnight với ba chỉ số, bộ chọn thời gian và biểu đồ cột"></a><br>
+      Đổi khoảng thời gian để cập nhật chỉ số và biểu đồ. <a href="src/blocks/analytics-overview.tsx">Mã nguồn</a>
+    </td>
+  </tr>
+</table>
 
 ## Chạy thử
 

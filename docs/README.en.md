@@ -12,6 +12,8 @@
 <p align="center">
   <a href="https://viet-ui-orders-minh.minh-4915.chatgpt.site/?lang=en">Live demo</a>
   &nbsp;·&nbsp;
+  <a href="#screenshots-and-demos">Screenshots</a>
+  &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a>
   &nbsp;·&nbsp;
   <a href="../README.md">Tiếng Việt</a>
@@ -20,6 +22,41 @@
 <p align="center"><strong>24 blocks</strong> · <strong>48 style presets</strong> · React &amp; TypeScript · MIT</p>
 
 ---
+
+## Screenshots and demos
+
+Select any image to view it at full size. The interactive examples run in the browser with sample data.
+
+<table>
+  <tr>
+    <th align="left">Homepage · Light mode</th>
+    <th align="left">Gallery · Dark mode</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="assets/screenshots/homepage.jpg"><img src="assets/screenshots/homepage.jpg" width="420" alt="VietBlock's light homepage with a purple 3D ribbon"></a><br>
+      Switch between the ribbon, orbit, and crystal 3D scenes.
+    </td>
+    <td valign="top">
+      <a href="assets/screenshots/gallery-dark.jpg"><img src="assets/screenshots/gallery-dark.jpg" width="420" alt="Dark gallery with sidebar filters and a grid of React presets"></a><br>
+      Search in Vietnamese or English and filter by category, style, and color.
+    </td>
+  </tr>
+  <tr>
+    <th align="left">Orders table · Clean</th>
+    <th align="left">Analytics overview · Midnight</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="assets/screenshots/orders.jpg"><img src="assets/screenshots/orders.jpg" width="420" alt="Orders table with a search field, status filter, and pagination"></a><br>
+      Find an order by ID or customer name, filter by status, and page through results. <a href="../src/blocks/orders-table.tsx">Source</a>
+    </td>
+    <td valign="top">
+      <a href="assets/screenshots/analytics.jpg"><img src="assets/screenshots/analytics.jpg" width="420" alt="Midnight dashboard with three metrics, a date range picker, and a bar chart"></a><br>
+      Change the time range to update the metrics and chart. <a href="../src/blocks/analytics-overview.tsx">Source</a>
+    </td>
+  </tr>
+</table>
 
 ## Quick start
 
