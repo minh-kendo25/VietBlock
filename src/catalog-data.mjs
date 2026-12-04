@@ -1,3 +1,5 @@
+import { extraBlocks, makePresets } from "./extra-data.mjs";
+export { styles, colors, exampleCode } from "./extra-data.mjs";
 export const blocks = [
   {
     id: "orders-table",
@@ -134,4 +136,6 @@ export const blocks = [
       ],
     ],
   },
+  ...extraBlocks,
 ];
+export const presets = makePresets(blocks);

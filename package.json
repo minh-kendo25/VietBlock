@@ -1,12 +1,12 @@
 {
   "name": "viet-ui-blocks",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node scripts/build.mjs && node server.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/domain.test.mjs tests/distribution.test.mjs",
+    "test": "node --test tests/domain.test.mjs tests/distribution.test.mjs tests/gallery.test.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "description": "Copyable Vietnamese React UI blocks with interactive previews and standalone downloads",
@@ -16,13 +16,15 @@
       "types": "./lib/index.d.ts",
       "import": "./lib/index.js"
     },
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./lib/styles.css"
   },
   "types": "./lib/index.d.ts",
   "files": [
     "lib",
     "src/blocks",
     "src/styles.css",
+    "src/extra.css",
+    "src/themes.css",
     "README.md",
     "LICENSE"
   ],

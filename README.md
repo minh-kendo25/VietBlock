@@ -2,25 +2,58 @@
 
 **Giao diện React cho sản phẩm Việt. Xem thử, lấy code, tùy chỉnh thành sản phẩm của bạn.**
 
-Thư viện gồm 6 block độc lập, viết bằng React + TypeScript và CSS có sẵn. Mỗi block có mã nguồn, kiểu props, callback tích hợp và project ví dụ riêng. Website là nơi duyệt thư viện; bạn không cần mang cả website vào dự án.
+Thư viện gồm 24 block độc lập, viết bằng React + TypeScript và CSS có sẵn. Mỗi block có mã nguồn, kiểu props, callback tích hợp và project ví dụ riêng. Website là nơi duyệt thư viện; bạn không cần mang cả website vào dự án.
 
-| Block               | Component      | Tương tác                                                                |
-| ------------------- | -------------- | ------------------------------------------------------------------------ |
-| Quản lý đơn hàng    | `OrdersTable`  | Tìm kiếm không dấu, lọc, sắp xếp, phân trang, chi tiết, đổi trạng thái   |
-| Thông tin đặt hàng  | `CheckoutForm` | Form nhận hàng, giỏ hàng, phương thức thanh toán, callback gửi thông tin |
-| Hành trình đơn hàng | `OrderTracker` | Các bước xử lý đơn, trạng thái giao/hủy                                  |
-| Phiếu đơn hàng      | `InvoiceCard`  | Chi tiết sản phẩm, phí giao hàng, giảm giá, sao chép mã phiếu            |
-| Đặt lịch dịch vụ    | `BookingForm`  | Chọn dịch vụ, ngày/giờ, gửi yêu cầu qua callback                         |
-| Bảng giá            | `PricingTable` | Chuyển giá tháng/năm, chọn gói qua callback                              |
+| Block | Component | Tương tác |
+| --- | --- | --- |
+| Quản lý đơn hàng | `OrdersTable` | Tìm kiếm · Lọc · Phân trang |
+| Thông tin đặt hàng | `CheckoutForm` | Form · Giỏ hàng · Callback |
+| Hành trình đơn hàng | `OrderTracker` | Timeline · Trạng thái |
+| Phiếu đơn hàng | `InvoiceCard` | Chi tiết tiền · Sao chép |
+| Đặt lịch dịch vụ | `BookingForm` | Ngày hẹn · Khung giờ |
+| Bảng giá sản phẩm | `PricingTable` | Tháng / Năm · Chọn gói |
+| Hero chia đôi | `HeroSplit` | Chữ lớn · Đồ họa · CTA |
+| Hero trung tâm | `HeroCentered` | Tiêu đề · App preview · CTA |
+| Lưới tính năng | `FeatureGrid` | Bento · Icon · Nội dung |
+| Trích dẫn & câu chuyện | `Testimonials` | Quote · Chuyển trích dẫn |
+| Câu hỏi thường gặp | `FaqAccordion` | Accordion · Nội dung mở rộng |
+| Đăng ký bản tin | `NewsletterForm` | Email · Callback · Trạng thái gửi |
+| Liên hệ sáng tạo | `ContactForm` | Form · Bố cục chia đôi |
+| Đăng nhập | `LoginForm` | Email · Hiện mật khẩu |
+| Tạo tài khoản | `SignupForm` | Hồ sơ · Email · Mật khẩu |
+| Thẻ hồ sơ cá nhân | `ProfileCard` | Ảnh bìa CSS · Theo dõi |
+| Đội ngũ sáng tạo | `TeamGrid` | Nhân vật · Vai trò · Chọn hồ sơ |
+| Tổng quan số liệu | `AnalyticsOverview` | Chỉ số · Biểu đồ · Khoảng thời gian |
+| Bảng công việc Kanban | `KanbanBoard` | Ba cột · Di chuyển trạng thái |
+| Dòng hoạt động | `ActivityFeed` | Timeline · Đánh dấu đã đọc |
+| Thẻ sản phẩm nổi bật | `ProductCard` | Minh họa CSS · Màu sắc · Giỏ hàng |
+| Bộ sưu tập sản phẩm | `ProductGrid` | Lọc danh mục · Chọn sản phẩm |
+| Giỏ hàng gọn | `CartDrawer` | Số lượng · Tạm tính · Checkout |
+| Thẻ sự kiện | `EventCard` | Poster · Thông tin · Đăng ký |
+
+## Gallery nhiều phong cách
+
+24 loại component, 48 mẫu phối sẵn, 6 phong cách (clean, midnight, brutal, glass, editorial, soft) và 8 bảng màu. Gallery có lọc thể loại, phong cách, màu, tìm kiếm không dấu và lưu mẫu yêu thích trên trình duyệt. Thay đổi phong cách và màu trong cửa sổ mẫu rồi tải ZIP: App.tsx sẽ khớp chính xác lựa chọn hiện tại.
+
+Các nhóm gồm Landing, Dashboard, Bán hàng, Tài khoản, Cộng đồng, Marketing, Biểu mẫu, Dịch vụ, SaaS và Sự kiện. Số preset được tính riêng với số loại component.
+
+```tsx
+import { ThemeFrame, HeroSplit } from "viet-ui-blocks";
+import "viet-ui-blocks/styles.css";
+
+<ThemeFrame theme="brutal" color="amber">
+  <HeroSplit />
+</ThemeFrame>;
+```
 
 ## Lấy về dùng
 
 ### Cài gói thư viện đã tải
 
-Tải `viet-ui-blocks-0.2.0.tgz` từ website, đặt trong thư mục dự án React rồi chạy:
+Tải `viet-ui-blocks-0.3.0.tgz` từ website, đặt trong thư mục dự án React rồi chạy:
 
 ```bash
-npm install ./viet-ui-blocks-0.2.0.tgz
+npm install ./viet-ui-blocks-0.3.0.tgz
 ```
 
 ```tsx
@@ -47,7 +80,7 @@ Mở địa chỉ được in trong terminal, mặc định http://127.0.0.1:518
 
 ### Copy code vào dự án hiện có
 
-Copy file component `.tsx`, `shared.tsx` và `styles.css` từ ZIP vào cùng thư mục. Import component và CSS như ví dụ `App.tsx` trong gói. CSS được giới hạn ở các lớp `vb-*`; không ghi đè style toàn cục của ứng dụng.
+Copy file component `.tsx`, `shared.tsx`, `theme-frame.tsx` và `styles.css` từ ZIP vào cùng thư mục. Import component và CSS như ví dụ `App.tsx` trong gói. CSS được giới hạn ở các lớp `vb-*`; không ghi đè style toàn cục của ứng dụng.
 
 ## Nối dữ liệu và backend
 
@@ -84,7 +117,7 @@ npm run dev
 
 Catalogue: http://127.0.0.1:5186. Dashboard thử nghiệm ban đầu được giữ tại `/demo/orders/`.
 
-Build tạo bundle website, bundle thư viện, TypeScript declarations, 6 project ZIP độc lập, gói npm `.tgz`, mã nguồn để xem/copy và ZIP toàn bộ dự án. ZIP mã nguồn không chứa Git history, thông tin hosting hoặc dependency đã cài.
+Build tạo bundle website, bundle thư viện, TypeScript declarations, 24 project ZIP độc lập, gói npm `.tgz`, mã nguồn để xem/copy và ZIP toàn bộ dự án. ZIP mã nguồn không chứa Git history, thông tin hosting hoặc dependency đã cài.
 
 ## Cấu trúc
 

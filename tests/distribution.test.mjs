@@ -8,8 +8,8 @@ import { renderToString } from "react-dom/server";
 import * as library from "../lib/index.js";
 import { blocks } from "../src/catalog-data.mjs";
 
-test("All six library exports render without the catalogue or browser globals", () => {
-  assert.equal(blocks.length, 6);
+test("All component exports render without the catalogue or browser globals", () => {
+  assert.equal(blocks.length, 24);
   for (const block of blocks) {
     const html = renderToString(React.createElement(library[block.component]));
     assert.ok(html.length > 300, block.id);
@@ -22,6 +22,7 @@ test("Every downloadable block has actual source and a buildable standalone exam
     for (const name of [
       `src/${block.id}.tsx`,
       "src/shared.tsx",
+      "src/theme-frame.tsx",
       "src/styles.css",
       "src/App.tsx",
       "src/main.tsx",
