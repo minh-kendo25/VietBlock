@@ -5,6 +5,29 @@ import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { createAiPrompt } from "../src/ai-prompt.mjs";
+
+test("AI prompts use the exact preset or request the base block for a custom style", () => {
+  const options = {
+    blockId: "network-atlas",
+    component: "NetworkAtlas",
+    theme: "glass",
+    color: "cyan",
+    locale: "vi",
+    demoLocale: "vi",
+    motion: true,
+  };
+  const preset = createAiPrompt({
+    ...options,
+    presetId: "network-atlas--glass--cyan",
+  });
+  assert.match(preset, /get_block với \{"id":"network-atlas--glass--cyan","locale":"vi"\}/);
+  assert.ok(preset.includes('theme="glass", color="cyan", motion={true}'));
+  const custom = createAiPrompt({ ...options, color: "rose", locale: "en", motion: false });
+  assert.match(custom, /get_block with \{"id":"network-atlas","locale":"vi"\}/);
+  assert.ok(custom.includes('theme="glass", color="rose", motion={false}'));
+  assert.ok(custom.includes("/src/blocks/network-atlas.tsx"));
+});
 
 test("VietBlock MCP searches and returns an exact preset and selected source over stdio", async (t) => {
   const client = new Client({ name: "vietblock-tests", version: "1.0.0" });

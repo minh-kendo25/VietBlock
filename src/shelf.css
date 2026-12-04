@@ -366,7 +366,8 @@
 .shelf-app .shelf-results .card-footer {
   margin-top: auto;
   padding: 6px 0;
-  gap: 5px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
 }
 .shelf-app .shelf-results .card-footer button {
   min-height: 32px;
@@ -379,6 +380,34 @@
 .shelf-app .shelf-results .card-footer button:hover {
   text-decoration: underline;
   text-underline-offset: 0.23em;
+}
+
+.shelf-app .shelf-results .card-footer .card-ai-action {
+  padding: 4px 7px;
+  border: 1px solid var(--stroke);
+  border-radius: 7px;
+  background: var(--surface-raised);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.shelf-app .block-dialog-toolbar,
+.shelf-app .view-tabs {
+  flex-wrap: wrap;
+}
+
+.ai-prompt-panel .ai-prompt-text {
+  display: block;
+  width: 100%;
+  min-height: 10rem;
+  padding: 12px 14px;
+  resize: vertical;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.6;
 }
 
 .shelf-install {

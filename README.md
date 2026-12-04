@@ -27,6 +27,16 @@
 
 ---
 
+## Từ gallery vào dự án React với AI
+
+[![Bản đồ hạ tầng 3D đổi bản phối, sao chép prompt và chạy trong một dự án React riêng](docs/assets/network-atlas-ai-demo.gif)](docs/assets/network-atlas-ai-demo.gif)
+
+1. Mở **Bản đồ hạ tầng** và thử xoay sa bàn. Chọn **Glass** và màu **Lam**.
+2. Mở **Dùng với AI**, bấm **Sao chép prompt** và dán vào Codex, Claude Code hoặc Antigravity trong dự án React đích.
+3. Agent tra đúng bản phối qua VietBlock MCP hoặc dùng mã nguồn trong repo. Hình động minh họa luồng lấy bản phối qua MCP, rồi cài và chạy mẫu trong một dự án React riêng.
+
+[Thiết lập VietBlock MCP](docs/ai.md) · [Mã nguồn Bản đồ hạ tầng](src/blocks/network-atlas.tsx)
+
 ## Giao diện và demo
 
 Bấm vào ảnh để xem rõ hơn. Các mẫu tương tác dùng dữ liệu minh họa và chạy ngay trong trình duyệt.

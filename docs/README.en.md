@@ -25,6 +25,16 @@
 
 ---
 
+## From gallery to your React project with AI
+
+[![The network atlas switches presets, copies an AI prompt, and runs in a separate React project](assets/network-atlas-ai-demo.gif)](assets/network-atlas-ai-demo.gif)
+
+1. Open **Network atlas**, rotate the 3D map, and choose **Glass** and **Cyan**.
+2. Go to **Use with AI**, choose **Copy prompt**, and paste it into Codex, Claude Code, or Antigravity with your React project open.
+3. The agent can look up the preset through VietBlock MCP or work from the repository source. This animation illustrates querying the preset through MCP and installing and running it in a separate React project.
+
+[Set up VietBlock MCP](ai.md) · [Network atlas source](../src/blocks/network-atlas.tsx)
+
 ## Screenshots and demos
 
 Select any image to view it at full size. The interactive examples run in the browser with sample data.

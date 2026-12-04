@@ -5,6 +5,8 @@ import * as UI from "./blocks/index";
 import { Icon, normalize } from "./blocks/shared";
 import { StudioScene } from "./studio-scene";
 import { ProjectAbout, ProjectFooter, SiteBrand } from "./project-info";
+// @ts-ignore shared with the Node demo tools
+import { createAiPrompt } from "./ai-prompt.mjs";
 import { englishColors, englishProps } from "./catalog-language";
 // @ts-ignore shared with the Node catalogue tools
 import { englishBlocks, englishCategories } from "./catalog-labels.mjs";
@@ -517,6 +519,28 @@ function App() {
     setFeedback(null);
     setTemplateUrl(block.id);
   }
+  function promptFor(
+    block: Block,
+    selectedTheme: UI.ThemeStyle,
+    selectedColor: UI.ThemeColor,
+  ) {
+    const preset = (presets as Block[]).find(
+      ({ blockId, theme, color }) =>
+        blockId === block.blockId &&
+        theme === selectedTheme &&
+        color === selectedColor,
+    );
+    return createAiPrompt({
+      blockId: block.blockId,
+      component: block.component,
+      presetId: preset?.id,
+      theme: selectedTheme,
+      color: selectedColor,
+      locale,
+      demoLocale: block.props.some(([name]) => name === "locale") ? locale : "vi",
+      motion,
+    });
+  }
   function toggleSave(id: string) {
     setSaved((all) =>
       all.includes(id) ? all.filter((x) => x !== id) : [...all, id],
@@ -544,15 +568,23 @@ function App() {
       </button>
     );
   }
-  async function copy(text: string) {
-    const target = docs.current?.open ? "guide" : activeTarget || "gallery";
+  async function copy(text: string, promptTarget?: string) {
+    const target = promptTarget ??
+      (docs.current?.open ? "guide" : activeTarget || "gallery");
     try {
       await navigator.clipboard.writeText(text);
-      setFeedback({ target, text: t("Đã sao chép.", "Copied.") });
+      setFeedback({
+        target,
+        text: promptTarget
+          ? t("Đã sao chép prompt cho AI.", "AI prompt copied.")
+          : t("Đã sao chép.", "Copied."),
+      });
     } catch {
       setFeedback({
         target,
-        text: t(
+        text: promptTarget
+          ? t("Bạn có thể chọn và sao chép prompt trong ô bên dưới.", "Select and copy the prompt in the box below.")
+          : t(
           "Không thể truy cập clipboard. Bạn có thể bôi đen đoạn mã để sao chép.",
           "Clipboard unavailable. Select the code and copy it manually.",
         ),
@@ -1028,6 +1060,20 @@ function App() {
                           <Icon name="code" size={15} />
                           {t("Lấy code", "Get code")}
                         </button>
+                        <button
+                          type="button"
+                          className="card-ai-action"
+                          aria-label={`${t("Dùng với AI", "Use with AI")} · ${blockName(b)} · ${styleName(b.theme)}`}
+                          onClick={() => {
+                            open(b, "ai");
+                            void copy(
+                              promptFor(b, b.theme, b.color),
+                              `template:${b.id}`,
+                            );
+                          }}
+                        >
+                          {t("Dùng với AI", "Use with AI")}
+                        </button>
                       </div>
                     </div>
                   </article>
@@ -1184,6 +1230,14 @@ function App() {
               </button>
               <button
                 type="button"
+                aria-label={t("Dùng với AI", "Use with AI")}
+                title={t("Dùng với AI", "Use with AI")}
+                onClick={() => setMode("ai")}
+              >
+                AI
+              </button>
+              <button
+                type="button"
                 aria-label={t("Đóng mẫu", "Close template")}
                 title={t("Đóng mẫu", "Close template")}
                 onClick={() => dialog.current?.close()}
@@ -1228,6 +1282,7 @@ function App() {
                     ["preview", t("Xem thử", "Preview")],
                     ["code", t("Mã nguồn", "Source code")],
                     ["install", t("Cách sử dụng", "Usage")],
+                    ["ai", t("Dùng với AI", "Use with AI")],
                   ].map(([key, label]) => (
                     <button
                       key={key}
@@ -1257,9 +1312,10 @@ function App() {
                   <select
                     aria-label={t("Phong cách mẫu đang xem", "Preview style")}
                     value={theme}
-                    onChange={(e) =>
-                      setTheme(e.target.value as UI.ThemeStyle)
-                    }
+                    onChange={(e) => {
+                      setTheme(e.target.value as UI.ThemeStyle);
+                      setFeedback(null);
+                    }}
                   >
                     {styles.map((s: { id: string; name: string }) => (
                       <option key={s.id} value={s.id}>
@@ -1279,7 +1335,10 @@ function App() {
                         aria-label={`${t("Dùng màu", "Use")} ${colorName(c.id)}`}
                         aria-pressed={color === c.id}
                         className={color === c.id ? "selected" : ""}
-                        onClick={() => setColor(c.id as UI.ThemeColor)}
+                        onClick={() => {
+                          setColor(c.id as UI.ThemeColor);
+                          setFeedback(null);
+                        }}
                       />
                     ),
                   )}
@@ -1413,15 +1472,6 @@ function App() {
                     <code>npm install</code> {t("rồi", "and then")}{" "}
                     <code>npm run dev</code>.
                   </p>
-                  <h3>{t("Dùng mẫu này với AI", "Use this template with AI")}</h3>
-                  <CopyCode
-                    text={t(
-                      `Dùng VietBlock để tích hợp mẫu ${active.blockId} (${active.component}) vào dự án đang mở. Chọn theme ${theme}, màu ${color} và giao diện ${demoLocale === "vi" ? "tiếng Việt" : "tiếng Anh"}. Tra props bằng get_block qua VietBlock MCP hoặc đọc src/blocks/${active.blockId}.tsx trong repo https://github.com/minh-kendo25/VietBlock. Giữ hành vi tương tác, nối dữ liệu của dự án qua props và kiểm tra trên mobile.`,
-                      `Integrate VietBlock's ${active.blockId} (${active.component}) into the current project with the ${theme} theme, ${color} color and ${demoLocale === "vi" ? "Vietnamese" : "English"} demo language. Look up props with get_block in VietBlock MCP or read src/blocks/${active.blockId}.tsx in https://github.com/minh-kendo25/VietBlock. Preserve the interactions, wire project data through props, and verify the mobile layout.`,
-                    )}
-                    copy={copy}
-                    locale={locale}
-                  />
                   <h3>{t("Dữ liệu và callback", "Data and callbacks")}</h3>
                   <div className="props-scroll">
                     <table className="props-table">
@@ -1460,7 +1510,30 @@ function App() {
                   </p>
                 </div>
               )}
-              {message && (
+              {mode === "ai" && (
+                <section className="install-section ai-prompt-panel" aria-labelledby="template-ai-title">
+                  <h3 id="template-ai-title">{t("Prompt cho dự án của bạn", "Prompt for your project")}</h3>
+                  <p>{t("Dán prompt vào Codex, Claude Code hoặc Antigravity khi đang mở dự án React.", "Paste this prompt into Codex, Claude Code, or Antigravity with your React project open.")}</p>
+                  {message && <p role="status" className="dialog-feedback">{message}</p>}
+                  <textarea
+                    className="ai-prompt-text"
+                    aria-label={t("Prompt để sao chép", "Prompt to copy")}
+                    value={promptFor(active, theme, color)}
+                    readOnly
+                    rows={8}
+                  />
+                  <div className="ai-guide-links">
+                    <button type="button" className="site-button solid" onClick={() => copy(promptFor(active, theme, color), activeTarget)}>
+                      <Icon name="copy" size={16} />
+                      {t("Sao chép prompt", "Copy prompt")}
+                    </button>
+                    <a className="site-button" href="https://github.com/minh-kendo25/VietBlock/blob/main/docs/ai.md" target="_blank" rel="noreferrer">
+                      {t("Hướng dẫn MCP", "MCP setup")}
+                    </a>
+                  </div>
+                </section>
+              )}
+              {message && mode !== "ai" && (
                 <p className="dialog-feedback" role="status">
                   {message}
                 </p>

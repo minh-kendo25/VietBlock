@@ -49,6 +49,10 @@ In the IDE, open **MCP Servers → Manage MCP Servers → View raw config** and 
 
 ## Chọn mẫu / Choose a block
 
+Trong gallery, bấm **Dùng với AI** trên thẻ mẫu để sao chép prompt của bản phối đó. Nếu muốn đổi màu hoặc phong cách, mở mẫu, chỉnh lựa chọn, vào tab **Dùng với AI** rồi bấm **Sao chép prompt**. Dán prompt vào chat của agent khi đang mở dự án React đích.
+
+In the gallery, select **Use with AI** on a card to copy its preset prompt. To customize a template, open it, change the style or color, go to **Use with AI**, and select **Copy prompt**. Paste it into your agent with the destination React project open.
+
 1. `search_blocks` nhận từ khóa VI/EN, danh mục và phong cách tùy chọn. Ví dụ tìm `{"category":"EDM"}` hoặc `{"query":"quan ly don hang"}`.
 2. `get_block` nhận ID mẫu hoặc bản phối và trả props, đường dẫn xem thử, ZIP và đoạn React đã phối.
 3. `read_block_file` trả một file được liệt kê trong mẫu, mặc định là component. Dùng `startLine` nếu kết quả có dòng tiếp theo.
