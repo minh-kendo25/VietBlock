@@ -22,6 +22,9 @@ type Particle = {
   haloWidth: number;
   height: number;
   size: number;
+  scatterAngle: number;
+  scatterSpeed: number;
+  scatterStrength: number;
   dx: number;
   dy: number;
 };
@@ -61,6 +64,7 @@ function spiralAngle(arm: number, radius: number) {
 
 function makeParticles(preview: boolean) {
   const random = seeded(891101);
+  const scatterRandom = seeded(386071);
   const layers: Particle[][] = dustColors.flatMap(() => [[], [], []]);
   const flares: Particle[][] = flareColors.map(() => []);
   const count = preview ? 1000 : 2280;
@@ -76,6 +80,9 @@ function makeParticles(preview: boolean) {
       haloWidth: 0.63 + random() * 0.33 + scatter * 0.08,
       height: scatter * (broad ? 0.14 : 0.035),
       size: luminous ** 3.1,
+      scatterAngle: scatterRandom() * TAU,
+      scatterSpeed: (1.8 + scatterRandom() * 5) * (index % 2 ? -1 : 1),
+      scatterStrength: 0.24 + scatterRandom() * 0.76,
       dx: 0,
       dy: 0,
     };
@@ -267,10 +274,10 @@ export function createGalacticRenderer(
     const compactness = 1 - (0.21 + halo * 0.045) * gathered;
     const pulseActive = pulse > 0;
     const influenced = moving ? (pulseActive ? { x, y } : pointer) : null;
-    const fieldRadius = Math.max(105, Math.min(245, radius * 0.53));
+    const pointerRadius = Math.max(54, Math.min(98, radius * 0.21));
+    const fieldRadius = pulseActive ? pointerRadius * 1.68 : pointerRadius;
     const fieldRadius2 = fieldRadius ** 2;
-    const power = Math.min(205, Math.max(88, radius * 0.44));
-    const repulsion = pulseActive ? power * (0.38 + pulse * 0.8) : power;
+    const power = pointerRadius * (pulseActive ? pulse * 1.22 : 0.75);
     const mouseDx =
       !pulseActive && pointer && previousPointer
         ? previousPointer.x - pointer.x
@@ -282,15 +289,15 @@ export function createGalacticRenderer(
     // Sweep over the path travelled since the previous frame, capped for fast jumps.
     const sweepScale = Math.min(
       1,
-      fieldRadius / Math.max(1, Math.hypot(mouseDx, mouseDy)),
+      pointerRadius * 0.72 / Math.max(1, Math.hypot(mouseDx, mouseDy)),
     );
     const sweepX = mouseDx * sweepScale;
     const sweepY = mouseDy * sweepScale;
     const sweepLength2 = sweepX * sweepX + sweepY * sweepY;
     previousPointer = moving ? pointer : null;
     const drift = time * 0.048;
-    const easing = moving ? 1 - Math.exp(-delta * 28) : 1;
-    const rejoin = moving ? 1 - Math.exp(-delta * 2.8) : 1;
+    const easing = moving ? 1 - Math.exp(-delta * 13) : 1;
+    const rejoin = moving ? 1 - Math.exp(-delta * 4.1) : 1;
     ctx2d.setTransform(scale, 0, 0, scale, 0, 0);
     ctx2d.drawImage(sky!.canvas, 0, 0, width, height);
 
@@ -373,13 +380,20 @@ export function createGalacticRenderer(
           const squared = dx * dx + dy * dy;
           if (squared < fieldRadius2) {
             const distance = Math.sqrt(squared);
-            const push = (1 - distance / fieldRadius) ** 1.18 * repulsion;
-            const directionX =
-              distance > 0.01 ? dx / distance : Math.cos(rotation);
-            const directionY =
-              distance > 0.01 ? dy / distance : Math.sin(rotation);
-            offsetX = (directionX - directionY * 0.21) * push;
-            offsetY = (directionY + directionX * 0.21) * push;
+            const near = 1 - distance / fieldRadius;
+            const falloff = near * near * (3 - 2 * near);
+            const angle = particle.scatterAngle + time * particle.scatterSpeed;
+            const flutter = 0.78 + 0.22 * Math.sin(angle * 1.7);
+            const strength = falloff * particle.scatterStrength;
+            const push = strength * power * flutter;
+            // Keep a slight outward bias, but let each grain take its own path.
+            const outward = (pulseActive ? 0.45 : 0.28) / (distance + 10);
+            offsetX =
+              (Math.cos(angle) + dx * outward) * push -
+              sweepX * strength * 0.28;
+            offsetY =
+              (Math.sin(angle) + dy * outward) * push -
+              sweepY * strength * 0.28;
             responds = true;
           }
         }
@@ -402,8 +416,8 @@ export function createGalacticRenderer(
             0.87 + Math.sin(time * 1.55 + star.haloAzimuth * 7) * 0.13;
           const point = (0.36 + star.size * 1.1 + depth * 0.12) * lit;
           const displacement2 = star.dx * star.dx + star.dy * star.dy;
-          if (depth === 2 && displacement2 > 100) {
-            const streak = Math.min(4.4, Math.sqrt(displacement2) * 0.048);
+          if (depth === 2 && displacement2 > 144) {
+            const streak = Math.min(2.6, Math.sqrt(displacement2) * 0.045);
             const angle = Math.atan2(star.dy, star.dx);
             const length = point + streak;
             ctx2d.moveTo(

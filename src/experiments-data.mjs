@@ -64,9 +64,9 @@ export const experimentBlocks = [
     id: "material-lab",
     component: "MaterialLab",
     name: "Xưởng vật liệu",
-    tag: "Bong bóng tự biến hình · Vật liệu",
+    tag: "Bong bóng tự biến hình · Kéo thả",
     description:
-      "Bong bóng phản sắc tự đổi dáng khi lơ lửng. Chọn bề mặt để xem hiệu ứng và mã màu tương ứng.",
+      "Bong bóng phản sắc tự đổi dáng khi lơ lửng. Kéo bong bóng trong khung hoặc chọn vật liệu để đổi bề mặt.",
     props: [
       ["onSelect", "(hex) => void", "Nhận mã HEX của vật liệu được chọn."],
     ],

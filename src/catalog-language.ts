@@ -65,8 +65,8 @@ export const englishBlocks: Readonly<
   ],
   "material-lab": [
     "Material lab",
-    "Self-morphing bubble · Finish swatches",
-    "An iridescent bubble that continuously shifts shape as it floats. Choose a finish to see its optical effect and base color.",
+    "Self-morphing bubble · Drag to move",
+    "An iridescent bubble that shifts shape as it floats. Drag it around the scene or choose a finish to change its surface.",
   ],
   "orders-table": [
     "Order management",

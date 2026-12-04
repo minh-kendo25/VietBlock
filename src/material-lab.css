@@ -101,7 +101,7 @@
   display: grid;
   place-items: center;
   isolation: isolate;
-  height: clamp(230px, 42cqi, 422px);
+  height: clamp(250px, 43cqi, 432px);
   perspective: 900px;
 }
 
@@ -139,14 +139,19 @@
     );
   filter: blur(10px);
   transform: translateX(-50%);
+  translate: calc(var(--bubble-x, 0px) * 0.74);
   opacity: 0.73;
+  pointer-events: none;
+  transition: translate 0.48s cubic-bezier(0.19, 0.83, 0.28, 1);
   animation: vb-bubble-caustic 7.5s ease-in-out infinite;
 }
 
 .vb-material-float {
   width: min(73cqi, 78%, 338px);
   aspect-ratio: 1;
+  translate: var(--bubble-x, 0px) var(--bubble-y, 0px);
   transform: translateY(-10px);
+  transition: translate 0.48s cubic-bezier(0.19, 0.83, 0.28, 1);
   animation: vb-bubble-float 7.5s ease-in-out infinite;
 }
 
@@ -162,6 +167,9 @@
   width: 100%;
   height: 100%;
   isolation: isolate;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
   overflow: hidden;
   border-radius: 42% 58% 54% 46% / 49% 46% 54% 51%;
   border: 1px solid #fff7;
@@ -185,11 +193,29 @@
   animation: vb-bubble-morph 10s cubic-bezier(0.37, 0.16, 0.59, 0.84) infinite;
 }
 
+.vb-material-scene[data-dragging] :is(.vb-material-float, .vb-material-caustic) {
+  transition: none;
+}
+
+.vb-material-scene[data-dragging] .vb-material-float {
+  animation-play-state: paused;
+}
+
+.vb-material-scene[data-dragging] .vb-material-orb {
+  cursor: grabbing;
+}
+
+.vb-material-orb:focus-visible {
+  outline: 2px solid var(--bubble-ink);
+  outline-offset: 5px;
+}
+
 .vb-material-film {
   --vb-film-angle: 12deg;
   position: absolute;
   inset: -1px;
   border-radius: inherit;
+  pointer-events: none;
   background: conic-gradient(
     from var(--vb-film-angle) at 51% 49%,
     #fbddf34f,
