@@ -16,10 +16,12 @@
   &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a>
   &nbsp;·&nbsp;
+  <a href="ai.md">Use with AI</a>
+  &nbsp;·&nbsp;
   <a href="../README.md">Tiếng Việt</a>
 </p>
 
-<p align="center"><strong>32 blocks</strong> · <strong>64 style presets</strong> · React &amp; TypeScript · MIT</p>
+<p align="center"><strong>44 blocks</strong> · <strong>88 style presets</strong> · React &amp; TypeScript · MIT</p>
 
 ---
 
@@ -65,6 +67,10 @@ npm run dev
 Open [127.0.0.1:5186](http://127.0.0.1:5186). The gallery has Vietnamese and English navigation and search, light and dark themes, and interactive previews with Vietnamese sample content.
 
 ## Pick a starting point
+
+- **EDM** — [Rave poster](../src/blocks/rave-poster.tsx), [step sequencer](../src/blocks/step-sequencer.tsx), [festival timetable](../src/blocks/festival-timetable.tsx), and [laser console](../src/blocks/laser-console.tsx).
+- **Technology** — [Signal desk](../src/blocks/telemetry-console.tsx), [API workbench](../src/blocks/api-workbench.tsx), [command workspace](../src/blocks/command-workspace.tsx), and [network atlas](../src/blocks/network-atlas.tsx).
+- **Academic** — [Research reader](../src/blocks/research-reader.tsx), [learning roadmap](../src/blocks/learning-roadmap.tsx), [climate observatory](../src/blocks/climate-observatory.tsx), and [field guide](../src/blocks/field-guide.tsx).
 
 | Build | Try |
 | --- | --- |

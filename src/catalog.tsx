@@ -5,12 +5,9 @@ import * as UI from "./blocks/index";
 import { Icon, normalize } from "./blocks/shared";
 import { StudioScene } from "./studio-scene";
 import { ProjectAbout, ProjectFooter, SiteBrand } from "./project-info";
-import {
-  englishBlocks,
-  englishCategories,
-  englishColors,
-  englishProps,
-} from "./catalog-language";
+import { englishColors, englishProps } from "./catalog-language";
+// @ts-ignore shared with the Node catalogue tools
+import { englishBlocks, englishCategories } from "./catalog-labels.mjs";
 import type { Locale } from "./catalog-language";
 // @ts-ignore build-time metadata
 import {
@@ -39,6 +36,9 @@ import "./star-atlas.css";
 import "./galactic-current.css";
 import "./fullscreen-preview.css";
 import "./project-info.css";
+import "./edm-collection.css";
+import "./tech-collection.css";
+import "./academic-collection.css";
 type Block = {
   id: string;
   blockId: string;
@@ -49,6 +49,7 @@ type Block = {
   description: string;
   size: string;
   fullscreen?: boolean;
+  motion?: boolean;
   props: string[][];
   theme: UI.ThemeStyle;
   color: UI.ThemeColor;
@@ -115,7 +116,13 @@ const motionBlocks = new Set([
   "star-atlas",
   "galactic-current",
 ]);
+const hasMotion = (block: Block) => block.motion || motionBlocks.has(block.blockId);
 const categoryGroups = [
+  {
+    label: "Bộ sưu tập chủ đề",
+    english: "Themed collections",
+    names: ["EDM", "Công nghệ", "Học thuật"],
+  },
   {
     label: "Hiệu ứng",
     english: "Motion",
@@ -396,7 +403,7 @@ function App() {
         (styleFilter === "all" || b.theme === styleFilter) &&
         (colorFilter === "all" || b.color === colorFilter) &&
         (!onlySaved || saved.includes(b.id)) &&
-        (!onlyMotion || motionBlocks.has(b.blockId)) &&
+        (!onlyMotion || hasMotion(b)) &&
         terms.every((term) => index.includes(term))
       );
     })
@@ -881,8 +888,7 @@ function App() {
                   {t("Có chuyển động", "Animated")}{" "}
                   <span>
                     {
-                      presets.filter((p: Block) => motionBlocks.has(p.blockId))
-                        .length
+                      presets.filter(hasMotion).length
                     }
                   </span>
                 </button>
@@ -1406,6 +1412,15 @@ function App() {
                     <code>npm install</code> {t("rồi", "and then")}{" "}
                     <code>npm run dev</code>.
                   </p>
+                  <h3>{t("Dùng mẫu này với AI", "Use this template with AI")}</h3>
+                  <CopyCode
+                    text={t(
+                      `Dùng VietBlock để tích hợp mẫu ${active.blockId} (${active.component}) vào dự án đang mở. Chọn theme ${theme}, màu ${color} và giao diện ${demoLocale === "vi" ? "tiếng Việt" : "tiếng Anh"}. Tra props bằng get_block qua VietBlock MCP hoặc đọc src/blocks/${active.blockId}.tsx trong repo https://github.com/minh-kendo25/VietBlock. Giữ hành vi tương tác, nối dữ liệu của dự án qua props và kiểm tra trên mobile.`,
+                      `Integrate VietBlock's ${active.blockId} (${active.component}) into the current project with the ${theme} theme, ${color} color and ${demoLocale === "vi" ? "Vietnamese" : "English"} demo language. Look up props with get_block in VietBlock MCP or read src/blocks/${active.blockId}.tsx in https://github.com/minh-kendo25/VietBlock. Preserve the interactions, wire project data through props, and verify the mobile layout.`,
+                    )}
+                    copy={copy}
+                    locale={locale}
+                  />
                   <h3>{t("Dữ liệu và callback", "Data and callbacks")}</h3>
                   <div className="props-scroll">
                     <table className="props-table">
@@ -1574,6 +1589,22 @@ function App() {
                 "offers six styles and eight palettes. Pass your data and callbacks through the component props.",
               )}
             </p>
+            <h3 id="ai-guide-title">{t("Dùng VietBlock với AI", "Use VietBlock with AI")}</h3>
+            <p>
+              {t(
+                "Kết nối MCP trong Codex, Claude Code hoặc Antigravity để AI tìm mẫu theo mô tả, xem cách dùng và đọc mã nguồn từ bản clone.",
+                "Connect MCP in Codex, Claude Code, or Antigravity to search templates, get usage, and read source files from your checkout.",
+              )}
+            </p>
+            <div className="ai-guide-links">
+              <a className="site-button" href="https://github.com/minh-kendo25/VietBlock/blob/main/docs/ai.md" target="_blank" rel="noreferrer">
+                {t("Cài đặt MCP", "Set up MCP")}
+              </a>
+              <a className="site-button" href="./catalog.json" download>
+                {t("Tải danh mục JSON", "Download JSON catalogue")}
+              </a>
+              <a className="site-button" href="./llms.txt" download>llms.txt</a>
+            </div>
             <h3>{t("Lưu mẫu yêu thích", "Save your favorites")}</h3>
             <p>
               {t(

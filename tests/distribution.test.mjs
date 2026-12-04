@@ -10,7 +10,7 @@ import * as library from "../lib/index.js";
 import { blocks } from "../src/catalog-data.mjs";
 
 test("All component exports render without the catalogue or browser globals", () => {
-  assert.equal(blocks.length, 32);
+  assert.equal(blocks.length, 44);
   for (const block of blocks) {
     const html = renderToString(React.createElement(library[block.component]));
     assert.ok(html.length > 300, block.id);
@@ -79,6 +79,8 @@ test("Source archive excludes hosting identity, Git history and user data", asyn
   );
   assert.ok(zip["src/blocks/orders-table.tsx"]);
   assert.ok(zip["scripts/build.mjs"]);
+  assert.ok(zip["scripts/mcp.mjs"]);
+  assert.ok(zip["AGENTS.md"]);
   assert.ok(zip["package-lock.json"]);
   for (const name of Object.keys(zip))
     assert.ok(

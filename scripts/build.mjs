@@ -12,6 +12,7 @@ import {
 import { resolve, join, dirname } from "node:path";
 import { execFileSync } from "node:child_process";
 import { blocks, presets, exampleCode } from "../src/catalog-data.mjs";
+import { siteCatalogue } from "./catalog-index.mjs";
 const root = resolve(import.meta.dirname, "..");
 process.chdir(root);
 const { name: packageName, version, devDependencies } = JSON.parse(
@@ -63,6 +64,7 @@ await build({
 });
 await copyFile("src/site.html", "dist/index.html");
 await copyFile("LICENSE", "dist/LICENSE");
+await copyFile("llms.txt", "dist/llms.txt");
 await cp("legacy/orders", "dist/demo/orders", { recursive: true });
 await copyFile("legacy/orders/domain.mjs", "dist/domain.mjs");
 const license = await readFile("LICENSE", "utf8");
@@ -81,6 +83,9 @@ const css = (
       "src/space-scenes.css",
       "src/star-atlas.css",
       "src/galactic-current.css",
+      "src/edm-collection.css",
+      "src/tech-collection.css",
+      "src/academic-collection.css",
     ].map((path) => readFile(path, "utf8")),
   )
 ).join("\n");
@@ -231,6 +236,8 @@ for (const file of [
   "package-lock.json",
   "tsconfig.json",
   "README.md",
+  "AGENTS.md",
+  "llms.txt",
   "LICENSE",
   "server.mjs",
   ".gitignore",
@@ -272,7 +279,7 @@ if (
 }
 await writeFile(
   "dist/catalog.json",
-  JSON.stringify({ packageVersion: version, blocks, presets }, null, 2),
+  JSON.stringify(siteCatalogue(version), null, 2),
 );
 console.log(
   `Built ${blocks.length} components, ${presets.length} curated presets, standalone downloads and npm library.`,

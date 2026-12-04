@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { resolve } from "node:path";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+
+test("VietBlock MCP searches and returns an exact preset and selected source over stdio", async (t) => {
+  const client = new Client({ name: "vietblock-tests", version: "1.0.0" });
+  t.after(() => client.close());
+  await client.connect(new StdioClientTransport({
+    command: process.execPath,
+    args: [resolve("scripts/mcp.mjs")],
+    cwd: tmpdir(),
+  }));
+  const { tools } = await client.listTools();
+  assert.deepEqual(tools.map((tool) => tool.name), ["search_blocks", "get_block", "read_block_file"]);
+  assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint));
+
+  const call = (name, args) => client.callTool({ name, arguments: args });
+  const text = (result) => result.content[0].text;
+  const matches = JSON.parse(text(await call("search_blocks", { query: "quan ly don hang" })));
+  assert.equal(matches[0].id, "orders-table");
+  const edm = JSON.parse(text(await call("search_blocks", { category: "edm" })));
+  assert.equal(edm.length, 4);
+  const result = await call("get_block", { id: "laser-console--glass--violet", locale: "en" });
+  const block = JSON.parse(text(result));
+  assert.match(block.example, /theme="glass" color="violet".*\n\s*<LaserConsole locale="en"/);
+  assert.equal(block.presets.length, 2);
+  assert.equal(block.selected.zip, "./downloads/laser-console--glass--violet.zip");
+  assert.ok(block.files.includes("src/edm-collection.css"));
+
+  const source = await call("read_block_file", { id: "laser-console" });
+  assert.equal(source.isError, undefined);
+  assert.match(text(source), /^src\/blocks\/laser-console\.tsx · lines 1–/);
+  assert.match(text(source), /LaserConsole/);
+  assert.equal((await call("read_block_file", { id: "laser-console", path: "../.env" })).isError, true);
+  assert.equal((await call("get_block", { id: "missing-block" })).isError, true);
+});
+
+test("Built catalogue gives every block a source route, a ZIP, and localized metadata", async () => {
+  const catalogue = JSON.parse(await readFile("dist/catalog.json", "utf8"));
+  assert.equal(catalogue.schemaVersion, 1);
+  assert.equal(catalogue.entries.length, 44);
+  for (const entry of catalogue.entries) {
+    assert.ok(entry.name.vi && entry.name.en && entry.description.en);
+    assert.ok(entry.files.includes(entry.componentPath));
+    const files = JSON.parse(await readFile(new URL(entry.source, new URL("../dist/", import.meta.url)), "utf8"));
+    assert.ok(files.some(({name, content}) => name === entry.componentPath.split("/").at(-1) && content.includes(entry.component)));
+    assert.equal(entry.presets.length, 2);
+  }
+});

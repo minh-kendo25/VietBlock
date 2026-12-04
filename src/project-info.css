@@ -280,3 +280,10 @@
     grid-column: 1 / -1;
   }
 }
+
+.ai-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px 20px;
+}

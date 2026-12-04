@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/build.mjs && node server.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/domain.test.mjs tests/distribution.test.mjs tests/gallery.test.mjs tests/typography.test.mjs",
+    "test": "node --test tests/domain.test.mjs tests/distribution.test.mjs tests/gallery.test.mjs tests/typography.test.mjs tests/mcp.test.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "description": "Copyable Vietnamese React UI blocks with interactive previews and standalone downloads",
@@ -37,12 +37,14 @@
     "react": ">=18"
   },
   "devDependencies": {
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "7.0.2",
     "esbuild": "0.28.2",
-    "fflate": "^0.8.2"
+    "fflate": "^0.8.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
   }
 }

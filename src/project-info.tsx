@@ -133,6 +133,11 @@ export function ProjectFooter({
                 </a>
               </li>
               <li>
+                <a href={`${repositoryUrl}/blob/main/docs/ai.md`} target="_blank" rel="noreferrer">
+                  {t("Kết nối với AI", "Connect to AI")}
+                </a>
+              </li>
+              <li>
                 <a href="./LICENSE" download="VietBlock-MIT.txt">
                   {t("Giấy phép MIT", "MIT license")}
                 </a>

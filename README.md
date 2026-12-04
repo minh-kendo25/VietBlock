@@ -18,10 +18,12 @@
   &nbsp;·&nbsp;
   <a href="#bộ-sưu-tập">Bộ sưu tập</a>
   &nbsp;·&nbsp;
+  <a href="docs/ai.md">Dùng với AI</a>
+  &nbsp;·&nbsp;
   <a href="docs/README.en.md">English</a>
 </p>
 
-<p align="center"><strong>32 block</strong> · <strong>64 mẫu phối sẵn</strong> · React &amp; TypeScript · MIT</p>
+<p align="center"><strong>44 block</strong> · <strong>88 mẫu phối sẵn</strong> · React &amp; TypeScript · MIT</p>
 
 ---
 
@@ -68,6 +70,10 @@ Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tư
 
 ## Bộ sưu tập
 
+- **EDM** — [Áp phích rave](src/blocks/rave-poster.tsx), [máy tạo nhịp](src/blocks/step-sequencer.tsx), [lịch diễn lễ hội](src/blocks/festival-timetable.tsx) và [bàn điều khiển laser](src/blocks/laser-console.tsx).
+- **Công nghệ** — [Bàn đo tín hiệu](src/blocks/telemetry-console.tsx), [xưởng API](src/blocks/api-workbench.tsx), [bảng lệnh](src/blocks/command-workspace.tsx) và [bản đồ hạ tầng](src/blocks/network-atlas.tsx).
+- **Học thuật** — [Trình đọc nghiên cứu](src/blocks/research-reader.tsx), [lộ trình học tập](src/blocks/learning-roadmap.tsx), [đài quan sát khí hậu](src/blocks/climate-observatory.tsx) và [sổ tay thực địa](src/blocks/field-guide.tsx).
+
 | Bạn đang làm | Mẫu để bắt đầu |
 | --- | --- |
 | **Bán hàng** | [Bảng đơn hàng](src/blocks/orders-table.tsx), [form đặt hàng](src/blocks/checkout-form.tsx), [theo dõi giao hàng](src/blocks/order-tracker.tsx), [giỏ hàng](src/blocks/cart-drawer.tsx) |
@@ -78,7 +84,7 @@ Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tư
 | **Nền toàn màn hình** | [Bản đồ sao](src/blocks/star-atlas.tsx), [dòng chảy thiên hà](src/blocks/galactic-current.tsx) |
 
 <details>
-<summary>Xem cả 32 block</summary>
+<summary>Xem cả 44 block</summary>
 
 | Block | Component | Tương tác |
 | --- | --- | --- |
@@ -111,9 +117,21 @@ Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tư
 | Đài đĩa than | `VinylDeck` | Đĩa xoay · Chọn bản thu |
 | Vé hologram | `PrismPass` | Phản quang · Lật vé 3D |
 | Bưu thiếp địa hình | `TerrainPostcards` | Giấy cắt lớp · Đổi điểm đến |
-| Xưởng vật liệu | `MaterialLab` | Bong bóng tự biến hình · Vật liệu |
+| Xưởng vật liệu | `MaterialLab` | Bong bóng tự biến hình · Kéo thả |
 | Bản đồ sao | `StarAtlas` | Nền toàn màn hình · Chòm sao |
 | Dòng chảy thiên hà | `GalacticCurrent` | Nền toàn màn hình · Hạt né con trỏ |
+| Áp phích rave | `RavePoster` | Áp phích tương tác · Nghệ sĩ |
+| Máy tạo nhịp | `StepSequencer` | Trống điện tử · Lưới nhịp |
+| Lịch diễn lễ hội | `FestivalTimetable` | Lịch diễn · Sân khấu |
+| Bàn điều khiển laser | `LaserConsole` | Sân khấu 3D · Ánh sáng |
+| Bàn đo tín hiệu | `TelemetryConsole` | Chỉ số · Lọc theo thời gian |
+| Xưởng API | `ApiWorkbench` | Tài liệu · Phản hồi mẫu |
+| Bảng lệnh | `CommandWorkspace` | Tìm lệnh · Điều hướng bàn phím |
+| Bản đồ hạ tầng | `NetworkAtlas` | Tô-pô · Chi tiết nút |
+| Trình đọc nghiên cứu | `ResearchReader` | Tóm tắt · Trích dẫn |
+| Lộ trình học tập | `LearningRoadmap` | Tiến độ · Chọn học phần |
+| Đài quan sát khí hậu | `ClimateObservatory` | Biểu đồ · Đổi chỉ số |
+| Sổ tay thực địa | `FieldGuide` | Tìm kiếm · Phiếu mẫu |
 
 </details>
 

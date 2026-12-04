@@ -1,5 +1,6 @@
 import { extraBlocks, makePresets } from "./extra-data.mjs";
 import { experimentBlocks } from "./experiments-data.mjs";
+import { themedBlocks } from "./themed-data.mjs";
 export { styles, colors, exampleCode } from "./extra-data.mjs";
 export const blocks = [
   {
@@ -139,5 +140,6 @@ export const blocks = [
   },
   ...extraBlocks,
   ...experimentBlocks,
+  ...themedBlocks,
 ];
 export const presets = makePresets(blocks);

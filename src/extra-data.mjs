@@ -286,8 +286,20 @@ export function makePresets(blocks) {
     }));
   });
   const rank = [
+    "rave-poster",
+    "network-atlas",
+    "research-reader",
+    "laser-console",
+    "api-workbench",
+    "climate-observatory",
     "star-atlas",
     "galactic-current",
+    "step-sequencer",
+    "field-guide",
+    "telemetry-console",
+    "festival-timetable",
+    "command-workspace",
+    "learning-roadmap",
     "prism-pass",
     "material-lab",
     "meme-caption",

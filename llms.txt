@@ -1,0 +1,15 @@
+# VietBlock
+
+> Reusable React and TypeScript UI blocks. Try the bilingual gallery, choose a preset, then use the package or the standalone source.
+
+## Find a block
+
+- [Built bilingual catalogue](./catalog.json): block IDs, supported props, React files, presets, preview routes, and ZIPs.
+- [Repository metadata](https://github.com/minh-kendo25/VietBlock/blob/main/src/catalog-data.mjs): authoritative IDs and preset definitions.
+- [AI setup](https://github.com/minh-kendo25/VietBlock/blob/main/docs/ai.md): local MCP for Codex, Claude Code, and Google Antigravity.
+- [React source](https://github.com/minh-kendo25/VietBlock/tree/main/src/blocks): implementation and TypeScript interfaces.
+- [MIT license](./LICENSE): code license. Bundled fonts have separate SIL Open Font License notices.
+
+## Use a block
+
+Run VietBlock MCP with an authorized source checkout. Call `search_blocks`, then `get_block` for a preset and example. Use `read_block_file` for the specific file you plan to change. Import the library CSS once and wrap a packaged block in ThemeFrame. The example data is illustrative.
