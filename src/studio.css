@@ -219,22 +219,6 @@
 .studio-hero .hero-tech i {
   background: #b19bc8;
 }
-.studio-hero .motion-toggle {
-  background: var(--surface);
-  border-color: var(--stroke);
-  color: var(--muted);
-  font-size: 0.8rem;
-  min-height: 36px;
-  border-radius: 9px;
-}
-.studio-hero .motion-toggle > span {
-  background: var(--accent);
-  box-shadow: 0 0 10px #c2a3ff9a;
-}
-.studio-hero .motion-toggle[aria-pressed="false"] > span {
-  background: #81808c;
-  box-shadow: none;
-}
 
 .studio-scene {
   --glow: #8651f1;
@@ -422,6 +406,30 @@
   border-color: #825eab;
   background: #48315e;
   box-shadow: inset 0 1px 0 #e5c3ff39;
+}
+.studio-scene-controls .studio-motion-button {
+  display: grid;
+  place-items: center;
+  min-width: 35px;
+  padding: 0;
+  border-color: var(--stroke);
+  margin-inline-start: auto;
+}
+.studio-motion-button::before {
+  content: "";
+  width: 9px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.studio-motion-button[data-playing="true"]::before {
+  clip-path: none;
+  background: linear-gradient(
+    90deg,
+    currentColor 0 33%,
+    transparent 33% 67%,
+    currentColor 67%
+  );
 }
 .studio-fallback {
   inset: 16% 20%;
@@ -687,7 +695,8 @@
 .studio-app .style-guide {
   border-color: var(--stroke);
 }
-.studio-app .style-chip:is(.chip-clean, .chip-brutal, .chip-editorial, .chip-soft) {
+.studio-app
+  .style-chip:is(.chip-clean, .chip-brutal, .chip-editorial, .chip-soft) {
   color: #251934;
 }
 .studio-app .style-chip:is(.chip-clean, .chip-editorial, .chip-soft) > small {
@@ -749,13 +758,7 @@
   border-color: var(--stroke);
 }
 .studio-app
-  :is(
-    .close-button,
-    .customize-bar,
-    .props-table th,
-    .motion-preview-toggle,
-    .customize-bar select
-  ) {
+  :is(.close-button, .customize-bar, .props-table th, .customize-bar select) {
   background: var(--surface-raised);
   color: var(--ink);
   border-color: var(--stroke);

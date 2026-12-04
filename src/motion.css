@@ -30,14 +30,6 @@
   letter-spacing: 2px;
   color: #8eaca9;
 }
-.vb-scene-indicator {
-  font-size: 10px;
-  color: #a5e5c9;
-  border: 1px solid #c0f8e51f;
-  background: #a5e5c908;
-  padding: 3px 8px;
-  border-radius: 20px;
-}
 .vb-scene-canvas {
   height: 395px;
   position: relative;
@@ -187,9 +179,6 @@
   font-size: 8px;
   letter-spacing: 1.3px;
 }
-.vb-motion-scene.compact .vb-scene-indicator {
-  font-size: 8px;
-}
 .vb-motion-scene.compact .vb-scene-center > span {
   font-size: 48px;
 }
@@ -245,20 +234,11 @@
 .vb-root .vb-primary:hover:before {
   transform: translateX(130%) skewX(-20deg);
 }
-.vb-theme .vb-orbit-art > span {
-  animation: vb-sphere-breathe 7s ease-in-out infinite;
+.vb-theme .vb-planet-system {
+  animation: vb-planet-drift 10s ease-in-out infinite;
 }
-.vb-theme .vb-orbit-art > i {
-  animation: vb-art-orbit 18s linear infinite;
-}
-.vb-theme .vb-orbit-art > b {
-  animation: vb-float-small 5.5s ease-in-out infinite;
-}
-.vb-theme .vb-art-label {
-  animation: vb-label-float 5s ease-in-out infinite;
-}
-.vb-theme .vb-event-flower {
-  animation: vb-flower-turn 28s linear infinite;
+.vb-theme .vb-event-prism {
+  animation: vb-prism-drift 9s ease-in-out infinite;
 }
 .vb-theme .vb-bottle {
   animation: vb-bottle-float 6s ease-in-out infinite;
@@ -428,34 +408,6 @@
   text-align: right;
   margin-top: 12px;
 }
-.motion-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: none;
-  color: #9dc3ac;
-  border: 1px solid #aac6b322;
-  border-radius: 5px;
-  font: 400 11px/1.7 var(--vb-font-sans);
-  padding: 5px 9px;
-  margin-top: 18px;
-  cursor: pointer;
-}
-.motion-toggle > span {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #b4ef9d;
-  box-shadow: 0 0 8px #b4ef9d55;
-}
-.motion-toggle[aria-pressed="false"] > span {
-  background: #7b8c82;
-  box-shadow: none;
-}
-.motion-toggle:disabled {
-  cursor: default;
-  opacity: 0.65;
-}
 .motion-hero .hero-kicker {
   animation: vb-hero-arrive 0.7s 0.05s both;
 }
@@ -554,19 +506,6 @@
   background: #e6efdf;
   border-color: #bdd2ad;
   color: #31572d;
-}
-.motion-preview-toggle {
-  font-size: 11px;
-  padding: 6px 9px;
-  border: 1px solid #dce5d7;
-  border-radius: 5px;
-  background: white;
-  color: #5d7754;
-  cursor: pointer;
-  margin-left: auto;
-}
-.motion-preview-toggle:disabled {
-  opacity: 0.5;
 }
 .motion-label {
   display: inline-block;
@@ -700,21 +639,15 @@
   height: 48px;
   animation-delay: 0.9s;
 }
-.mini-demo .vb-theme .vb-orbit-art > span,
-.mini-demo .vb-theme .vb-orbit-art > i,
-.mini-demo .vb-theme .vb-orbit-art > b,
-.mini-demo .vb-theme .vb-art-label,
-.mini-demo .vb-theme .vb-event-flower,
+.mini-demo .vb-theme .vb-planet-system,
+.mini-demo .vb-theme .vb-event-prism,
 .mini-demo .vb-theme .vb-bottle,
 .mini-demo .vb-theme .vb-product-shadow,
 .mini-demo .vb-theme .vb-profile-cover > span {
   animation-play-state: paused;
 }
-.catalog-card:hover .mini-demo .vb-theme .vb-orbit-art > span,
-.catalog-card:hover .mini-demo .vb-theme .vb-orbit-art > i,
-.catalog-card:hover .mini-demo .vb-theme .vb-orbit-art > b,
-.catalog-card:hover .mini-demo .vb-theme .vb-art-label,
-.catalog-card:hover .mini-demo .vb-theme .vb-event-flower,
+.catalog-card:hover .mini-demo .vb-theme .vb-planet-system,
+.catalog-card:hover .mini-demo .vb-theme .vb-event-prism,
 .catalog-card:hover .mini-demo .vb-theme .vb-bottle,
 .catalog-card:hover .mini-demo .vb-theme .vb-product-shadow,
 .catalog-card:hover .mini-demo .vb-theme .vb-profile-cover > span {
@@ -735,50 +668,24 @@
     transform: translate(-50%, -50%) rotate(360deg);
   }
 }
-@keyframes vb-sphere-breathe {
+@keyframes vb-planet-drift {
   0%,
   100% {
-    transform: translate(-50%, -50%) scale(1);
+    transform: rotate(0deg);
   }
   50% {
-    transform: translate(-50%, -55%) scale(1.04);
+    transform: translateY(-8px) rotate(10deg);
   }
 }
-@keyframes vb-art-orbit {
+@keyframes vb-prism-drift {
   0%,
   100% {
-    transform: translate(-50%, -50%) perspective(440px) rotateY(-14deg)
-      rotateX(34deg) rotateZ(-24deg);
+    transform: perspective(480px) translateY(0) rotateX(11deg) rotateY(-18deg)
+      rotateZ(-9deg);
   }
   50% {
-    transform: translate(-50%, -56%) perspective(440px) rotateY(24deg)
-      rotateX(52deg) rotateZ(-39deg);
-  }
-}
-@keyframes vb-float-small {
-  0%,
-  100% {
-    transform: translateY(0) rotate(20deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(35deg);
-  }
-}
-@keyframes vb-label-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-@keyframes vb-flower-turn {
-  from {
-    transform: perspective(450px) rotateX(28deg) rotateZ(-22deg);
-  }
-  to {
-    transform: perspective(450px) rotateX(28deg) rotateZ(338deg);
+    transform: perspective(480px) translateY(-10px) rotateX(-9deg)
+      rotateY(21deg) rotateZ(7deg);
   }
 }
 @keyframes vb-bottle-float {
@@ -983,10 +890,6 @@
   .motion-hero .hero-tech {
     font-size: 10px;
   }
-  .motion-toggle {
-    font-size: 11px;
-    margin-top: 14px;
-  }
   .hero-motion-stage .vb-scene-canvas {
     height: 280px;
   }
@@ -998,10 +901,6 @@
   .vb-scene-wordmark {
     font-size: 8px;
     letter-spacing: 1.2px;
-  }
-  .vb-scene-indicator {
-    font-size: 8px;
-    padding: 3px 6px;
   }
   .vb-scene-center > span {
     font-size: 54px;
@@ -1072,9 +971,6 @@
   }
   .lab-bars i {
     width: 8px;
-  }
-  .motion-preview-toggle {
-    margin-left: 0;
   }
   .vb-root .vb-hero-motion {
     margin-top: 22px;

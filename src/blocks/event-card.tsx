@@ -21,7 +21,8 @@ export function EventCard({
           <br />
           AFTERNOON
         </span>
-        <div className="vb-event-flower" aria-hidden="true">
+        <div className="vb-event-prism" aria-hidden="true">
+          <i />
           <i />
           <i />
           <i />

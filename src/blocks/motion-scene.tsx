@@ -258,11 +258,6 @@ export function MotionScene({
     >
       <div className="vb-scene-top">
         <span className="vb-scene-wordmark">UI CONSTELLATION</span>
-        <span className="vb-scene-indicator">
-          {paused || localPause || !enabled || reduced
-            ? "Tĩnh"
-            : "Đang chuyển động"}
-        </span>
       </div>
       <div className="vb-scene-canvas" ref={containerRef}>
         <canvas
@@ -309,11 +304,11 @@ export function MotionScene({
           </button>
         </div>
       )}
-      <span className="vb-scene-hint">
-        {compact
-          ? "Thiết kế bằng code. Chuyển động có chủ đích."
-          : "Kéo để khám phá · Phím mũi tên để xoay"}
-      </span>
+      {!compact && (
+        <span className="vb-scene-hint">
+          Kéo để khám phá · Phím mũi tên để xoay
+        </span>
+      )}
     </div>
   );
 }

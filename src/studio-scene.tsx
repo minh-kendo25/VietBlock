@@ -9,7 +9,13 @@ const angles = [
   [0.63, -0.25, -0.32],
 ];
 
-export function StudioScene({ motion }: { motion: boolean }) {
+export function StudioScene({
+  motion,
+  onToggleMotion,
+}: {
+  motion: boolean;
+  onToggleMotion?: () => void;
+}) {
   const [selected, setSelected] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -225,6 +231,16 @@ export function StudioScene({ motion }: { motion: boolean }) {
           ))}
         </div>
         <span>Kéo để xoay</span>
+        {onToggleMotion && (
+          <button
+            type="button"
+            className="studio-motion-button"
+            aria-label={motion ? "Tạm dừng hiệu ứng" : "Phát hiệu ứng"}
+            title={motion ? "Tạm dừng hiệu ứng" : "Phát hiệu ứng"}
+            data-playing={motion}
+            onClick={onToggleMotion}
+          />
+        )}
       </figcaption>
     </figure>
   );

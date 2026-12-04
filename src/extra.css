@@ -59,13 +59,18 @@
   opacity: 0.5;
   mask-image: radial-gradient(ellipse at center, transparent 12%, #000 69%);
 }
-.vb-orbit-art > span {
+.vb-planet-system {
   position: absolute;
-  width: min(58%, 186px);
+  width: min(89%, 300px);
   aspect-ratio: 1;
   left: 50%;
-  top: 45%;
-  transform: translate(-50%, -50%);
+  top: 43%;
+  translate: -50% -50%;
+  rotate: -27deg;
+}
+.vb-planet-globe {
+  position: absolute;
+  inset: 21% 21%;
   background:
     radial-gradient(
       ellipse at 26% 19%,
@@ -80,7 +85,7 @@
       #0b0922f7 93%
     ),
     repeating-linear-gradient(
-      153deg,
+      0deg,
       #f6e1f551 0% 5%,
       #a58dc834 8% 10%,
       #25184566 12% 14%,
@@ -94,29 +99,26 @@
     0 8px 37px #c388ff3d,
     0 24px 30px #07061e8f;
 }
-.vb-orbit-art > i {
+.vb-planet-ring {
   position: absolute;
-  width: min(89%, 290px);
-  height: 105px;
-  border: 6px solid #ecd1f2a6;
-  border-top-color: #d7a4ec56;
-  border-right-color: #9b72c5a0;
+  inset: 32% 0;
+  border: 5px solid #eee0e9c2;
+  border-inline-color: #d0ade0a6;
   box-shadow:
-    0 0 0 5px #d8b7ee48,
-    inset 0 0 0 2px #ffdcf37d,
-    0 12px 22px #10092183;
+    0 0 0 3px #bd95d981,
+    0 0 0 6px #af86c04a,
+    inset 0 0 0 2px #ffdcf384;
   border-radius: 50%;
-  left: 50%;
-  top: 45%;
-  transform: translate(-50%, -50%) perspective(440px) rotateX(34deg)
-    rotateZ(-24deg);
 }
-.vb-orbit-art > b {
+.vb-planet-ring-near {
+  clip-path: inset(50% -8px -8px);
+}
+.vb-planet-moon {
   position: absolute;
-  right: 18%;
-  top: 20%;
-  width: 30px;
-  height: 30px;
+  right: 7%;
+  top: 17%;
+  width: 12%;
+  aspect-ratio: 1;
   background: radial-gradient(
     circle at 28% 21%,
     #fff,
@@ -126,7 +128,6 @@
   );
   border-radius: 50%;
   box-shadow: 0 7px 15px #21153130;
-  transform: rotate(20deg);
 }
 .vb-art-label {
   position: absolute;
@@ -1126,6 +1127,7 @@
   margin: auto;
 }
 .vb-event-poster {
+  container-type: inline-size;
   background:
     radial-gradient(
       ellipse at 86% 55%,
@@ -1140,12 +1142,13 @@
   overflow: hidden;
 }
 .vb-event-poster > span {
-  font-size: 40px;
+  font-size: clamp(20px, 9cqi, 38px);
   line-height: 0.95;
   font-weight: 800;
   letter-spacing: -2px;
   position: relative;
   z-index: 1;
+  text-shadow: 0 2px 10px #160d27b3;
 }
 .vb-event-poster > small {
   position: absolute;
@@ -1155,51 +1158,65 @@
   letter-spacing: 2px;
   color: #ffffffaa;
 }
-.vb-event-flower {
+.vb-event-prism {
   position: absolute;
-  right: 6%;
-  bottom: 12px;
-  width: 150px;
+  right: 4%;
+  bottom: 8px;
+  width: min(43%, 166px);
   aspect-ratio: 1;
-  transform: perspective(450px) rotateX(28deg) rotateZ(-22deg);
-  filter: drop-shadow(11px 16px 13px #0f0926a1);
+  isolation: isolate;
+  transform: perspective(480px) rotateX(11deg) rotateY(-18deg) rotateZ(-9deg);
+  filter: drop-shadow(10px 17px 16px #0c062ba9);
 }
-.vb-event-flower > i {
+.vb-event-prism::before,
+.vb-event-prism > i {
   position: absolute;
-  inset: 6% 31%;
-  border: 1px solid #ffe2d995;
-  border-radius: 44%;
-  background: linear-gradient(
-    105deg,
-    #411f69 4%,
-    #9362bd 22%,
-    #ffe0d5 50%,
-    #b16bba 67%,
-    #543078 94%
-  );
-  box-shadow:
-    inset -2px -5px 8px #33124a8a,
-    4px 4px 0 #402362;
+  inset: 0;
 }
-.vb-event-flower > i:nth-child(2) {
-  transform: rotate(60deg);
-}
-.vb-event-flower > i:nth-child(3) {
-  transform: rotate(120deg);
-}
-.vb-event-flower::after {
+.vb-event-prism::before {
   content: "";
-  position: absolute;
-  inset: 35%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 32% 22%,
-    #fff7dd,
-    #e8a9da 28%,
-    #935ab9 54%,
-    #422764 82%
+  clip-path: polygon(45% 2%, 97% 38%, 72% 86%, 55% 99%, 6% 60%, 11% 48%);
+  background: linear-gradient(
+    125deg,
+    #755dd6,
+    #2a1d68 46%,
+    #804fc0 72%,
+    #22143c
   );
-  box-shadow: 4px 7px 9px #33204b9c;
+}
+.vb-event-prism > i:first-child {
+  clip-path: polygon(45% 2%, 93% 37%, 48% 47%, 6% 56%);
+  background: linear-gradient(142deg, #ffecfb 10%, #a0cbff 41%, #8c6de4 73%);
+}
+.vb-event-prism > i:nth-child(2) {
+  clip-path: polygon(48% 47%, 93% 37%, 63% 88%);
+  background: linear-gradient(
+    147deg,
+    #ded2fa 22%,
+    #8c60c8 46%,
+    #533180 63%,
+    #b7a3f7 87%
+  );
+}
+.vb-event-prism > i:nth-child(3) {
+  clip-path: polygon(6% 56%, 48% 47%, 63% 88%, 54% 96%);
+  background: linear-gradient(
+    47deg,
+    #3f266e 13%,
+    #7850a6 45%,
+    #e8acd2 71%,
+    #f5daea
+  );
+}
+.vb-event-prism > i:nth-child(4) {
+  clip-path: polygon(45% 2%, 48% 47%, 6% 56%);
+  background: linear-gradient(
+    148deg,
+    #fffbfa 15%,
+    #d0acec 45%,
+    #7355b5 71%,
+    #b4d3ff
+  );
 }
 .vb-event-body {
   padding: 25px;

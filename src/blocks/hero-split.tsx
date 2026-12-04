@@ -36,9 +36,12 @@ export function HeroSplit({
         )}
       </div>
       <div className="vb-orbit-art" aria-hidden="true">
-        <span />
-        <i />
-        <b />
+        <div className="vb-planet-system">
+          <i className="vb-planet-ring" />
+          <span className="vb-planet-globe" />
+          <i className="vb-planet-ring vb-planet-ring-near" />
+          <b className="vb-planet-moon" />
+        </div>
         <div className="vb-art-label">
           <Icon name="check" />
           Một ý tưởng mới vừa nảy mầm.

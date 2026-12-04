@@ -36,6 +36,12 @@ type Block = {
 };
 type Source = { name: string; content: string };
 type SiteTheme = "light" | "dark";
+function isBackdrop(event: React.MouseEvent<HTMLDialogElement>) {
+  const { currentTarget, target, clientX, clientY } = event;
+  if (target !== currentTarget) return false;
+  const { left, right, top, bottom } = currentTarget.getBoundingClientRect();
+  return clientX < left || clientX > right || clientY < top || clientY > bottom;
+}
 const styleName = (id: string) =>
   styles.find((s: { id: string }) => s.id === id)?.name || id;
 const colorName = (id: string) =>
@@ -117,14 +123,8 @@ function App() {
   const [reduced, setReduced] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const [motionPreference, setMotion] = useState(() => {
-    try {
-      return localStorage.getItem("vietblocks-motion-v4") !== "off";
-    } catch {
-      return true;
-    }
-  });
-  const motion = motionPreference && !reduced;
+  const [motionPaused, setMotionPaused] = useState(false);
+  const motion = !motionPaused && !reduced;
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const change = () => setReduced(media.matches);
@@ -132,14 +132,6 @@ function App() {
     media.addEventListener("change", change);
     return () => media.removeEventListener("change", change);
   }, []);
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        "vietblocks-motion-v4",
-        motionPreference ? "on" : "off",
-      );
-    } catch {}
-  }, [motionPreference]);
   const [limit, setLimit] = useState(12);
   const [saved, setSaved] = useState<string[]>(() => {
     try {
@@ -166,6 +158,23 @@ function App() {
   const [message, setMessage] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const docs = useRef<HTMLDialogElement>(null);
+  const backdropPress = useRef<HTMLDialogElement | null>(null);
+  const backdropHandlers = {
+    onPointerDown(event: React.PointerEvent<HTMLDialogElement>) {
+      backdropPress.current =
+        event.isPrimary && event.button === 0 && isBackdrop(event)
+          ? event.currentTarget
+          : null;
+    },
+    onPointerCancel() {
+      backdropPress.current = null;
+    },
+    onClick(event: React.MouseEvent<HTMLDialogElement>) {
+      const beganOutside = backdropPress.current === event.currentTarget;
+      backdropPress.current = null;
+      if (beganOutside && isBackdrop(event)) event.currentTarget.close();
+    },
+  };
   const norm = (s: string) =>
     s
       .toLowerCase()
@@ -422,24 +431,18 @@ function App() {
                 Tải thư viện
               </a>
             </div>
-            <button
-              className="motion-toggle"
-              disabled={reduced}
-              aria-pressed={motion}
-              onClick={() => setMotion(!motion)}
-            >
-              <span />
-              {reduced
-                ? "Chuyển động: Theo cài đặt hệ thống"
-                : `Chuyển động: ${motion ? "Bật" : "Tắt"}`}
-            </button>
             <div className="hero-tech">
               <span>React + TypeScript</span>
               <i />
               MIT
             </div>
           </div>
-          <StudioScene motion={motion} />
+          <StudioScene
+            motion={motion}
+            onToggleMotion={
+              reduced ? undefined : () => setMotionPaused((paused) => !paused)
+            }
+          />
         </section>
         <div className="library-strip">
           <p>
@@ -767,6 +770,7 @@ function App() {
         ref={dialog}
         aria-label={active?.name || "Chi tiết mẫu"}
         onClose={() => setActive(null)}
+        {...backdropHandlers}
       >
         {active && (
           <>
@@ -785,200 +789,204 @@ function App() {
                 <Icon name="close" />
               </button>
             </header>
-            <p className="block-description">{active.description}</p>
-            <div className="block-dialog-toolbar">
-              <div className="view-tabs">
-                {[
-                  ["preview", "Xem thử"],
-                  ["code", "Mã nguồn"],
-                  ["install", "Cách sử dụng"],
-                ].map(([key, label]) => (
-                  <button
-                    key={key}
-                    className={mode === key ? "active" : ""}
-                    aria-pressed={mode === key}
-                    onClick={() => setMode(key)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <button
-                className="site-button small"
-                onClick={download}
-                disabled={downloading}
-              >
-                <Icon name="download" size={16} />
-                {downloading ? "Đang đóng gói…" : "Tải mẫu ZIP"}
-              </button>
-            </div>
-            <div className="customize-bar">
-              <label>
-                Thiết kế
-                <select
-                  aria-label="Phong cách mẫu đang xem"
-                  value={theme}
-                  onChange={(e) => setTheme(e.target.value as UI.ThemeStyle)}
-                >
-                  {styles.map((s: { id: string; name: string }) => (
-                    <option key={s.id} value={s.id}>
-                      {s.name}
-                    </option>
+            <div
+              className="site-dialog-body"
+              tabIndex={0}
+              role="region"
+              aria-label="Nội dung mẫu"
+            >
+              <p className="block-description">{active.description}</p>
+              <div className="block-dialog-toolbar">
+                <div className="view-tabs">
+                  {[
+                    ["preview", "Xem thử"],
+                    ["code", "Mã nguồn"],
+                    ["install", "Cách sử dụng"],
+                  ].map(([key, label]) => (
+                    <button
+                      key={key}
+                      className={mode === key ? "active" : ""}
+                      aria-pressed={mode === key}
+                      onClick={() => setMode(key)}
+                    >
+                      {label}
+                    </button>
                   ))}
-                </select>
-              </label>
-              <div className="customize-colors">
-                <span>Màu</span>
-                {colors.map((c: { id: string; name: string; hex: string }) => (
-                  <button
-                    key={c.id}
-                    title={c.name}
-                    style={{ "--swatch": c.hex } as React.CSSProperties}
-                    aria-label={`Dùng màu ${c.name}`}
-                    aria-pressed={color === c.id}
-                    className={color === c.id ? "selected" : ""}
-                    onClick={() => setColor(c.id as UI.ThemeColor)}
-                  />
-                ))}
+                </div>
+                <button
+                  className="site-button small"
+                  onClick={download}
+                  disabled={downloading}
+                >
+                  <Icon name="download" size={16} />
+                  {downloading ? "Đang đóng gói…" : "Tải mẫu ZIP"}
+                </button>
               </div>
-              <button
-                className="motion-preview-toggle"
-                disabled={reduced}
-                aria-pressed={motion}
-                onClick={() => setMotion(!motion)}
-              >
-                {reduced
-                  ? "Giảm chuyển động theo hệ thống"
-                  : `Chuyển động: ${motion ? "Bật" : "Tắt"}`}
-              </button>
-              <span className="customize-label">
-                {styleName(theme)} · {colorName(color)}
-              </span>
-            </div>
-            {mode === "preview" && (
-              <>
-                <div className="preview-options">
-                  <span>Demo tương tác · Dữ liệu mẫu</span>
-                  <div>
-                    <button
-                      aria-pressed={!mobile}
-                      onClick={() => setMobile(false)}
-                    >
-                      Desktop
-                    </button>
-                    <button
-                      aria-pressed={mobile}
-                      onClick={() => setMobile(true)}
-                    >
-                      Mobile
-                    </button>
-                  </div>
+              <div className="customize-bar">
+                <label>
+                  Thiết kế
+                  <select
+                    aria-label="Phong cách mẫu đang xem"
+                    value={theme}
+                    onChange={(e) => setTheme(e.target.value as UI.ThemeStyle)}
+                  >
+                    {styles.map((s: { id: string; name: string }) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <div className="customize-colors">
+                  <span>Màu</span>
+                  {colors.map(
+                    (c: { id: string; name: string; hex: string }) => (
+                      <button
+                        key={c.id}
+                        title={c.name}
+                        style={{ "--swatch": c.hex } as React.CSSProperties}
+                        aria-label={`Dùng màu ${c.name}`}
+                        aria-pressed={color === c.id}
+                        className={color === c.id ? "selected" : ""}
+                        onClick={() => setColor(c.id as UI.ThemeColor)}
+                      />
+                    ),
+                  )}
                 </div>
-                <div className={`block-live-stage live-stage-${theme}`}>
-                  <div className={`live-frame ${mobile ? "mobile" : ""}`}>
-                    <Demo
-                      key={active.blockId}
-                      id={active.blockId}
-                      theme={theme}
-                      color={color}
-                      motion={motion}
-                    />
-                  </div>
-                </div>
-              </>
-            )}
-            {mode === "code" && (
-              <div className="code-section">
-                {loading ? (
-                  <p>Đang tải mã nguồn…</p>
-                ) : error ? (
-                  <p role="alert">{error}</p>
-                ) : (
-                  <>
-                    <div className="file-tabs">
-                      {sources.map((s) => (
-                        <button
-                          key={s.name}
-                          className={file === s.name ? "active" : ""}
-                          onClick={() => setFile(s.name)}
-                        >
-                          {s.name}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="code-actions">
-                      <span>
-                        App.tsx cập nhật theo lựa chọn thiết kế và màu.
-                      </span>
-                      <button onClick={() => copy(sourceText)}>
-                        <Icon name="copy" size={15} />
-                        Sao chép file
+                <span className="customize-label">
+                  {styleName(theme)} · {colorName(color)}
+                </span>
+              </div>
+              {mode === "preview" && (
+                <>
+                  <div className="preview-options">
+                    <span>Demo tương tác · Dữ liệu mẫu</span>
+                    <div>
+                      <button
+                        aria-pressed={!mobile}
+                        onClick={() => setMobile(false)}
+                      >
+                        Desktop
+                      </button>
+                      <button
+                        aria-pressed={mobile}
+                        onClick={() => setMobile(true)}
+                      >
+                        Mobile
                       </button>
                     </div>
-                    <pre className="source-code">
-                      <code>{sourceText}</code>
-                    </pre>
-                  </>
-                )}
-              </div>
-            )}
-            {mode === "install" && (
-              <div className="install-section">
-                <h3>Dùng trong dự án React</h3>
-                <p>Tải gói thư viện từ trang chủ, đặt vào dự án và chạy:</p>
-                <CopyCode
-                  text="npm install ./viet-ui-blocks-0.4.0.tgz"
-                  copy={copy}
-                />
-                <CopyCode text={usage} copy={copy} />
-                <h3>Hoặc lấy riêng đúng mẫu đang xem</h3>
-                <p>
-                  Nhấn “Tải mẫu ZIP”. Gói đã có <code>App.tsx</code> dùng đúng
-                  phong cách <strong>{styleName(theme)}</strong> và màu{" "}
-                  <strong>{colorName(color)}</strong>. Giải nén, chạy{" "}
-                  <code>npm install</code>, sau đó <code>npm run dev</code>.
-                </p>
-                <h3>Dữ liệu và callback của block</h3>
-                <div className="props-scroll">
-                  <table className="props-table">
-                    <thead>
-                      <tr>
-                        <th>Prop</th>
-                        <th>Kiểu</th>
-                        <th>Công dụng</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {active.props.map(([name, type, description]) => (
-                        <tr key={name}>
-                          <td>
-                            <code>{name}</code>
-                          </td>
-                          <td>
-                            <code>{type}</code>
-                          </td>
-                          <td>{description}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  </div>
+                  <div className={`block-live-stage live-stage-${theme}`}>
+                    <div className={`live-frame ${mobile ? "mobile" : ""}`}>
+                      <Demo
+                        key={active.blockId}
+                        id={active.blockId}
+                        theme={theme}
+                        color={color}
+                        motion={motion}
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+              {mode === "code" && (
+                <div className="code-section">
+                  {loading ? (
+                    <p>Đang tải mã nguồn…</p>
+                  ) : error ? (
+                    <p role="alert">{error}</p>
+                  ) : (
+                    <>
+                      <div className="file-tabs">
+                        {sources.map((s) => (
+                          <button
+                            key={s.name}
+                            className={file === s.name ? "active" : ""}
+                            onClick={() => setFile(s.name)}
+                          >
+                            {s.name}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="code-actions">
+                        <span>
+                          App.tsx cập nhật theo lựa chọn thiết kế và màu.
+                        </span>
+                        <button onClick={() => copy(sourceText)}>
+                          <Icon name="copy" size={15} />
+                          Sao chép file
+                        </button>
+                      </div>
+                      <pre className="source-code">
+                        <code>{sourceText}</code>
+                      </pre>
+                    </>
+                  )}
                 </div>
-                <p className="install-note">
-                  Thư viện riêng tư, chưa phát hành npm registry. Dùng file .tgz
-                  đã tải. Mọi giao dịch, tài khoản và số liệu trong demo đều mô
-                  phỏng.
+              )}
+              {mode === "install" && (
+                <div className="install-section">
+                  <h3>Dùng trong dự án React</h3>
+                  <p>Tải gói thư viện từ trang chủ, đặt vào dự án và chạy:</p>
+                  <CopyCode
+                    text="npm install ./viet-ui-blocks-0.4.0.tgz"
+                    copy={copy}
+                  />
+                  <CopyCode text={usage} copy={copy} />
+                  <h3>Hoặc lấy riêng đúng mẫu đang xem</h3>
+                  <p>
+                    Nhấn “Tải mẫu ZIP”. Gói đã có <code>App.tsx</code> dùng đúng
+                    phong cách <strong>{styleName(theme)}</strong> và màu{" "}
+                    <strong>{colorName(color)}</strong>. Giải nén, chạy{" "}
+                    <code>npm install</code>, sau đó <code>npm run dev</code>.
+                  </p>
+                  <h3>Dữ liệu và callback của block</h3>
+                  <div className="props-scroll">
+                    <table className="props-table">
+                      <thead>
+                        <tr>
+                          <th>Prop</th>
+                          <th>Kiểu</th>
+                          <th>Công dụng</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {active.props.map(([name, type, description]) => (
+                          <tr key={name}>
+                            <td>
+                              <code>{name}</code>
+                            </td>
+                            <td>
+                              <code>{type}</code>
+                            </td>
+                            <td>{description}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="install-note">
+                    Thư viện riêng tư, chưa phát hành npm registry. Dùng file
+                    .tgz đã tải. Mọi giao dịch, tài khoản và số liệu trong demo
+                    đều mô phỏng.
+                  </p>
+                </div>
+              )}
+              {message && (
+                <p className="dialog-feedback" role="status">
+                  {message}
                 </p>
-              </div>
-            )}
-            {message && (
-              <p className="dialog-feedback" role="status">
-                {message}
-              </p>
-            )}
+              )}
+            </div>
           </>
         )}
       </dialog>
-      <dialog className="docs-dialog" ref={docs} aria-labelledby="docs-title">
+      <dialog
+        className="docs-dialog"
+        ref={docs}
+        aria-labelledby="docs-title"
+        {...backdropHandlers}
+      >
         <header className="block-dialog-head">
           <div>
             <span className="section-kicker">LẤY VỀ DÙNG</span>
@@ -992,87 +1000,97 @@ function App() {
             <Icon name="close" />
           </button>
         </header>
-        <div className="install-section">
-          <h3>Tải một mẫu độc lập</h3>
-          <p>
-            Mở mẫu → chọn thiết kế và màu → Tải mẫu ZIP. Giải nén, chạy{" "}
-            <code>npm install</code> rồi <code>npm run dev</code>. Component,
-            CSS, ThemeFrame và hướng dẫn đều có trong gói.
-          </p>
-          <h3>Cài cả thư viện trong dự án React</h3>
-          <a
-            className="site-button solid"
-            href="./downloads/viet-ui-blocks-0.4.0.tgz"
-            download
-          >
-            <Icon name="download" />
-            Tải thư viện .tgz
-          </a>
-          <CopyCode text="npm install ./viet-ui-blocks-0.4.0.tgz" copy={copy} />
-          <CopyCode
-            text={exampleCode(
-              "HeroSplit",
-              "hero-split",
-              "brutal",
-              "amber",
-              true,
-            )}
-            copy={copy}
-          />
-          <h3>Typography tiếng Việt và chuyển động</h3>
-          <p>
-            Font được nhúng trong CSS, có đủ dấu tiếng Việt và không cần gọi
-            Google Fonts. Mẫu Editorial dùng font serif riêng. ThemeFrame nhận{" "}
-            <code>motion={false}</code> để tắt hiệu ứng; toàn bộ mẫu tôn trọng
-            cài đặt giảm chuyển động của hệ thống.
-          </p>
-          <div className="font-proof">
-            <strong>
-              Tiếng Việt trọn vẹn dấu.
-              <br />
-              Đặng Thị Thảo · Nguyễn Minh Anh
-            </strong>
-            <strong className="serif-proof">
-              Ý tưởng tốt xứng đáng
-              <br />
-              một khởi đầu đẹp.
-            </strong>
+        <div
+          className="site-dialog-body"
+          tabIndex={0}
+          role="region"
+          aria-label="Nội dung hướng dẫn"
+        >
+          <div className="install-section">
+            <h3>Tải một mẫu độc lập</h3>
             <p>
-              Ắ Ằ Ẳ Ẵ Ặ · Ấ Ầ Ẩ Ẫ Ậ · Ế Ề Ể Ễ Ệ · Ố Ồ Ổ Ỗ Ộ · Ớ Ờ Ở Ỡ Ợ · Ứ Ừ Ử
-              Ữ Ự · Đ đ ₫
+              Mở mẫu → chọn thiết kế và màu → Tải mẫu ZIP. Giải nén, chạy{" "}
+              <code>npm install</code> rồi <code>npm run dev</code>. Component,
+              CSS, ThemeFrame và hướng dẫn đều có trong gói.
             </p>
+            <h3>Cài cả thư viện trong dự án React</h3>
+            <a
+              className="site-button solid"
+              href="./downloads/viet-ui-blocks-0.4.0.tgz"
+              download
+            >
+              <Icon name="download" />
+              Tải thư viện .tgz
+            </a>
+            <CopyCode
+              text="npm install ./viet-ui-blocks-0.4.0.tgz"
+              copy={copy}
+            />
+            <CopyCode
+              text={exampleCode(
+                "HeroSplit",
+                "hero-split",
+                "brutal",
+                "amber",
+                true,
+              )}
+              copy={copy}
+            />
+            <h3>Typography tiếng Việt và chuyển động</h3>
+            <p>
+              Font được nhúng trong CSS, có đủ dấu tiếng Việt và không cần gọi
+              Google Fonts. Mẫu Editorial dùng font serif riêng. ThemeFrame nhận{" "}
+              <code>motion={false}</code> để tắt hiệu ứng; toàn bộ mẫu tôn trọng
+              cài đặt giảm chuyển động của hệ thống.
+            </p>
+            <div className="font-proof">
+              <strong>
+                Tiếng Việt trọn vẹn dấu.
+                <br />
+                Đặng Thị Thảo · Nguyễn Minh Anh
+              </strong>
+              <strong className="serif-proof">
+                Ý tưởng tốt xứng đáng
+                <br />
+                một khởi đầu đẹp.
+              </strong>
+              <p>
+                Ắ Ằ Ẳ Ẵ Ặ · Ấ Ầ Ẩ Ẫ Ậ · Ế Ề Ể Ễ Ệ · Ố Ồ Ổ Ỗ Ộ · Ớ Ờ Ở Ỡ Ợ · Ứ Ừ
+                Ử Ữ Ự · Đ đ ₫
+              </p>
+            </div>
+            <h3>Đổi thiết kế mà không đổi dữ liệu</h3>
+            <p>
+              <code>ThemeFrame</code> có 6 giá trị theme và 8 màu. Bạn vẫn
+              truyền dữ liệu và callback vào component như bình thường.
+            </p>
+            <h3>Lưu mẫu yêu thích</h3>
+            <p>
+              Nút trái tim lưu lựa chọn trong trình duyệt này. Bộ sưu tập đã lưu
+              không được gửi lên server và không đồng bộ giữa thiết bị.
+            </p>
+            <p className="install-note">
+              Cần React 18+; project ZIP dùng Node.js 22.12+. Thư viện không bắt
+              buộc Tailwind hoặc shadcn. Callback mẫu không thay thế backend xác
+              thực, thanh toán và lưu dữ liệu thật.
+            </p>
+            <a
+              className="site-button"
+              href="./downloads/viet-ui-blocks-source.zip"
+              download
+            >
+              <Icon name="download" />
+              Tải toàn bộ mã nguồn
+            </a>
+            <a
+              className="license-link"
+              href="./LICENSE"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Giấy phép MIT
+            </a>
           </div>
-          <h3>Đổi thiết kế mà không đổi dữ liệu</h3>
-          <p>
-            <code>ThemeFrame</code> có 6 giá trị theme và 8 màu. Bạn vẫn truyền
-            dữ liệu và callback vào component như bình thường.
-          </p>
-          <h3>Lưu mẫu yêu thích</h3>
-          <p>
-            Nút trái tim lưu lựa chọn trong trình duyệt này. Bộ sưu tập đã lưu
-            không được gửi lên server và không đồng bộ giữa thiết bị.
-          </p>
-          <p className="install-note">
-            Cần React 18+; project ZIP dùng Node.js 22.12+. Thư viện không bắt
-            buộc Tailwind hoặc shadcn. Callback mẫu không thay thế backend xác
-            thực, thanh toán và lưu dữ liệu thật.
-          </p>
-          <a
-            className="site-button"
-            href="./downloads/viet-ui-blocks-source.zip"
-            download
-          >
-            <Icon name="download" />
-            Tải toàn bộ mã nguồn
-          </a>
-          <a
-            className="license-link"
-            href="./LICENSE"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Giấy phép MIT
-          </a>
         </div>
       </dialog>
       {message && !active && (
