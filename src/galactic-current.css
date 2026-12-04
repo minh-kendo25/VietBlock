@@ -30,6 +30,50 @@
   text-shadow: 0 8px 48px #080a17de;
 }
 
+.vb-root.vb-cosmos-current[data-preview="false"] {
+  touch-action: pan-y pinch-zoom;
+}
+
+.vb-current-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.vb-cosmos-current .vb-current-static-tip,
+.vb-theme[data-motion="off"] .vb-cosmos-current .vb-current-motion-tip {
+  display: none;
+}
+
+.vb-theme[data-motion="off"] .vb-cosmos-current .vb-current-static-tip {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-cosmos-current .vb-current-motion-tip {
+    display: none;
+  }
+
+  .vb-cosmos-current .vb-current-static-tip {
+    display: block;
+  }
+}
+
+.vb-root.vb-cosmos-current
+  .vb-current-actions
+  .vb-cosmos-action:not(.vb-current-scatter) {
+  background: #151727db;
+  border-color: #e4c9eb69;
+  color: var(--cosmos-ink);
+}
+
+.vb-root.vb-cosmos-current
+  .vb-current-actions
+  .vb-cosmos-action:not(.vb-current-scatter):hover {
+  background: #312747;
+  border-color: var(--cosmos-accent);
+}
+
 .vb-theme-editorial .vb-cosmos-current .vb-galactic-canvas {
   filter: hue-rotate(-22deg) saturate(1.08);
 }

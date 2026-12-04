@@ -9,25 +9,29 @@ type Formation = "auto" | "gather" | "release";
 interface GalacticCanvasProps {
   halo: boolean;
   formation: Formation;
+  pulse: number;
   preview: boolean;
-  pointer: RefObject<GalacticFrame["pointer"]>;
+  pointer: RefObject<
+    (NonNullable<GalacticFrame["pointer"]> & { until?: number }) | null
+  >;
 }
 
 function GalacticCanvas({
   halo,
   formation,
+  pulse,
   preview,
   pointer,
 }: GalacticCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const motion = useMotionEnabled();
-  const settings = useRef({ halo, formation, motion });
+  const settings = useRef({ halo, formation, motion, pulse });
   const refresh = useRef<() => void>(() => {});
 
   useEffect(() => {
-    settings.current = { halo, formation, motion };
+    settings.current = { halo, formation, motion, pulse };
     refresh.current();
-  }, [halo, formation, motion]);
+  }, [halo, formation, motion, pulse]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -44,6 +48,8 @@ function GalacticCanvas({
     let ring = settings.current.halo ? 1 : 0;
     let field = preview ? 0.52 : 0.13;
     let needsResize = true;
+    let lastPulse = settings.current.pulse;
+    let pulseStart = -Infinity;
 
     function schedule() {
       if (!frame && visible && !document.hidden)
@@ -72,6 +78,11 @@ function GalacticCanvas({
       const delta = last ? Math.min((now - last) / 1000, 0.045) : 1 / 60;
       last = now;
       if (moving) time += delta;
+      if (current.pulse !== lastPulse) {
+        pulseStart = time;
+        lastPulse = current.pulse;
+      }
+      if (!moving) pulseStart = -Infinity;
       const auto = moving ? 0.31 + 0.53 * Math.sin(time * 0.278) ** 2 : 0.52;
       const amount =
         current.formation === "gather"
@@ -82,13 +93,16 @@ function GalacticCanvas({
       const blend = moving ? 1 - Math.exp(-delta * 2.8) : 1;
       ring += ((current.halo ? 1 : 0) - ring) * blend;
       field += (amount - field) * blend;
+      const point = pointer.current;
       renderer.draw({
         time,
         delta,
         halo: ring,
         gathered: field,
         moving,
-        pointer: moving ? pointer.current : null,
+        pointer:
+          moving && point && (point.until ?? Infinity) > now ? point : null,
+        pulse: moving ? Math.max(0, 1 - (time - pulseStart) / 1.15) : 0,
       });
       if (moving) schedule();
       else last = 0;
@@ -151,9 +165,11 @@ export function GalacticCurrent({
   preview = false,
 }: GalacticCurrentProps) {
   const en = locale === "en";
+  const motion = useMotionEnabled();
   const [shape, setShape] = useState(0);
   const [formation, setFormation] = useState<Formation>("auto");
-  const pointer = useRef<GalacticFrame["pointer"]>(null);
+  const [pulse, setPulse] = useState(0);
+  const pointer = useRef<GalacticCanvasProps["pointer"]["current"]>(null);
   const gathered = formation === "gather";
   const labels = en ? ["Spiral", "Halo"] : ["Xoắn ốc", "Vòng sáng"];
 
@@ -162,7 +178,7 @@ export function GalacticCurrent({
   }
 
   function movePointer(event: PointerEvent<HTMLElement>) {
-    if ((event.target as HTMLElement).closest(".vb-cosmos-content")) {
+    if ((event.target as HTMLElement).closest("button")) {
       clearPointer();
       return;
     }
@@ -174,21 +190,37 @@ export function GalacticCurrent({
     };
   }
 
+  function releasePointer(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "mouse" && pointer.current) {
+      pointer.current.until = performance.now() + 240;
+    }
+  }
+
+  function leavePointer(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType === "mouse") clearPointer();
+  }
+
+  function scatter() {
+    if (
+      !motion ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setFormation("release");
+      return;
+    }
+    setPulse((value) => value + 1);
+  }
+
   return (
     <section
       className="vb-root vb-cosmos vb-cosmos-current"
       data-preview={preview}
       lang={locale}
+      onPointerDown={preview ? undefined : movePointer}
       onPointerMove={preview ? undefined : movePointer}
-      onPointerLeave={preview ? undefined : clearPointer}
+      onPointerLeave={preview ? undefined : leavePointer}
       onPointerCancel={preview ? undefined : clearPointer}
-      onPointerUp={
-        preview
-          ? undefined
-          : (event) => {
-              if (event.pointerType !== "mouse") clearPointer();
-            }
-      }
+      onPointerUp={preview ? undefined : releasePointer}
       aria-label={
         en ? "Interactive galactic current" : "Dòng ngân hà tương tác"
       }
@@ -196,15 +228,21 @@ export function GalacticCurrent({
       <GalacticCanvas
         halo={shape === 1}
         formation={formation}
+        pulse={pulse}
         preview={preview}
         pointer={pointer}
       />
       <div className="vb-cosmos-content">
         <h2>{en ? "Galactic current" : "Dòng ngân hà"}</h2>
-        <p>
+        <p className="vb-current-motion-tip">
           {en
-            ? "Sweep through the stardust and watch it regroup."
-            : "Lướt qua bụi sao để chúng tản ra rồi tụ lại."}
+            ? "Move your pointer across the bright spiral or tap the sky to scatter the dust."
+            : "Rê chuột qua dải xoắn sáng hoặc chạm vào nền trời để làm bụi sao tản ra."}
+        </p>
+        <p className="vb-current-static-tip">
+          {en
+            ? "Motion is off. You can still switch or scatter the star field."
+            : "Chuyển động đang tắt. Bạn vẫn có thể đổi dáng hoặc tản bụi sao."}
         </p>
         {!preview && (
           <div className="vb-cosmos-tools">
@@ -224,20 +262,29 @@ export function GalacticCurrent({
                 </button>
               ))}
             </div>
-            <button
-              className="vb-cosmos-action"
-              type="button"
-              onClick={() => setFormation(gathered ? "release" : "gather")}
-            >
-              <span aria-hidden="true">✦</span>
-              {gathered
-                ? en
-                  ? "Release dust"
-                  : "Tản bụi sao"
-                : en
-                  ? "Gather dust"
-                  : "Gom bụi sao"}
-            </button>
+            <div className="vb-current-actions">
+              <button
+                className="vb-cosmos-action vb-current-scatter"
+                type="button"
+                onClick={scatter}
+              >
+                <span aria-hidden="true">✦</span>
+                {en ? "Scatter stars" : "Tạo sóng sao"}
+              </button>
+              <button
+                className="vb-cosmos-action"
+                type="button"
+                onClick={() => setFormation(gathered ? "release" : "gather")}
+              >
+                {gathered
+                  ? en
+                    ? "Release dust"
+                    : "Tản bụi sao"
+                  : en
+                    ? "Gather dust"
+                    : "Gom bụi sao"}
+              </button>
+            </div>
           </div>
         )}
       </div>
