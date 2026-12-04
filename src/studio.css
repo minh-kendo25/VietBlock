@@ -713,13 +713,6 @@
 .studio-app .library-note p {
   color: var(--muted);
 }
-.studio-app .site-footer {
-  border-color: var(--stroke);
-  color: var(--muted);
-}
-.studio-app .site-footer > span {
-  color: var(--muted);
-}
 .studio-app .catalog-empty h3 {
   color: var(--ink);
 }

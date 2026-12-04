@@ -15,17 +15,11 @@
 .shelf-app .site-header {
   height: 68px;
 }
-.shelf-app .site-header nav > button[aria-pressed="true"] {
-  color: var(--accent);
-}
 .nav-saved-icon {
   display: none;
 }
 .site-theme-compact {
   display: none;
-}
-.shelf-app .site-header .site-language-picker {
-  margin-inline-start: -12px;
 }
 .site-language-picker > button {
   min-width: 34px;
@@ -491,9 +485,6 @@
   .shelf-app .site-header nav {
     gap: 7px;
   }
-  .shelf-app .site-header .site-language-picker {
-    margin-inline-start: 0;
-  }
   .shelf-app .site-theme-picker > button {
     padding-inline: 6px;
     font-size: 0.74rem;
@@ -526,15 +517,6 @@
   }
   .shelf-app .shelf-results .gallery-stage {
     aspect-ratio: 1.67;
-  }
-}
-@media (max-width: 345px) {
-  .shelf-app .site-header {
-    min-height: 68px;
-    height: auto;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-block: 8px;
   }
 }
 @media (max-width: 380px) {

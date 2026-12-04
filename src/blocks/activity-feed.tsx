@@ -39,9 +39,16 @@ export function ActivityFeed({
           <span className="vb-eyebrow">DÒNG HOẠT ĐỘNG MẪU</span>
           <h2>Những cập nhật mới.</h2>
         </div>
-        <button className="vb-link" onClick={() => setAllRead(true)}>
-          {allRead ? "Đã đọc tất cả" : "Đánh dấu đã đọc"}
-        </button>
+        {items.some((item) => item.unread) && (
+          <button
+            type="button"
+            className="vb-link"
+            disabled={allRead}
+            onClick={() => setAllRead(true)}
+          >
+            {allRead ? "Đã đọc tất cả" : "Đánh dấu đã đọc"}
+          </button>
+        )}
       </div>
       <ul>
         {items.map((item, i) => (

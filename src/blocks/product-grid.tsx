@@ -13,10 +13,11 @@ export function ProductGrid({
   ],
   onAdd,
 }: ProductGridProps) {
-  const [filter, setFilter] = useState("Tất cả");
+  const [filter, setFilter] = useState<string | null>(null);
   const [message, setMessage] = useState("");
-  const categories = ["Tất cả", ...new Set(products.map((p) => p.category))];
-  const activeFilter = categories.includes(filter) ? filter : "Tất cả";
+  const categories = [...new Set(products.map((p) => p.category))];
+  const activeFilter =
+    filter !== null && categories.includes(filter) ? filter : null;
   return (
     <section className="vb-root vb-card vb-product-grid">
       <div className="vb-card-head">
@@ -25,7 +26,18 @@ export function ProductGrid({
           <h2>Những điều nhỏ, dùng mỗi ngày.</h2>
         </div>
       </div>
-      <div className="vb-shop-filters">
+      <div
+        className="vb-shop-filters"
+        role="group"
+        aria-label="Danh mục sản phẩm"
+      >
+        <button
+          type="button"
+          aria-pressed={activeFilter === null}
+          onClick={() => setFilter(null)}
+        >
+          Tất cả
+        </button>
         {categories.map((c) => (
           <button
             type="button"
@@ -33,15 +45,13 @@ export function ProductGrid({
             aria-pressed={activeFilter === c}
             onClick={() => setFilter(c)}
           >
-            {c}
+            {c === "Tất cả" ? "Danh mục “Tất cả”" : c}
           </button>
         ))}
       </div>
       <div className="vb-shop-grid">
         {products
-          .filter(
-            (p) => activeFilter === "Tất cả" || p.category === activeFilter,
-          )
+          .filter((p) => activeFilter === null || p.category === activeFilter)
           .map((p, i) => (
             <article key={p.id}>
               <div className={`vb-shop-art art-${i % 4}`}>

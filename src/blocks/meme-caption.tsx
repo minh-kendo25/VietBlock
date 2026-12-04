@@ -23,13 +23,16 @@ export function MemeCaption({
         "Chuyện này nhắn tin được mà.",
         "Tui thấy hết nha.",
       ];
-  const [edited, setEdited] = useState<string>();
-  const caption = edited ?? defaultCaption ?? captions[0];
+  const [edited, setEdited] = useState<string | number>();
+  const caption =
+    typeof edited === "number"
+      ? captions[edited]
+      : (edited ?? defaultCaption ?? captions[0]);
   const field = useId();
 
-  function update(value: string) {
+  function update(value: string | number) {
     setEdited(value);
-    onCaptionChange?.(value);
+    onCaptionChange?.(typeof value === "number" ? captions[value] : value);
   }
 
   return (
@@ -57,7 +60,7 @@ export function MemeCaption({
               key={label}
               type="button"
               aria-pressed={caption === captions[index]}
-              onClick={() => update(captions[index])}
+              onClick={() => update(index)}
             >
               {label}
             </button>

@@ -670,9 +670,6 @@
   .site-header nav > button {
     font-size: 11px;
   }
-  .site-header nav > button:last-of-type {
-    display: none;
-  }
   .saved-count {
     font-size: 9px;
     min-width: 16px;

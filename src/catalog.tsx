@@ -4,6 +4,7 @@ import { zipSync, unzipSync, strToU8, strFromU8 } from "fflate";
 import * as UI from "./blocks/index";
 import { Icon, normalize } from "./blocks/shared";
 import { StudioScene } from "./studio-scene";
+import { ProjectAbout, ProjectFooter, SiteBrand } from "./project-info";
 import {
   englishBlocks,
   englishCategories,
@@ -37,6 +38,7 @@ import "./space-scenes.css";
 import "./star-atlas.css";
 import "./galactic-current.css";
 import "./fullscreen-preview.css";
+import "./project-info.css";
 type Block = {
   id: string;
   blockId: string;
@@ -65,12 +67,16 @@ function initialTemplate() {
   );
 }
 
+function replacePageUrl(url: URL) {
+  if (url.protocol !== "file:" && url.href !== window.location.href)
+    window.history.replaceState(window.history.state, "", url);
+}
+
 function setTemplateUrl(id: string | null) {
   const url = new URL(window.location.href);
   if (id) url.searchParams.set("demo", id);
   else url.searchParams.delete("demo");
-  if (url.href !== window.location.href)
-    window.history.replaceState(window.history.state, "", url);
+  replacePageUrl(url);
 }
 
 function isBackdrop(event: React.MouseEvent<HTMLDialogElement>) {
@@ -196,8 +202,8 @@ function App() {
     document.documentElement.lang = locale;
     document.title =
       locale === "en"
-        ? "Viet UI Blocks · React component gallery"
-        : "Viet UI Blocks · Gallery giao diện React";
+        ? "VietBlock · React component gallery"
+        : "VietBlock · Thư viện giao diện React";
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute(
@@ -212,8 +218,7 @@ function App() {
     const url = new URL(window.location.href);
     if (locale === "en" || url.searchParams.has("lang")) {
       url.searchParams.set("lang", locale);
-      if (url.href !== window.location.href)
-        window.history.replaceState(window.history.state, "", url);
+      replacePageUrl(url);
     }
   }, [locale]);
   const [sitePreference, setSitePreference] = useState<SiteTheme | null>(() => {
@@ -570,8 +575,13 @@ function App() {
       );
       if (english) files["README.md"] = strToU8(standaloneReadme(active));
       if (demoLocale === "en") {
+        const title = blockName(active)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;");
         files["index.html"] = strToU8(
-          strFromU8(files["index.html"]).replace('lang="vi"', 'lang="en"'),
+          strFromU8(files["index.html"])
+            .replace('lang="vi"', 'lang="en"')
+            .replace(/<title>[^<]*<\/title>/, `<title>${title} · VietBlock</title>`),
         );
       }
       const blob = new Blob([zipSync(files) as unknown as BlobPart], {
@@ -608,20 +618,19 @@ function App() {
       data-motion={motion ? "on" : "off"}
       data-site-theme={siteTheme}
     >
-      <header className="site-header">
-        <a className="site-brand" href="./">
-          <span className="site-brand-icon">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-          viet<span>blocks</span>
-        </a>
+      <header id="top" className="site-header">
+        <SiteBrand />
         <nav aria-label={t("Điều hướng chính", "Main navigation")}>
           <a href="#blocks">{t("Bộ sưu tập", "Collection")}</a>
+          <a href="#about">{t("Giới thiệu", "About")}</a>
+          <button type="button" onClick={() => docs.current?.showModal()}>
+            {t("Hướng dẫn", "Guide")}
+          </button>
+        </nav>
+        <div className="site-header-tools">
           <button
             className="nav-saved"
+            type="button"
             aria-label={t(
               `Đã lưu ${saved.length}`,
               `Saved templates ${saved.length}`,
@@ -640,9 +649,6 @@ function App() {
               {onlySaved ? "♥" : "♡"}
             </span>{" "}
             <span className="saved-count">{saved.length}</span>
-          </button>
-          <button onClick={() => docs.current?.showModal()}>
-            {t("Hướng dẫn", "Guide")}
           </button>
           <div
             className="site-theme-picker"
@@ -706,7 +712,7 @@ function App() {
               EN
             </button>
           </div>
-        </nav>
+        </div>
       </header>
       <main className="library-main">
         <section className="library-hero studio-hero">
@@ -1092,20 +1098,25 @@ function App() {
             />
           </div>
         </section>
+        <ProjectAbout
+          locale={locale}
+          blockCount={blocks.length}
+          presetCount={presets.length}
+        />
       </main>
-      <footer className="site-footer">
-        <a className="site-brand" href="./">
-          viet<span>blocks</span>
-        </a>
-        <span>React · TypeScript · MIT</span>
-      </footer>
+      <ProjectFooter
+        locale={locale}
+        openGuide={() => docs.current?.showModal()}
+      />
       <dialog
         className={`block-dialog${fullscreen ? " block-dialog-fullscreen" : ""}`}
         ref={dialog}
         aria-label={
           active ? blockName(active) : t("Chi tiết mẫu", "Template details")
         }
-        onClose={() => {
+        onClose={(event) => {
+          if (event.target !== event.currentTarget || event.currentTarget.open)
+            return;
           setActive(null);
           setTemplateUrl(null);
         }}
@@ -1276,7 +1287,9 @@ function App() {
                     <span>
                       {t(
                         "Demo tương tác · Dữ liệu mẫu",
-                        "Interactive preview · Vietnamese sample content",
+                        demoLocale === "en"
+                          ? "Interactive preview · Sample content"
+                          : "Interactive preview · Vietnamese sample content",
                       )}
                     </span>
                     <div>

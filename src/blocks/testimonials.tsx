@@ -25,7 +25,8 @@ export function Testimonials({
   ],
 }: TestimonialsProps) {
   const [index, setIndex] = useState(0);
-  const quote = quotes[index % Math.max(1, quotes.length)];
+  const activeIndex = index % Math.max(1, quotes.length);
+  const quote = quotes[activeIndex];
   return (
     <section className="vb-root vb-card vb-testimonials">
       <span className="vb-eyebrow">
@@ -44,12 +45,17 @@ export function Testimonials({
               <small>{quote.role}</small>
             </div>
           </div>
-          <div className="vb-quote-dots" aria-label="Chọn trích dẫn">
-            {quotes.map((q, i) => (
+          <div
+            className="vb-quote-dots"
+            role="group"
+            aria-label="Chọn trích dẫn"
+          >
+            {quotes.map((_, i) => (
               <button
+                type="button"
                 key={i}
                 aria-label={`Trích dẫn ${i + 1}`}
-                aria-pressed={index === i}
+                aria-pressed={activeIndex === i}
                 onClick={() => setIndex(i)}
               />
             ))}

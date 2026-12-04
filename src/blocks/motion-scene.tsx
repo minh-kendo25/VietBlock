@@ -22,11 +22,13 @@ export function MotionScene({
   const [localPause, setPause] = useState(false);
   const [reduced, setReduced] = useState(false);
   const enabled = useMotionEnabled();
+  const playback = useRef({ enabled, paused, localPause });
   const current = mode ?? localMode;
   useEffect(() => {
     modeRef.current = current;
+    playback.current = { enabled, paused, localPause };
     redraw.current();
-  }, [current]);
+  }, [current, enabled, paused, localPause]);
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
@@ -49,6 +51,7 @@ export function MotionScene({
       pitch = -0.13,
       aimX = 0,
       aimY = 0;
+    let drawnMode: SceneMode | undefined;
     const count = compact ? 640 : 1120;
     const points = Array.from({ length: count }, (_, i) => ({
       x: Math.sin(i * 2.399) * 0.8,
@@ -57,9 +60,9 @@ export function MotionScene({
       brightness: ((i * 7919) % 101) / 100,
     }));
     const moving = () =>
-      enabled &&
-      !paused &&
-      !localPause &&
+      playback.current.enabled &&
+      !playback.current.paused &&
+      !playback.current.localPause &&
       !media.matches &&
       visible &&
       !document.hidden;
@@ -68,9 +71,12 @@ export function MotionScene({
       cancelAnimationFrame(frame);
       frame = 0;
       const animate = moving();
-      const delta = last ? Math.min(40, stamp - last) : 16;
-      last = stamp;
+      const delta = last ? Math.max(0, Math.min(40, stamp - last)) : 16;
+      last = animate ? stamp : 0;
       if (animate) time += delta * 0.00022;
+      const selected = modeRef.current;
+      const ease = animate ? 0.065 : selected !== drawnMode ? 1 : 0;
+      drawnMode = selected;
       ctx!.clearRect(0, 0, width, height);
       const glow = ctx!.createRadialGradient(
         width * 0.52,
@@ -100,13 +106,13 @@ export function MotionScene({
           tz = 0;
         const t = i / count;
         const angle = i * 2.3999632297;
-        if (modeRef.current === "wave") {
+        if (selected === "wave") {
           tx = ((i % 40) - 19.5) / 15;
           tz = (Math.floor(i / 40) / (count / 40) - 0.5) * 2.2;
           ty =
             Math.sin(tx * 2.5 + time * 1.3) * 0.19 +
             Math.cos(tz * 3 + time * 0.8) * 0.15;
-        } else if (modeRef.current === "orbit") {
+        } else if (selected === "orbit") {
           const ring = i % 7;
           const a = angle + time * 0.15;
           const r = 0.72 + ring * 0.065;
@@ -121,7 +127,6 @@ export function MotionScene({
           tz = Math.sin(angle) * r * displacement;
           ty *= displacement;
         }
-        const ease = animate ? 0.065 : 1;
         p.x += (tx - p.x) * ease;
         p.y += (ty - p.y) * ease;
         p.z += (tz - p.z) * ease;
@@ -228,6 +233,7 @@ export function MotionScene({
     intersection.observe(container);
     media.addEventListener("change", onPreference);
     document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("resize", resize);
     canvas.addEventListener("pointerdown", down);
     canvas.addEventListener("pointermove", move);
     canvas.addEventListener("pointerup", up);
@@ -242,6 +248,7 @@ export function MotionScene({
       intersection.disconnect();
       media.removeEventListener("change", onPreference);
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("resize", resize);
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerup", up);
@@ -250,7 +257,7 @@ export function MotionScene({
       canvas.removeEventListener("keydown", key);
       redraw.current = () => {};
     };
-  }, [compact, enabled, paused, localPause]);
+  }, [compact]);
   return (
     <div
       className={`vb-motion-scene ${compact ? "compact" : ""}`}
@@ -262,7 +269,7 @@ export function MotionScene({
       <div className="vb-scene-canvas" ref={containerRef}>
         <canvas
           ref={canvasRef}
-          tabIndex={compact ? -1 : 0}
+          tabIndex={0}
           aria-label="Đám hạt ba chiều. Kéo hoặc dùng các phím mũi tên để xoay góc nhìn."
         />
         <div className="vb-scene-center" aria-hidden="true">
@@ -282,6 +289,7 @@ export function MotionScene({
             ].map(([id, label]) => (
               <button
                 key={id}
+                type="button"
                 aria-pressed={current === id}
                 onClick={() => {
                   setMode(id as SceneMode);
@@ -294,6 +302,7 @@ export function MotionScene({
           </div>
           <button
             className="vb-scene-pause"
+            type="button"
             disabled={paused || !enabled || reduced}
             onClick={() => setPause(!localPause)}
             aria-label={

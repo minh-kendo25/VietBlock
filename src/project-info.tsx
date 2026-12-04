@@ -1,0 +1,150 @@
+import type { Locale } from "./catalog-language";
+import { Icon } from "./blocks/shared";
+
+const author = "minh-kendo25";
+const profileUrl = `https://github.com/${author}`;
+const repositoryUrl = `${profileUrl}/VietBlock`;
+
+export function SiteBrand() {
+  return (
+    <a className="site-brand" href="#top" aria-label="VietBlock">
+      <span className="site-brand-icon" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+      Viet<span>Block</span>
+    </a>
+  );
+}
+
+export function ProjectAbout({
+  locale,
+  blockCount,
+  presetCount,
+}: {
+  locale: Locale;
+  blockCount: number;
+  presetCount: number;
+}) {
+  const t = (vi: string, en: string) => (locale === "en" ? en : vi);
+
+  return (
+    <section id="about" className="project-about" aria-labelledby="about-title">
+      <div className="project-story">
+        <h2 id="about-title">{t("Về VietBlock", "About VietBlock")}</h2>
+        <p>
+          {t(
+            "VietBlock bắt đầu từ một mẫu quản lý đơn hàng và dần thành thư viện giao diện React cho sản phẩm Việt, từ biểu mẫu và bảng điều khiển đến các hiệu ứng 3D tương tác.",
+            "VietBlock began with an order dashboard and grew into a React UI library for Vietnamese products, spanning forms, dashboards, and interactive 3D effects.",
+          )}
+        </p>
+        <p>
+          {t(
+            "Các mẫu dùng dữ liệu minh họa và font có đủ dấu tiếng Việt. Bạn có thể thử ngay trên web, đổi phong cách rồi tải ZIP có mã nguồn và ví dụ chạy độc lập.",
+            "The templates use sample data and fonts with full Vietnamese support. Try them in your browser, change the style, and download a ZIP with source code and a standalone example.",
+          )}
+        </p>
+        <dl className="project-facts">
+          <div>
+            <dt>{t("Bố cục React", "React layouts")}</dt>
+            <dd>{blockCount}</dd>
+          </div>
+          <div>
+            <dt>{t("Bản phối sẵn", "Curated presets")}</dt>
+            <dd>{presetCount}</dd>
+          </div>
+        </dl>
+      </div>
+      <article
+        id="author"
+        className="project-author"
+        aria-labelledby="author-title"
+      >
+        <div className="project-author-monogram" aria-hidden="true">
+          M
+        </div>
+        <div className="project-author-copy">
+          <p>{t("Tác giả và người duy trì", "Creator and maintainer")}</p>
+          <h3 id="author-title">Minh</h3>
+          <span>@{author}</span>
+        </div>
+        <a
+          className="site-button small"
+          href={profileUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t("Hồ sơ GitHub", "GitHub profile")}
+        </a>
+      </article>
+    </section>
+  );
+}
+
+export function ProjectFooter({
+  locale,
+  openGuide,
+}: {
+  locale: Locale;
+  openGuide: () => void;
+}) {
+  const t = (vi: string, en: string) => (locale === "en" ? en : vi);
+
+  return (
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div className="footer-links">
+          <div className="footer-brand">
+            <SiteBrand />
+            <p>
+              {t(
+                "Mẫu giao diện React cho sản phẩm Việt.",
+                "React UI templates for Vietnamese products.",
+              )}
+            </p>
+          </div>
+          <nav className="footer-nav" aria-labelledby="footer-gallery-title">
+            <h2 id="footer-gallery-title">{t("Khám phá", "Explore")}</h2>
+            <ul>
+              <li>
+                <a href="#blocks">{t("Bộ sưu tập", "Collection")}</a>
+              </li>
+              <li>
+                <a href="#about">{t("Về dự án", "About the project")}</a>
+              </li>
+              <li>
+                <a href="#author">{t("Tác giả", "Author")}</a>
+              </li>
+            </ul>
+          </nav>
+          <nav className="footer-nav" aria-labelledby="footer-resources-title">
+            <h2 id="footer-resources-title">{t("Tài nguyên", "Resources")}</h2>
+            <ul>
+              <li>
+                <button type="button" onClick={openGuide}>
+                  {t("Hướng dẫn sử dụng", "Getting started")}
+                </button>
+              </li>
+              <li>
+                <a href={repositoryUrl} target="_blank" rel="noreferrer">
+                  <Icon name="code" size={16} /> {t("Mã nguồn trên GitHub", "Source on GitHub")}
+                </a>
+              </li>
+              <li>
+                <a href="./LICENSE" download="VietBlock-MIT.txt">
+                  {t("Giấy phép MIT", "MIT license")}
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div className="footer-bottom">
+          <small>© 2026 {author}</small>
+          <a href="#top">{t("Về đầu trang", "Back to top")}</a>
+        </div>
+      </div>
+    </footer>
+  );
+}

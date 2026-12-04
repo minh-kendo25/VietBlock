@@ -18,6 +18,7 @@ export function HeroSplit({
         <h2>{title}</h2>
         <p>{description}</p>
         <button
+          type="button"
           className="vb-button vb-primary"
           onClick={() => {
             onAction?.();

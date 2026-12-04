@@ -21,6 +21,7 @@ export function TeamGrid({
       <div className="vb-team-grid">
         {members.map((m, i) => (
           <button
+            type="button"
             key={m.name}
             onClick={() => {
               setSelected(m.name);

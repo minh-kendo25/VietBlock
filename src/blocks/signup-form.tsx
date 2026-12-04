@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Notice, Icon } from "./shared";
 export interface SignupFormProps {
   onSignup?: (values: {
@@ -10,6 +10,7 @@ export interface SignupFormProps {
 export function SignupForm({ onSignup }: SignupFormProps) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const submitting = useRef(false);
   return (
     <section className="vb-root vb-card vb-auth vb-signup">
       <span className="vb-auth-logo">
@@ -24,6 +25,7 @@ export function SignupForm({ onSignup }: SignupFormProps) {
       <form
         onSubmit={async (e) => {
           e.preventDefault();
+          if (submitting.current) return;
           const f = new FormData(e.currentTarget);
           const values = {
             name: String(f.get("name")).trim(),
@@ -34,6 +36,8 @@ export function SignupForm({ onSignup }: SignupFormProps) {
             setMessage("Vui lòng nhập tên của bạn.");
             return;
           }
+          submitting.current = true;
+          setMessage("");
           setBusy(true);
           try {
             await onSignup?.(values);
@@ -45,6 +49,7 @@ export function SignupForm({ onSignup }: SignupFormProps) {
           } catch {
             setMessage("Chưa tạo được tài khoản. Vui lòng thử lại.");
           } finally {
+            submitting.current = false;
             setBusy(false);
           }
         }}

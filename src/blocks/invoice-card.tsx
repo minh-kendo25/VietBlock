@@ -97,7 +97,7 @@ export function InvoiceCard({
             </strong>
           </p>
         </div>
-        <button className="vb-button vb-wide" onClick={copy}>
+        <button type="button" className="vb-button vb-wide" onClick={copy}>
           <Icon name="copy" />
           Sao chép mã phiếu
         </button>

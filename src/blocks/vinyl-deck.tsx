@@ -44,7 +44,7 @@ export function VinylDeck({ locale = "vi", onSelect }: VinylDeckProps) {
                 onSelect?.(record.title);
               }}
             >
-              <strong>{record.title}</strong>
+              <strong lang="vi">{record.title}</strong>
               <small>{record.genre}</small>
             </button>
           ))}

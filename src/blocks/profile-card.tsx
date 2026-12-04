@@ -43,6 +43,7 @@ export function ProfileCard({
           </span>
         </div>
         <button
+          type="button"
           className={`vb-button ${following ? "" : "vb-primary"} vb-wide`}
           onClick={() => {
             setFollowing(!following);

@@ -21,6 +21,7 @@ export function HeroCentered({
         Tập trung vào điều quan trọng. Để mọi việc còn lại trở nên đơn giản.
       </p>
       <button
+        type="button"
         className="vb-button vb-primary"
         onClick={() => {
           onStart?.();

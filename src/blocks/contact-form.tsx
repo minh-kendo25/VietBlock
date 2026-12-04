@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Notice } from "./shared";
 export interface ContactFormProps {
   onSubmit?: (values: {
@@ -10,6 +10,7 @@ export interface ContactFormProps {
 export function ContactForm({ onSubmit }: ContactFormProps) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const submitting = useRef(false);
   return (
     <section className="vb-root vb-card vb-contact">
       <div className="vb-contact-intro">
@@ -27,6 +28,7 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
       <form
         onSubmit={async (e) => {
           e.preventDefault();
+          if (submitting.current) return;
           const f = new FormData(e.currentTarget);
           const values = {
             name: String(f.get("name")).trim(),
@@ -37,6 +39,8 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
             setMessage("Vui lòng điền họ tên và lời nhắn.");
             return;
           }
+          submitting.current = true;
+          setMessage("");
           setBusy(true);
           try {
             await onSubmit?.(values);
@@ -48,6 +52,7 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
           } catch {
             setMessage("Gửi chưa thành công. Vui lòng thử lại.");
           } finally {
+            submitting.current = false;
             setBusy(false);
           }
         }}

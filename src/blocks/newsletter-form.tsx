@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Notice } from "./shared";
 export interface NewsletterFormProps {
   title?: string;
@@ -10,6 +10,7 @@ export function NewsletterForm({
 }: NewsletterFormProps) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const submitting = useRef(false);
   return (
     <section className="vb-root vb-card vb-newsletter">
       <span className="vb-newsletter-art" aria-hidden="true">
@@ -24,7 +25,10 @@ export function NewsletterForm({
       <form
         onSubmit={async (e) => {
           e.preventDefault();
+          if (submitting.current) return;
           const email = String(new FormData(e.currentTarget).get("email"));
+          submitting.current = true;
+          setMessage("");
           setBusy(true);
           try {
             await onSubscribe?.(email);
@@ -36,6 +40,7 @@ export function NewsletterForm({
           } catch {
             setMessage("Chưa gửi được. Vui lòng thử lại.");
           } finally {
+            submitting.current = false;
             setBusy(false);
           }
         }}

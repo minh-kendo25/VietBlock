@@ -686,27 +686,6 @@ a svg {
   white-space: nowrap;
   text-decoration: underline;
 }
-.site-footer {
-  border-top: 1px solid #e1e8dd;
-  max-width: 1240px;
-  margin: auto;
-  padding: 27px 0 35px;
-  display: flex;
-  align-items: center;
-  gap: 25px;
-}
-.site-footer .site-brand {
-  font-size: 21px;
-}
-.site-footer p {
-  font-size: 11px;
-  color: #8a9782;
-}
-.site-footer > span {
-  font-size: 10px;
-  color: #8a9782;
-  margin-left: auto;
-}
 /* Detail view and real code distribution */
 .block-dialog,
 .docs-dialog {
@@ -1082,7 +1061,6 @@ a svg {
 .card-footer button,
 .hero-tech,
 .library-strip,
-.site-footer p,
 .private-badge {
   font-size: 12px;
 }
@@ -1157,9 +1135,6 @@ a svg {
   .card-stage {
     height: 200px;
   }
-  .site-footer {
-    margin: 0 40px;
-  }
   .library-strip {
     font-size: 11px;
   }
@@ -1231,12 +1206,6 @@ a svg {
   .private-badge {
     display: none;
   }
-  .site-footer {
-    gap: 18px;
-  }
-  .site-footer > span {
-    font-size: 9px;
-  }
 }
 @media (max-width: 640px) {
   .site-header {
@@ -1256,9 +1225,6 @@ a svg {
   }
   .site-header nav {
     gap: 15px;
-  }
-  .site-header nav > a {
-    display: none;
   }
   .site-header nav > button {
     font-size: 12px;
@@ -1415,19 +1381,6 @@ a svg {
   .library-note p {
     font-size: 12px;
   }
-  .site-footer {
-    margin: 0 20px;
-    flex-wrap: wrap;
-    gap: 10px 18px;
-    padding: 24px 0;
-  }
-  .site-footer > span {
-    margin-left: 0;
-    font-size: 10px;
-  }
-  .site-footer p {
-    font-size: 10px;
-  }
   .block-dialog,
   .docs-dialog {
     max-width: calc(100vw - 24px);
@@ -1507,9 +1460,6 @@ a svg {
   }
   .stage-pricing-table .vb-pricing-heading h2 {
     font-size: 24px;
-  }
-  .site-footer .site-brand {
-    font-size: 21px;
   }
 }
 .stage-open {
