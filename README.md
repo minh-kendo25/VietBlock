@@ -10,8 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://viet-ui-orders-minh.minh-4915.chatgpt.site/?lang=vi">Xem demo</a>
-  &nbsp;·&nbsp;
+  <a href="https://vietblock.vercel.app/?lang=vi"><img src="docs/assets/open-website-vi.svg" width="142" height="34" alt="Mở website VietBlock"></a>
+</p>
+
+<p align="center">
   <a href="#giao-diện-và-demo">Ảnh giao diện</a>
   &nbsp;·&nbsp;
   <a href="#chạy-thử">Chạy trên máy</a>
@@ -67,7 +69,7 @@ Tìm theo mã đơn hoặc tên khách, lọc trạng thái và chuyển trang. 
 
 ## Chạy thử
 
-Mở [demo riêng tư](https://viet-ui-orders-minh.minh-4915.chatgpt.site/?lang=vi) bằng tài khoản có quyền, hoặc chạy gallery trên máy với **Node.js 22.12+**:
+Mở [gallery trực tuyến](https://vietblock.vercel.app/?lang=vi) hoặc chạy trên máy với **Node.js 22.12+**:
 
 ```bash
 git clone https://github.com/minh-kendo25/VietBlock.git

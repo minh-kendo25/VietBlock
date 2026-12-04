@@ -1,9 +1,70 @@
+import { useEffect, useState } from "react";
 import type { Locale } from "./catalog-language";
 import { Icon } from "./blocks/shared";
 
 const author = "minh-kendo25";
 const profileUrl = `https://github.com/${author}`;
-const repositoryUrl = `${profileUrl}/VietBlock`;
+const repository = "VietBlock";
+const repositoryUrl = profileUrl + "/" + repository;
+const repositoryApiUrl = "https://api.github.com/repos/" + author + "/" + repository;
+
+export function GitHubStarLink({ locale }: { locale: Locale }) {
+  const [stars, setStars] = useState<number | null>(null);
+  const english = locale === "en";
+  const label = english ? "Star on GitHub" : "Gắn sao trên GitHub";
+  const count = stars === null ? null : stars.toLocaleString(english ? "en-US" : "vi-VN");
+  const unit = english ? (stars === 1 ? "star" : "stars") : "sao";
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadStarCount() {
+      try {
+        const response = await fetch(repositoryApiUrl, {
+          credentials: "omit",
+          signal: controller.signal,
+        });
+        if (!response.ok) return;
+
+        const { stargazers_count: count } = await response.json();
+        if (!controller.signal.aborted && Number.isSafeInteger(count) && count >= 0) {
+          setStars(count);
+        }
+      } catch {
+        // Keep the link available when the API is unavailable.
+      }
+    }
+
+    void loadStarCount();
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <a
+      className="github-star-link"
+      href={repositoryUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={count === null ? label : [label, "·", count, unit].join(" ")}
+      title={label}
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      >
+        <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
+      </svg>
+      <span className="github-star-label">GitHub</span>
+      {count !== null && <span className="github-star-count">{count}</span>}
+    </a>
+  );
+}
 
 export function SiteBrand() {
   return (

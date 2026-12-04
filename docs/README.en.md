@@ -10,8 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://viet-ui-orders-minh.minh-4915.chatgpt.site/?lang=en">Live demo</a>
-  &nbsp;·&nbsp;
+  <a href="https://vietblock.vercel.app/?lang=en"><img src="assets/open-website-en.svg" width="142" height="34" alt="Open VietBlock website"></a>
+</p>
+
+<p align="center">
   <a href="#screenshots-and-demos">Screenshots</a>
   &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a>
@@ -65,7 +67,7 @@ Change the time range to update the metrics and chart. [Source](../src/blocks/an
 
 ## Quick start
 
-Open the [private gallery](https://viet-ui-orders-minh.minh-4915.chatgpt.site/?lang=en) with an authorized account, or start it locally with **Node.js 22.12+**:
+Open the [live gallery](https://vietblock.vercel.app/?lang=en) or start it locally with **Node.js 22.12+**:
 
 ```bash
 git clone https://github.com/minh-kendo25/VietBlock.git

@@ -4,6 +4,35 @@
   gap: clamp(12px, 2vw, 26px);
 }
 
+.shelf-app .site-header nav .github-star-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 9px;
+  border: 1px solid var(--stroke);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.shelf-app .site-header nav .github-star-link:hover {
+  border-color: var(--accent);
+  background: var(--selected-bg);
+}
+
+.github-star-link svg {
+  flex: none;
+}
+
+.github-star-count {
+  padding-inline-start: 6px;
+  border-inline-start: 1px solid var(--stroke);
+  font-variant-numeric: tabular-nums;
+}
+
 .site-header-tools {
   display: flex;
   align-items: center;
@@ -231,7 +260,7 @@
   font-size: 0.825rem;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .shelf-app .site-header {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: 46px auto;
@@ -260,7 +289,9 @@
     grid-column: 2;
     grid-row: 1;
   }
+}
 
+@media (max-width: 760px) {
   .project-about {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -268,6 +299,16 @@
   .project-author {
     width: 100%;
     max-width: 30rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .shelf-app .site-header nav {
+    column-gap: 10px;
+  }
+
+  .github-star-label {
+    display: none;
   }
 }
 

@@ -4,7 +4,7 @@ import { zipSync, unzipSync, strToU8, strFromU8 } from "fflate";
 import * as UI from "./blocks/index";
 import { Icon, normalize } from "./blocks/shared";
 import { StudioScene } from "./studio-scene";
-import { ProjectAbout, ProjectFooter, SiteBrand } from "./project-info";
+import { GitHubStarLink, ProjectAbout, ProjectFooter, SiteBrand } from "./project-info";
 // @ts-ignore shared with the Node demo tools
 import { createAiPrompt } from "./ai-prompt.mjs";
 import { englishColors, englishProps } from "./catalog-language";
@@ -665,6 +665,7 @@ function App() {
           <button type="button" onClick={() => docs.current?.showModal()}>
             {t("Hướng dẫn", "Guide")}
           </button>
+          <GitHubStarLink locale={locale} />
         </nav>
         <div className="site-header-tools">
           <button
