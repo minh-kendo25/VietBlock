@@ -34,6 +34,95 @@
   touch-action: pan-y pinch-zoom;
 }
 
+.vb-galactic-comet {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  --comet-tail-x: -28px;
+  --comet-tail-y: 12px;
+}
+
+.vb-galactic-comet::before,
+.vb-galactic-comet::after,
+.vb-galactic-comet i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+}
+
+.vb-galactic-comet::before {
+  content: "";
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff5dd91,
+    #e4adfa32 36%,
+    transparent 68%
+  );
+}
+
+.vb-galactic-comet::after {
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: #fff4e0;
+  clip-path: polygon(
+    50% 0,
+    60% 40%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0 50%,
+    40% 40%
+  );
+}
+
+.vb-galactic-comet i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f5dbff;
+  box-shadow: 0 0 8px 2px #d9a4fc8f;
+  transform: translate(
+    calc(var(--comet-tail-x) * var(--lag) + var(--dx)),
+    calc(var(--comet-tail-y) * var(--lag) + var(--dy))
+  );
+  transition: transform 160ms ease-out;
+}
+
+.vb-galactic-comet i:nth-child(1) {
+  --lag: 0.42;
+  --dx: -8px;
+  --dy: 8px;
+}
+
+.vb-galactic-comet i:nth-child(2) {
+  --lag: 0.73;
+  --dx: 4px;
+  --dy: -9px;
+  opacity: 0.75;
+  width: 4px;
+  height: 4px;
+}
+
+.vb-galactic-comet i:nth-child(3) {
+  --lag: 1.05;
+  --dx: -3px;
+  --dy: 2px;
+  opacity: 0.52;
+  width: 3px;
+  height: 3px;
+}
+
+.vb-theme[data-motion="off"] .vb-galactic-comet i {
+  display: none;
+}
+
 .vb-current-actions {
   display: flex;
   flex-wrap: wrap;
@@ -50,6 +139,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .vb-galactic-comet i {
+    display: none;
+  }
+
   .vb-cosmos-current .vb-current-motion-tip {
     display: none;
   }

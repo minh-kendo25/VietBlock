@@ -170,11 +170,13 @@ export function GalacticCurrent({
   const [formation, setFormation] = useState<Formation>("auto");
   const [pulse, setPulse] = useState(0);
   const pointer = useRef<GalacticCanvasProps["pointer"]["current"]>(null);
+  const cursor = useRef<HTMLSpanElement>(null);
   const gathered = formation === "gather";
   const labels = en ? ["Spiral", "Halo"] : ["Xoắn ốc", "Vòng sáng"];
 
   function clearPointer() {
     pointer.current = null;
+    if (cursor.current) cursor.current.hidden = true;
   }
 
   function movePointer(event: PointerEvent<HTMLElement>) {
@@ -184,15 +186,38 @@ export function GalacticCurrent({
     }
     const element = event.currentTarget;
     const bounds = element.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const previous = pointer.current;
+    const x =
+      ((event.clientX - bounds.left) / bounds.width) * element.clientWidth;
+    const y =
+      ((event.clientY - bounds.top) / bounds.height) * element.clientHeight;
+    const marker = cursor.current;
+    if (marker) {
+      marker.style.translate = `${x}px ${y}px`;
+      if (previous) {
+        const dx = previous.x - x;
+        const dy = previous.y - y;
+        const distance = Math.hypot(dx, dy);
+        const limit = Math.min(3, 58 / Math.max(1, distance));
+        marker.style.setProperty("--comet-tail-x", `${dx * limit}px`);
+        marker.style.setProperty("--comet-tail-y", `${dy * limit}px`);
+      } else {
+        marker.style.removeProperty("--comet-tail-x");
+        marker.style.removeProperty("--comet-tail-y");
+      }
+      marker.hidden = false;
+    }
     pointer.current = {
-      x: ((event.clientX - bounds.left) / bounds.width) * element.clientWidth,
-      y: ((event.clientY - bounds.top) / bounds.height) * element.clientHeight,
+      x,
+      y,
     };
   }
 
   function releasePointer(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== "mouse" && pointer.current) {
       pointer.current.until = performance.now() + 240;
+      if (cursor.current) cursor.current.hidden = true;
     }
   }
 
@@ -232,17 +257,29 @@ export function GalacticCurrent({
         preview={preview}
         pointer={pointer}
       />
+      {!preview && (
+        <span
+          className="vb-galactic-comet"
+          ref={cursor}
+          hidden
+          aria-hidden="true"
+        >
+          <i />
+          <i />
+          <i />
+        </span>
+      )}
       <div className="vb-cosmos-content">
         <h2>{en ? "Galactic current" : "Dòng ngân hà"}</h2>
         <p className="vb-current-motion-tip">
           {en
-            ? "Move your pointer across the bright spiral or tap the sky to scatter the dust."
-            : "Rê chuột qua dải xoắn sáng hoặc chạm vào nền trời để làm bụi sao tản ra."}
+            ? "Move across the sky to lead a comet and scatter the dust."
+            : "Rê chuột trên nền trời để kéo theo vệt sao và làm bụi sao tản ra."}
         </p>
         <p className="vb-current-static-tip">
           {en
-            ? "Motion is off. You can still switch or scatter the star field."
-            : "Chuyển động đang tắt. Bạn vẫn có thể đổi dáng hoặc tản bụi sao."}
+            ? "Background motion is off. The star still marks your pointer."
+            : "Chuyển động nền đang tắt. Điểm sáng vẫn bám theo con trỏ."}
         </p>
         {!preview && (
           <div className="vb-cosmos-tools">
