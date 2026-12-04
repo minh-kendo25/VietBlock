@@ -35,6 +35,7 @@ type Block = {
   color: UI.ThemeColor;
 };
 type Source = { name: string; content: string };
+type SiteTheme = "light" | "dark";
 const styleName = (id: string) =>
   styles.find((s: { id: string }) => s.id === id)?.name || id;
 const colorName = (id: string) =>
@@ -76,6 +77,36 @@ function Demo({
   );
 }
 function App() {
+  const [sitePreference, setSitePreference] = useState<SiteTheme | null>(() => {
+    try {
+      const saved = localStorage.getItem("vietblocks-site-theme");
+      return saved === "light" || saved === "dark" ? saved : null;
+    } catch {
+      return null;
+    }
+  });
+  const [systemDark, setSystemDark] = useState(
+    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
+  );
+  const siteTheme = sitePreference ?? (systemDark ? "dark" : "light");
+  useEffect(() => {
+    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => setSystemDark(scheme.matches);
+    sync();
+    scheme.addEventListener("change", sync);
+    return () => scheme.removeEventListener("change", sync);
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.siteTheme = siteTheme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", siteTheme === "dark" ? "#110e19" : "#faf8ff");
+    if (sitePreference) {
+      try {
+        localStorage.setItem("vietblocks-site-theme", sitePreference);
+      } catch {}
+    }
+  }, [siteTheme, sitePreference]);
   const [category, setCategory] = useState("Tất cả");
   const [query, setQuery] = useState("");
   const [styleFilter, setStyleFilter] = useState("all");
@@ -315,6 +346,7 @@ function App() {
     <div
       className="motion-app reveal-ready studio-app"
       data-motion={motion ? "on" : "off"}
+      data-site-theme={siteTheme}
     >
       <header className="site-header">
         <a className="site-brand" href="./">
@@ -341,6 +373,26 @@ function App() {
           <button onClick={() => docs.current?.showModal()}>
             Cách sử dụng
           </button>
+          <div
+            className="site-theme-picker"
+            role="group"
+            aria-label="Giao diện trang"
+          >
+            <button
+              type="button"
+              aria-pressed={siteTheme === "light"}
+              onClick={() => setSitePreference("light")}
+            >
+              Sáng
+            </button>
+            <button
+              type="button"
+              aria-pressed={siteTheme === "dark"}
+              onClick={() => setSitePreference("dark")}
+            >
+              Tối
+            </button>
+          </div>
         </nav>
       </header>
       <main className="library-main">
@@ -676,11 +728,9 @@ function App() {
                     setCategory("Tất cả");
                     setColorFilter("all");
                     setOnlySaved(false);
-                    document
-                      .getElementById("blocks")
-                      ?.scrollIntoView({
-                        behavior: motion ? "smooth" : "instant",
-                      });
+                    document.getElementById("blocks")?.scrollIntoView({
+                      behavior: motion ? "smooth" : "instant",
+                    });
                   }}
                 >
                   <span>Aa</span>

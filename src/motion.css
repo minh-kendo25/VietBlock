@@ -775,10 +775,10 @@
 }
 @keyframes vb-flower-turn {
   from {
-    transform: rotate(-20deg);
+    transform: perspective(450px) rotateX(28deg) rotateZ(-22deg);
   }
   to {
-    transform: rotate(340deg);
+    transform: perspective(450px) rotateX(28deg) rotateZ(338deg);
   }
 }
 @keyframes vb-bottle-float {
@@ -803,8 +803,13 @@
   }
 }
 @keyframes vb-profile-ring {
-  to {
-    transform: rotate(385deg);
+  0%,
+  100% {
+    transform: perspective(340px) rotateX(26deg) rotateY(-23deg) rotateZ(-21deg);
+  }
+  50% {
+    transform: perspective(340px) translateY(-7px) rotateX(37deg) rotateY(6deg)
+      rotateZ(-13deg);
   }
 }
 @keyframes vb-bar-grow {

@@ -94,14 +94,34 @@ const ribbon: Surface = (u, v) => {
   );
 };
 
-const ring =
-  (radius: number, thickness: number, pitch: number, yaw: number): Surface =>
+const orbitPitch = 0.31;
+const sphere =
+  (center: Vector, radius: number, flattening = 1): Surface =>
   (u, v) => {
-    const r = radius + thickness * Math.cos(v);
+    const latitude = (v / tau - 0.5) * (Math.PI - 0.0004);
+    const ring = Math.cos(latitude) * radius;
+    return add(
+      center,
+      rotate(
+        [
+          ring * Math.cos(u),
+          Math.sin(latitude) * radius * flattening,
+          ring * Math.sin(u),
+        ],
+        orbitPitch,
+        0,
+      ),
+    );
+  };
+
+const ring =
+  (radius: number, width: number): Surface =>
+  (u, v) => {
+    const r = radius + width * Math.cos(v);
     return rotate(
-      [r * Math.cos(u), r * Math.sin(u), thickness * Math.sin(v) * 0.75],
-      pitch,
-      yaw,
+      [r * Math.cos(u), 0.014 * Math.sin(v), r * Math.sin(u)],
+      orbitPitch,
+      0,
     );
   };
 
@@ -112,36 +132,38 @@ function crystal(
   turn: number,
   finish: number,
 ) {
-  const rings: [number, number][] = [
-    [0, -1],
-    [0.68, -0.66],
-    [1, -0.17],
-    [0.81, 0.58],
-    [0, 1],
+  const rings: [number, number, number][] = [
+    [0, -1, 0],
+    [0.51, -0.56, 0.5],
+    [0.99, -0.1, 0],
+    [1, -0.03, 0],
+    [0.83, 0.23, 0.5],
+    [0.56, 0.49, 0],
+    [0, 0.49, 0],
   ];
   const vertices: number[] = [];
-  const sides = 6;
+  const sides = 10;
   const point = (ringIndex: number, edge: number): Vector => {
-    const [r, y] = rings[ringIndex];
-    const angle = (edge * tau) / sides + turn;
+    const [r, y, offset] = rings[ringIndex];
+    const angle = ((edge + offset) * tau) / sides + turn;
     return add(center, [
       Math.cos(angle) * r * width,
       y * height,
       Math.sin(angle) * r * width,
     ]);
   };
-  function face(a: Vector, b: Vector, c: Vector) {
+  function face(a: Vector, b: Vector, c: Vector, tint: number) {
     const normal = unit(cross(subtract(b, a), subtract(c, a)));
     vertices.push(
       ...a,
       ...normal,
-      finish,
+      tint,
       ...b,
       ...normal,
-      finish,
+      tint,
       ...c,
       ...normal,
-      finish,
+      tint,
     );
   }
   for (let row = 0; row < rings.length - 1; row++) {
@@ -150,8 +172,9 @@ function crystal(
         b = point(row + 1, edge);
       const c = point(row, edge + 1),
         d = point(row + 1, edge + 1);
-      if (row !== 0) face(a, b, c);
-      if (row !== rings.length - 2) face(c, b, d);
+      const reflection = row === 5 ? finish : finish + (edge % 3) * 0.105;
+      if (row !== 0) face(a, b, c, reflection);
+      if (row !== rings.length - 2) face(c, b, d, reflection + 0.13);
     }
   }
   return vertices;
@@ -172,29 +195,34 @@ export function studioMeshes() {
     mesh([{ surface: ribbon, rows: 200, columns: 26, finish: 0 }]),
     mesh([
       {
-        surface: ring(1.28, 0.1, 0.74, 0.12),
-        rows: 105,
-        columns: 14,
-        finish: 0.36,
+        surface: sphere([0, 0, 0], 0.76, 0.93),
+        rows: 96,
+        columns: 46,
+        finish: 0,
       },
       {
-        surface: ring(1.11, 0.115, -0.67, 0.63),
-        rows: 105,
-        columns: 14,
-        finish: 0.69,
+        surface: ring(1.045, 0.15),
+        rows: 150,
+        columns: 16,
+        finish: 0.46,
       },
       {
-        surface: ring(0.93, 0.13, 0.17, -0.8),
-        rows: 105,
-        columns: 14,
-        finish: 0.9,
+        surface: ring(1.36, 0.125),
+        rows: 150,
+        columns: 16,
+        finish: 0.64,
+      },
+      {
+        surface: sphere([1.1, 0.75, -0.45], 0.15),
+        rows: 45,
+        columns: 26,
+        finish: 0.95,
       },
     ]),
     facets(
-      crystal([0, 0, 0], 0.89, 1.37, 0.16, 0.28),
-      crystal([-1.04, -0.46, 0.15], 0.28, 0.51, 0.68, 0.77),
-      crystal([0.96, 0.47, -0.1], 0.25, 0.47, 1.2, 0.86),
-      crystal([0.85, -0.69, 0.38], 0.17, 0.3, 0.46, 0.51),
+      crystal([0, 0.21, 0], 1.1, 1.19, 0.16, 0.23),
+      crystal([-1.03, -0.56, -0.24], 0.3, 0.38, 0.68, 0.43),
+      crystal([1.19, 0.53, -0.25], 0.24, 0.3, 1.2, 0.61),
     ),
   ];
 }

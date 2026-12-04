@@ -34,53 +34,77 @@
 .vb-orbit-art {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  --planet: color-mix(in srgb, var(--vb-brand) 60%, #7765c3);
   background:
     radial-gradient(
-      ellipse at 49% 36%,
-      color-mix(in srgb, var(--vb-brand) 27%, #fff),
-      transparent 67%
+      ellipse at 54% 35%,
+      color-mix(in srgb, var(--planet) 43%, transparent),
+      transparent 63%
     ),
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--vb-brand) 12%, var(--vb-bg)),
-      var(--vb-bg)
-    );
+    linear-gradient(142deg, #382752, #100c21 74%);
   min-height: 350px;
   margin: 20px 20px 20px 0;
   border-radius: 10px;
 }
+.vb-orbit-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #f6efff 0 1px, transparent 1.6px) 15% 18% / 61px
+      53px,
+    radial-gradient(circle, #e6cafe9c 0 1px, transparent 1.5px) 83% 31% / 87px
+      69px;
+  opacity: 0.5;
+  mask-image: radial-gradient(ellipse at center, transparent 12%, #000 69%);
+}
 .vb-orbit-art > span {
   position: absolute;
-  width: 170px;
-  height: 170px;
+  width: min(58%, 186px);
+  aspect-ratio: 1;
   left: 50%;
   top: 45%;
   transform: translate(-50%, -50%);
   background:
-    radial-gradient(ellipse at 32% 21%, #fffbc7d2, #fff5 12%, transparent 33%),
-    repeating-linear-gradient(153deg, #ffffff12 0 1px, transparent 2px 5px),
     radial-gradient(
-      circle at 35% 31%,
-      color-mix(in srgb, var(--vb-brand) 57%, #fff) 3%,
-      var(--vb-brand) 46%,
-      color-mix(in srgb, var(--vb-brand) 55%, #201025) 80%
-    );
+      ellipse at 26% 19%,
+      #fff8ddcf,
+      #ffdca950 21%,
+      transparent 44%
+    ),
+    radial-gradient(
+      ellipse at 22% 25%,
+      transparent 36%,
+      #22123980 62%,
+      #0b0922f7 93%
+    ),
+    repeating-linear-gradient(
+      153deg,
+      #f6e1f551 0% 5%,
+      #a58dc834 8% 10%,
+      #25184566 12% 14%,
+      transparent 18% 22%
+    ),
+    linear-gradient(138deg, #f1cc9b 0%, var(--planet) 54%, #4c337d);
   border-radius: 50%;
   box-shadow:
-    inset 0 1px 9px #fff7,
-    inset -13px -21px 31px #18102b4d,
-    0 23px 32px #23172c42;
+    inset 1px 2px 6px #fbe9ffae,
+    inset -4px -8px 11px #ac90f05c,
+    0 8px 37px #c388ff3d,
+    0 24px 30px #07061e8f;
 }
 .vb-orbit-art > i {
   position: absolute;
-  width: min(92%, 280px);
+  width: min(89%, 290px);
   height: 105px;
-  border: 3px solid #fffc;
-  border-top-color: color-mix(in srgb, var(--vb-brand) 52%, #fff);
-  border-right-color: color-mix(in srgb, var(--vb-brand) 76%, #342445);
+  border: 6px solid #ecd1f2a6;
+  border-top-color: #d7a4ec56;
+  border-right-color: #9b72c5a0;
   box-shadow:
-    0 3px 6px #24213559,
-    inset 0 1px 2px #3424457d;
+    0 0 0 5px #d8b7ee48,
+    inset 0 0 0 2px #ffdcf37d,
+    0 12px 22px #10092183;
   border-radius: 50%;
   left: 50%;
   top: 45%;
@@ -94,10 +118,11 @@
   width: 30px;
   height: 30px;
   background: radial-gradient(
-    circle at 27% 20%,
+    circle at 28% 21%,
     #fff,
-    color-mix(in srgb, var(--vb-brand) 30%, #fff) 26%,
-    var(--vb-brand) 77%
+    #b0b8e3 24%,
+    #524376 68%,
+    #2d1e55
   );
   border-radius: 50%;
   box-shadow: 0 7px 15px #21153130;
@@ -473,33 +498,57 @@
   margin: auto;
 }
 .vb-profile-cover {
-  height: 140px;
-  background: linear-gradient(
-    140deg,
-    color-mix(in srgb, var(--vb-brand), white 50%),
-    var(--vb-brand)
-  );
+  height: 148px;
+  background:
+    radial-gradient(
+      ellipse at 57% 10%,
+      color-mix(in srgb, var(--vb-brand) 66%, #e9d9ff),
+      transparent 73%
+    ),
+    linear-gradient(134deg, #27204c, #110e24);
   position: relative;
   overflow: hidden;
 }
 .vb-profile-cover > span {
   position: absolute;
-  width: 180px;
-  height: 180px;
-  border: 28px solid #ffffff30;
-  border-radius: 50%;
-  top: -65px;
-  right: 5px;
-  transform: rotate(25deg);
+  z-index: 1;
+  width: 151px;
+  height: 112px;
+  top: 6px;
+  right: 9%;
+  border-radius: 23px;
+  border: 1px solid #f4e9ffbc;
+  background:
+    linear-gradient(
+      155deg,
+      #f5ebff99,
+      transparent 29%,
+      #c5a5fb50 57%,
+      #ffe1ff9c
+    ),
+    linear-gradient(106deg, #9282d747, #f0d0ff2c);
+  backdrop-filter: blur(5px);
+  box-shadow:
+    inset 2px 1px 0 #fffee4bf,
+    inset -2px -3px 0 #c6d0ff87,
+    3px 11px 0 #9a78d78a,
+    6px 20px 20px #11051e89;
+  transform: perspective(340px) rotateX(26deg) rotateY(-23deg) rotateZ(-21deg);
 }
 .vb-profile-cover > i {
   position: absolute;
-  width: 120px;
-  height: 120px;
-  background: #ffffff22;
-  transform: rotate(35deg);
-  top: 70px;
-  left: -25px;
+  width: 132px;
+  height: 103px;
+  right: 35%;
+  top: 33px;
+  border: 1px solid #b9e6f990;
+  border-radius: 22px;
+  background: linear-gradient(148deg, #c9efff9c, #9be9ff1a 46%, #b7abff5c 86%);
+  box-shadow:
+    inset 0 1px 0 #f8faff,
+    4px 8px 0 #7d8fd066,
+    0 20px 30px #120c2cc2;
+  transform: perspective(340px) rotateX(45deg) rotateY(29deg) rotateZ(21deg);
 }
 .vb-profile-body {
   padding: 0 28px 28px;
@@ -1077,7 +1126,13 @@
   margin: auto;
 }
 .vb-event-poster {
-  background: var(--vb-brand);
+  background:
+    radial-gradient(
+      ellipse at 86% 55%,
+      color-mix(in srgb, var(--vb-brand) 66%, #8d62c6),
+      transparent 67%
+    ),
+    linear-gradient(142deg, #302040, #161127);
   color: white;
   min-height: 220px;
   padding: 25px;
@@ -1102,12 +1157,49 @@
 }
 .vb-event-flower {
   position: absolute;
-  right: -10px;
-  bottom: 0;
-  font-size: 185px;
-  line-height: 1;
-  color: #ffffff44;
-  transform: rotate(-20deg);
+  right: 6%;
+  bottom: 12px;
+  width: 150px;
+  aspect-ratio: 1;
+  transform: perspective(450px) rotateX(28deg) rotateZ(-22deg);
+  filter: drop-shadow(11px 16px 13px #0f0926a1);
+}
+.vb-event-flower > i {
+  position: absolute;
+  inset: 6% 31%;
+  border: 1px solid #ffe2d995;
+  border-radius: 44%;
+  background: linear-gradient(
+    105deg,
+    #411f69 4%,
+    #9362bd 22%,
+    #ffe0d5 50%,
+    #b16bba 67%,
+    #543078 94%
+  );
+  box-shadow:
+    inset -2px -5px 8px #33124a8a,
+    4px 4px 0 #402362;
+}
+.vb-event-flower > i:nth-child(2) {
+  transform: rotate(60deg);
+}
+.vb-event-flower > i:nth-child(3) {
+  transform: rotate(120deg);
+}
+.vb-event-flower::after {
+  content: "";
+  position: absolute;
+  inset: 35%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 22%,
+    #fff7dd,
+    #e8a9da 28%,
+    #935ab9 54%,
+    #422764 82%
+  );
+  box-shadow: 4px 7px 9px #33204b9c;
 }
 .vb-event-body {
   padding: 25px;

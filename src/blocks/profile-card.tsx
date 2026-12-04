@@ -15,7 +15,7 @@ export function ProfileCard({
   const [following, setFollowing] = useState(false);
   return (
     <section className="vb-root vb-card vb-profile">
-      <div className="vb-profile-cover">
+      <div className="vb-profile-cover" aria-hidden="true">
         <span />
         <i />
       </div>

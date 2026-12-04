@@ -5,8 +5,8 @@ import { createStudioRenderer } from "./studio-renderer";
 const objects = ["Dải lụa", "Quỹ đạo", "Tinh thể"];
 const angles = [
   [0.38, -0.32, -0.25],
-  [0.22, 0.14, -0.2],
-  [-0.16, -0.24, -0.29],
+  [0.42, 0.12, -0.29],
+  [0.63, -0.25, -0.32],
 ];
 
 export function StudioScene({ motion }: { motion: boolean }) {
@@ -63,11 +63,11 @@ export function StudioScene({ motion }: { motion: boolean }) {
       }
       const [rx, ry, rz] = angles[active];
       const zoom = Math.min(1.03, (width / height) * 1.04);
-      const drift = time * 0.32;
+      const drift = time * (active === 0 ? 0.32 : 0.24);
       if (renderer) {
         renderer.draw(
           active,
-          rx + pitch + Math.sin(drift) * 0.25,
+          rx + pitch + Math.sin(drift) * (active === 0 ? 0.25 : 0.15),
           ry + yaw + drift,
           rz + (1 - size) * 0.76,
           zoom * size,

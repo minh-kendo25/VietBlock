@@ -22,7 +22,9 @@ export function EventCard({
           AFTERNOON
         </span>
         <div className="vb-event-flower" aria-hidden="true">
-          ✳
+          <i />
+          <i />
+          <i />
         </div>
         <small>MEET · SHARE · MAKE</small>
       </div>

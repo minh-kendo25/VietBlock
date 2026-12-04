@@ -7,6 +7,7 @@ attribute float finish;
 uniform vec4 pose;
 uniform float aspect;
 varying vec3 world;
+varying vec3 local;
 varying vec3 direction;
 varying float alloy;
 vec3 orient(vec3 p) {
@@ -19,6 +20,7 @@ vec3 orient(vec3 p) {
   return p;
 }
 void main() {
+  local = position;
   world = orient(position) * pose.w;
   direction = orient(normal);
   alloy = finish;
@@ -30,6 +32,7 @@ const fragment = `
 precision mediump float;
 uniform float scene;
 varying vec3 world;
+varying vec3 local;
 varying vec3 direction;
 varying float alloy;
 float light(vec3 r, vec3 l, float width) {
@@ -57,6 +60,40 @@ void main() {
   color += rose * light(r, vec3(0.88, -0.31, 0.33), 5.0) * 0.82;
   color += ice * (light(r, vec3(-0.9, -0.45, -0.40), 10.0) * 0.81 + fresnel * 0.22);
   color += lavender * fresnel * 0.31;
+  if (scene > 0.5 && scene < 1.5) {
+    vec3 gold = vec3(0.98, 0.79, 0.61);
+    vec3 indigo = vec3(0.29, 0.29, 0.59);
+    if (alloy < 0.1) {
+      float latitude = dot(local, vec3(0.0, 0.9523, 0.3051));
+      float drift = 0.031 * sin(local.x * 6.0 + 3.0 * local.z) + 0.006 * sin(local.z * 26.0);
+      float bands = 0.48 + sin((latitude + drift) * 22.0) * 0.22 + sin((latitude - drift) * 62.0) * 0.09;
+      vec3 atmosphere = mix(indigo, mix(gold, rose, 0.14), clamp(bands, 0.0, 1.0));
+      float daylight = smoothstep(-0.34, 0.92, dot(n, key));
+      color = atmosphere * (0.19 + 0.76 * daylight) + ice * fresnel * 0.42;
+      color += vec3(0.98, 0.90, 1.0) * light(r, vec3(-0.65, 0.91, 0.87), 30.0) * 0.32;
+    } else if (alloy < 0.8) {
+      float radius = length(local);
+      float grooves = 0.86 + 0.10 * sin(radius * 186.0) + 0.04 * cos(radius * 341.0);
+      color = mix(gold, vec3(0.81, 0.68, 0.99), (alloy - 0.41) * 2.6) * grooves;
+      color *= 0.63 + 0.33 * max(0.0, dot(n, key));
+      color += vec3(0.99, 0.85, 0.67) * (0.34 * fresnel + 0.55 * strip);
+      float eclipse = length(world + key * max(0.0, dot(-world, key)));
+      color *= mix(0.39, 1.0, smoothstep(0.65, 0.80, eclipse));
+    } else {
+      color = mix(indigo, vec3(0.78, 0.87, 1.0), max(0.0, dot(n, key))) + 0.25 * fresnel * ice;
+    }
+  } else if (scene > 1.5) {
+    vec3 prism = refract(-eye, n, 0.68);
+    float core = sin(prism.x * 9.0 + local.y * 4.0 + alloy * 11.0);
+    float layer = smoothstep(-0.43, 0.74, core);
+    vec3 violet = vec3(0.48, 0.15, 0.94);
+    vec3 reef = mix(violet * 0.42, ice * 0.78, layer);
+    float reflected = 0.56 * softbox + 0.4 * light(r, vec3(0.9, -0.18, 0.6), 20.0);
+    color = reef * (0.78 + 0.36 * max(0.0, dot(n, key)));
+    color += mix(ice, rose, clamp((alloy - 0.25) * 2.2, 0.0, 1.0)) * (0.58 * fresnel + reflected);
+    color += vec3(0.98, 0.95, 1.0) * (0.61 * strip + 1.4 * light(r, vec3(-0.75, 0.88, 0.9), 35.0));
+    color += vec3(0.85, 0.47, 0.98) * light(r, vec3(0.3, -0.8, 0.74), 14.0) * 0.7;
+  }
   color = color / (0.78 + 0.4 * color);
   gl_FragColor = vec4(pow(color, vec3(0.93)), 1.0);
 }`;
