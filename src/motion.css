@@ -745,11 +745,14 @@
   }
 }
 @keyframes vb-art-orbit {
-  0% {
-    transform: translate(-50%, -50%) rotate(-35deg);
-  }
+  0%,
   100% {
-    transform: translate(-50%, -50%) rotate(325deg);
+    transform: translate(-50%, -50%) perspective(440px) rotateY(-14deg)
+      rotateX(34deg) rotateZ(-24deg);
+  }
+  50% {
+    transform: translate(-50%, -56%) perspective(440px) rotateY(24deg)
+      rotateX(52deg) rotateZ(-39deg);
   }
 }
 @keyframes vb-float-small {
@@ -781,10 +784,11 @@
 @keyframes vb-bottle-float {
   0%,
   100% {
-    transform: translateY(0) rotate(-14deg);
+    transform: perspective(460px) translateY(0) rotateY(-12deg) rotateZ(-14deg);
   }
   50% {
-    transform: translateY(-10px) rotate(-9deg);
+    transform: perspective(460px) translateY(-12px) rotateY(21deg)
+      rotateZ(-8deg);
   }
 }
 @keyframes vb-shadow-breathe {

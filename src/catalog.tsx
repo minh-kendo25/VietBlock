@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { zipSync, unzipSync, strToU8 } from "fflate";
 import * as UI from "./blocks/index";
 import { Icon } from "./blocks/shared";
+import { StudioScene } from "./studio-scene";
 // @ts-ignore build-time metadata
 import {
   blocks,
@@ -19,6 +20,7 @@ import "./catalog.css";
 import "./gallery.css";
 import "./typography.css";
 import "./motion.css";
+import "./studio.css";
 type Block = {
   id: string;
   blockId: string;
@@ -81,32 +83,32 @@ function App() {
   const [sort, setSort] = useState("featured");
   const [onlySaved, setOnlySaved] = useState(false);
   const [onlyMotion, setOnlyMotion] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const [motion, setMotion] = useState(() => {
+  const [reduced, setReduced] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [motionPreference, setMotion] = useState(() => {
     try {
-      return (
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-        localStorage.getItem("vietblocks-motion-v4") !== "off"
-      );
+      return localStorage.getItem("vietblocks-motion-v4") !== "off";
     } catch {
       return true;
     }
   });
+  const motion = motionPreference && !reduced;
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const change = () => {
-      setReduced(media.matches);
-      if (media.matches) setMotion(false);
-    };
+    const change = () => setReduced(media.matches);
     change();
     media.addEventListener("change", change);
     return () => media.removeEventListener("change", change);
   }, []);
   useEffect(() => {
     try {
-      localStorage.setItem("vietblocks-motion-v4", motion ? "on" : "off");
+      localStorage.setItem(
+        "vietblocks-motion-v4",
+        motionPreference ? "on" : "off",
+      );
     } catch {}
-  }, [motion]);
+  }, [motionPreference]);
   const [limit, setLimit] = useState(12);
   const [saved, setSaved] = useState<string[]>(() => {
     try {
@@ -311,7 +313,7 @@ function App() {
   }
   return (
     <div
-      className="motion-app reveal-ready"
+      className="motion-app reveal-ready studio-app"
       data-motion={motion ? "on" : "off"}
     >
       <header className="site-header">
@@ -323,7 +325,6 @@ function App() {
             <i />
           </span>
           viet<span>blocks</span>
-          <sup>v0.4</sup>
         </a>
         <nav>
           <a href="#blocks">Khám phá</a>
@@ -332,7 +333,7 @@ function App() {
               setOnlySaved(!onlySaved);
               document
                 .getElementById("blocks")
-                ?.scrollIntoView({ behavior: "smooth" });
+                ?.scrollIntoView({ behavior: motion ? "smooth" : "instant" });
             }}
           >
             Đã lưu <span className="saved-count">{saved.length}</span>
@@ -340,28 +341,25 @@ function App() {
           <button onClick={() => docs.current?.showModal()}>
             Cách sử dụng
           </button>
-          <span className="private-badge">Bản xem trước riêng tư</span>
         </nav>
       </header>
       <main className="library-main">
-        <section className="library-hero gallery-hero motion-hero">
+        <section className="library-hero studio-hero">
           <div className="hero-copy">
-            <span className="hero-kicker">
-              <span />
-              MỘT THƯ VIỆN. NHIỀU CÁ TÍNH.
-            </span>
+            <span className="hero-kicker">THƯ VIỆN GIAO DIỆN REACT</span>
             <h1>
-              Chọn một giao diện.
+              Giao diện
               <br />
-              <em>Đánh thức ý tưởng.</em>
+              <em>có cá tính.</em>
             </h1>
             <p>
-              24 loại giao diện, 48 mẫu phối sẵn. Duyệt như một bộ sưu tập: chọn
-              thể loại, tìm phong cách, thử màu sắc và mang code về dùng.
+              Từ landing page đến dashboard. Xem mẫu chạy thật, phối lại theo gu
+              của bạn rồi mang code về dùng.
             </p>
             <div className="hero-actions">
               <a className="site-button solid" href="#blocks">
-                Khám phá bộ sưu tập <span className="button-count">48</span>
+                Khám phá mẫu{" "}
+                <span className="button-count">{presets.length}</span>
               </a>
               <a
                 className="site-button"
@@ -386,14 +384,10 @@ function App() {
             <div className="hero-tech">
               <span>React + TypeScript</span>
               <i />
-              Code của bạn
-              <i />
               MIT
             </div>
           </div>
-          <div className="hero-motion-stage">
-            <UI.MotionScene paused={!motion} />
-          </div>
+          <StudioScene motion={motion} />
         </section>
         <div className="library-strip">
           <p>
@@ -409,56 +403,12 @@ function App() {
             <strong>{colors.length}</strong> bảng màu có thể tùy chỉnh
           </p>
         </div>
-        <section
-          className="motion-lab"
-          aria-label="Khám phá thiết kế có chuyển động"
-        >
-          <div>
-            <span className="section-kicker">THIẾT KẾ CÓ NHỊP ĐIỆU</span>
-            <h2>Không chỉ đứng yên.</h2>
-            <p>
-              Chiều sâu, chuyển động và phản hồi — nằm ngay trong những mẫu bạn
-              mang về.
-            </p>
-          </div>
-          <button
-            onClick={() =>
-              open(presets.find((p: Block) => p.blockId === "hero-centered"))
-            }
-          >
-            <strong>Một không gian có chiều sâu.</strong>
-            <small>Khám phá hero tương tác</small>
-            <span className="lab-orb" aria-hidden="true" />
-          </button>
-          <button
-            onClick={() =>
-              open(
-                presets.find((p: Block) => p.blockId === "analytics-overview"),
-              )
-            }
-          >
-            <strong>Những con số có nhịp điệu.</strong>
-            <small>Xem dashboard chuyển động</small>
-            <span className="lab-bars" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
-          </button>
-        </section>
         <section id="blocks" className="block-library">
           <div className="library-heading">
             <div>
-              <span className="section-kicker">KHÁM PHÁ BỘ SƯU TẬP</span>
               <h2>
-                Chọn đúng gu của bạn<span>.</span>
+                Bộ sưu tập<span>.</span>
               </h2>
-              <p>
-                Từ landing page đến dashboard. Mỗi mẫu đều có thể bấm thử và lấy
-                code.
-              </p>
             </div>
             <label className="catalog-search">
               <Icon name="search" />
@@ -586,11 +536,11 @@ function App() {
                   const y = (e.clientY - rect.top) / rect.height;
                   e.currentTarget.style.setProperty(
                     "--tilt-x",
-                    `${(x - 0.5) * 3}deg`,
+                    `${(x - 0.5) * 9}deg`,
                   );
                   e.currentTarget.style.setProperty(
                     "--tilt-y",
-                    `${(0.5 - y) * 2}deg`,
+                    `${(0.5 - y) * 7}deg`,
                   );
                   e.currentTarget.style.setProperty(
                     "--pointer-x",
@@ -728,7 +678,9 @@ function App() {
                     setOnlySaved(false);
                     document
                       .getElementById("blocks")
-                      ?.scrollIntoView({ behavior: "smooth" });
+                      ?.scrollIntoView({
+                        behavior: motion ? "smooth" : "instant",
+                      });
                   }}
                 >
                   <span>Aa</span>
@@ -758,8 +710,7 @@ function App() {
         <a className="site-brand" href="./">
           viet<span>blocks</span>
         </a>
-        <p>Mỗi sản phẩm, một cá tính.</p>
-        <span>24 blocks · 48 presets · MIT</span>
+        <span>React · TypeScript · MIT</span>
       </footer>
       <dialog
         className="block-dialog"
