@@ -49,6 +49,7 @@ export function AnalyticsOverview({
         </div>
       </div>
       <div
+        key={period}
         className="vb-chart"
         role="img"
         aria-label={`Biểu đồ dữ liệu mẫu ${period === "week" ? "tuần" : "tháng"}`}

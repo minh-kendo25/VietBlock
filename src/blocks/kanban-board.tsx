@@ -54,7 +54,7 @@ export function KanbanBoard({
             {tasks
               .filter((t) => t.status === status)
               .map((task) => (
-                <article key={task.id}>
+                <article key={`${task.id}-${task.status}`}>
                   <span className="vb-task-tag">{task.tag}</span>
                   <strong>{task.title}</strong>
                   <select

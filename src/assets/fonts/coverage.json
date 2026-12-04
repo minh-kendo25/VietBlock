@@ -1,0 +1,62 @@
+[
+  {
+    "file": "vb-sans-400.woff2",
+    "family": "Vietblocks Sans",
+    "weight": 400,
+    "bytes": 35816,
+    "sha256": "966a105a8ef1cc2257eb9f76d8541fd15b621db1289b0937f5a75007f0a8951e",
+    "requiredGlyphs": 119,
+    "missingVietnameseGlyphs": [],
+    "coverage": "Vietnamese NFC and NFD; Latin; combining marks; Vietnamese dong"
+  },
+  {
+    "file": "vb-sans-500.woff2",
+    "family": "Vietblocks Sans",
+    "weight": 500,
+    "bytes": 38040,
+    "sha256": "362b2490ce4deee5bf1116180eb8d7881196ec580f2d859939ae817989778f01",
+    "requiredGlyphs": 119,
+    "missingVietnameseGlyphs": [],
+    "coverage": "Vietnamese NFC and NFD; Latin; combining marks; Vietnamese dong"
+  },
+  {
+    "file": "vb-sans-600.woff2",
+    "family": "Vietblocks Sans",
+    "weight": 600,
+    "bytes": 38032,
+    "sha256": "44154255a1c93a1fc55049fc5783bd684e5712f7699fd64d3d1bdf669cd509cc",
+    "requiredGlyphs": 119,
+    "missingVietnameseGlyphs": [],
+    "coverage": "Vietnamese NFC and NFD; Latin; combining marks; Vietnamese dong"
+  },
+  {
+    "file": "vb-sans-700.woff2",
+    "family": "Vietblocks Sans",
+    "weight": 700,
+    "bytes": 38924,
+    "sha256": "3d17981ec108573d5dd77ba5fc645a25c988520da930683af1e8af87af14443f",
+    "requiredGlyphs": 119,
+    "missingVietnameseGlyphs": [],
+    "coverage": "Vietnamese NFC and NFD; Latin; combining marks; Vietnamese dong"
+  },
+  {
+    "file": "vb-sans-800.woff2",
+    "family": "Vietblocks Sans",
+    "weight": 800,
+    "bytes": 38900,
+    "sha256": "8e2010ce5ff506af5c1d25ddf8743de4141e6566c177fea3e00632f9b0213d84",
+    "requiredGlyphs": 119,
+    "missingVietnameseGlyphs": [],
+    "coverage": "Vietnamese NFC and NFD; Latin; combining marks; Vietnamese dong"
+  },
+  {
+    "file": "vb-serif-600.woff2",
+    "family": "Vietblocks Serif",
+    "weight": 600,
+    "bytes": 50840,
+    "sha256": "14a4d07d2b9bbde0f111cdda9c3b68507427152dd23314ed50a44696463010b3",
+    "requiredGlyphs": 119,
+    "missingVietnameseGlyphs": [],
+    "coverage": "Vietnamese NFC and NFD; Latin; combining marks; Vietnamese dong"
+  }
+]

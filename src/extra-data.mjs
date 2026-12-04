@@ -314,6 +314,7 @@ export function exampleCode(
   theme = "clean",
   color = "emerald",
   packageMode = false,
+  motion = true,
 ) {
-  return `import React from 'react';\n${packageMode ? `import { ${component}, ThemeFrame } from 'viet-ui-blocks';\nimport 'viet-ui-blocks/styles.css';` : `import { ${component} } from './${id}';\nimport { ThemeFrame } from './theme-frame';\nimport './styles.css';`}\n\nexport default function App() {\n  return (\n    <ThemeFrame theme="${theme}" color="${color}">\n      <${component} />\n    </ThemeFrame>\n  );\n}\n`;
+  return `import React from 'react';\n${packageMode ? `import { ${component}, ThemeFrame } from 'viet-ui-blocks';\nimport 'viet-ui-blocks/styles.css';` : `import { ${component} } from './${id}';\nimport { ThemeFrame } from './theme-frame';\nimport './styles.css';`}\n\nexport default function App() {\n  return (\n    <ThemeFrame theme="${theme}" color="${color}" motion={${motion}}>\n      <${component} />\n    </ThemeFrame>\n  );\n}\n`;
 }

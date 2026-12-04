@@ -11,11 +11,14 @@ import {
   colors,
   exampleCode,
 } from "./catalog-data.mjs";
+import "./font-faces.css";
 import "./styles.css";
 import "./extra.css";
 import "./themes.css";
 import "./catalog.css";
 import "./gallery.css";
+import "./typography.css";
+import "./motion.css";
 type Block = {
   id: string;
   blockId: string;
@@ -34,14 +37,26 @@ const styleName = (id: string) =>
   styles.find((s: { id: string }) => s.id === id)?.name || id;
 const colorName = (id: string) =>
   colors.find((s: { id: string }) => s.id === id)?.name || id;
+const motionBlocks = new Set([
+  "hero-split",
+  "hero-centered",
+  "analytics-overview",
+  "event-card",
+  "profile-card",
+  "product-card",
+  "pricing-table",
+  "feature-grid",
+]);
 function Demo({
   id,
   theme = "clean",
   color = "emerald",
+  motion = true,
 }: {
   id: string;
   theme?: UI.ThemeStyle;
   color?: UI.ThemeColor;
+  motion?: boolean;
 }) {
   const [status, setStatus] = useState<UI.OrderStatus>("shipping");
   const metadata = blocks.find((b: { id: string }) => b.id === id);
@@ -49,7 +64,7 @@ function Demo({
     metadata?.component
   ];
   return (
-    <UI.ThemeFrame theme={theme} color={color}>
+    <UI.ThemeFrame theme={theme} color={color} motion={motion}>
       {id === "order-tracker" ? (
         <UI.OrderTracker status={status} onStatusChange={setStatus} />
       ) : Component ? (
@@ -65,6 +80,33 @@ function App() {
   const [colorFilter, setColorFilter] = useState("all");
   const [sort, setSort] = useState("featured");
   const [onlySaved, setOnlySaved] = useState(false);
+  const [onlyMotion, setOnlyMotion] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [motion, setMotion] = useState(() => {
+    try {
+      return (
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        localStorage.getItem("vietblocks-motion-v4") !== "off"
+      );
+    } catch {
+      return true;
+    }
+  });
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const change = () => {
+      setReduced(media.matches);
+      if (media.matches) setMotion(false);
+    };
+    change();
+    media.addEventListener("change", change);
+    return () => media.removeEventListener("change", change);
+  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem("vietblocks-motion-v4", motion ? "on" : "off");
+    } catch {}
+  }, [motion]);
   const [limit, setLimit] = useState(12);
   const [saved, setSaved] = useState<string[]>(() => {
     try {
@@ -108,6 +150,7 @@ function App() {
         (styleFilter === "all" || b.theme === styleFilter) &&
         (colorFilter === "all" || b.color === colorFilter) &&
         (!onlySaved || saved.includes(b.id)) &&
+        (!onlyMotion || motionBlocks.has(b.blockId)) &&
         norm(
           `${b.name} ${b.tag} ${b.category} ${styleName(b.theme)} ${colorName(b.color)}`,
         ).includes(norm(query)),
@@ -115,7 +158,7 @@ function App() {
     .sort((a, b) => (sort === "az" ? a.name.localeCompare(b.name, "vi") : 0));
   useEffect(() => {
     setLimit(12);
-  }, [query, category, styleFilter, colorFilter, onlySaved, sort]);
+  }, [query, category, styleFilter, colorFilter, onlySaved, onlyMotion, sort]);
   useEffect(() => {
     try {
       localStorage.setItem("vietblocks-saved-v3", JSON.stringify(saved));
@@ -150,12 +193,53 @@ function App() {
       });
     return () => controller.abort();
   }, [active?.blockId]);
+  useEffect(() => {
+    const cards = document.querySelectorAll<HTMLElement>(".catalog-card");
+    if (!motion) {
+      cards.forEach((card) => (card.dataset.visible = "true"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset.visible = "true";
+            observer.unobserve(entry.target);
+          }
+        }),
+      { threshold: 0.08 },
+    );
+    cards.forEach((card) => {
+      if (card.dataset.visible !== "true") {
+        card.dataset.visible = "false";
+        observer.observe(card);
+      }
+    });
+    return () => observer.disconnect();
+  }, [
+    query,
+    category,
+    styleFilter,
+    colorFilter,
+    onlySaved,
+    onlyMotion,
+    sort,
+    limit,
+    motion,
+  ]);
   const usage = active
-    ? exampleCode(active.component, active.blockId, theme, color, true)
+    ? exampleCode(active.component, active.blockId, theme, color, true, motion)
     : "";
   const sourceText =
     file === "App.tsx" && active
-      ? exampleCode(active.component, active.blockId, theme, color)
+      ? exampleCode(
+          active.component,
+          active.blockId,
+          theme,
+          color,
+          false,
+          motion,
+        )
       : sources.find((s) => s.name === file)?.content || "";
   function open(block: Block, view = "preview") {
     setActive(block);
@@ -177,6 +261,7 @@ function App() {
     setStyleFilter("all");
     setColorFilter("all");
     setOnlySaved(false);
+    setOnlyMotion(false);
   }
   async function copy(text: string) {
     try {
@@ -196,7 +281,14 @@ function App() {
       if (!response.ok) throw Error();
       const files = unzipSync(new Uint8Array(await response.arrayBuffer()));
       files["src/App.tsx"] = strToU8(
-        exampleCode(active.component, active.blockId, theme, color),
+        exampleCode(
+          active.component,
+          active.blockId,
+          theme,
+          color,
+          false,
+          motion,
+        ),
       );
       files["SELECTED-STYLE.md"] = strToU8(
         `# ${active.name}\n\nPhong cách: ${styleName(theme)} (${theme})\nMàu: ${colorName(color)} (${color})\n\nApp.tsx đã dùng đúng lựa chọn này. Có thể thay theme và color trong ThemeFrame.\n`,
@@ -218,7 +310,10 @@ function App() {
     }
   }
   return (
-    <>
+    <div
+      className="motion-app reveal-ready"
+      data-motion={motion ? "on" : "off"}
+    >
       <header className="site-header">
         <a className="site-brand" href="./">
           <span className="site-brand-icon">
@@ -228,7 +323,7 @@ function App() {
             <i />
           </span>
           viet<span>blocks</span>
-          <sup>v0.3</sup>
+          <sup>v0.4</sup>
         </a>
         <nav>
           <a href="#blocks">Khám phá</a>
@@ -249,16 +344,16 @@ function App() {
         </nav>
       </header>
       <main className="library-main">
-        <section className="library-hero gallery-hero">
+        <section className="library-hero gallery-hero motion-hero">
           <div className="hero-copy">
             <span className="hero-kicker">
               <span />
               MỘT THƯ VIỆN. NHIỀU CÁ TÍNH.
             </span>
             <h1>
-              Cùng một ý tưởng.
+              Chọn một giao diện.
               <br />
-              <em>Nhiều cách thể hiện.</em>
+              <em>Đánh thức ý tưởng.</em>
             </h1>
             <p>
               24 loại giao diện, 48 mẫu phối sẵn. Duyệt như một bộ sưu tập: chọn
@@ -270,13 +365,24 @@ function App() {
               </a>
               <a
                 className="site-button"
-                href="./downloads/viet-ui-blocks-0.3.0.tgz"
+                href="./downloads/viet-ui-blocks-0.4.0.tgz"
                 download
               >
                 <Icon name="download" />
                 Tải thư viện
               </a>
             </div>
+            <button
+              className="motion-toggle"
+              disabled={reduced}
+              aria-pressed={motion}
+              onClick={() => setMotion(!motion)}
+            >
+              <span />
+              {reduced
+                ? "Chuyển động: Theo cài đặt hệ thống"
+                : `Chuyển động: ${motion ? "Bật" : "Tắt"}`}
+            </button>
             <div className="hero-tech">
               <span>React + TypeScript</span>
               <i />
@@ -285,20 +391,8 @@ function App() {
               MIT
             </div>
           </div>
-          <div className="gallery-lookbook" aria-hidden="true">
-            <span className="lookbook-label">THỬ MỘT GÓC NHÌN KHÁC</span>
-            <div className="lookbook-tile lookbook-a" inert>
-              <Demo id="profile-card" theme="glass" color="violet" />
-            </div>
-            <div className="lookbook-tile lookbook-b" inert>
-              <Demo id="event-card" theme="brutal" color="amber" />
-            </div>
-            <div className="lookbook-tile lookbook-c" inert>
-              <Demo id="analytics-overview" theme="midnight" color="cyan" />
-            </div>
-            <span className="lookbook-caption">
-              Tối giản. Nổi bật. Hoặc rất riêng bạn.
-            </span>
+          <div className="hero-motion-stage">
+            <UI.MotionScene paused={!motion} />
           </div>
         </section>
         <div className="library-strip">
@@ -315,6 +409,45 @@ function App() {
             <strong>{colors.length}</strong> bảng màu có thể tùy chỉnh
           </p>
         </div>
+        <section
+          className="motion-lab"
+          aria-label="Khám phá thiết kế có chuyển động"
+        >
+          <div>
+            <span className="section-kicker">THIẾT KẾ CÓ NHỊP ĐIỆU</span>
+            <h2>Không chỉ đứng yên.</h2>
+            <p>
+              Chiều sâu, chuyển động và phản hồi — nằm ngay trong những mẫu bạn
+              mang về.
+            </p>
+          </div>
+          <button
+            onClick={() =>
+              open(presets.find((p: Block) => p.blockId === "hero-centered"))
+            }
+          >
+            <strong>Một không gian có chiều sâu.</strong>
+            <small>Khám phá hero tương tác</small>
+            <span className="lab-orb" aria-hidden="true" />
+          </button>
+          <button
+            onClick={() =>
+              open(
+                presets.find((p: Block) => p.blockId === "analytics-overview"),
+              )
+            }
+          >
+            <strong>Những con số có nhịp điệu.</strong>
+            <small>Xem dashboard chuyển động</small>
+            <span className="lab-bars" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          </button>
+        </section>
         <section id="blocks" className="block-library">
           <div className="library-heading">
             <div>
@@ -402,6 +535,19 @@ function App() {
               <span aria-hidden="true">{onlySaved ? "♥" : "♡"}</span>Đã lưu (
               {saved.length})
             </button>
+            <button
+              className="gallery-motion-filter"
+              aria-pressed={onlyMotion}
+              onClick={() => setOnlyMotion(!onlyMotion)}
+            >
+              Có chuyển động{" "}
+              <span>
+                {
+                  presets.filter((p: Block) => motionBlocks.has(p.blockId))
+                    .length
+                }
+              </span>
+            </button>
             <label className="gallery-sort">
               <span className="vb-sr-only">Sắp xếp mẫu</span>
               <select
@@ -424,13 +570,52 @@ function App() {
             <button onClick={clear}>Xóa bộ lọc</button>
           </div>
           <div className="catalog-grid gallery-grid">
-            {visible.slice(0, limit).map((b) => (
-              <article className="catalog-card" key={b.id}>
+            {visible.slice(0, limit).map((b, index) => (
+              <article
+                className="catalog-card"
+                key={b.id}
+                style={
+                  {
+                    "--enter-delay": `${(index % 3) * 55}ms`,
+                  } as React.CSSProperties
+                }
+                onPointerMove={(e) => {
+                  if (!motion || e.pointerType !== "mouse") return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const x = (e.clientX - rect.left) / rect.width;
+                  const y = (e.clientY - rect.top) / rect.height;
+                  e.currentTarget.style.setProperty(
+                    "--tilt-x",
+                    `${(x - 0.5) * 3}deg`,
+                  );
+                  e.currentTarget.style.setProperty(
+                    "--tilt-y",
+                    `${(0.5 - y) * 2}deg`,
+                  );
+                  e.currentTarget.style.setProperty(
+                    "--pointer-x",
+                    `${x * 100}%`,
+                  );
+                  e.currentTarget.style.setProperty(
+                    "--pointer-y",
+                    `${y * 100}%`,
+                  );
+                }}
+                onPointerLeave={(e) => {
+                  e.currentTarget.style.setProperty("--tilt-x", "0deg");
+                  e.currentTarget.style.setProperty("--tilt-y", "0deg");
+                }}
+              >
                 <div
                   className={`card-stage gallery-stage theme-stage-${b.theme}`}
                 >
                   <div className="mini-demo" inert aria-hidden="true">
-                    <Demo id={b.blockId} theme={b.theme} color={b.color} />
+                    <Demo
+                      id={b.blockId}
+                      theme={b.theme}
+                      color={b.color}
+                      motion={motion}
+                    />
                   </div>
                   <button
                     className="stage-open"
@@ -447,6 +632,9 @@ function App() {
                   >
                     {saved.includes(b.id) ? "♥" : "♡"}
                   </button>
+                  {motionBlocks.has(b.blockId) && (
+                    <span className="motion-badge">Motion</span>
+                  )}
                   <span className="preview-style-tag">
                     {styleName(b.theme)}
                   </span>
@@ -652,6 +840,16 @@ function App() {
                   />
                 ))}
               </div>
+              <button
+                className="motion-preview-toggle"
+                disabled={reduced}
+                aria-pressed={motion}
+                onClick={() => setMotion(!motion)}
+              >
+                {reduced
+                  ? "Giảm chuyển động theo hệ thống"
+                  : `Chuyển động: ${motion ? "Bật" : "Tắt"}`}
+              </button>
               <span className="customize-label">
                 {styleName(theme)} · {colorName(color)}
               </span>
@@ -682,6 +880,7 @@ function App() {
                       id={active.blockId}
                       theme={theme}
                       color={color}
+                      motion={motion}
                     />
                   </div>
                 </div>
@@ -727,7 +926,7 @@ function App() {
                 <h3>Dùng trong dự án React</h3>
                 <p>Tải gói thư viện từ trang chủ, đặt vào dự án và chạy:</p>
                 <CopyCode
-                  text="npm install ./viet-ui-blocks-0.3.0.tgz"
+                  text="npm install ./viet-ui-blocks-0.4.0.tgz"
                   copy={copy}
                 />
                 <CopyCode text={usage} copy={copy} />
@@ -802,13 +1001,13 @@ function App() {
           <h3>Cài cả thư viện trong dự án React</h3>
           <a
             className="site-button solid"
-            href="./downloads/viet-ui-blocks-0.3.0.tgz"
+            href="./downloads/viet-ui-blocks-0.4.0.tgz"
             download
           >
             <Icon name="download" />
             Tải thư viện .tgz
           </a>
-          <CopyCode text="npm install ./viet-ui-blocks-0.3.0.tgz" copy={copy} />
+          <CopyCode text="npm install ./viet-ui-blocks-0.4.0.tgz" copy={copy} />
           <CopyCode
             text={exampleCode(
               "HeroSplit",
@@ -819,6 +1018,29 @@ function App() {
             )}
             copy={copy}
           />
+          <h3>Typography tiếng Việt và chuyển động</h3>
+          <p>
+            Font được nhúng trong CSS, có đủ dấu tiếng Việt và không cần gọi
+            Google Fonts. Mẫu Editorial dùng font serif riêng. ThemeFrame nhận{" "}
+            <code>motion={false}</code> để tắt hiệu ứng; toàn bộ mẫu tôn trọng
+            cài đặt giảm chuyển động của hệ thống.
+          </p>
+          <div className="font-proof">
+            <strong>
+              Tiếng Việt trọn vẹn dấu.
+              <br />
+              Đặng Thị Thảo · Nguyễn Minh Anh
+            </strong>
+            <strong className="serif-proof">
+              Ý tưởng tốt xứng đáng
+              <br />
+              một khởi đầu đẹp.
+            </strong>
+            <p>
+              Ắ Ằ Ẳ Ẵ Ặ · Ấ Ầ Ẩ Ẫ Ậ · Ế Ề Ể Ễ Ệ · Ố Ồ Ổ Ỗ Ộ · Ớ Ờ Ở Ỡ Ợ · Ứ Ừ Ử
+              Ữ Ự · Đ đ ₫
+            </p>
+          </div>
           <h3>Đổi thiết kế mà không đổi dữ liệu</h3>
           <p>
             <code>ThemeFrame</code> có 6 giá trị theme và 8 màu. Bạn vẫn truyền
@@ -857,7 +1079,7 @@ function App() {
           {message}
         </div>
       )}
-    </>
+    </div>
   );
 }
 function CopyCode({

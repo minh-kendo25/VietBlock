@@ -46,14 +46,22 @@ import "viet-ui-blocks/styles.css";
 </ThemeFrame>;
 ```
 
+## Typography và motion
+
+Font Vietblocks Sans được nhúng trong CSS ở các độ đậm 400–800, font Vietblocks Serif dùng cho Editorial. Hai font được tạo từ Be Vietnam Pro và Noto Serif theo SIL Open Font License; giấy phép gốc đi kèm gói tải. Font đã được kiểm tra glyph tiếng Việt NFC/NFD. Không cần kết nối Google Fonts và không cần dựa vào font có sẵn trên máy.
+
+ThemeFrame nhận `motion={false}` để tắt animation. Các mẫu và đồ họa Canvas tôn trọng `prefers-reduced-motion`. Vòng lặp Canvas tạm dừng khi ngoài màn hình hoặc tab bị ẩn. `MotionScene` được export riêng cho đồ họa hạt ba chiều với ba chế độ: constellation, wave và orbit.
+
+Các mẫu hero, sản phẩm, hồ sơ, sự kiện, tính năng, biểu đồ và bảng giá có motion. Component mang hiệu ứng theo khi tải ZIP; không cần cài thư viện animation. Giảm chuyển động không ảnh hưởng thao tác form hoặc trạng thái dữ liệu.
+
 ## Lấy về dùng
 
 ### Cài gói thư viện đã tải
 
-Tải `viet-ui-blocks-0.3.0.tgz` từ website, đặt trong thư mục dự án React rồi chạy:
+Tải `viet-ui-blocks-0.4.0.tgz` từ website, đặt trong thư mục dự án React rồi chạy:
 
 ```bash
-npm install ./viet-ui-blocks-0.3.0.tgz
+npm install ./viet-ui-blocks-0.4.0.tgz
 ```
 
 ```tsx
@@ -80,7 +88,7 @@ Mở địa chỉ được in trong terminal, mặc định http://127.0.0.1:518
 
 ### Copy code vào dự án hiện có
 
-Copy file component `.tsx`, `shared.tsx`, `theme-frame.tsx` và `styles.css` từ ZIP vào cùng thư mục. Import component và CSS như ví dụ `App.tsx` trong gói. CSS được giới hạn ở các lớp `vb-*`; không ghi đè style toàn cục của ứng dụng.
+Copy file component `.tsx`, `shared.tsx`, `theme-frame.tsx`, `motion-scene.tsx` và `styles.css` từ ZIP vào cùng thư mục. Import component và CSS như ví dụ `App.tsx` trong gói. CSS được giới hạn ở các lớp `vb-*`; không ghi đè style toàn cục của ứng dụng.
 
 ## Nối dữ liệu và backend
 
@@ -134,4 +142,4 @@ lib/             Thư viện và type declarations sau build
 
 ## License
 
-MIT © 2026 minh-kendo25. Xem [LICENSE](LICENSE).
+MIT © 2026 minh-kendo25 cho code. Các font nhúng theo SIL OFL — xem `src/assets/fonts` và các notice trong gói. Xem [LICENSE](LICENSE).

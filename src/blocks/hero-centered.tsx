@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Icon, Notice } from "./shared";
+import { MotionScene } from "./motion-scene";
 export interface HeroCenteredProps {
   headline?: string;
   onStart?: () => void;
@@ -28,23 +29,8 @@ export function HeroCentered({
       >
         Thử không gian của bạn
       </button>
-      <div className="vb-window-art" aria-hidden="true">
-        <div>
-          <i />
-          <i />
-          <i />
-        </div>
-        <section>
-          <aside />
-          <main>
-            <span />
-            <span />
-            <span />
-            <b />
-            <b />
-            <b />
-          </main>
-        </section>
+      <div className="vb-hero-motion">
+        <MotionScene compact mode="wave" />
       </div>
       {done && (
         <Notice>

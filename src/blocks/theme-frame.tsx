@@ -1,4 +1,6 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
+const MotionContext = createContext(true);
+export const useMotionEnabled = () => useContext(MotionContext);
 export type ThemeStyle =
   | "clean"
   | "midnight"
@@ -19,16 +21,24 @@ export interface ThemeFrameProps {
   theme?: ThemeStyle;
   color?: ThemeColor;
   children: React.ReactNode;
+  /** Respects the operating system's reduced-motion preference as well. */
+  motion?: boolean;
 }
 /** Include viet-ui-blocks/styles.css once in your application. */
 export function ThemeFrame({
   theme = "clean",
   color = "emerald",
   children,
+  motion = true,
 }: ThemeFrameProps) {
   return (
-    <div className={`vb-theme vb-theme-${theme} vb-color-${color}`}>
-      {children}
-    </div>
+    <MotionContext.Provider value={motion}>
+      <div
+        className={`vb-theme vb-theme-${theme} vb-color-${color}`}
+        data-motion={motion ? "on" : "off"}
+      >
+        {children}
+      </div>
+    </MotionContext.Provider>
   );
 }

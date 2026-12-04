@@ -1,0 +1,118 @@
+:root {
+  --vb-font-sans:
+    "Vietblocks Sans", "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  --vb-font-serif: "Vietblocks Serif", Georgia, "Times New Roman", serif;
+}
+.motion-app {
+  font-family: var(--vb-font-sans);
+  font-synthesis: none;
+}
+.vb-root {
+  font-family: var(--vb-font-sans);
+  line-height: 1.7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+.vb-root :is(button, input, select, textarea) {
+  font-family: inherit;
+  font-synthesis: none;
+}
+.vb-root :is(h2, h3, blockquote) {
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  line-height: 1.4;
+  padding-block: 0.08em;
+  letter-spacing: -0.025em;
+}
+.vb-root .vb-eyebrow {
+  line-height: 1.7;
+  letter-spacing: 0.11em;
+  padding-block: 0.08em;
+}
+.vb-theme-editorial .vb-root :is(h2, blockquote) {
+  font-family: var(--vb-font-serif);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+}
+.vb-theme-editorial .vb-root h3 {
+  font-family: var(--vb-font-sans);
+  line-height: 1.5;
+}
+.vb-root .vb-hero-copy h2 {
+  line-height: 1.34;
+  letter-spacing: -0.035em;
+}
+.vb-root .vb-hero-centered h2 {
+  line-height: 1.34;
+  letter-spacing: -0.035em;
+}
+.vb-root .vb-event-poster > span {
+  display: block;
+  font-family: var(--vb-font-sans);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  padding-top: 0.08em;
+}
+.vb-root .vb-launch-label {
+  line-height: 1.7;
+}
+.vb-root .vb-profile-role,
+.vb-root .vb-testimonials blockquote {
+  line-height: 1.65;
+}
+.mini-demo .vb-root {
+  font-family: var(--vb-font-sans);
+}
+.library-hero h1 {
+  line-height: 1.28;
+  letter-spacing: -0.045em;
+  padding-block: 0.08em;
+  overflow-wrap: break-word;
+}
+.site-brand,
+.library-heading h2,
+.style-guide h2,
+.block-dialog-head h2 {
+  font-family: var(--vb-font-sans);
+  line-height: 1.45;
+  padding-block: 0.07em;
+}
+.catalog-card h3 button {
+  font-family: var(--vb-font-sans);
+  line-height: 1.65;
+  letter-spacing: -0.025em;
+  padding-block: 0.04em;
+}
+.source-code,
+.copy-code pre {
+  font-family: "Cascadia Code", Consolas, var(--vb-font-sans), monospace;
+  line-height: 1.9;
+}
+.font-proof {
+  padding: 20px;
+  border: 1px solid #dce7dc;
+  border-radius: 10px;
+  background: #f5f8f4;
+  margin: 22px 0;
+}
+.font-proof strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.7;
+  font-family: var(--vb-font-sans);
+  font-weight: 600;
+}
+.font-proof strong.serif-proof {
+  font-family: var(--vb-font-serif);
+  font-weight: 600;
+  margin-top: 12px;
+}
+.font-proof > p {
+  font-size: 14px !important;
+  line-height: 2.1 !important;
+  margin: 10px 0 !important;
+  color: #3c5142 !important;
+  overflow-wrap: anywhere;
+}

@@ -52,22 +52,40 @@ await copyFile("legacy/orders/domain.mjs", "dist/domain.mjs");
 const license = await readFile("LICENSE", "utf8");
 const css = (
   await Promise.all(
-    ["src/styles.css", "src/extra.css", "src/themes.css"].map((path) =>
-      readFile(path, "utf8"),
-    ),
+    [
+      "src/font-faces.css",
+      "src/styles.css",
+      "src/extra.css",
+      "src/themes.css",
+      "src/typography.css",
+      "src/motion.css",
+    ].map((path) => readFile(path, "utf8")),
   )
 ).join("\n");
 await writeFile("lib/styles.css", css);
 const shared = await readFile("src/blocks/shared.tsx", "utf8");
 const frame = await readFile("src/blocks/theme-frame.tsx", "utf8");
+const motionScene = await readFile("src/blocks/motion-scene.tsx", "utf8");
+const fontNotices = await Promise.all(
+  ["BeVietnamPro-OFL.txt", "NotoSerif-OFL.txt", "README.md"].map(
+    async (name) => ({
+      name,
+      content: await readFile(`src/assets/fonts/${name}`, "utf8"),
+    }),
+  ),
+);
+await mkdir("lib/font-licenses", { recursive: true });
+for (const notice of fontNotices)
+  await writeFile(`lib/font-licenses/${notice.name}`, notice.content);
 const dev = `import {context} from 'esbuild';\nimport {mkdir,copyFile} from 'node:fs/promises';\nawait mkdir('dist',{recursive:true});\nawait copyFile('index.html','dist/index.html');\nconst ctx=await context({entryPoints:['src/main.tsx'],outfile:'dist/app.js',bundle:true,format:'esm',jsx:'automatic',sourcemap:true});\nawait ctx.watch();\nconst server=await ctx.serve({servedir:'dist',host:'127.0.0.1',port:5187});\nconsole.log('Demo: http://127.0.0.1:'+server.port);\n`;
 for (const block of blocks) {
   const component = await readFile(`src/blocks/${block.id}.tsx`, "utf8");
-  const readme = `# ${block.name}\n\n${block.description}\n\n## Chạy ví dụ\n\nNode.js 22.12+. Giải nén, chạy npm install rồi npm run dev. Mở http://127.0.0.1:5187. Nếu cổng đang dùng, đổi port trong dev.mjs.\n\n## Copy vào dự án React\n\nCopy src/${block.id}.tsx, shared.tsx, theme-frame.tsx và styles.css vào cùng thư mục. Xem App.tsx để import và dùng ThemeFrame.\n\n## Tùy chỉnh\n\nThemeFrame nhận theme: clean, midnight, brutal, glass, editorial, soft. Màu color: emerald, indigo, rose, amber, cyan, violet, slate, lime. Các phong cách thay cả typography, đường nét, độ bo góc và bề mặt, không chỉ màu nút.\n\n## Props\n\n${block.props.map(([name, type, description]) => `- ${name} (${type}): ${description}`).join("\n")}\n\n## Giới hạn\n\nDữ liệu, nhân vật, số liệu và giao dịch mẫu chỉ phục vụ minh họa. Backend của bạn chịu trách nhiệm xác thực, dữ liệu thật, giá và thanh toán. Form demo không lưu mật khẩu.\n\n## License\n\nMIT — xem LICENSE.\n`;
+  const readme = `# ${block.name}\n\n${block.description}\n\n## Chạy ví dụ\n\nNode.js 22.12+. Giải nén, chạy npm install rồi npm run dev. Mở http://127.0.0.1:5187. Nếu cổng đang dùng, đổi port trong dev.mjs.\n\n## Copy vào dự án React\n\nCopy src/${block.id}.tsx, shared.tsx, theme-frame.tsx, motion-scene.tsx và styles.css vào cùng thư mục. Giữ thư mục FONT-LICENSES khi phân phối font đi kèm. Xem App.tsx để import và dùng ThemeFrame.\n\n## Tùy chỉnh\n\nThemeFrame nhận theme: clean, midnight, brutal, glass, editorial, soft. Màu color: emerald, indigo, rose, amber, cyan, violet, slate, lime. Các phong cách thay cả typography, đường nét, độ bo góc và bề mặt, không chỉ màu nút. Font tiếng Việt đã nhúng trong CSS. Dùng motion={false} trên ThemeFrame để tắt chuyển động; các mẫu cũng tôn trọng prefers-reduced-motion.\n\n## Props\n\n${block.props.map(([name, type, description]) => `- ${name} (${type}): ${description}`).join("\n")}\n\n## Giới hạn\n\nDữ liệu, nhân vật, số liệu và giao dịch mẫu chỉ phục vụ minh họa. Backend của bạn chịu trách nhiệm xác thực, dữ liệu thật, giá và thanh toán. Form demo không lưu mật khẩu.\n\n## License\n\nCode MIT — xem LICENSE. Font dùng SIL Open Font License — xem FONT-LICENSES.\n`;
   const sourceFiles = [
     { name: `${block.id}.tsx`, content: component },
     { name: "shared.tsx", content: shared },
     { name: "theme-frame.tsx", content: frame },
+    { name: "motion-scene.tsx", content: motionScene },
     { name: "styles.css", content: css },
     { name: "App.tsx", content: exampleCode(block.component, block.id) },
     { name: "README.md", content: readme },
@@ -86,7 +104,7 @@ for (const block of blocks) {
     JSON.stringify(
       {
         name: `viet-ui-${block.id}-example`,
-        version: "0.3.0",
+        version: "0.4.0",
         private: true,
         type: "module",
         scripts: { dev: "node dev.mjs" },
@@ -99,6 +117,8 @@ for (const block of blocks) {
   );
   files["dev.mjs"] = strToU8(dev);
   files["LICENSE"] = strToU8(license);
+  for (const notice of fontNotices)
+    files[`FONT-LICENSES/${notice.name}`] = strToU8(notice.content);
   await writeFile(
     `dist/downloads/${block.id}.zip`,
     zipSync(files, { level: 6 }),
