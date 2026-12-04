@@ -34,6 +34,8 @@ import "./meme-portrait.css";
 import "./prism-pass.css";
 import "./material-lab.css";
 import "./space-scenes.css";
+import "./star-atlas.css";
+import "./galactic-current.css";
 import "./fullscreen-preview.css";
 type Block = {
   id: string;
@@ -917,7 +919,7 @@ function App() {
                     }}
                   >
                     <div
-                      className={`card-stage gallery-stage theme-stage-${b.theme}`}
+                      className={`card-stage gallery-stage theme-stage-${b.theme}${b.fullscreen ? " scene-stage" : ""}`}
                     >
                       <div className="mini-demo" inert aria-hidden="true">
                         <Demo

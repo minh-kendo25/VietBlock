@@ -111,9 +111,9 @@ Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tư
 | Đài đĩa than | `VinylDeck` | Đĩa xoay · Chọn bản thu |
 | Vé hologram | `PrismPass` | Phản quang · Lật vé 3D |
 | Bưu thiếp địa hình | `TerrainPostcards` | Giấy cắt lớp · Đổi điểm đến |
-| Xưởng vật liệu | `MaterialLab` | Bong bóng · Đổi hình · Màu sắc |
+| Xưởng vật liệu | `MaterialLab` | Bong bóng tự biến hình · Vật liệu |
 | Bản đồ sao | `StarAtlas` | Nền toàn màn hình · Chòm sao |
-| Dòng chảy thiên hà | `GalacticCurrent` | Nền toàn màn hình · Dòng hạt |
+| Dòng chảy thiên hà | `GalacticCurrent` | Nền toàn màn hình · Hạt né con trỏ |
 
 </details>
 

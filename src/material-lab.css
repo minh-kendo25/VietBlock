@@ -19,8 +19,6 @@
   --bubble-button: #211829;
   --bubble-button-active: #f5eaf1;
   --bubble-button-ink: #281b2c;
-  --bubble-outline: 49% 51% 48% 52% / 49% 51% 49% 51%;
-  --bubble-profile: rotate(0deg) scale(1);
   --bubble-film-start: #ffbbac;
   --bubble-film-end: #fff0a2;
   --bubble-depth: #37233b3b;
@@ -37,16 +35,6 @@
     radial-gradient(ellipse at 73% 0%, #76537f27, transparent 47%),
     var(--bubble-surface);
   transition: --vb-bubble-color 0.52s ease;
-}
-
-.vb-root.vb-materials[data-shape="drop"] {
-  --bubble-outline: 18% 82% 51% 49% / 19% 54% 46% 81%;
-  --bubble-profile: rotate(35deg) scale(0.91, 1.02);
-}
-
-.vb-root.vb-materials[data-shape="lens"] {
-  --bubble-outline: 48% 52% 48% 52% / 54% 49% 51% 46%;
-  --bubble-profile: rotate(-14deg) scale(1.12, 0.64);
 }
 
 .vb-root.vb-materials[data-material="chrome"] {
@@ -175,23 +163,26 @@
   height: 100%;
   isolation: isolate;
   overflow: hidden;
-  border-radius: var(--bubble-outline);
+  border-radius: 42% 58% 54% 46% / 49% 46% 54% 51%;
   border: 1px solid #fff7;
   background:
     radial-gradient(ellipse at 19% 65%, #fdd0f973, transparent 32%),
     radial-gradient(ellipse at 80% 78%, #8cefe14f, transparent 27%),
     radial-gradient(ellipse at 74% 22%, #e4cfff33, transparent 34%),
+    radial-gradient(
+      ellipse at 37% 49%,
+      color-mix(in srgb, var(--vb-bubble-color) 24%, transparent),
+      transparent 56%
+    ),
     radial-gradient(ellipse at 51% 50%, transparent 31%, var(--bubble-depth) 71%, #fbe8ff50);
   box-shadow:
     inset 0 0 1px 1px #fcf0ff9c,
     inset 0 0 17px 2px #ffe5fd38,
     0 0 34px color-mix(in srgb, var(--vb-bubble-color) 15%, transparent);
   backdrop-filter: blur(1.5px) saturate(1.16);
-  transform: var(--bubble-profile);
-  transition:
-    border-radius 0.9s cubic-bezier(0.2, 0.76, 0.3, 1),
-    transform 0.9s cubic-bezier(0.2, 0.76, 0.3, 1),
-    box-shadow 0.52s ease;
+  transform: rotate(-8deg) scale(0.96, 1.04);
+  transition: box-shadow 0.52s ease;
+  animation: vb-bubble-morph 10s cubic-bezier(0.37, 0.16, 0.59, 0.84) infinite;
 }
 
 .vb-material-film {
@@ -280,18 +271,12 @@
 
 .vb-material-controls {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px 18px;
+  align-items: center;
+  gap: 8px 14px;
   padding-top: 15px;
   border-top: 1px solid var(--bubble-line);
-}
-
-.vb-material-control {
-  display: grid;
-  min-width: 0;
-  gap: 7px;
 }
 
 .vb-material-label {
@@ -302,6 +287,7 @@
 
 .vb-material-options {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 6px;
 }
@@ -339,35 +325,46 @@
   outline-offset: 2px;
 }
 
-.vb-material-form-icon,
 .vb-material-swatch {
   flex-shrink: 0;
   width: 12px;
   height: 12px;
   border-radius: 50%;
-}
-
-.vb-material-form-icon {
-  border: 1px solid currentColor;
-}
-
-.vb-material-form-icon[data-profile="drop"] {
-  border-radius: 18% 82% 52% 48% / 18% 52% 48% 82%;
-  transform: rotate(38deg);
-}
-
-.vb-material-form-icon[data-profile="lens"] {
-  transform: rotate(-22deg) scaleY(0.65);
-}
-
-.vb-material-swatch {
   box-shadow: inset 0 1px 3px #fff9, inset 0 0 0 1px #271b3925;
 }
 
 @keyframes vb-bubble-float {
-  0%, 100% { transform: translate3d(-4px, -10px, 0) scale(1); }
-  38% { transform: translate3d(6px, -25px, 0) scale(1.028, 0.972); }
-  70% { transform: translate3d(-2px, -16px, 0) scale(0.98, 1.018); }
+  0%, 100% { transform: translate3d(-5px, -10px, 0); }
+  38% { transform: translate3d(10px, -25px, 0); }
+  70% { transform: translate3d(2px, -16px, 0); }
+}
+
+/* The outline reforms unevenly, like the surface of a bubble in air. */
+@keyframes vb-bubble-morph {
+  0%, 100% {
+    border-radius: 42% 58% 54% 46% / 49% 46% 54% 51%;
+    transform: rotate(-8deg) scale(0.96, 1.04);
+  }
+  16% {
+    border-radius: 28% 72% 43% 57% / 32% 54% 46% 68%;
+    transform: rotate(8deg) scale(0.93, 1.07);
+  }
+  33% {
+    border-radius: 39% 61% 35% 65% / 53% 36% 64% 47%;
+    transform: rotate(13deg) scale(1.05, 0.95);
+  }
+  49% {
+    border-radius: 59% 41% 58% 42% / 54% 33% 67% 46%;
+    transform: rotate(-2deg) scale(1.12, 0.88);
+  }
+  66% {
+    border-radius: 66% 34% 49% 51% / 40% 58% 42% 60%;
+    transform: rotate(-16deg) scale(1.01, 0.99);
+  }
+  84% {
+    border-radius: 51% 49% 68% 32% / 31% 62% 38% 69%;
+    transform: rotate(-20deg) scale(0.95, 1.05);
+  }
 }
 
 @keyframes vb-bubble-caustic {
@@ -380,18 +377,14 @@
 }
 
 @container (max-width: 470px) {
-  .vb-material-controls {
-    gap: 10px;
-  }
-
-  .vb-material-control {
-    gap: 5px;
-  }
-
   .vb-root.vb-materials .vb-material-options button {
     padding-inline: 8px;
     min-height: 42px;
   }
+}
+
+.mini-demo .vb-materials * {
+  animation: none;
 }
 
 .vb-theme[data-motion="off"] .vb-materials,

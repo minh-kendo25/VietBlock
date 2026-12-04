@@ -1,0 +1,59 @@
+.vb-root.vb-cosmos-current {
+  --cosmos-ink: #fff5f0;
+  --cosmos-muted: #d7ccdf;
+  --cosmos-accent: #cab8f6;
+  --cosmos-highlight: #f4dce9;
+  background:
+    radial-gradient(ellipse at 67% 45%, #433258, transparent 53%),
+    radial-gradient(ellipse at 83% 28%, #1e254c, transparent 45%), #070a15;
+}
+
+.vb-cosmos-current::before {
+  background:
+    linear-gradient(
+      90deg,
+      #070a15ed,
+      #070a15b0 18%,
+      #070a154c 43%,
+      transparent 67%
+    ),
+    linear-gradient(
+      0deg,
+      #08091793,
+      transparent 25%,
+      transparent 83%,
+      #08091762
+    );
+}
+
+.vb-cosmos-current .vb-cosmos-content h2 {
+  text-shadow: 0 8px 48px #080a17de;
+}
+
+.vb-theme-editorial .vb-cosmos-current .vb-galactic-canvas {
+  filter: hue-rotate(-22deg) saturate(1.08);
+}
+
+.vb-root.vb-cosmos-current[data-preview="true"]::before {
+  background: linear-gradient(
+    0deg,
+    #070a1559,
+    transparent 35%,
+    transparent 75%,
+    #070a1539
+  );
+}
+
+@media (max-width: 650px) {
+  .vb-cosmos-current::before {
+    background: linear-gradient(
+      0deg,
+      #070a15 0%,
+      #070a15ec 20%,
+      #070a1578 41%,
+      transparent 63%,
+      transparent 84%,
+      #070a156f
+    );
+  }
+}

@@ -4,9 +4,10 @@ import { useMotionEnabled } from "./theme-frame";
 type Locale = "vi" | "en";
 type Formation = "auto" | "gather" | "release";
 type Point = readonly [number, number];
+type Star = readonly [number, number, string?];
 type Chart = {
   name: Record<Locale, string>;
-  stars: ReadonlyArray<readonly [number, number, string?]>;
+  stars: readonly Star[];
   connections: ReadonlyArray<readonly [number, number]>;
 };
 
@@ -14,13 +15,13 @@ const charts: readonly Chart[] = [
   {
     name: { vi: "Thiên Nga", en: "Cygnus" },
     stars: [
-      [0.73, 0.17, "Deneb"],
-      [0.58, 0.39, "Sadr"],
-      [0.25, 0.82, "Albireo"],
-      [0.36, 0.12, "Delta Cygni"],
-      [0.76, 0.58, "Gienah"],
-      [0.91, 0.78],
-      [0.18, 0.18],
+      [0.75, 0.13, "Deneb"],
+      [0.55, 0.42, "Sadr"],
+      [0.19, 0.88, "Albireo"],
+      [0.29, 0.22, "Delta Cygni"],
+      [0.72, 0.63, "Gienah"],
+      [0.89, 0.76],
+      [0.13, 0.15],
     ],
     connections: [
       [0, 1],
@@ -34,11 +35,11 @@ const charts: readonly Chart[] = [
   {
     name: { vi: "Thiên Hậu", en: "Cassiopeia" },
     stars: [
-      [0.08, 0.43, "Caph"],
-      [0.3, 0.7, "Schedar"],
-      [0.47, 0.38, "Navi"],
-      [0.66, 0.59, "Ruchbah"],
-      [0.87, 0.23, "Segin"],
+      [0.05, 0.43, "Caph"],
+      [0.29, 0.69, "Schedar"],
+      [0.43, 0.36, "Navi"],
+      [0.66, 0.52, "Ruchbah"],
+      [0.88, 0.16, "Segin"],
     ],
     connections: [
       [0, 1],
@@ -50,15 +51,15 @@ const charts: readonly Chart[] = [
   {
     name: { vi: "Thợ Săn", en: "Orion" },
     stars: [
-      [0.16, 0.19, "Betelgeuse"],
-      [0.71, 0.12, "Bellatrix"],
-      [0.55, 0.45, "Mintaka"],
-      [0.47, 0.49, "Alnilam"],
+      [0.18, 0.18, "Betelgeuse"],
+      [0.73, 0.12, "Bellatrix"],
+      [0.55, 0.43, "Mintaka"],
+      [0.47, 0.48, "Alnilam"],
       [0.39, 0.53, "Alnitak"],
-      [0.62, 0.87, "Rigel"],
-      [0.25, 0.83, "Saiph"],
-      [0.43, 0.09],
-      [0.5, 0.65],
+      [0.65, 0.91, "Rigel"],
+      [0.24, 0.82, "Saiph"],
+      [0.43, 0.07],
+      [0.5, 0.64],
     ],
     connections: [
       [0, 7],
@@ -75,12 +76,7 @@ const charts: readonly Chart[] = [
 ];
 
 const tau = Math.PI * 2;
-const angle = -0.38;
-const cosAngle = Math.cos(angle);
-const sinAngle = Math.sin(angle);
-
-const atlasColors = ["#c1ddeb", "#d9edf1", "#f0d5ac"];
-const galaxyColors = ["#a5adfc", "#fbdfc4", "#a1d7ff", "#eda5d7", "#dad2ff"];
+const starColors = ["#e0d7fe", "#f9d5aa", "#a9cafe"];
 
 function seeded(seed: number) {
   return () => {
@@ -89,530 +85,451 @@ function seeded(seed: number) {
   };
 }
 
-function smooth(value: number) {
+function mix(a: number, b: number, blend: number) {
+  return a + (b - a) * blend;
+}
+
+function ease(value: number) {
   const t = Math.max(0, Math.min(1, value));
   return t * t * (3 - 2 * t);
 }
 
-function blend(a: number, b: number, factor: number) {
-  return a + (b - a) * factor;
+function hash(x: number, y: number) {
+  let n = Math.imul(x, 0x1b873593) ^ Math.imul(y, 0x85ebca77);
+  n = Math.imul(n ^ (n >>> 13), 0xc2b2ae3d);
+  return ((n ^ (n >>> 16)) >>> 0) / 0xffffffff;
 }
 
-type Particle = {
-  arm: number;
-  distance: number;
-  phase: number;
-  deviation: number;
-  size: number;
-  loiterX: number;
-  loiterY: number;
-};
+function noise(x: number, y: number) {
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const u = ease(x - ix);
+  const v = ease(y - iy);
+  return mix(
+    mix(hash(ix, iy), hash(ix + 1, iy), u),
+    mix(hash(ix, iy + 1), hash(ix + 1, iy + 1), u),
+    v,
+  );
+}
 
-function makeParticles(seed: number, count: number, colors: readonly string[]) {
-  const random = seeded(seed);
-  const groups: Particle[][] = colors.map(() => []);
-  for (let index = 0; index < count; index++) {
-    const jitter = random() + random() + random() - 1.5;
-    groups[index % groups.length].push({
-      arm: ((index % 3) * tau) / 3,
-      distance: random() ** 1.4,
-      phase: random() * tau,
-      deviation: jitter,
-      size: random() ** 3,
-      loiterX: random(),
-      loiterY: random(),
-    });
-  }
-  return groups;
+function cloud(x: number, y: number) {
+  return (
+    noise(x, y) * 0.53 +
+    noise(x * 2.07 + 13, y * 2.07 - 7) * 0.25 +
+    noise(x * 4.24 - 6, y * 4.24) * 0.14 +
+    noise(x * 9.31, y * 9.31 + 24) * 0.08
+  );
 }
 
 type View = {
   width: number;
   height: number;
-  x: number;
-  y: number;
-  radius: number;
   compact: boolean;
+  thumbnail: boolean;
+  centerX: number;
+  centerY: number;
+  size: number;
 };
 
-function viewFor(width: number, height: number, atlas: boolean): View {
-  const compact = width < 650;
+function viewFor(width: number, height: number, thumbnail: boolean): View {
+  const compact = !thumbnail && (width < 660 || height > width * 1.22);
   return {
     width,
     height,
     compact,
-    x: width * (compact ? 0.51 : atlas ? 0.68 : 0.66),
-    y: height * (compact ? 0.33 : 0.49),
-    radius: Math.min(
-      width * (compact ? 0.43 : 0.36),
-      height * (atlas ? 0.42 : 0.61),
+    thumbnail,
+    centerX: width * (thumbnail ? 0.49 : compact ? 0.5 : 0.7),
+    centerY: height * (thumbnail ? 0.45 : compact ? 0.34 : 0.48),
+    size: Math.min(
+      width * (thumbnail ? 0.69 : compact ? 0.78 : 0.46),
+      height * (thumbnail ? 0.89 : compact ? 0.43 : 0.77),
     ),
   };
 }
 
-function glow(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  radius: number,
-  color: string,
+function milkyWay(x: number, compact: boolean) {
+  return (
+    (compact ? 0.54 : 0.72) -
+    x * (compact ? 0.51 : 0.66) +
+    0.13 * Math.sin(x * Math.PI)
+  );
+}
+
+function paintHaze(context: CanvasRenderingContext2D, view: View) {
+  const { width, height, compact, thumbnail } = view;
+  const maxWidth = thumbnail ? 330 : 590;
+  const scale = Math.min(1, maxWidth / width, 450 / height);
+  const pixelsX = Math.max(1, Math.round(width * scale));
+  const pixelsY = Math.max(1, Math.round(height * scale));
+  const layer = document.createElement("canvas");
+  layer.width = pixelsX;
+  layer.height = pixelsY;
+  const buffer = layer.getContext("2d");
+  if (!buffer) return;
+  const field = buffer.createImageData(pixelsX, pixelsY);
+  const data = field.data;
+  const aspect = Math.max(0.6, Math.min(2.2, width / height));
+
+  for (let y = 0; y < pixelsY; y++) {
+    const ny = y / pixelsY;
+    for (let x = 0; x < pixelsX; x++) {
+      const nx = x / pixelsX;
+      const px = nx * 4.8 * aspect + 11;
+      const py = ny * 7.1 - 4;
+      const mist = cloud(px, py);
+      const fold = noise(px * 0.94 + 61, py * 1.18);
+      const band = ny - milkyWay(nx, compact);
+      const shifted = band + (fold - 0.5) * 0.155;
+      const soft = Math.exp(-35 * shifted * shifted);
+      const core = Math.exp(-151 * shifted * shifted);
+      const split = Math.exp(-440 * (band + (mist - 0.59) * 0.13) ** 2);
+      const depth = 0.52 + 0.69 * ease((nx - 0.11) * 1.36);
+      const darkDust = 1 - 0.7 * split * ease((0.75 - mist) * 2);
+      const light = core * ease((mist - 0.31) * 2.4) * darkDust * depth;
+      const veil = soft * (0.15 + mist * mist * 0.9) * depth;
+      const ember =
+        Math.exp(-28 * ((nx - 0.72) ** 2 + (ny - 0.54) ** 2)) *
+        Math.max(0, fold - 0.29);
+      const dawn = Math.exp(-((nx - 0.55) ** 2 * 7 + (ny - 0.91) ** 2 * 87));
+      const grain = (hash(x + 89, y - 33) - 0.5) * (3 + light * 22);
+      const index = (y * pixelsX + x) * 4;
+      data[index] =
+        7 + veil * 62 + light * 117 + ember * 24 + dawn * 32 + grain;
+      data[index + 1] =
+        9 + veil * 48 + light * 91 + ember * 7 + dawn * 12 + grain;
+      data[index + 2] =
+        23 + veil * 104 + light * 107 + ember * 25 + dawn * 30 + grain;
+      data[index + 3] = 255;
+    }
+  }
+  buffer.putImageData(field, 0, 0);
+  context.drawImage(layer, 0, 0, width, height);
+}
+
+function paintRidge(
+  context: CanvasRenderingContext2D,
+  view: View,
+  front: boolean,
 ) {
-  const light = ctx.createRadialGradient(x, y, 0, x, y, radius);
-  light.addColorStop(0, color + "cf");
-  light.addColorStop(0.24, color + "69");
-  light.addColorStop(0.6, color + "21");
-  light.addColorStop(1, color + "00");
-  ctx.fillStyle = light;
-  ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  const { width, height, compact } = view;
+  const base = compact ? 0.73 : 0.83;
+  const scale = front ? 0.085 : 0.105;
+  const rise = front ? 0.06 : 0;
+  const fork = front ? 37 : 51;
+  const wash = context.createLinearGradient(0, height * base, 0, height);
+  wash.addColorStop(0, front ? "#0d101f" : "#252035");
+  wash.addColorStop(1, front ? "#090b14" : "#111426");
+  context.beginPath();
+  context.moveTo(0, height);
+  for (let index = 0; index <= 110; index++) {
+    const x = index / 110;
+    const n =
+      noise(x * 9.5, fork) * 0.6 +
+      noise(x * 25, fork + 8) * 0.28 +
+      noise(x * 70, fork + 12) * 0.12;
+    const y = base + rise - n * scale - 0.032 * Math.cos((x - 0.84) * tau);
+    context.lineTo(x * width, y * height);
+  }
+  context.lineTo(width, height);
+  context.closePath();
+  context.fillStyle = wash;
+  context.fill();
 }
 
-function paintNebula(ctx: CanvasRenderingContext2D, view: View) {
-  const random = seeded(901);
-  const colors = ["#7450ab", "#ba6d9a", "#5166aa"];
-  ctx.save();
-  ctx.translate(view.x, view.y);
-  ctx.rotate(angle);
-  ctx.scale(1, 0.53);
-  for (let arm = 0; arm < colors.length; arm++) {
-    for (let index = 0; index < 21; index++) {
-      const distance = 0.12 + index / 27;
-      const twist = (arm * tau) / 3 + distance * 4.9;
-      const radius = view.radius * distance;
-      ctx.globalAlpha = (0.21 - distance * 0.13) * (0.8 + random() * 0.44);
-      const bloom =
-        view.radius * (0.125 + distance * 0.115) * (0.86 + random() * 0.28);
-      glow(
-        ctx,
-        Math.cos(twist) * radius,
-        Math.sin(twist) * radius,
-        bloom,
-        colors[arm],
-      );
+function paintSky(context: CanvasRenderingContext2D, view: View) {
+  const { width, height, compact, thumbnail } = view;
+  context.fillStyle = "#080a17";
+  context.fillRect(0, 0, width, height);
+  paintHaze(context, view);
+  const random = seeded(15371);
+  const count = Math.min(4900, Math.round(430 + (width * height) / 356));
+
+  for (let index = 0; index < count; index++) {
+    const nx = random();
+    const ny =
+      index % 5 < 3
+        ? milkyWay(nx, compact) + (random() + random() + random() - 1.5) * 0.4
+        : random();
+    if (ny < 0 || ny > 1) continue;
+    const x = nx * width;
+    const y = ny * height;
+    const brightness = random();
+    const focus = Math.exp(-65 * (ny - milkyWay(nx, compact)) ** 2);
+    const size = 0.3 + brightness ** 7 * (thumbnail ? 0.82 : 0.95);
+    context.globalAlpha =
+      (0.14 + focus * 0.23) * (0.23 + brightness ** 2 * 1.3);
+    context.fillStyle = starColors[index % starColors.length];
+    context.beginPath();
+    context.arc(x, y, size, 0, tau);
+    context.fill();
+    if (brightness > 0.993) {
+      const shine = thumbnail ? 2.5 : 4;
+      context.globalAlpha *= 0.46;
+      context.fillRect(x - shine, y - 0.23, shine * 2, 0.46);
+      context.fillRect(x - 0.23, y - shine, 0.46, shine * 2);
     }
   }
-  ctx.restore();
+  context.globalAlpha = 1;
+  paintRidge(context, view, false);
+  paintRidge(context, view, true);
 }
 
-function paintSky(ctx: CanvasRenderingContext2D, view: View, atlas: boolean) {
-  const { width, height, x, y, radius } = view;
-  const random = seeded(atlas ? 40963 : 14935);
-  ctx.clearRect(0, 0, width, height);
-  if (atlas) {
-    glow(ctx, x, y, radius * 1.55, "#17334d");
-    glow(
-      ctx,
-      width * 0.91,
-      height * 0.16,
-      Math.max(width * 0.31, 120),
-      "#112c37",
-    );
-    glow(
-      ctx,
-      width * 0.22,
-      height * 0.95,
-      Math.max(width * 0.42, 120),
-      "#17304b",
-    );
-  } else {
-    glow(ctx, x, y, radius * 1.32, "#30245f");
-    glow(ctx, width * 0.93, y - radius * 0.53, radius * 1.18, "#1e2969");
-    glow(ctx, width * 0.41, height * 0.91, radius * 1.2, "#40234e");
-    glow(ctx, x + radius * 0.42, y + radius * 0.06, radius * 0.96, "#221d51");
-    paintNebula(ctx, view);
-  }
-  const count = Math.round(Math.min(690, 290 + (width * height) / 2400));
-  for (let i = 0; i < count; i++) {
-    const starX = random() * width;
-    const starY = random() * height;
-    const power = random();
-    const starSize = power > 0.985 ? 1.45 : 0.36 + power ** 3 * 0.65;
-    ctx.fillStyle = i % 9 === 0 ? "#f5bdad" : "#cbdcf9";
-    ctx.globalAlpha = 0.11 + power ** 2 * 0.53;
-    ctx.beginPath();
-    ctx.arc(starX, starY, starSize, 0, tau);
-    ctx.fill();
-    if (power > 0.99) {
-      ctx.globalAlpha = 0.24;
-      ctx.fillRect(starX - 3.2, starY - 0.28, 6.4, 0.56);
-      ctx.fillRect(starX - 0.28, starY - 3.2, 0.56, 6.4);
-    }
-  }
-  ctx.globalAlpha = 1;
-}
-
-function atlasGrid(ctx: CanvasRenderingContext2D, view: View) {
-  const { x, y, radius } = view;
-  ctx.lineWidth = 0.65;
-  ctx.strokeStyle = "#8cc2e32a";
-  ctx.beginPath();
-  for (const fraction of [0.25, 0.5, 0.75, 1, 1.08]) {
-    const r = radius * fraction;
-    ctx.moveTo(x + r, y);
-    ctx.arc(x, y, r, 0, tau);
-  }
-  for (let i = 0; i < 12; i++) {
-    const theta = (i * tau) / 12;
-    ctx.moveTo(
-      x + Math.cos(theta) * radius * 0.12,
-      y + Math.sin(theta) * radius * 0.12,
-    );
-    ctx.lineTo(
-      x + Math.cos(theta) * radius * 1.08,
-      y + Math.sin(theta) * radius * 1.08,
-    );
-  }
-  ctx.stroke();
-  ctx.strokeStyle = "#c2deec72";
-  ctx.beginPath();
-  for (let i = 0; i < 120; i++) {
-    const theta = (i * tau) / 120;
-    const tick = i % 5 === 0 ? 0.033 : 0.015;
-    ctx.moveTo(
-      x + Math.cos(theta) * radius * (1.08 - tick),
-      y + Math.sin(theta) * radius * (1.08 - tick),
-    );
-    ctx.lineTo(
-      x + Math.cos(theta) * radius * 1.08,
-      y + Math.sin(theta) * radius * 1.08,
-    );
-  }
-  ctx.stroke();
-}
-
-function chartPoint(node: Point, view: View): Point {
+function starPosition(star: Star, view: View): Point {
   return [
-    view.x + (node[0] - 0.5) * view.radius * 1.64,
-    view.y + (node[1] - 0.5) * view.radius * 1.64,
+    view.centerX + (star[0] - 0.5) * view.size * 1.07,
+    view.centerY + (star[1] - 0.5) * view.size * (view.thumbnail ? 0.78 : 0.91),
   ];
 }
 
-function chartTargets(chart: Chart, view: View) {
-  return chart.stars.map(([x, y]) => chartPoint([x, y], view));
-}
-
-function traceChart(
-  ctx: CanvasRenderingContext2D,
+function paintChart(
+  context: CanvasRenderingContext2D,
   chart: Chart,
-  targets: Point[],
+  view: View,
   opacity: number,
-  compact: boolean,
 ) {
   if (opacity < 0.01) return;
-  ctx.globalAlpha = opacity * 0.23;
-  ctx.lineWidth = 3.8;
-  ctx.strokeStyle = "#80bdde";
-  ctx.beginPath();
-  for (const [start, end] of chart.connections) {
-    ctx.moveTo(...targets[start]);
-    ctx.lineTo(...targets[end]);
+  const points = chart.stars.map((star) => starPosition(star, view));
+  context.globalAlpha = opacity * 0.82;
+  context.strokeStyle = "#ddd2ee";
+  context.lineWidth = view.thumbnail ? 0.7 : 0.8;
+  context.beginPath();
+  for (const [left, right] of chart.connections) {
+    context.moveTo(...points[left]);
+    context.lineTo(...points[right]);
   }
-  ctx.stroke();
-  ctx.globalAlpha = opacity * 0.89;
-  ctx.lineWidth = 1.1;
-  ctx.strokeStyle = "#c9e7f5";
-  ctx.stroke();
-  targets.forEach(([x, y], i) => {
-    const label = chart.stars[i][2];
-    const r = i === 0 ? 2.85 : label ? 2.05 : 1.55;
-    ctx.globalAlpha = opacity * 0.73;
-    glow(ctx, x, y, r * 7.1, i === 0 ? "#e5c594" : "#9fdaf6");
-    ctx.globalAlpha = opacity;
-    ctx.strokeStyle = i === 0 ? "#fff0c6d2" : "#c9e9f3a8";
-    ctx.lineWidth = 0.8;
-    ctx.beginPath();
-    ctx.arc(x, y, r + 3, 0, tau);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.fillStyle = "#fff6e4";
-    ctx.arc(x, y, r, 0, tau);
-    ctx.fill();
-    if (!label || (compact && i > 3)) return;
-    ctx.font = `500 ${compact ? 9 : 11}px "Vietblocks Sans", system-ui, sans-serif`;
-    ctx.textAlign = chart.stars[i][0] > 0.69 ? "right" : "left";
-    ctx.lineWidth = 2.6;
-    ctx.strokeStyle = "#071522";
-    ctx.strokeText(label, x + (chart.stars[i][0] > 0.69 ? -10 : 10), y - 9);
-    ctx.fillStyle = "#e7e9ed";
-    ctx.fillText(label, x + (chart.stars[i][0] > 0.69 ? -10 : 10), y - 9);
-  });
-  ctx.globalAlpha = 1;
-}
+  context.stroke();
 
-function atlasParticles(
-  ctx: CanvasRenderingContext2D,
-  groups: Particle[][],
-  view: View,
-  settings: {
-    variant: number;
-    previous: number;
-    progress: number;
-    time: number;
-    gathered: number;
-  },
-) {
-  const { x, y, radius, width, height, compact } = view;
-  const { variant, previous, progress, time, gathered } = settings;
-  const chart = charts[variant];
-  const previousChart = charts[previous];
-  const targets = chartTargets(chart, view);
-  const oldTargets =
-    variant === previous ? targets : chartTargets(previousChart, view);
-  const linking = smooth((gathered - 0.49) / 0.42);
-  if (previous !== variant)
-    traceChart(
-      ctx,
-      previousChart,
-      oldTargets,
-      (1 - progress) * linking,
-      compact,
-    );
-  groups.forEach((group, groupIndex) => {
-    ctx.fillStyle = atlasColors[groupIndex];
-    ctx.globalAlpha = 0.58;
-    ctx.beginPath();
-    group.forEach((star, index) => {
-      const drift = star.phase + time * (0.11 + star.size * 0.025);
-      const offset = radius * star.deviation * (0.067 + star.size * 0.07);
-      const [start, end] = chart.connections[index % chart.connections.length];
-      const [from, to] =
-        previousChart.connections[index % previousChart.connections.length];
-      const tx = blend(
-        blend(oldTargets[from][0], oldTargets[to][0], star.distance),
-        blend(targets[start][0], targets[end][0], star.distance),
-        progress,
-      );
-      const ty = blend(
-        blend(oldTargets[from][1], oldTargets[to][1], star.distance),
-        blend(targets[start][1], targets[end][1], star.distance),
-        progress,
-      );
-      const freeX =
-        blend(star.loiterX * width, x, 0.29) + Math.cos(drift) * radius * 0.13;
-      const freeY =
-        blend(star.loiterY * height, y, 0.39) +
-        Math.sin(drift * 0.87) * radius * 0.12;
-      const px = blend(freeX, tx + Math.cos(drift) * offset, gathered);
-      const py = blend(freeY, ty + Math.sin(drift) * offset, gathered);
-      const dot = 0.57 + star.size * 1.48;
-      ctx.rect(px, py, dot, dot);
-    });
-    ctx.fill();
-  });
-  traceChart(ctx, chart, targets, progress * linking, compact);
-}
-
-function galaxyGuides(
-  ctx: CanvasRenderingContext2D,
-  view: View,
-  gathered: number,
-  ring: number,
-) {
-  const { x, y, radius } = view;
-  ctx.globalAlpha = 0.1 + gathered * 0.18;
-  ctx.strokeStyle = "#c8bcf3";
-  ctx.lineWidth = 0.64;
-  for (const fraction of [0.61, 0.84, 1.06]) {
-    ctx.beginPath();
-    ctx.ellipse(
-      x,
-      y,
-      radius * fraction,
-      radius * fraction * (0.4 + ring * 0.09),
-      angle,
-      0,
-      tau,
-    );
-    ctx.stroke();
-  }
-  ctx.globalAlpha = 1;
-}
-
-function galaxyParticles(
-  ctx: CanvasRenderingContext2D,
-  groups: Particle[][],
-  view: View,
-  time: number,
-  gathered: number,
-  ring: number,
-) {
-  const { x, y, radius } = view;
-  galaxyGuides(ctx, view, gathered, ring);
-  const coreMix = gathered * (1 - ring * 0.74);
-  glow(ctx, x, y, radius * (0.31 + 0.17 * coreMix), "#755dc1");
-  glow(ctx, x, y, radius * (0.12 + 0.1 * coreMix), "#e7b4a0");
-  if (coreMix > 0.12) glow(ctx, x, y, radius * 0.049, "#fff0d6");
-  groups.forEach((group, groupIndex) => {
-    ctx.fillStyle = galaxyColors[groupIndex];
-    ctx.globalAlpha = groupIndex === 1 ? 0.81 : 0.62;
-    ctx.beginPath();
-    for (const star of group) {
-      const inner = star.distance * radius * (0.88 + star.loiterX * 0.21);
-      const arm =
-        star.arm +
-        star.distance * 4.9 +
-        star.deviation * (1.1 - star.distance * 0.6);
-      const rotation = time * (0.031 + (1 - star.distance) * 0.089);
-      const spiral = arm + rotation;
-      const halo = star.phase + rotation * 0.68;
-      const band =
-        radius * (0.76 + star.deviation * 0.31 + star.loiterY * 0.16);
-      const spiralX = Math.cos(spiral) * inner;
-      const spiralY = Math.sin(spiral) * inner * 0.49;
-      const haloX = Math.cos(halo) * band;
-      const haloY = Math.sin(halo) * band * 0.56;
-      const spreadAngle = star.phase + time * 0.04;
-      const spread = radius * (0.07 + star.loiterX * 0.19) * (1 - gathered);
-      const orbitX =
-        blend(spiralX, haloX, ring) + Math.cos(spreadAngle) * spread;
-      const orbitY =
-        blend(spiralY, haloY, ring) + Math.sin(spreadAngle) * spread;
-      const contraction = 1 - coreMix * 0.25;
-      const px = x + (orbitX * cosAngle - orbitY * sinAngle) * contraction;
-      const py = y + (orbitX * sinAngle + orbitY * cosAngle) * contraction;
-      const dot = 0.35 + star.size * 0.85 + (1 - star.distance) * 0.45;
-      ctx.moveTo(px + dot, py);
-      ctx.arc(px, py, dot, 0, tau);
+  points.forEach(([x, y], index) => {
+    const featured = index === 0 || index === 2;
+    const glowSize = (featured ? 15 : 9) * (view.thumbnail ? 0.76 : 1);
+    const glow = context.createRadialGradient(x, y, 0, x, y, glowSize);
+    glow.addColorStop(0, featured ? "#ffdeb3c7" : "#bbccfabb");
+    glow.addColorStop(0.24, featured ? "#daade34f" : "#b1a6f745");
+    glow.addColorStop(1, "#b6a3f500");
+    context.globalAlpha = opacity * 0.9;
+    context.fillStyle = glow;
+    context.fillRect(x - glowSize, y - glowSize, glowSize * 2, glowSize * 2);
+    context.fillStyle = featured ? "#fff2df" : "#e5eaff";
+    const size = featured ? 1.85 : 1.3;
+    context.beginPath();
+    context.arc(x, y, size, 0, tau);
+    context.fill();
+    if (featured) {
+      context.globalAlpha = opacity * 0.62;
+      context.fillRect(x - glowSize * 0.61, y - 0.21, glowSize * 1.22, 0.42);
+      context.fillRect(x - 0.21, y - glowSize * 0.61, 0.42, glowSize * 1.22);
     }
-    ctx.fill();
+
+    const label = chart.stars[index][2];
+    if (!label || view.thumbnail || (view.compact && index > 2)) return;
+    context.font = '500 11px "Vietblocks Sans", Arial, sans-serif';
+    const right = chart.stars[index][0] > 0.67;
+    context.textAlign = right ? "right" : "left";
+    context.lineWidth = 3;
+    context.strokeStyle = "#0c0d1e";
+    context.fillStyle = featured ? "#f4dfd0" : "#d7d7ed";
+    context.globalAlpha = opacity;
+    const labelX = x + (right ? -12 : 12);
+    context.strokeText(label, labelX, y - 10);
+    context.fillText(label, labelX, y - 10);
   });
-  ctx.globalAlpha = 1;
+  context.globalAlpha = 1;
 }
 
-type CosmicCanvasProps = {
-  mode: "atlas" | "galaxy";
+type StarDust = {
+  x: number;
+  y: number;
+  radius: number;
+  phase: number;
+  point: number;
+  progress: number;
+};
+
+function makeDust(preview: boolean) {
+  const random = seeded(92784);
+  return starColors.map((): StarDust[] =>
+    Array.from({ length: preview ? 48 : 135 }, () => ({
+      x: random(),
+      y: random(),
+      radius: 0.4 + random() ** 3 * 1.25,
+      phase: random() * tau,
+      point: random(),
+      progress: random(),
+    })),
+  );
+}
+
+function paintDust(
+  context: CanvasRenderingContext2D,
+  dust: StarDust[][],
+  view: View,
+  from: Chart,
+  to: Chart,
+  progress: number,
+  gathered: number,
+  time: number,
+) {
+  const current = to.stars.map((star) => starPosition(star, view));
+  const previous =
+    to === from ? current : from.stars.map((star) => starPosition(star, view));
+  const { width, height, compact } = view;
+  dust.forEach((group, colorIndex) => {
+    context.fillStyle = starColors[colorIndex];
+    context.globalAlpha = 0.34 + gathered * 0.24;
+    context.beginPath();
+    for (const spark of group) {
+      const phase = spark.phase + time * 0.25;
+      const spreadX = Math.cos(phase) * width * 0.035;
+      const spreadY = Math.sin(phase) * height * 0.045;
+      const freeX = spark.x * width + spreadX;
+      const freeY =
+        mix(milkyWay(spark.x, compact), spark.y * 0.91, 0.66) * height +
+        spreadY;
+      const [a, b] =
+        to.connections[Math.floor(spark.point * to.connections.length)];
+      const [c, d] =
+        from.connections[Math.floor(spark.point * from.connections.length)];
+      const tx = mix(
+        mix(previous[c][0], previous[d][0], spark.progress),
+        mix(current[a][0], current[b][0], spark.progress),
+        progress,
+      );
+      const ty = mix(
+        mix(previous[c][1], previous[d][1], spark.progress),
+        mix(current[a][1], current[b][1], spark.progress),
+        progress,
+      );
+      const trailed = gathered * (0.81 + spark.point * 0.15);
+      const x = mix(freeX, tx, trailed);
+      const y = mix(freeY, ty, trailed);
+      const radius = spark.radius * (view.thumbnail ? 0.78 : 1);
+      context.moveTo(x + radius, y);
+      context.arc(x, y, radius, 0, tau);
+    }
+    context.fill();
+  });
+  context.globalAlpha = 1;
+}
+
+type AtlasSkyProps = {
   variant: number;
   formation: Formation;
   preview: boolean;
 };
 
-/** Shared canvas for the two full-bleed space backgrounds. */
-export function CosmicCanvas({
-  mode,
-  variant,
-  formation,
-  preview,
-}: CosmicCanvasProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+function AtlasSky({ variant, formation, preview }: AtlasSkyProps) {
   const motion = useMotionEnabled();
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const settings = useRef({ variant, formation, motion });
-  const repaint = useRef<() => void>(() => {});
+  const requestPaint = useRef<() => void>(() => {});
 
   useEffect(() => {
     settings.current = { variant, formation, motion };
-    repaint.current();
+    requestPaint.current();
   }, [variant, formation, motion]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const host = canvas?.parentElement;
-    const ctx = canvas?.getContext("2d");
-    if (!host || !canvas || !ctx) return;
-
+    const target = canvas?.getContext("2d", { alpha: false });
     const sky = document.createElement("canvas");
-    const skyContext = sky.getContext("2d");
-    if (!skyContext) return;
-    const atlas = mode === "atlas";
-    const colors = atlas ? atlasColors : galaxyColors;
-    const groups = makeParticles(
-      atlas ? 3097 : 16937,
-      atlas ? (preview ? 290 : 500) : preview ? 850 : 1400,
-      colors,
-    );
+    const buffer = sky.getContext("2d", { alpha: false });
+    if (!host || !canvas || !target || !buffer) return;
+    const dust = makeDust(preview);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let view = viewFor(1, 1, atlas);
+    let active = settings.current.variant;
+    let prior = active;
+    let interpolation = 1;
+    let gathered =
+      preview || !settings.current.motion || reduce.matches ? 1 : 0.61;
+    let visible = false;
+    let view = viewFor(1, 1, preview);
+    let pixelScale = 1;
     let frame = 0;
-    let visible = true;
     let last = 0;
     let time = 0;
-    let gathered = preview ? 1 : 0.15;
-    let active = settings.current.variant;
-    let previous = active;
-    let progress = 1;
-    let pixelScale = 1;
 
     function schedule() {
       if (!frame && visible && !document.hidden)
         frame = requestAnimationFrame(draw);
     }
-    function canAnimate() {
-      return settings.current.motion && !reduce.matches && !preview;
-    }
+
     function draw(now: number) {
       frame = 0;
-      const { variant: selection, formation: action } = settings.current;
-      const moving = canAnimate();
-      const delta = last ? Math.min(0.045, (now - last) / 1000) : 1 / 60;
+      const moving = settings.current.motion && !reduce.matches && !preview;
+      const delta = last ? Math.min((now - last) / 1000, 0.04) : 1 / 60;
       last = now;
       if (moving) time += delta;
-      if (active !== selection) {
-        previous = active;
-        active = selection;
-        progress = 0;
+
+      const { variant: selected, formation: action } = settings.current;
+      if (active !== selected) {
+        prior = active;
+        active = selected;
+        interpolation = 0;
       }
-      progress = moving ? Math.min(progress + delta * 1.55, 1) : 1;
-      const phase = time % (atlas ? 15 : 13);
-      const automatic = atlas
-        ? phase < 8.2
-          ? 1
-          : phase < 13.8
-            ? 0
-            : 1
-        : 0.36 + 0.48 * (0.5 + Math.sin(time * 0.49) * 0.5);
-      const target =
-        action === "gather" || preview
-          ? 1
-          : action === "release"
-            ? 0
+      interpolation = moving ? Math.min(1, interpolation + delta * 1.16) : 1;
+      const phase = time % 15;
+      const automatic = phase < 8.5 || phase > 12.7 ? 1 : 0.11;
+      const destination =
+        action === "release"
+          ? 0
+          : preview || action === "gather"
+            ? 1
             : moving
               ? automatic
-              : 0.96;
+              : gathered;
       gathered = moving
-        ? blend(gathered, target, 1 - Math.exp(-delta * 1.4))
-        : target;
-      const mix = smooth(progress);
+        ? mix(gathered, destination, 1 - Math.exp(-delta * 1.8))
+        : destination;
+      const visibility = ease((gathered - 0.44) / 0.46);
+      const morph = ease(interpolation);
 
-      ctx!.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
-      ctx!.clearRect(0, 0, view.width, view.height);
-      ctx!.drawImage(sky, 0, 0, view.width, view.height);
-      if (atlas) {
-        atlasGrid(ctx!, view);
-        atlasParticles(ctx!, groups, view, {
-          variant: active,
-          previous,
-          progress: mix,
-          time,
-          gathered,
-        });
-      } else {
-        galaxyParticles(
-          ctx!,
-          groups,
-          view,
-          time,
-          gathered,
-          blend(previous, active, mix),
-        );
-      }
+      target!.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
+      target!.drawImage(sky, 0, 0, view.width, view.height);
+      paintDust(
+        target!,
+        dust,
+        view,
+        charts[prior],
+        charts[active],
+        morph,
+        gathered,
+        time,
+      );
+      if (prior !== active)
+        paintChart(target!, charts[prior], view, (1 - morph) * visibility);
+      paintChart(target!, charts[active], view, morph * visibility);
       if (moving) schedule();
     }
+
     function resize() {
+      if (!visible) return;
       const width = Math.max(1, host!.clientWidth);
       const height = Math.max(1, host!.clientHeight);
-      view = viewFor(width, height, atlas);
-      pixelScale = Math.min(
-        preview ? 1 : 1.65,
+      const scale = Math.min(
+        preview ? 1 : 1.55,
         window.devicePixelRatio || 1,
-        Math.sqrt(2_500_000 / (width * height)),
+        Math.sqrt(2_000_000 / (width * height)),
       );
-      const pixelWidth = Math.max(1, Math.round(width * pixelScale));
-      const pixelHeight = Math.max(1, Math.round(height * pixelScale));
-      canvas!.width = sky.width = pixelWidth;
-      canvas!.height = sky.height = pixelHeight;
-      skyContext!.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
-      paintSky(skyContext!, view, atlas);
+      if (
+        width === view.width &&
+        height === view.height &&
+        scale === pixelScale
+      )
+        return;
+      view = viewFor(width, height, preview);
+      pixelScale = scale;
+      canvas!.width = sky.width = Math.max(1, Math.round(width * pixelScale));
+      canvas!.height = sky.height = Math.max(
+        1,
+        Math.round(height * pixelScale),
+      );
+      buffer!.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
+      paintSky(buffer!, view);
       schedule();
     }
-    function updateVisibility() {
+
+    function onVisibility() {
       if ((!visible || document.hidden) && frame) {
         cancelAnimationFrame(frame);
         frame = 0;
@@ -620,26 +537,27 @@ export function CosmicCanvas({
       last = 0;
       schedule();
     }
-    const resizeObserver = new ResizeObserver(resize);
+
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      updateVisibility();
+      resize();
+      onVisibility();
     });
-    repaint.current = schedule;
+    const resizeObserver = new ResizeObserver(resize);
+    requestPaint.current = schedule;
     resizeObserver.observe(host);
     intersection.observe(host);
-    document.addEventListener("visibilitychange", updateVisibility);
-    reduce.addEventListener("change", updateVisibility);
-    resize();
+    document.addEventListener("visibilitychange", onVisibility);
+    reduce.addEventListener("change", onVisibility);
     return () => {
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       intersection.disconnect();
-      document.removeEventListener("visibilitychange", updateVisibility);
-      reduce.removeEventListener("change", updateVisibility);
-      repaint.current = () => {};
+      document.removeEventListener("visibilitychange", onVisibility);
+      reduce.removeEventListener("change", onVisibility);
+      requestPaint.current = () => {};
     };
-  }, [mode, preview]);
+  }, [preview]);
 
   return (
     <canvas className="vb-cosmos-canvas" ref={canvasRef} aria-hidden="true" />
@@ -664,20 +582,15 @@ export function StarAtlas({ locale = "vi", preview = false }: StarAtlasProps) {
       lang={locale}
       aria-label={en ? "Interactive star atlas" : "Bản đồ sao tương tác"}
     >
-      <CosmicCanvas
-        mode="atlas"
-        variant={variant}
-        formation={formation}
-        preview={preview}
-      />
-      <div className="vb-cosmos-content">
-        <h2>{en ? "Star atlas" : "Bản đồ sao"}</h2>
-        <p>
-          {en
-            ? "Bring wandering stars into constellation."
-            : "Gom những điểm sáng trôi dạt thành chòm sao."}
-        </p>
-        {!preview && (
+      <AtlasSky variant={variant} formation={formation} preview={preview} />
+      {!preview && (
+        <div className="vb-cosmos-content">
+          <h2>{en ? "Star atlas" : "Bản đồ sao"}</h2>
+          <p>
+            {en
+              ? "Choose a constellation and watch the stars find their place."
+              : "Chọn một chòm sao và xem các điểm sáng tìm về đúng vị trí."}
+          </p>
           <div className="vb-cosmos-tools">
             <div
               className="vb-atlas-choices"
@@ -713,8 +626,8 @@ export function StarAtlas({ locale = "vi", preview = false }: StarAtlasProps) {
                   : "Tụ sao"}
             </button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 }

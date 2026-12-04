@@ -64,9 +64,9 @@ export const experimentBlocks = [
     id: "material-lab",
     component: "MaterialLab",
     name: "Xưởng vật liệu",
-    tag: "Bong bóng · Đổi hình · Màu sắc",
+    tag: "Bong bóng tự biến hình · Vật liệu",
     description:
-      "Bong bóng phản sắc thay đổi hình dáng, màu và bề mặt. Hiển thị mã màu tương ứng.",
+      "Bong bóng phản sắc tự đổi dáng khi lơ lửng. Chọn bề mặt để xem hiệu ứng và mã màu tương ứng.",
     props: [
       ["onSelect", "(hex) => void", "Nhận mã HEX của vật liệu được chọn."],
     ],
@@ -79,7 +79,7 @@ export const experimentBlocks = [
     category: "Vũ trụ",
     tag: "Nền toàn màn hình · Chòm sao",
     description:
-      "Nền bản đồ thiên văn, nơi các điểm sáng trôi qua trường sao rồi hội tụ thành chòm sao có đường nối.",
+      "Một bầu trời đêm phủ màn hình. Các sao sáng và nét nối mảnh hiện dần khi chòm sao hội tụ trên dải sao.",
     props: [["preview", "boolean", "Hiển thị phiên bản nhẹ để dùng làm ảnh xem trước."]],
     pair: ["midnight", "cyan", "glass", "violet"],
     fullscreen: true,
@@ -89,13 +89,13 @@ export const experimentBlocks = [
     component: "GalacticCurrent",
     name: "Dòng chảy thiên hà",
     category: "Vũ trụ",
-    tag: "Nền toàn màn hình · Dòng hạt",
+    tag: "Nền toàn màn hình · Hạt né con trỏ",
     description:
-      "Một thiên hà chuyển động phủ toàn màn hình. Các hạt sáng tản ra rồi tụ về thành dòng xoáy.",
+      "Thiên hà nhiều lớp bụi và ánh sáng phủ toàn màn hình. Rê chuột để thổi bụi sao tản ra rồi trở lại quỹ đạo.",
     props: [["preview", "boolean", "Hiển thị phiên bản nhẹ để dùng làm ảnh xem trước."]],
     pair: ["midnight", "violet", "editorial", "amber"],
     fullscreen: true,
-    sourceDependencies: ["star-atlas.tsx"],
+    sourceDependencies: ["galactic-renderer.ts"],
   },
 ].map((block) => ({
   ...block,

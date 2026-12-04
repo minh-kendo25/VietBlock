@@ -64,6 +64,8 @@ const css = (
       "src/prism-pass.css",
       "src/material-lab.css",
       "src/space-scenes.css",
+      "src/star-atlas.css",
+      "src/galactic-current.css",
     ].map((path) => readFile(path, "utf8")),
   )
 ).join("\n");
@@ -99,7 +101,7 @@ for (const block of blocks) {
       content: await readFile(`src/blocks/${name}`, "utf8"),
     })),
   );
-  const readme = `# ${block.name}\n\n${block.description}\n\n## Chạy ví dụ\n\nNode.js 22.12+. Giải nén, chạy npm install rồi npm run dev. Mở http://127.0.0.1:5187. Nếu cổng đang dùng, đổi port trong dev.mjs.\n\n## Copy vào dự án React\n\nCopy src/${block.id}.tsx, shared.tsx, theme-frame.tsx, motion-scene.tsx và styles.css vào cùng thư mục. Giữ thư mục FONT-LICENSES khi phân phối font đi kèm. Xem App.tsx để import và dùng ThemeFrame.\n\n## Tùy chỉnh\n\nThemeFrame nhận theme: clean, midnight, brutal, glass, editorial, soft. Màu color: emerald, indigo, rose, amber, cyan, violet, slate, lime. Các phong cách thay cả typography, đường nét, độ bo góc và bề mặt, không chỉ màu nút. Font tiếng Việt đã nhúng trong CSS. Dùng motion={false} trên ThemeFrame để tắt chuyển động; các mẫu cũng tôn trọng prefers-reduced-motion.\n\n## Props\n\n${block.props.map(([name, type, description]) => `- ${name} (${type}): ${description}`).join("\n")}\n\n## Giới hạn\n\nDữ liệu, nhân vật, số liệu và giao dịch mẫu chỉ phục vụ minh họa. Backend của bạn chịu trách nhiệm xác thực, dữ liệu thật, giá và thanh toán. Form demo không lưu mật khẩu.\n\n## License\n\nCode MIT — xem LICENSE. Font dùng SIL Open Font License — xem FONT-LICENSES.\n`;
+  const readme = `# ${block.name}\n\n${block.description}\n\n## Chạy ví dụ\n\nNode.js 22.12+. Giải nén, chạy npm install rồi npm run dev. Mở http://127.0.0.1:5187. Nếu cổng đang dùng, đổi port trong dev.mjs.\n\n## Copy vào dự án React\n\nCopy component và các file nó import từ thư mục src vào dự án của bạn, kèm styles.css. Giữ thư mục FONT-LICENSES khi phân phối font đi kèm. Xem App.tsx để import và dùng ThemeFrame.\n\n## Tùy chỉnh\n\nThemeFrame nhận theme: clean, midnight, brutal, glass, editorial, soft. Màu color: emerald, indigo, rose, amber, cyan, violet, slate, lime. Các phong cách thay cả typography, đường nét, độ bo góc và bề mặt, không chỉ màu nút. Font tiếng Việt đã nhúng trong CSS. Dùng motion={false} trên ThemeFrame để tắt chuyển động; các mẫu cũng tôn trọng prefers-reduced-motion.\n\n## Props\n\n${block.props.map(([name, type, description]) => `- ${name} (${type}): ${description}`).join("\n")}\n\n## Giới hạn\n\nDữ liệu, nhân vật, số liệu và giao dịch mẫu chỉ phục vụ minh họa. Backend của bạn chịu trách nhiệm xác thực, dữ liệu thật, giá và thanh toán. Form demo không lưu mật khẩu.\n\n## License\n\nCode MIT — xem LICENSE. Font dùng SIL Open Font License — xem FONT-LICENSES.\n`;
   const sourceFiles = [
     { name: `${block.id}.tsx`, content: component },
     ...dependencies,

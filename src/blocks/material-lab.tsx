@@ -21,12 +21,6 @@ const materials = [
   },
 ] as const;
 
-const shapes = [
-  { id: "sphere", vi: "Tròn", en: "Sphere" },
-  { id: "drop", vi: "Giọt", en: "Droplet" },
-  { id: "lens", vi: "Dẹt", en: "Lens" },
-] as const;
-
 function followPointer(event: React.PointerEvent<HTMLDivElement>) {
   if (event.pointerType === "touch") return;
   const scene = event.currentTarget;
@@ -57,13 +51,11 @@ export function MaterialLab({ locale = "vi", onSelect }: MaterialLabProps) {
   const [material, setMaterial] = useState<(typeof materials)[number]>(
     materials[0],
   );
-  const [shape, setShape] = useState<(typeof shapes)[number]["id"]>("sphere");
   return (
     <section
       className="vb-root vb-experiment vb-materials"
       lang={locale}
       data-material={material.id}
-      data-shape={shape}
       style={{ "--material": material.hex } as React.CSSProperties}
     >
       <header className="vb-material-header">
@@ -89,56 +81,30 @@ export function MaterialLab({ locale = "vi", onSelect }: MaterialLabProps) {
         </div>
       </div>
       <div className="vb-material-controls">
-        <div className="vb-material-control">
-          <span className="vb-material-label">{en ? "Shape" : "Hình dáng"}</span>
-          <div
-            className="vb-material-options"
-            role="group"
-            aria-label={en ? "Shape" : "Hình dáng"}
-          >
-            {shapes.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={shape === item.id}
-                onClick={() => setShape(item.id)}
-              >
-                <span
-                  className="vb-material-form-icon"
-                  data-profile={item.id}
-                  aria-hidden="true"
-                />
-                {item[locale]}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="vb-material-control">
-          <span className="vb-material-label">{en ? "Finish" : "Vật liệu"}</span>
-          <div
-            className="vb-material-options"
-            role="group"
-            aria-label={en ? "Materials" : "Vật liệu"}
-          >
-            {materials.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={material === item}
-                onClick={() => {
-                  setMaterial(item);
-                  onSelect?.(item.hex);
-                }}
-              >
-                <span
-                  className="vb-material-swatch"
-                  style={{ background: item.hex }}
-                  aria-hidden="true"
-                />
-                {item[locale]}
-              </button>
-            ))}
-          </div>
+        <span className="vb-material-label">{en ? "Finish" : "Vật liệu"}</span>
+        <div
+          className="vb-material-options"
+          role="group"
+          aria-label={en ? "Materials" : "Vật liệu"}
+        >
+          {materials.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={material === item}
+              onClick={() => {
+                setMaterial(item);
+                onSelect?.(item.hex);
+              }}
+            >
+              <span
+                className="vb-material-swatch"
+                style={{ background: item.hex }}
+                aria-hidden="true"
+              />
+              {item[locale]}
+            </button>
+          ))}
         </div>
       </div>
     </section>

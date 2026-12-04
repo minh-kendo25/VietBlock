@@ -31,12 +31,12 @@ export const englishBlocks: Readonly<
   "star-atlas": [
     "Star atlas",
     "Fullscreen background · Constellations",
-    "An animated star map where drifting points gather into connected constellations.",
+    "A full-screen night sky where bright stars and fine lines reveal constellations over a river of starlight.",
   ],
   "galactic-current": [
     "Galactic current",
-    "Fullscreen background · Particle flow",
-    "A viewport-filling galaxy. Light particles drift apart and come together in a rotating current.",
+    "Fullscreen background · Pointer-reactive stardust",
+    "A viewport-filling galaxy layered with dust and light. Sweep the pointer across it to scatter particles and watch them return to orbit.",
   ],
   "meme-caption": [
     "Meow Press",
@@ -65,8 +65,8 @@ export const englishBlocks: Readonly<
   ],
   "material-lab": [
     "Material lab",
-    "Bubble optics · Morphing shapes · Hex swatches",
-    "Change the shape and finish of a floating iridescent bubble and see its base color.",
+    "Self-morphing bubble · Finish swatches",
+    "An iridescent bubble that continuously shifts shape as it floats. Choose a finish to see its optical effect and base color.",
   ],
   "orders-table": [
     "Order management",
