@@ -75,81 +75,6 @@
   font-size: .88rem;
 }
 
-.vb-root.vb-drum {
-  --heritage-paper: #191d19;
-  --heritage-text: #fff0d1;
-  --heritage-muted: #d2bc9e;
-  --heritage-accent: #e2ae75;
-  --heritage-line: #c296686c;
-  display: grid;
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-  align-items: center;
-  padding: clamp(22px, 4.8cqw, 57px);
-  background:
-    radial-gradient(ellipse at 76% 48%, #a8753b39, transparent 64%),
-    linear-gradient(130deg, #17271f, #191d19 49%, #252018);
-}
-
-.vb-theme-editorial .vb-root.vb-drum {
-  --heritage-paper: #efe4cb;
-  --heritage-text: #2c1c13;
-  --heritage-muted: #5b4433;
-  --heritage-accent: #7c502d;
-  --heritage-line: #85613c61;
-  background:
-    radial-gradient(ellipse at 74% 50%, #c79e693a, transparent 64%),
-    linear-gradient(130deg, #f8eed8, #e6d5b3);
-}
-
-.vb-drum-art {
-  display: grid;
-  min-width: 0;
-  place-items: center;
-  perspective: 1000px;
-}
-
-.vb-drum-disc {
-  position: relative;
-  width: min(100%, 515px);
-  aspect-ratio: 1;
-  isolation: isolate;
-  transform: rotateY(-8deg) rotateX(8deg);
-  filter: drop-shadow(11px 18px 19px #140e0975);
-}
-
-.vb-drum-disc canvas {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.vb-drum-disc::before,
-.vb-drum-disc::after {
-  position: absolute;
-  inset: 6.4%;
-  border-radius: 50%;
-  content: "";
-}
-
-.vb-drum-disc::before {
-  z-index: -1;
-  transform: translate(3px, 9px);
-  background: linear-gradient(120deg, #a3713d, #482817 66%, #665036);
-  box-shadow: 0 6px 0 #261d17;
-}
-
-.vb-drum-disc::after {
-  pointer-events: none;
-  background: linear-gradient(132deg, transparent 24%, #fff1bb24 47%, transparent 59%);
-  animation: vb-bronze-reflection 7s ease-in-out infinite alternate;
-}
-
-@keyframes vb-bronze-reflection {
-  from { opacity: .32; }
-  to { opacity: .95; }
-}
-
 .vb-root.vb-bamboo {
   --heritage-paper: #f4f3dd;
   --heritage-text: #273624;
@@ -208,23 +133,20 @@
   transform-origin: 50% 100%;
 }
 
-:where([data-motion="off"], [data-preview="true"]) .vb-drum-disc::after,
 :where([data-motion="off"], [data-preview="true"]) .vb-bamboo-stem {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vb-drum-disc::after,
   .vb-bamboo-stem {
     animation: none;
   }
 }
 
 @container (max-width: 550px) {
-  .vb-drum-copy, .vb-drum-art, .vb-bamboo-copy, .vb-bamboo-art {
+  .vb-bamboo-copy, .vb-bamboo-art {
     grid-column: 1 / -1;
   }
 
-  .vb-drum-art { margin-block-start: 10px; }
   .vb-bamboo-art { min-height: 200px; }
 }

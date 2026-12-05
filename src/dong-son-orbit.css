@@ -1,65 +1,49 @@
-.vb-root.vb-dong-son-orbit {
-  --orbit-paper: #17140f;
-  --orbit-halo: #39291a;
-  --orbit-stroke: color-mix(in srgb, #bd9862 85%, var(--vba, #b86b13));
-  --orbit-bright: color-mix(in srgb, #f6d69a 92%, var(--vba, #b86b13));
-  --orbit-border: #c09a574d;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  padding: clamp(8px, 2cqw, 24px);
-  border: 1px solid var(--orbit-border);
-  border-radius: 20px;
-  background: radial-gradient(circle at center, var(--orbit-halo), var(--orbit-paper) 65%);
+.vb-dong-son-feature-ink {
+  --orbit-stroke: color-mix(in srgb, #c3a779 83%, var(--vba, #e7aa61));
+  --orbit-bright: color-mix(in srgb, #f8dba5 93%, var(--vba, #e7aa61));
+  --orbit-grain-1: #e3bb7d;
+  --orbit-grain-2: #fff0ce;
+  --orbit-grain-3: #ffe08b;
 }
 
-.vb-theme-glass .vb-root.vb-dong-son-orbit,
-.vb-theme-soft .vb-root.vb-dong-son-orbit,
-.vb-theme-editorial .vb-root.vb-dong-son-orbit {
-  --orbit-paper: #f2e8d7;
-  --orbit-halo: #fff6e6;
-  --orbit-stroke: color-mix(in srgb, #926235 83%, var(--vba, #b86b13));
-  --orbit-bright: color-mix(in srgb, #70421d 90%, var(--vba, #b86b13));
-  --orbit-border: #92623552;
+.vb-theme-glass .vb-dong-son-feature-ink,
+.vb-theme-soft .vb-dong-son-feature-ink,
+.vb-theme-editorial .vb-dong-son-feature-ink {
+  --orbit-stroke: color-mix(in srgb, #8e5632 83%, var(--vba, #b86b13));
+  --orbit-bright: color-mix(in srgb, #70351d 90%, var(--vba, #b86b13));
+  --orbit-grain-1: #94502b;
+  --orbit-grain-2: #af6120;
+  --orbit-grain-3: #815028;
 }
 
 .vb-dong-son-orbit-stage {
   display: block;
-  width: min(100%, 530px);
-  min-width: 0;
-  height: auto;
+  width: 100%;
+  height: 100%;
 }
 
-.live-frame .vb-root.vb-dong-son-orbit {
-  padding-block: 12px;
-}
-
-.live-frame .vb-dong-son-orbit-stage {
-  width: min(100%, 530px, max(208px, calc(100dvh - 27rem)));
-}
-
-.vb-dong-son-orbit[data-preview="true"] .vb-dong-son-orbit-stage {
-  width: min(100%, 470px);
+.vb-dong-son-orbit-etching {
+  opacity: var(--drum-outline, 1);
 }
 
 .vb-dong-son-orbit-rings {
   stroke: var(--orbit-stroke);
-  stroke-width: 1.1px;
+  stroke-width: .85px;
 }
 
 .vb-dong-son-orbit-rings circle:nth-child(3n + 1) {
-  stroke-width: 1.55px;
+  stroke-width: 1.28px;
 }
 
 .vb-dong-son-orbit-hairline {
-  opacity: .63;
+  opacity: .62;
 }
 
 .vb-dong-son-orbit-ticks,
 .vb-dong-son-orbit-eyelets,
 .vb-dong-son-orbit-halo {
   stroke: var(--orbit-stroke);
-  stroke-width: 1.4px;
+  stroke-width: 1px;
   stroke-linecap: round;
 }
 
@@ -70,73 +54,44 @@
 
 .vb-dong-son-orbit-sun {
   stroke: var(--orbit-bright);
-  stroke-width: 1.45px;
+  stroke-width: 1.25px;
   stroke-linejoin: round;
 }
 
 .vb-dong-son-orbit-sun path {
-  opacity: .57;
+  opacity: .55;
 }
 
 .vb-dong-son-orbit-flight {
-  fill: none;
-  stroke: var(--orbit-bright);
-  stroke-width: 1.75px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  fill: var(--orbit-bright);
   transform-box: view-box;
   transform-origin: center;
 }
 
-.vb-dong-son-orbit-wing {
-  transform-box: fill-box;
-}
-
-.vb-dong-son-orbit-wing-upper {
-  transform-origin: 83% 100%;
-}
-
-.vb-dong-son-orbit-wing-lower {
-  transform-origin: 80% 0%;
-  opacity: .76;
-}
-
-.vb-dong-son-orbit-feathers {
-  stroke-width: 1.05px;
-  opacity: .77;
-}
-
-.vb-dong-son-orbit-eye {
-  fill: var(--orbit-bright);
-  stroke: none;
+.vb-dong-son-feature-ink .vb-dong-son-feature-art > .vb-dong-son-orbit-particles {
+  position: absolute;
+  inset: -16.0714%;
+  width: 132.1428%;
+  height: 132.1428%;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .vb-dong-son-orbit[data-orbit-motion="on"] .vb-dong-son-orbit-flight {
-    animation: vb-dong-son-birds-circle 38s linear infinite;
+  .vb-dong-son-feature-ink[data-orbit-motion="on"] .vb-dong-son-orbit-flight {
+    animation: vb-dong-son-birds-circle 45s linear infinite paused;
   }
 
-  .vb-dong-son-orbit[data-orbit-motion="on"] .vb-dong-son-orbit-wing {
-    animation: vb-dong-son-wing-lift 1.65s var(--bird-delay) ease-in-out infinite;
+  .vb-dong-son-feature-ink[data-orbit-motion="on"][data-phase="formed"] .vb-dong-son-orbit-flight {
+    animation-play-state: running;
   }
+}
 
-  .vb-dong-son-orbit[data-orbit-motion="on"] .vb-dong-son-orbit-wing-lower {
-    animation-name: vb-dong-son-wing-dip;
+@media (prefers-reduced-motion: reduce) {
+  .vb-dong-son-feature-ink .vb-dong-son-feature-action {
+    display: none;
   }
 }
 
 @keyframes vb-dong-son-birds-circle {
-  to { transform: rotate(1turn); }
-}
-
-@keyframes vb-dong-son-wing-lift {
-  0%, 100% { transform: rotate(-4deg) scaleY(1); }
-  42% { transform: rotate(13deg) scaleY(.6); }
-  71% { transform: rotate(1deg) scaleY(.88); }
-}
-
-@keyframes vb-dong-son-wing-dip {
-  0%, 100% { transform: rotate(6deg) scaleY(.78); }
-  42% { transform: rotate(-8deg) scaleY(1); }
-  71% { transform: rotate(-1deg) scaleY(.9); }
+  to { transform: rotate(-1turn); }
 }

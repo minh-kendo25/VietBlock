@@ -56,8 +56,17 @@ test("VietBlock MCP searches and returns an exact preset and selected source ove
 
   const orbit = JSON.parse(text(await call("get_block", { id: "dong-son-orbit--midnight--amber", locale: "en" })));
   assert.match(orbit.example, /<DongSonOrbit locale="en"/);
-  assert.ok(orbit.files.includes("src/dong-son-orbit.css"));
-  assert.ok(!orbit.files.includes("src/blocks/dong-son-orbit-renderer.ts"));
+  assert.equal(orbit.fullscreen, true);
+  for (const file of ["src/dong-son-feature.css", "src/dong-son-orbit.css", "src/blocks/dong-son-bird.ts"]) {
+    assert.ok(orbit.files.includes(file), file);
+  }
+
+  const relief = JSON.parse(text(await call("get_block", { id: "dong-son-drum", locale: "en" })));
+  assert.match(relief.example, /<DongSonDrum locale="en"/);
+  assert.equal(relief.fullscreen, true);
+  for (const file of ["src/dong-son-feature.css", "src/blocks/dong-son-drum-renderer.ts", "src/blocks/dong-son-bird.ts"]) {
+    assert.ok(relief.files.includes(file), file);
+  }
 
   const source = await call("read_block_file", { id: "laser-console" });
   assert.equal(source.isError, undefined);

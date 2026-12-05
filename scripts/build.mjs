@@ -88,6 +88,7 @@ const css = (
       "src/academic-collection.css",
       "src/heritage-collection.css",
       "src/heritage-motion.css",
+      "src/dong-son-feature.css",
       "src/dong-son-orbit.css",
       "src/river-postcard-3d.css",
     ].map((path) => readFile(path, "utf8")),

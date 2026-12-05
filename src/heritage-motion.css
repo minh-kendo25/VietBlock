@@ -1,62 +1,3 @@
-/* The engraved surface stays still while the silhouettes travel along its inner band. */
-.vb-drum-disc {
-  --drum-bird-metal: #e7ba84;
-  transform: none;
-  filter: drop-shadow(5px 13px 16px #140e0980);
-}
-
-.vb-drum[data-motif="1"] .vb-drum-disc {
-  --drum-bird-metal: #fff1b9;
-}
-
-.vb-drum-flight {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.vb-drum-flight-orbit {
-  transform-box: view-box;
-  transform-origin: center;
-  animation: vb-drum-flight 34s linear infinite;
-}
-
-.vb-drum-bird {
-  fill: var(--drum-bird-metal);
-  stroke: #70442b;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-
-.vb-drum-feathers {
-  fill: none;
-  stroke: #765031;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
-.vb-drum-bird-eye {
-  fill: #64432b;
-}
-
-.vb-drum-wing {
-  transform-box: fill-box;
-  transform-origin: 70% 95%;
-  animation: vb-drum-wingbeat 1.75s var(--drum-wing-delay) ease-in-out infinite;
-}
-
-@keyframes vb-drum-flight {
-  to { transform: rotate(-1turn); }
-}
-
-@keyframes vb-drum-wingbeat {
-  0%, 100% { transform: rotate(-8deg) scaleY(1); }
-  37% { transform: rotate(10deg) scaleY(.56); }
-  65% { transform: rotate(5deg) scaleY(.84); }
-}
-
 .vb-root.vb-bamboo {
   --bamboo-light: #c5d39b;
   --bamboo-green: #587348;
@@ -189,14 +130,13 @@
 }
 
 :where([data-motion="off"], [data-preview="true"]) :is(
-  .vb-drum-flight-orbit, .vb-drum-wing,
   .vb-bamboo-art .vb-bamboo-stem, .vb-bamboo-spray, .vb-bamboo-spray i
 ) {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.vb-drum-flight-orbit, .vb-drum-wing, .vb-bamboo-art .vb-bamboo-stem, .vb-bamboo-spray, .vb-bamboo-spray i) {
+  :is(.vb-bamboo-art .vb-bamboo-stem, .vb-bamboo-spray, .vb-bamboo-spray i) {
     animation: none;
   }
 }
