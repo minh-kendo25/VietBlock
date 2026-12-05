@@ -79,7 +79,7 @@ test("VietBlock MCP searches and returns an exact preset and selected source ove
 test("Built catalogue gives every block a source route, a ZIP, and localized metadata", async () => {
   const catalogue = JSON.parse(await readFile("dist/catalog.json", "utf8"));
   assert.equal(catalogue.schemaVersion, 1);
-  assert.equal(catalogue.entries.length, 44);
+  assert.equal(catalogue.entries.length, 47);
   for (const entry of catalogue.entries) {
     assert.ok(entry.name.vi && entry.name.en && entry.description.en);
     assert.ok(entry.files.includes(entry.componentPath));

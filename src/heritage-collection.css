@@ -1,0 +1,388 @@
+.vb-root.vb-heritage {
+  --heritage-paper: #f2e9d7;
+  --heritage-text: #28221a;
+  --heritage-muted: #685649;
+  --heritage-accent: #8a6038;
+  --heritage-line: #71513349;
+  container-type: inline-size;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--heritage-line);
+  border-radius: 20px;
+  background: var(--heritage-paper);
+  color: var(--heritage-text);
+}
+
+.vb-root.vb-heritage h2 {
+  margin: 0 0 .34em;
+  color: var(--heritage-text);
+  font-family: var(--vb-font-serif, Georgia, serif);
+  font-size: clamp(2.2rem, 7.7cqw, 5.1rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+
+.vb-root.vb-heritage p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--heritage-muted);
+  line-height: 1.6;
+}
+
+.vb-root.vb-heritage .vb-heritage-kicker {
+  margin-bottom: 18px;
+  color: var(--heritage-accent);
+  font-size: .76rem;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.vb-heritage-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 22px 13px;
+}
+
+.vb-root.vb-heritage .vb-heritage-options button {
+  min-height: 35px;
+  padding: 6px 11px;
+  border: 1px solid var(--heritage-line);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--heritage-text);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.vb-root.vb-heritage .vb-heritage-options button:hover,
+.vb-root.vb-heritage .vb-heritage-options button:focus-visible {
+  border-color: var(--heritage-accent);
+}
+
+.vb-root.vb-heritage .vb-heritage-options button[aria-pressed="true"] {
+  border-color: var(--heritage-text);
+  background: var(--heritage-text);
+  color: var(--heritage-paper);
+}
+
+.vb-root.vb-heritage .vb-heritage-reading {
+  min-height: 3.15em;
+  font-size: .88rem;
+}
+
+.vb-root.vb-drum {
+  --heritage-paper: #191d19;
+  --heritage-text: #fff0d1;
+  --heritage-muted: #d2bc9e;
+  --heritage-accent: #e2ae75;
+  --heritage-line: #c296686c;
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  align-items: center;
+  padding: clamp(22px, 4.8cqw, 57px);
+  background:
+    radial-gradient(ellipse at 76% 48%, #a8753b39, transparent 64%),
+    linear-gradient(130deg, #17271f, #191d19 49%, #252018);
+}
+
+.vb-theme-editorial .vb-root.vb-drum {
+  --heritage-paper: #efe4cb;
+  --heritage-text: #2c1c13;
+  --heritage-muted: #5b4433;
+  --heritage-accent: #7c502d;
+  --heritage-line: #85613c61;
+  background:
+    radial-gradient(ellipse at 74% 50%, #c79e693a, transparent 64%),
+    linear-gradient(130deg, #f8eed8, #e6d5b3);
+}
+
+.vb-drum-art {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  perspective: 1000px;
+}
+
+.vb-drum-disc {
+  position: relative;
+  width: min(100%, 515px);
+  aspect-ratio: 1;
+  isolation: isolate;
+  transform: rotateY(-8deg) rotateX(8deg);
+  filter: drop-shadow(11px 18px 19px #140e0975);
+}
+
+.vb-drum-disc canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vb-drum-disc::before,
+.vb-drum-disc::after {
+  position: absolute;
+  inset: 6.4%;
+  border-radius: 50%;
+  content: "";
+}
+
+.vb-drum-disc::before {
+  z-index: -1;
+  transform: translate(3px, 9px);
+  background: linear-gradient(120deg, #a3713d, #482817 66%, #665036);
+  box-shadow: 0 6px 0 #261d17;
+}
+
+.vb-drum-disc::after {
+  pointer-events: none;
+  background: linear-gradient(132deg, transparent 24%, #fff1bb24 47%, transparent 59%);
+  animation: vb-bronze-reflection 7s ease-in-out infinite alternate;
+}
+
+@keyframes vb-bronze-reflection {
+  from { opacity: .32; }
+  to { opacity: .95; }
+}
+
+.vb-root.vb-bamboo {
+  --heritage-paper: #f4f3dd;
+  --heritage-text: #273624;
+  --heritage-muted: #576550;
+  --heritage-accent: #416144;
+  --heritage-line: #50634855;
+  --bamboo-light: #c7d47b;
+  --bamboo-green: #678139;
+  --bamboo-shade: #253925;
+  display: grid;
+  grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr);
+  min-height: 410px;
+}
+
+.vb-theme-glass .vb-root.vb-bamboo {
+  --heritage-paper: #21342d;
+  --heritage-text: #f3f1d8;
+  --heritage-muted: #d2e0c5;
+  --heritage-accent: #b5da9d;
+  --heritage-line: #abc79e69;
+  --bamboo-light: #aeb979;
+  --bamboo-green: #537c54;
+  --bamboo-shade: #102e27;
+}
+
+.vb-root.vb-bamboo[data-material="smoked"] {
+  --bamboo-light: #e2ae6d;
+  --bamboo-green: #9b5c39;
+  --bamboo-shade: #432c27;
+}
+
+.vb-bamboo-copy {
+  align-self: center;
+  padding: clamp(25px, 6cqw, 62px);
+}
+
+.vb-bamboo-art {
+  position: relative;
+  min-height: 250px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 57% 33%, var(--bamboo-light) 0%, transparent 56%),
+    linear-gradient(130deg, var(--bamboo-green), var(--bamboo-shade));
+}
+
+.vb-bamboo-art::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(145deg, #fff7b81a, transparent 47%, #0a150877);
+  content: "";
+}
+
+.vb-bamboo-stem {
+  position: absolute;
+  inset-block: -22% -16%;
+  left: var(--stem-x);
+  width: var(--stem-w);
+  border: 1px solid #09230f58;
+  border-radius: 49% 48% 28% 23%;
+  transform: rotate(var(--stem-angle));
+  transform-origin: 50% 100%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 17.8%, #142a256e 18% 18.6%, #fff9ae52 18.85% 19.1%, transparent 19.4% 20.5%),
+    linear-gradient(90deg, var(--bamboo-shade), var(--bamboo-green) 23%, var(--bamboo-light) 60%, var(--bamboo-green) 89%, var(--bamboo-shade));
+  box-shadow: 6px 0 12px #16251a56;
+  animation: vb-bamboo-breeze 5s var(--stem-delay) ease-in-out infinite alternate;
+}
+
+.vb-bamboo-leaves {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  width: 108px;
+  height: 2px;
+  transform: rotate(-34deg);
+  transform-origin: left center;
+  background: var(--bamboo-shade);
+}
+
+.vb-bamboo-leaves i {
+  position: absolute;
+  bottom: 0;
+  left: 19px;
+  width: 63px;
+  height: 13px;
+  transform: rotate(-31deg);
+  transform-origin: left bottom;
+  clip-path: polygon(0 100%, 21% 18%, 47% 0, 76% 29%, 100% 64%, 64% 81%, 29% 98%);
+  background: linear-gradient(180deg, var(--bamboo-green), var(--bamboo-shade));
+}
+
+.vb-bamboo-leaves i:nth-child(2) {
+  left: 44px;
+  transform: rotate(44deg);
+}
+
+.vb-bamboo-leaves i:nth-child(3) {
+  left: 72px;
+  width: 50px;
+  transform: rotate(-23deg);
+}
+
+.vb-bamboo-stem:nth-child(even) .vb-bamboo-leaves {
+  top: 57%;
+  transform: rotate(185deg);
+}
+
+.vb-bamboo-weave {
+  position: absolute;
+  inset: -8%;
+  transform: rotate(-14deg);
+  background-color: #d3a26d;
+  background-image:
+    repeating-linear-gradient(45deg, #482411df 0 3px, #ad733d 4px 6px, #e4bb82 8px 13px, #b4874f 15px 21px, #3f21174d 23px 27px),
+    repeating-linear-gradient(-45deg, #5f3a24 0 4px, #b78144 6px 11px, #f0cb8c 13px 16px, #85512a 19px 26px);
+  background-blend-mode: multiply;
+  box-shadow: inset 0 0 85px #26170c8c;
+}
+
+@keyframes vb-bamboo-breeze {
+  from { transform: rotate(var(--stem-angle)); }
+  to { transform: rotate(calc(var(--stem-angle) + 2deg)); }
+}
+
+.vb-root.vb-river {
+  --heritage-paper: #152c2d;
+  --heritage-text: #fff2d6;
+  --heritage-muted: #d4dfd4;
+  --heritage-accent: #f5c893;
+  --heritage-line: #d0d9bf58;
+}
+
+.vb-theme-soft .vb-root.vb-river {
+  --heritage-paper: #f1e9d4;
+  --heritage-text: #253e3a;
+  --heritage-muted: #475e55;
+  --heritage-accent: #526a51;
+  --heritage-line: #53756a55;
+}
+
+.vb-river-art {
+  position: relative;
+  isolation: isolate;
+  min-height: min(54cqw, 500px);
+  overflow: hidden;
+  background: linear-gradient(#7e9691, #d9ab78 52%, #28585c 53%, #203b43);
+}
+
+.vb-river-art canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vb-river-art::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(101deg, #11282b9c, #11282b18 54%, transparent 68%);
+  content: "";
+}
+
+.vb-river-copy {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 34rem);
+  padding: clamp(21px, 5.6cqw, 62px);
+}
+
+.vb-root.vb-river .vb-river-copy h2 {
+  font-size: clamp(2rem, 6.3cqw, 4.65rem);
+}
+
+.vb-root.vb-river .vb-river-copy h2,
+.vb-root.vb-river .vb-river-copy p {
+  color: #fff1d9;
+  text-shadow: 0 2px 4px #112228a6;
+}
+
+.vb-river-light {
+  position: absolute;
+  inset: 52% 0 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(176deg, transparent 0 9px, #f9d9a719 10px, transparent 13px 20px);
+  mask-image: radial-gradient(ellipse at center, #000, transparent 74%);
+  animation: vb-river-shimmer 8s linear infinite alternate;
+}
+
+@keyframes vb-river-shimmer {
+  from { opacity: .15; transform: translateX(-8%); }
+  to { opacity: 1; transform: translateX(8%); }
+}
+
+.vb-river-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 25px;
+  padding: 17px clamp(19px, 4cqw, 40px);
+}
+
+.vb-river-caption .vb-heritage-options {
+  margin: 0;
+}
+
+.vb-root.vb-river .vb-river-caption > p {
+  max-width: 42ch;
+  min-height: 0;
+}
+
+:where([data-motion="off"], [data-preview="true"]) .vb-drum-disc::after,
+:where([data-motion="off"], [data-preview="true"]) :is(.vb-bamboo-stem, .vb-river-light) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-drum-disc::after,
+  .vb-bamboo-stem,
+  .vb-river-light {
+    animation: none;
+  }
+}
+
+@container (max-width: 550px) {
+  .vb-drum-copy, .vb-drum-art, .vb-bamboo-copy, .vb-bamboo-art {
+    grid-column: 1 / -1;
+  }
+
+  .vb-drum-art { margin-block-start: 10px; }
+  .vb-bamboo-art { min-height: 200px; }
+  .vb-river-art { min-height: max(210px, 62cqw); }
+}

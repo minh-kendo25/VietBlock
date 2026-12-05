@@ -286,6 +286,9 @@ export function makePresets(blocks) {
     }));
   });
   const rank = [
+    "dong-son-drum",
+    "bamboo-atelier",
+    "river-postcard",
     "rave-poster",
     "network-atlas",
     "research-reader",

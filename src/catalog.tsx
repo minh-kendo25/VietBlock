@@ -41,6 +41,7 @@ import "./project-info.css";
 import "./edm-collection.css";
 import "./tech-collection.css";
 import "./academic-collection.css";
+import "./heritage-collection.css";
 type Block = {
   id: string;
   blockId: string;
@@ -123,7 +124,7 @@ const categoryGroups = [
   {
     label: "Bộ sưu tập chủ đề",
     english: "Themed collections",
-    names: ["EDM", "Công nghệ", "Học thuật"],
+    names: ["Bản sắc Việt", "EDM", "Công nghệ", "Học thuật"],
   },
   {
     label: "Hiệu ứng",

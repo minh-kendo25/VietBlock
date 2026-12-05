@@ -86,6 +86,7 @@ const css = (
       "src/edm-collection.css",
       "src/tech-collection.css",
       "src/academic-collection.css",
+      "src/heritage-collection.css",
     ].map((path) => readFile(path, "utf8")),
   )
 ).join("\n");

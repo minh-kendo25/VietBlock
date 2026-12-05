@@ -12,6 +12,7 @@ export const englishCategories = {
   "Cộng đồng": "Community",
   "Thử nghiệm": "Experiments",
   "Vũ trụ": "Cosmic backgrounds",
+  "Bản sắc Việt": "Vietnamese heritage",
   EDM: "EDM",
   "Công nghệ": "Technology",
   "Học thuật": "Academic",
