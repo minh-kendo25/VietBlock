@@ -432,99 +432,27 @@
   );
 }
 .studio-fallback {
-  inset: 16% 20%;
-  transform-style: preserve-3d;
+  inset: 0;
+  background: url("./assets/studio-ribbon.webp") center / contain no-repeat;
   transform: perspective(650px) rotateX(var(--studio-pitch, 0rad))
     rotateY(var(--studio-yaw, 0rad));
 }
-.studio-fallback i {
-  position: absolute;
-  inset: 4% 10%;
-  border: clamp(14px, 3.2vw, 38px) solid transparent;
-  border-radius: 46%;
-  background:
-    linear-gradient(#21132e, #271941) padding-box,
-    conic-gradient(
-        from 25deg,
-        #eac4ff,
-        #7a3bea,
-        #1e105c,
-        #79b3ff,
-        #e5b6fd,
-        #7951f9,
-        #eac4ff
-      )
-      border-box;
-  box-shadow:
-    inset 0 5px 18px #c18af080,
-    0 10px 30px #0a051b91;
-  transform: rotateX(45deg) rotate(-36deg);
+.studio-scene[data-object="1"] .studio-fallback {
+  background-image: url("./assets/studio-orbit.webp");
 }
-.studio-fallback i:nth-child(2) {
-  transform: rotateY(57deg) rotate(36deg);
+.studio-scene[data-object="2"] .studio-fallback {
+  background-image: url("./assets/studio-crystal.webp");
 }
-.studio-fallback i:nth-child(3) {
-  transform: rotateX(-55deg) rotate(72deg) scale(0.8);
+.studio-scene[data-playing="true"] .studio-fallback {
+  animation: studio-image-float 6s ease-in-out infinite;
+  animation-play-state: paused;
 }
-.studio-scene[data-object="1"] .studio-fallback i {
-  border-radius: 50%;
-  inset: 17% 0;
-  transform: rotate(-25deg) rotateX(54deg);
-  background:
-    linear-gradient(#251a3a, #251a3a) padding-box,
-    conic-gradient(#ffe2b9, #a58ac5, #cab1e1, #ffe2b9) border-box;
+.studio-scene[data-playing="true"] .studio-viewport[data-visible="true"] .studio-fallback {
+  animation-play-state: running;
 }
-.studio-scene[data-object="1"] .studio-fallback i:nth-child(2) {
-  inset: 9% 25%;
-  transform: rotate(-24deg);
-  border: 0;
-  background:
-    radial-gradient(
-      circle at 30% 23%,
-      #fff7da8a,
-      transparent 38%,
-      #19132cdf 81%
-    ),
-    repeating-linear-gradient(
-      175deg,
-      #c5919982 0 9%,
-      #8766a97d 11% 21%,
-      transparent 24% 30%
-    ),
-    #a697db;
-}
-.studio-scene[data-object="1"] .studio-fallback i:nth-child(3) {
-  inset: 4% 11% auto auto;
-  width: 12%;
-  aspect-ratio: 1;
-  border: 0;
-  background: radial-gradient(
-    circle at 26% 24%,
-    #fff,
-    #c3c9e8 28%,
-    #4d4975 73%
-  );
-}
-.studio-scene[data-object="2"] .studio-fallback i {
-  inset: 8% 20%;
-  transform: rotate(-19deg);
-  clip-path: polygon(53% 0, 88% 27%, 100% 68%, 53% 100%, 0 68%, 14% 30%);
-  background: conic-gradient(
-    from -32deg,
-    #8495ff,
-    #3e2c9e,
-    #6ed8fa,
-    #a9a2fb,
-    #342a87,
-    #8495ff
-  );
-  border: 0;
-}
-.studio-scene[data-object="2"] .studio-fallback i:nth-child(2) {
-  transform: translate(62%, 10%) rotate(8deg) scale(0.38);
-}
-.studio-scene[data-object="2"] .studio-fallback i:nth-child(3) {
-  transform: translate(-59%, 18%) rotate(12deg) scale(0.46);
+@keyframes studio-image-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2%; }
 }
 
 .studio-app .library-strip {

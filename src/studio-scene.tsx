@@ -93,8 +93,10 @@ export function StudioScene({
           zoom * size,
         );
       } else {
-        stage.style.setProperty("--studio-pitch", `${pitch}rad`);
-        stage.style.setProperty("--studio-yaw", `${yaw}rad`);
+        const tiltX = current.y + (motion ? current.hoverY : 0);
+        const tiltY = current.x + (motion ? current.hoverX : 0);
+        stage.style.setProperty("--studio-pitch", `${Math.sin(tiltX) * 0.18}rad`);
+        stage.style.setProperty("--studio-yaw", `${Math.sin(tiltY) * 0.26}rad`);
       }
       if (motion && renderer) schedule();
     }
@@ -110,7 +112,7 @@ export function StudioScene({
       } catch {
         renderer = null;
       }
-      stage.dataset.renderer = renderer ? "webgl" : "css";
+      stage.dataset.renderer = renderer ? "webgl" : "image";
       resize();
     }
     function stopFrame() {
@@ -119,6 +121,7 @@ export function StudioScene({
       last = 0;
     }
     function onVisibility() {
+      stage.dataset.visible = String(visible && !document.hidden);
       stopFrame();
       schedule();
     }
@@ -126,7 +129,8 @@ export function StudioScene({
       event.preventDefault();
       stopFrame();
       renderer = null;
-      stage.dataset.renderer = "css";
+      stage.dataset.renderer = "image";
+      schedule();
     }
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(stage);
@@ -195,7 +199,11 @@ export function StudioScene({
   }
 
   return (
-    <figure className="studio-scene" data-object={selected}>
+    <figure
+      className="studio-scene"
+      data-object={selected}
+      data-playing={motion}
+    >
       <div
         className="studio-viewport"
         ref={stageRef}
@@ -228,11 +236,7 @@ export function StudioScene({
       >
         <span className="studio-halo" aria-hidden="true" />
         <span className="studio-floor" aria-hidden="true" />
-        <div className="studio-fallback" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
+        <div className="studio-fallback" aria-hidden="true" />
         <canvas ref={canvasRef} aria-hidden="true" />
       </div>
       <figcaption className="studio-scene-controls">
