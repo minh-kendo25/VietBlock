@@ -42,6 +42,9 @@ import "./edm-collection.css";
 import "./tech-collection.css";
 import "./academic-collection.css";
 import "./heritage-collection.css";
+import "./heritage-motion.css";
+import "./dong-son-orbit.css";
+import "./river-postcard-3d.css";
 type Block = {
   id: string;
   blockId: string;

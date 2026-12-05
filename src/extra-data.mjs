@@ -286,6 +286,7 @@ export function makePresets(blocks) {
     }));
   });
   const rank = [
+    "dong-son-orbit",
     "dong-son-drum",
     "bamboo-atelier",
     "river-postcard",

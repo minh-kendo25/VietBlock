@@ -54,6 +54,12 @@ test("VietBlock MCP searches and returns an exact preset and selected source ove
   assert.equal(block.selected.zip, "./downloads/laser-console--glass--violet.zip");
   assert.ok(block.files.includes("src/edm-collection.css"));
 
+  const orbit = JSON.parse(text(await call("get_block", { id: "dong-son-orbit--midnight--amber", locale: "en" })));
+  assert.match(orbit.example, /<DongSonOrbit locale="en"/);
+  for (const file of ["src/heritage-collection.css", "src/dong-son-orbit.css", "src/blocks/dong-son-orbit-renderer.ts"]) {
+    assert.ok(orbit.files.includes(file), file);
+  }
+
   const source = await call("read_block_file", { id: "laser-console" });
   assert.equal(source.isError, undefined);
   assert.match(text(source), /^src\/blocks\/laser-console\.tsx · lines 1–/);
@@ -79,7 +85,7 @@ test("VietBlock MCP searches and returns an exact preset and selected source ove
 test("Built catalogue gives every block a source route, a ZIP, and localized metadata", async () => {
   const catalogue = JSON.parse(await readFile("dist/catalog.json", "utf8"));
   assert.equal(catalogue.schemaVersion, 1);
-  assert.equal(catalogue.entries.length, 47);
+  assert.equal(catalogue.entries.length, 48);
   for (const entry of catalogue.entries) {
     assert.ok(entry.name.vi && entry.name.en && entry.description.en);
     assert.ok(entry.files.includes(entry.componentPath));

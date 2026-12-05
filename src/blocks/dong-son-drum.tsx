@@ -3,7 +3,7 @@ import { HeritageCanvas } from "./heritage-canvas";
 
 const layers = [
   { vi: "Mặt trời", en: "Sun", note: { vi: "Mười bốn tia tỏa từ tâm, lấy cảm hứng từ mặt trống Ngọc Lũ.", en: "Fourteen rays radiate from the center, inspired by the Ngoc Lu drum." } },
-  { vi: "Chim Lạc", en: "Flying birds", note: { vi: "Những dáng chim mỏ dài nối tiếp nhau trên một vành tròn.", en: "Long-beaked birds follow one another around an engraved band." } },
+  { vi: "Chim Lạc", en: "Flying birds", note: { vi: "Đàn chim mỏ dài nối cánh ngược chiều kim đồng hồ, dọc theo một vành đồng.", en: "Long-billed birds fly counterclockwise within one engraved band." } },
   { vi: "Vành hoa văn", en: "Engraved bands", note: { vi: "Vạch ngắn, răng cưa và vòng tròn tạo nhịp trên nền đồng.", en: "Fine strokes, zigzags and circles set the rhythm of the bronze surface." } },
 ] as const;
 
@@ -20,9 +20,12 @@ function drawDrum(context: CanvasRenderingContext2D, selected: number) {
   };
   context.save();
   context.translate(center, center);
-  const metal = context.createRadialGradient(-124, -156, 6, 24, 32, 367);
-  const tones = ["#e3b880", "#9e6240", "#5e432d", "#203b31"];
-  tones.forEach((tone, index) => metal.addColorStop(index / (tones.length - 1), tone));
+  const metal = context.createRadialGradient(-126, -166, 0, 20, 46, 372);
+  metal.addColorStop(0, "#f8cf8f");
+  metal.addColorStop(0.43, "#b67a49");
+  metal.addColorStop(0.7, "#875037");
+  metal.addColorStop(0.91, "#624833");
+  metal.addColorStop(1, "#303d2c");
   context.fillStyle = metal;
   context.beginPath();
   context.arc(0, 0, rim, 0, turn);
@@ -30,16 +33,18 @@ function drawDrum(context: CanvasRenderingContext2D, selected: number) {
   context.save();
   context.clip();
 
-  for (let i = 0; i < 13500; i++) {
-    const angle = i * 2.399963;
-    const radius = Math.sqrt(i / 13500) * rim;
-    context.fillStyle = i % 3 === 0 ? "#ffe7a121" : "#110b071d";
-    context.fillRect(Math.cos(angle) * radius, Math.sin(angle) * radius, i % 7 === 0 ? 2 : 1, 1);
+  for (let shade = 0; shade < 2; shade++) {
+    context.fillStyle = shade === 0 ? "#ffe7a132" : "#1d130d36";
+    for (let i = shade; i < 12500; i += 2) {
+      const angle = i * 2.399963;
+      const radius = Math.sqrt(i / 12500) * rim;
+      context.fillRect(Math.cos(angle) * radius, Math.sin(angle) * radius, i % 7 === 0 ? 2 : 1, 1);
+    }
   }
 
-  for (const radius of [77, 90, 120, 132, 148, 216, 229, 251, 263, 285, 300, 310]) {
-    line(radius + 2, "#26180fad", 2.4);
-    line(radius, "#f5cf8d9e", radius > 284 ? 2 : 1.5);
+  for (const radius of [77, 90, 120, 132, 146, 207, 218, 251, 263, 285, 300, 310]) {
+    line(radius + 2, "#26180fb8", 2.5);
+    line(radius, "#f5cf8d9e", radius > 284 ? 2.25 : 1.3);
   }
   for (const radius of [100, 109, 240, 293]) {
     context.setLineDash([1, 3.9]);
@@ -73,30 +78,44 @@ function drawDrum(context: CanvasRenderingContext2D, selected: number) {
   context.fill();
   line(15, "#715132", 1.5);
 
-  const bird = new Path2D("M-38 14 L-14 4 L-8 -9 L-36 -24 L-14 -21 L9 -13 L23 -12 L31 -8 L45 -9 L64 -3 L34 0 L17 10 L5 16 L-19 20 L-36 23 L-22 14 Z");
-  const feather = new Path2D("M-23 -17 L2 -7 L16 0 L-11 10 M-18 -13 L-6 -2 M-10 -9 L0 0 M-4 -7 L5 1 M-18 15 L5 8");
-  for (let n = 0; n < 12; n++) {
-    const angle = -n * turn / 12;
-    context.save();
-    context.rotate(angle);
-    context.translate(0, -176);
-    context.scale(0.74, 0.74);
-    context.fillStyle = selected === 1 ? "#ffe5a5" : "#e5b67c";
-    context.fill(bird);
-    context.strokeStyle = "#59402a";
-    context.lineWidth = 1.8;
-    context.stroke(bird);
-    context.stroke(feather);
-    context.fillStyle = "#583626";
+  for (let index = 0; index < 56; index++) {
+    const angle = index * turn / 56;
+    const x = Math.cos(angle) * 234;
+    const y = Math.sin(angle) * 234;
     context.beginPath();
-    context.arc(26, -7, 1.8, 0, turn);
-    context.fill();
-    context.restore();
+    context.arc(x, y, 4.5, 0, turn);
+    context.strokeStyle = selected === 2 ? "#ffe9b7" : "#e6b97898";
+    context.lineWidth = 1.35;
+    context.stroke();
+    context.fillStyle = "#75482e";
+    context.fillRect(x - .85, y - .85, 1.7, 1.7);
   }
-  line([84, 213, 283][selected], "#fff0bb", 2.8);
+  line([84, 211, 283][selected], "#fff0bb", 2.8);
   context.restore();
   line(rim, "#e9bd82", 2);
   context.restore();
+}
+
+const flightAngles = Array.from({ length: 10 }, (_, index) => index * 36);
+
+function DrumFlight() {
+  return (
+    <svg className="vb-drum-flight" viewBox="0 0 720 720" aria-hidden="true">
+      <g className="vb-drum-flight-orbit">
+        {flightAngles.map((angle, index) => (
+          <g key={angle} transform={`rotate(${angle} 360 360) translate(360 185) scale(.75)`}>
+            <path className="vb-drum-bird" d="M-57 3 -28-8Q-20-17-9-13L0-6 34 0 53-7 45 5 25 13 4 12-14 7-22-1Z" />
+            <g className="vb-drum-wing" style={{ "--drum-wing-delay": `${index * -.19}s` } as React.CSSProperties}>
+              <path className="vb-drum-bird" d="M17 1Q9-18 6-26L-6-42Q15-37 31-22L41-8 27-14 32-4 21-10Z" />
+              <path className="vb-drum-feathers" d="M2-36 21-15M12-31 28-16M21-26 34-13" />
+            </g>
+            <path className="vb-drum-feathers" d="M35 5l21 0m-14 4 13 1M-4 2 13 8" />
+            <circle className="vb-drum-bird-eye" cx="-20" cy="-8" r="1.8" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
 }
 
 export interface DongSonDrumProps {
@@ -109,7 +128,7 @@ export function DongSonDrum({ locale = "vi", preview = false }: DongSonDrumProps
   const [layer, setLayer] = useState(1);
   const paint = useCallback((context: CanvasRenderingContext2D) => drawDrum(context, layer), [layer]);
   return (
-    <section className="vb-root vb-heritage vb-drum" lang={locale} data-preview={preview}>
+    <section className="vb-root vb-heritage vb-drum" lang={locale} data-preview={preview} data-motif={layer}>
       <div className="vb-drum-copy">
         <p className="vb-heritage-kicker">{en ? "Dong Son · Bronze motifs" : "Đông Sơn · Hoa văn đồng"}</p>
         <h2>{en ? "Echoes in bronze" : "Âm vang Đông Sơn"}</h2>
@@ -126,6 +145,7 @@ export function DongSonDrum({ locale = "vi", preview = false }: DongSonDrumProps
       <div className="vb-drum-art">
         <div className="vb-drum-disc">
           <HeritageCanvas width={720} height={720} paint={paint} />
+          <DrumFlight />
         </div>
       </div>
     </section>

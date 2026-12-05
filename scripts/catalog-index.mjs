@@ -38,6 +38,9 @@ export const catalogueEntries = blocks.map((block) => {
   const [name = block.name, tag = block.tag, description = block.description] =
     englishBlocks[block.id] ?? [];
   const componentPath = `src/blocks/${block.id}.tsx`;
+  const stylesheets = [
+    block.stylesheet ?? blockStyles[block.id] ?? ["src/extra.css", "src/motion.css"],
+  ].flat();
   return {
     id: block.id,
     component: block.component,
@@ -50,7 +53,7 @@ export const catalogueEntries = blocks.map((block) => {
     files: [
       componentPath,
       ...(block.sourceDependencies ?? []).map((file) => `src/blocks/${file}`),
-      ...(block.stylesheet ? [block.stylesheet] : (blockStyles[block.id] ?? ["src/extra.css", "src/motion.css"])),
+      ...stylesheets,
       ...commonFiles,
     ],
     source: `./sources/${block.id}.json`,

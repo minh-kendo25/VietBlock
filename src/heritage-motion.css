@@ -1,0 +1,202 @@
+/* The engraved surface stays still while the silhouettes travel along its inner band. */
+.vb-drum-disc {
+  --drum-bird-metal: #e7ba84;
+  transform: none;
+  filter: drop-shadow(5px 13px 16px #140e0980);
+}
+
+.vb-drum[data-motif="1"] .vb-drum-disc {
+  --drum-bird-metal: #fff1b9;
+}
+
+.vb-drum-flight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.vb-drum-flight-orbit {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: vb-drum-flight 34s linear infinite;
+}
+
+.vb-drum-bird {
+  fill: var(--drum-bird-metal);
+  stroke: #70442b;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.vb-drum-feathers {
+  fill: none;
+  stroke: #765031;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.vb-drum-bird-eye {
+  fill: #64432b;
+}
+
+.vb-drum-wing {
+  transform-box: fill-box;
+  transform-origin: 70% 95%;
+  animation: vb-drum-wingbeat 1.75s var(--drum-wing-delay) ease-in-out infinite;
+}
+
+@keyframes vb-drum-flight {
+  to { transform: rotate(-1turn); }
+}
+
+@keyframes vb-drum-wingbeat {
+  0%, 100% { transform: rotate(-8deg) scaleY(1); }
+  37% { transform: rotate(10deg) scaleY(.56); }
+  65% { transform: rotate(5deg) scaleY(.84); }
+}
+
+.vb-root.vb-bamboo {
+  --bamboo-light: #c5d39b;
+  --bamboo-green: #587348;
+  --bamboo-shade: #1d3b2b;
+}
+
+.vb-theme-glass .vb-root.vb-bamboo {
+  --bamboo-light: #b9cb8e;
+  --bamboo-green: #507452;
+  --bamboo-shade: #17392d;
+}
+
+.vb-bamboo-art {
+  background:
+    radial-gradient(ellipse at 78% 12%, #f2e8b0be 0%, transparent 38%),
+    radial-gradient(ellipse at 62% 27%, var(--bamboo-light), transparent 65%),
+    linear-gradient(147deg, var(--bamboo-green), var(--bamboo-shade) 85%);
+}
+
+.vb-bamboo-art::before {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(116deg, transparent 38%, #fff4bd34 42%, transparent 55%),
+    linear-gradient(109deg, transparent 52%, #fff7cf25 58%, transparent 69%);
+  pointer-events: none;
+  content: "";
+}
+
+.vb-bamboo-art::after {
+  background: linear-gradient(143deg, #f6e6b522, transparent 38%, #11271f73);
+  box-shadow: inset 0 0 58px #12271e47;
+}
+
+.vb-bamboo-art .vb-bamboo-stem {
+  inset-block: -13% -16%;
+  border-color: #1c321f7a;
+  border-radius: 45% 45% 23% 24% / 4% 4% 3% 3%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 16.9%, #25352077 17% 17.6%, #f0efad8a 17.7% 18%, #19321f42 18.2% 18.8%, transparent 19% 20%),
+    repeating-linear-gradient(90deg, #fff3bd11 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, var(--bamboo-shade), var(--bamboo-green) 21%, var(--bamboo-light) 54%, var(--bamboo-green) 79%, var(--bamboo-shade));
+  box-shadow: 4px 1px 8px #142d2545;
+  animation: vb-bamboo-sway var(--stem-duration) var(--stem-delay) ease-in-out infinite;
+}
+
+.vb-bamboo-stem[data-depth="back"] {
+  inset-block-start: -20%;
+  filter: blur(1.3px);
+}
+
+.vb-bamboo-spray {
+  --spray-length: clamp(61px, 17cqw, 184px);
+  --spray-angle: -29deg;
+  position: absolute;
+  top: 34%;
+  left: 53%;
+  width: var(--spray-length);
+  height: 2px;
+  transform: rotate(var(--spray-angle));
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--bamboo-shade), var(--bamboo-green) 78%, transparent);
+  animation: vb-bamboo-spray-sway 5.6s var(--stem-delay) ease-in-out infinite alternate;
+}
+
+.vb-bamboo-spray:nth-child(2) {
+  --spray-length: clamp(52px, 13cqw, 140px);
+  --spray-angle: 195deg;
+  top: 59%;
+  left: 40%;
+  animation-duration: 4.9s;
+}
+
+.vb-bamboo-stem:nth-child(even) .vb-bamboo-spray:first-child {
+  --spray-angle: 207deg;
+  top: 25%;
+}
+
+.vb-bamboo-stem:nth-child(even) .vb-bamboo-spray:nth-child(2) {
+  --spray-angle: -16deg;
+  top: 65%;
+}
+
+.vb-bamboo-spray i {
+  --leaf-angle: -46deg;
+  position: absolute;
+  left: 15%;
+  bottom: 0;
+  width: 49%;
+  height: clamp(5px, 1.2cqw, 13px);
+  transform: rotate(var(--leaf-angle));
+  transform-origin: left center;
+  border-radius: 0 86% 0 88% / 0 100% 0 75%;
+  background:
+    linear-gradient(177deg, transparent 44%, #e5e6a947 49% 52%, transparent 57%),
+    linear-gradient(174deg, var(--bamboo-green), var(--bamboo-shade) 79%);
+  animation: vb-bamboo-leaf-rustle 2.1s var(--stem-delay) ease-in-out infinite alternate;
+}
+
+.vb-bamboo-spray i:nth-child(2) { --leaf-angle: 32deg; left: 32%; width: 52%; }
+.vb-bamboo-spray i:nth-child(3) { --leaf-angle: -32deg; left: 48%; width: 43%; }
+.vb-bamboo-spray i:nth-child(4) { --leaf-angle: 20deg; left: 65%; width: 45%; }
+.vb-bamboo-spray i:nth-child(5) { --leaf-angle: -16deg; left: 81%; width: 28%; }
+
+.vb-bamboo-fabric {
+  position: absolute;
+  inset: -24%;
+  width: 148%;
+  height: 148%;
+  transform: rotate(-13deg);
+}
+
+.vb-bamboo[data-material="woven"] .vb-bamboo-art::after {
+  background: radial-gradient(ellipse at 60% 35%, #ffe6aa45, transparent 45%), linear-gradient(132deg, #39251075, transparent 55%, #37200f89);
+  box-shadow: inset 0 0 65px #372415a1;
+}
+
+@keyframes vb-bamboo-sway {
+  0%, 100% { transform: rotate(var(--stem-angle)); }
+  38% { transform: rotate(calc(var(--stem-angle) + var(--stem-bend))); }
+  77% { transform: rotate(calc(var(--stem-angle) - var(--stem-bend) * .23)); }
+}
+
+@keyframes vb-bamboo-spray-sway {
+  to { transform: rotate(calc(var(--spray-angle) + 9deg)); }
+}
+
+@keyframes vb-bamboo-leaf-rustle {
+  to { transform: rotate(calc(var(--leaf-angle) + 6deg)) scaleY(.73); }
+}
+
+:where([data-motion="off"], [data-preview="true"]) :is(
+  .vb-drum-flight-orbit, .vb-drum-wing,
+  .vb-bamboo-art .vb-bamboo-stem, .vb-bamboo-spray, .vb-bamboo-spray i
+) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.vb-drum-flight-orbit, .vb-drum-wing, .vb-bamboo-art .vb-bamboo-stem, .vb-bamboo-spray, .vb-bamboo-spray i) {
+    animation: none;
+  }
+}

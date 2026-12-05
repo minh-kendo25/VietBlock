@@ -25,7 +25,7 @@
   <a href="docs/README.en.md">English</a>
 </p>
 
-<p align="center"><strong>47 block</strong> · <strong>94 mẫu phối sẵn</strong> · React &amp; TypeScript · MIT</p>
+<p align="center"><strong>48 block</strong> · <strong>96 mẫu phối sẵn</strong> · React &amp; TypeScript · MIT</p>
 
 ---
 
@@ -82,7 +82,7 @@ Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tư
 
 ## Bộ sưu tập
 
-- **Bản sắc Việt** — [Trống đồng Đông Sơn](https://vietblock.vercel.app/?demo=dong-son-drum), [Xưởng tre](https://vietblock.vercel.app/?demo=bamboo-atelier) và [Sông nước miền Tây](https://vietblock.vercel.app/?demo=river-postcard). Đồ họa trống lấy cảm hứng từ [trống Ngọc Lũ](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html).
+- **Bản sắc Việt** — [Trống đồng 2D](https://vietblock.vercel.app/?demo=dong-son-drum), [Trống đồng 3D](https://vietblock.vercel.app/?demo=dong-son-orbit), [Xưởng tre](https://vietblock.vercel.app/?demo=bamboo-atelier) và [Sông nước miền Tây](https://vietblock.vercel.app/?demo=river-postcard). Đồ họa trống lấy cảm hứng từ [trống Ngọc Lũ](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html).
 
 - **EDM** — [Áp phích rave](src/blocks/rave-poster.tsx), [máy tạo nhịp](src/blocks/step-sequencer.tsx), [lịch diễn lễ hội](src/blocks/festival-timetable.tsx) và [bàn điều khiển laser](src/blocks/laser-console.tsx).
 - **Công nghệ** — [Bàn đo tín hiệu](src/blocks/telemetry-console.tsx), [xưởng API](src/blocks/api-workbench.tsx), [bảng lệnh](src/blocks/command-workspace.tsx) và [bản đồ hạ tầng](src/blocks/network-atlas.tsx).
@@ -98,7 +98,7 @@ Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tư
 | **Nền toàn màn hình** | [Bản đồ sao](src/blocks/star-atlas.tsx), [dòng chảy thiên hà](src/blocks/galactic-current.tsx) |
 
 <details>
-<summary>Xem cả 47 block</summary>
+<summary>Xem cả 48 block</summary>
 
 | Block | Component | Tương tác |
 | --- | --- | --- |
@@ -123,9 +123,10 @@ Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tư
 | Bảng công việc Kanban | `KanbanBoard` | Ba cột · Di chuyển trạng thái |
 | Dòng hoạt động | `ActivityFeed` | Timeline · Đánh dấu đã đọc |
 | Thẻ sản phẩm nổi bật | `ProductCard` | Minh họa CSS · Màu sắc · Giỏ hàng |
-| Trống đồng Đông Sơn | `DongSonDrum` | Làm nổi họa tiết · Chim Lạc |
+| Trống đồng Đông Sơn | `DongSonDrum` | 2D · Chim Lạc bay |
+| Trống đồng Đông Sơn 3D | `DongSonOrbit` | 3D · Hạt sáng tụ thành mặt trống |
 | Xưởng tre | `BambooAtelier` | Đổi chất liệu · Nan đan |
-| Sông nước miền Tây | `RiverPostcard` | Chuyển cảnh · Chợ nổi |
+| Sông nước miền Tây | `RiverPostcard` | Cảnh sông 3D · Chợ nổi |
 | Bộ sưu tập sản phẩm | `ProductGrid` | Lọc danh mục · Chọn sản phẩm |
 | Giỏ hàng gọn | `CartDrawer` | Số lượng · Tạm tính · Checkout |
 | Thẻ sự kiện | `EventCard` | Poster · Thông tin · Đăng ký |

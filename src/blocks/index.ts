@@ -46,5 +46,6 @@ export * from "./learning-roadmap";
 export * from "./climate-observatory";
 export * from "./field-guide";
 export * from "./dong-son-drum";
+export * from "./dong-son-orbit";
 export * from "./bamboo-atelier";
 export * from "./river-postcard";
