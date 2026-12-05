@@ -127,7 +127,9 @@ export function DongSonDrum({ locale = "vi", preview = false }: DongSonDrumProps
         <DrumCanvas motif={selected} motion={motion} preview={preview} />
       </div>
       <div className="vb-dong-son-feature-copy">
-        <p className="vb-dong-son-feature-kicker">{en ? "Vietnamese heritage · Bronze" : "Bản sắc Việt · Đồ đồng"}</p>
+        {!preview && (
+          <p className="vb-dong-son-feature-kicker">{en ? "Vietnamese heritage · Bronze" : "Bản sắc Việt · Đồ đồng"}</p>
+        )}
         <h2>{en ? "Echoes in bronze" : "Âm vang Đông Sơn"}</h2>
         {!preview && (
           <>

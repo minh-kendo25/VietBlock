@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="docs/assets/vietblock-ribbon.png" width="960" alt="Dải lụa 3D tím, hồng và xanh từ gallery VietBlock">
-</p>
-
 <h1 align="center">VietBlock</h1>
 
 <p align="center">
@@ -29,43 +25,31 @@
 
 ---
 
-## Từ gallery vào dự án React với AI
-
-[![Bản đồ hạ tầng 3D đổi bản phối, sao chép prompt và chạy trong một dự án React riêng](docs/assets/network-atlas-ai-demo.gif)](docs/assets/network-atlas-ai-demo.gif)
-
-1. Mở **Bản đồ hạ tầng** và thử xoay sa bàn. Chọn **Glass** và màu **Lam**.
-2. Mở **Dùng với AI**, bấm **Sao chép prompt** và dán vào Codex, Claude Code hoặc Antigravity trong dự án React đích.
-3. Agent tra đúng bản phối qua VietBlock MCP hoặc dùng mã nguồn trong repo. Hình động minh họa luồng lấy bản phối qua MCP, rồi cài và chạy mẫu trong một dự án React riêng.
-
-[Thiết lập VietBlock MCP](docs/ai.md) · [Mã nguồn Bản đồ hạ tầng](src/blocks/network-atlas.tsx)
-
 ## Giao diện và demo
 
-Bấm vào ảnh để xem rõ hơn. Các mẫu tương tác dùng dữ liệu minh họa và chạy ngay trong trình duyệt.
+Bấm vào ảnh để mở bản tương tác trên VietBlock.
 
-### Trang chủ · Giao diện sáng
+### Trang chủ
 
-[![Trang chủ VietBlock ở chế độ sáng với dải lụa 3D màu tím](docs/assets/screenshots/homepage.jpg)](docs/assets/screenshots/homepage.jpg)
-
-Đổi giữa dải lụa, quỹ đạo và tinh thể 3D.
+[![Trang chủ VietBlock với dải lụa tím và nút mở bộ sưu tập](docs/assets/screenshots/homepage.jpg)](https://vietblock.vercel.app/?lang=vi)
 
 ### Bộ sưu tập · Giao diện tối
 
-[![Gallery tối với thanh lọc bên trái và lưới 48 mẫu React](docs/assets/screenshots/gallery-dark.jpg)](docs/assets/screenshots/gallery-dark.jpg)
+[![Thẻ mẫu VietBlock và bộ lọc của bộ sưu tập ở giao diện tối](docs/assets/screenshots/gallery-dark.jpg)](https://vietblock.vercel.app/?lang=vi#blocks)
 
-Tìm mẫu bằng tiếng Việt hoặc tiếng Anh, lọc theo danh mục, phong cách và màu.
+Tìm bằng tiếng Việt hoặc tiếng Anh, rồi lọc theo danh mục, phong cách và màu.
 
-### Quản lý đơn hàng · Tối giản
+### Trống đồng nét viền · 2D
 
-[![Bảng đơn hàng với ô tìm kiếm, bộ lọc trạng thái và phân trang](docs/assets/screenshots/orders.jpg)](docs/assets/screenshots/orders.jpg)
+[![Đường bay chim Lạc, với tiêu đề bên trái và nửa mặt trống nét vàng trên nền xanh ở bên phải](docs/assets/screenshots/dong-son-2d.jpg)](https://vietblock.vercel.app/?lang=vi&demo=dong-son-orbit)
 
-Tìm theo mã đơn hoặc tên khách, lọc trạng thái và chuyển trang. [Mã nguồn](src/blocks/orders-table.tsx)
+Hạt sáng tản ra rồi tụ lại theo nét khắc, trong khi chim Lạc bay quanh tâm trống.
 
-### Tổng quan số liệu · Midnight
+### Trống đồng Đông Sơn · 3D
 
-[![Dashboard Midnight với ba chỉ số, bộ chọn thời gian và biểu đồ cột](docs/assets/screenshots/analytics.jpg)](docs/assets/screenshots/analytics.jpg)
+[![Âm vang Đông Sơn, với chữ bên trái và nửa mặt trống đồng chạm nổi bên phải](docs/assets/screenshots/dong-son-3d.jpg)](https://vietblock.vercel.app/?lang=vi&demo=dong-son-drum)
 
-Đổi khoảng thời gian để cập nhật chỉ số và biểu đồ. [Mã nguồn](src/blocks/analytics-overview.tsx)
+Mặt trống hướng chính diện. Chọn **Mặt trời**, **Chim Lạc** hoặc **Vành khắc** để làm nổi từng họa tiết.
 
 ## Chạy thử
 
@@ -178,6 +162,19 @@ export default function App() {
 
 - **Tùy chỉnh.** `ThemeFrame` có 6 phong cách, 8 bảng màu và tùy chọn `motion={false}`. Font tiếng Việt được nhúng trong CSS, và animation tôn trọng cài đặt giảm chuyển động.
 - **Nối dữ liệu.** Truyền dữ liệu và callback qua props. Ví dụ, `OrdersTable` nhận `orders` và `onStatusChange`. Ứng dụng của bạn kết nối API và xử lý xác thực, thanh toán, lưu dữ liệu.
+
+## Dùng với AI
+
+Mở một mẫu trong gallery, chọn **Dùng với AI** rồi sao chép prompt vào Codex, Claude Code hoặc Antigravity. Agent có thể tra đúng mẫu và bản phối qua VietBlock MCP hoặc dùng mã nguồn trong repo. [Thiết lập VietBlock MCP](docs/ai.md)
+
+<details>
+<summary>Xem ví dụ đưa Bản đồ hạ tầng vào dự án React</summary>
+
+![Thử bản phối Glass màu Lam, sao chép prompt và chạy Bản đồ hạ tầng trong một dự án React riêng](docs/assets/network-atlas-ai-demo.gif)
+
+[Mở demo Bản đồ hạ tầng](https://vietblock.vercel.app/?lang=vi&demo=network-atlas) · [Xem mã nguồn](src/blocks/network-atlas.tsx)
+
+</details>
 
 ## Phát triển
 

@@ -188,12 +188,19 @@
 
 .vb-dong-son-feature[data-preview="true"] .vb-dong-son-feature-art {
   top: 50%;
-  right: 50%;
+  right: 0;
   bottom: auto;
-  width: min(65cqw, 100%);
+  width: 110cqw;
   transform: translate(50%, -50%);
 }
 
 .vb-dong-son-feature[data-preview="true"] .vb-dong-son-feature-copy {
-  display: none;
+  align-self: center;
+  width: 49%;
+  padding: 0 2cqw 0 6.5cqw;
+}
+
+.vb-root.vb-dong-son-feature[data-preview="true"] .vb-dong-son-feature-copy h2 {
+  margin: 0;
+  font-size: clamp(1rem, 6.5cqw, 2.25rem);
 }

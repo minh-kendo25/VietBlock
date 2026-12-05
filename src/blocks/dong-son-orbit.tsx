@@ -311,18 +311,16 @@ export function DongSonOrbit({ locale = "vi", preview = false }: DongSonOrbitPro
         </svg>
         {motion && <canvas ref={canvasRef} className="vb-dong-son-orbit-particles" aria-hidden="true" />}
       </div>
-      {!preview && (
-        <div className="vb-dong-son-feature-copy">
-          <p className="vb-dong-son-feature-kicker">{copy.kicker}</p>
-          <h2>{copy.title}</h2>
-          <p>{copy.description}</p>
-          {motion && (
-            <button type="button" className="vb-dong-son-feature-action" onClick={() => replay.current()}>
-              {copy.replay}
-            </button>
-          )}
-        </div>
-      )}
+      <div className="vb-dong-son-feature-copy">
+        {!preview && <p className="vb-dong-son-feature-kicker">{copy.kicker}</p>}
+        <h2>{copy.title}</h2>
+        {!preview && <p>{copy.description}</p>}
+        {motion && (
+          <button type="button" className="vb-dong-son-feature-action" onClick={() => replay.current()}>
+            {copy.replay}
+          </button>
+        )}
+      </div>
     </section>
   );
 }

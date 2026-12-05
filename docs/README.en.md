@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/vietblock-ribbon.png" width="960" alt="VietBlock's purple, pink, and blue 3D ribbon">
-</p>
-
 <h1 align="center">VietBlock</h1>
 
 <p align="center">
@@ -27,43 +23,31 @@
 
 ---
 
-## From gallery to your React project with AI
-
-[![The network atlas switches presets, copies an AI prompt, and runs in a separate React project](assets/network-atlas-ai-demo.gif)](assets/network-atlas-ai-demo.gif)
-
-1. Open **Network atlas**, rotate the 3D map, and choose **Glass** and **Cyan**.
-2. Go to **Use with AI**, choose **Copy prompt**, and paste it into Codex, Claude Code, or Antigravity with your React project open.
-3. The agent can look up the preset through VietBlock MCP or work from the repository source. This animation illustrates querying the preset through MCP and installing and running it in a separate React project.
-
-[Set up VietBlock MCP](ai.md) · [Network atlas source](../src/blocks/network-atlas.tsx)
-
 ## Screenshots and demos
 
-Select any image to view it at full size. The interactive examples run in the browser with sample data.
+Select an image to open its live VietBlock demo.
 
-### Homepage · Light mode
+### Homepage
 
-[![VietBlock's light homepage with a purple 3D ribbon](assets/screenshots/homepage.jpg)](assets/screenshots/homepage.jpg)
-
-Switch between the ribbon, orbit, and crystal 3D scenes.
+[![The VietBlock homepage with a purple ribbon and a button to browse the collection](assets/screenshots/homepage.jpg)](https://vietblock.vercel.app/?lang=en)
 
 ### Gallery · Dark mode
 
-[![Dark gallery with sidebar filters and a grid of React presets](assets/screenshots/gallery-dark.jpg)](assets/screenshots/gallery-dark.jpg)
+[![VietBlock template cards and collection filters in dark mode](assets/screenshots/gallery-dark.jpg)](https://vietblock.vercel.app/?lang=en#blocks)
 
-Search in Vietnamese or English and filter by category, style, and color.
+Search in Vietnamese or English, then filter by category, style, and color.
 
-### Orders table · Clean
+### Bronze drum line art · 2D
 
-[![Orders table with a search field, status filter, and pagination](assets/screenshots/orders.jpg)](assets/screenshots/orders.jpg)
+[![Flight of the Lac birds, with text on the left and half of a drum in gold outlines on the right](assets/screenshots/dong-son-2d.jpg)](https://vietblock.vercel.app/?lang=en&demo=dong-son-orbit)
 
-Find an order by ID or customer name, filter by status, and page through results. [Source](../src/blocks/orders-table.tsx)
+Light particles scatter and gather along the engraved lines while the Lạc birds circle the drum.
 
-### Analytics overview · Midnight
+### Dong Son bronze drum · 3D
 
-[![Midnight dashboard with three metrics, a time range selector, and a bar chart](assets/screenshots/analytics.jpg)](assets/screenshots/analytics.jpg)
+[![Echoes in bronze, with text on the left and half of a bronze drum in relief on the right](assets/screenshots/dong-son-3d.jpg)](https://vietblock.vercel.app/?lang=en&demo=dong-son-drum)
 
-Change the time range to update the metrics and chart. [Source](../src/blocks/analytics-overview.tsx)
+The bronze face stays front-on. Select **Sun**, **Lac birds**, or **Engraving** to highlight a motif.
 
 ## Quick start
 
@@ -118,6 +102,19 @@ export default function App() {
 ```
 
 `ThemeFrame` offers six styles, eight color palettes, and an optional `motion={false}` setting. Vietnamese fonts are bundled, and animations honor reduced motion. Components accept data and callbacks so you can connect your own API.
+
+## Use with AI
+
+Open a template in the gallery, select **Use with AI**, and copy the prompt into Codex, Claude Code, or Antigravity. The agent can look up the exact preset through VietBlock MCP or use the repository source. [Set up VietBlock MCP](ai.md)
+
+<details>
+<summary>See the network atlas in a React project</summary>
+
+![Previewing the glass and cyan preset, copying a prompt, and running the network atlas in a separate React project](assets/network-atlas-ai-demo.gif)
+
+[Open the network atlas demo](https://vietblock.vercel.app/?lang=en&demo=network-atlas) · [Read the source](../src/blocks/network-atlas.tsx)
+
+</details>
 
 ## Develop
 
