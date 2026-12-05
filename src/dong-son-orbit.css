@@ -78,11 +78,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .vb-dong-son-feature-ink[data-orbit-motion="on"] .vb-dong-son-orbit-flight {
-    animation: vb-dong-son-birds-circle 45s linear infinite paused;
-  }
-
-  .vb-dong-son-feature-ink[data-orbit-motion="on"][data-phase="formed"] .vb-dong-son-orbit-flight {
-    animation-play-state: running;
+    animation: vb-dong-son-birds-circle 16s linear infinite;
   }
 }
 

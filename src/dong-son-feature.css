@@ -51,7 +51,7 @@
   z-index: -1;
   top: 50%;
   right: 0;
-  width: min(100svh, 105cqw);
+  width: 110cqw;
   aspect-ratio: 1;
   transform: translate(50%, -50%);
   pointer-events: none;
@@ -65,7 +65,7 @@
 
 .vb-dong-son-feature-copy {
   box-sizing: border-box;
-  width: min(58%, 50rem);
+  width: min(48%, 50rem);
   padding-block: max(6rem, env(safe-area-inset-top)) max(4.5rem, env(safe-area-inset-bottom));
   padding-inline: clamp(1.5rem, 7.5cqw, 9rem) 0;
 }
@@ -164,14 +164,14 @@
   .vb-dong-son-feature-art {
     top: auto;
     bottom: 0;
-    width: min(125cqw, 58svh);
-    transform: translate(49%, 5%);
+    width: min(134cqw, 70svh);
+    transform: translate(49%, 26%);
   }
 
   .vb-dong-son-feature-copy {
     align-self: start;
     width: 100%;
-    padding: max(5rem, env(safe-area-inset-top)) clamp(1.4rem, 7cqw, 3rem) min(125cqw, 58svh);
+    padding: max(5rem, env(safe-area-inset-top)) clamp(1.4rem, 7cqw, 3rem) min(89cqw, 46svh);
   }
 
   .vb-root.vb-dong-son-feature .vb-dong-son-feature-copy h2 {

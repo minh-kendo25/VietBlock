@@ -5,24 +5,9 @@ export type DrumMotif = "sun" | "birds" | "bands";
 const turn = Math.PI * 2;
 const plateSize = 960;
 const plateRadius = 442;
-const faceDepth = 0.07;
-const edgeSteps = 96;
-const drumProfile = [
-  { radius: 0.77, z: -0.57, tone: 0.92 },
-  { radius: 0.83, z: -0.49, tone: 0.56 },
-  { radius: 0.82, z: -0.45, tone: 0.84 },
-  { radius: 0.75, z: -0.39, tone: 0.46 },
-  { radius: 0.77, z: -0.31, tone: 0.63 },
-  { radius: 0.89, z: -0.16, tone: 0.72 },
-  { radius: 0.95, z: -0.045, tone: 0.64 },
-  { radius: 1.015, z: 0.025, tone: 1.24 },
-  { radius: 1.0, z: faceDepth, tone: 1.13 },
-];
-
-const perimeter = Array.from({ length: edgeSteps + 1 }, (_, index) => {
-  const angle = index * turn / edgeSteps;
-  return [Math.cos(angle), Math.sin(angle)] as const;
-});
+const bevelRadius = 457;
+const flightPeriod = 16;
+const highlightRings = { sun: [112, 124], birds: [232, 326], bands: [366, 388, 421] };
 
 function polar(angle: number, radius: number) {
   return [Math.cos(angle) * radius, Math.sin(angle) * radius] as const;
@@ -124,30 +109,6 @@ function paintEngraving(ctx: CanvasRenderingContext2D) {
     }
   }
 
-  const bird = new Path2D(dongSonBirdPath);
-  const birdMetal = ctx.createLinearGradient(0, -42, 0, 43);
-  birdMetal.addColorStop(0, "#f2c88c");
-  birdMetal.addColorStop(0.5, "#c7945a");
-  birdMetal.addColorStop(1, "#c09b65");
-  for (let index = 0; index < 9; index++) {
-    const angle = (index + 0.2) * turn / 9;
-    ctx.save();
-    ctx.rotate(angle);
-    ctx.translate(0, -279);
-    ctx.scale(0.88, 0.88);
-    ctx.save();
-    ctx.translate(1.5, 1.8);
-    ctx.fillStyle = "#241610";
-    ctx.fill(bird, dongSonBirdFillRule);
-    ctx.restore();
-    ctx.fillStyle = birdMetal;
-    ctx.fill(bird, dongSonBirdFillRule);
-    ctx.strokeStyle = "#f3ce8ba6";
-    ctx.lineWidth = 1;
-    ctx.stroke(bird);
-    ctx.restore();
-  }
-
   const scoring = new Path2D();
   for (let index = 0; index < 159; index++) {
     const angle = index * turn / 159;
@@ -162,14 +123,46 @@ function paintEngraving(ctx: CanvasRenderingContext2D) {
 }
 
 let cachedPlate: HTMLCanvasElement | undefined;
+let cachedBirds: HTMLCanvasElement | undefined;
 
-function bronzePlate(): HTMLCanvasElement | undefined {
-  if (cachedPlate) return cachedPlate;
-  const plate = document.createElement("canvas");
-  plate.width = plate.height = plateSize;
-  const ctx = plate.getContext("2d");
+function createLayer() {
+  const layer = document.createElement("canvas");
+  layer.width = layer.height = plateSize;
+  const ctx = layer.getContext("2d");
   if (!ctx) return undefined;
   ctx.translate(plateSize / 2, plateSize / 2);
+  return { layer, ctx };
+}
+
+function paintBevel(ctx: CanvasRenderingContext2D) {
+  const metal = ctx.createLinearGradient(-380, -400, 350, 425);
+  metal.addColorStop(0, "#ecd59f");
+  metal.addColorStop(0.26, "#b3824f");
+  metal.addColorStop(0.5, "#513022");
+  metal.addColorStop(0.71, "#8f6845");
+  metal.addColorStop(1, "#3b271d");
+  drawCircle(ctx, bevelRadius);
+  ctx.fillStyle = metal;
+  ctx.fill();
+
+  const bevel = ctx.createRadialGradient(0, 0, plateRadius, 0, 0, bevelRadius);
+  bevel.addColorStop(0, "#1c110bed");
+  bevel.addColorStop(0.19, "#21120c76");
+  bevel.addColorStop(0.32, "#fdd19a52");
+  bevel.addColorStop(0.69, "#e7b98608");
+  bevel.addColorStop(0.88, "#05030366");
+  bevel.addColorStop(0.95, "#fecea86e");
+  bevel.addColorStop(1, "#160e07c8");
+  ctx.fillStyle = bevel;
+  ctx.fill();
+}
+
+function bronzePlate() {
+  if (cachedPlate) return cachedPlate;
+  const surface = createLayer();
+  if (!surface) return undefined;
+  const { layer, ctx } = surface;
+  paintBevel(ctx);
 
   ctx.save();
   drawCircle(ctx, plateRadius);
@@ -220,19 +213,45 @@ function bronzePlate(): HTMLCanvasElement | undefined {
   paintEngraving(ctx);
   ctx.restore();
 
-  cachedPlate = plate;
-  return plate;
+  cachedPlate = layer;
+  return layer;
 }
 
-type Projected = readonly [x: number, y: number, depth: number];
+function bronzeBirds() {
+  if (cachedBirds) return cachedBirds;
+  const surface = createLayer();
+  if (!surface) return undefined;
+  const { layer, ctx } = surface;
+  const bird = new Path2D(dongSonBirdPath);
+
+  for (let index = 0; index < 9; index++) {
+    ctx.save();
+    ctx.rotate((index + 0.2) * turn / 9);
+    ctx.translate(0, -279);
+    ctx.scale(-0.88, 0.88);
+
+    const metal = ctx.createLinearGradient(0, -42, 0, 43);
+    metal.addColorStop(0, "#ffe3a9");
+    metal.addColorStop(0.56, "#e3ad6c");
+    metal.addColorStop(1, "#b98252");
+    raisedMetal(ctx, bird, metal);
+    ctx.strokeStyle = "#f5d39cb8";
+    ctx.lineWidth = 1;
+    ctx.stroke(bird);
+    ctx.restore();
+  }
+
+  cachedBirds = layer;
+  return layer;
+}
 
 export function createDongSonDrumRenderer(canvas: HTMLCanvasElement) {
   const drawing = canvas.getContext("2d");
   if (!drawing) return undefined;
   const plate = bronzePlate();
-  if (!plate) return undefined;
+  const birds = bronzeBirds();
+  if (!plate || !birds) return undefined;
   const ctx = drawing;
-  const texture = plate;
   let width = 1;
   let height = 1;
   let ratio = 1;
@@ -240,106 +259,31 @@ export function createDongSonDrumRenderer(canvas: HTMLCanvasElement) {
   function resize(nextWidth: number, nextHeight: number, pixelRatio: number) {
     width = Math.max(nextWidth, 1);
     height = Math.max(nextHeight, 1);
-    ratio = pixelRatio;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    ratio = Math.min(pixelRatio, 1650 / Math.max(width, height));
+    const pixelsWide = Math.max(1, Math.round(width * ratio));
+    const pixelsHigh = Math.max(1, Math.round(height * ratio));
+    if (canvas.width !== pixelsWide) canvas.width = pixelsWide;
+    if (canvas.height !== pixelsHigh) canvas.height = pixelsHigh;
   }
 
-  function draw(time: number, motif: DrumMotif) {
+  const draw = (time: number, motif: DrumMotif) => {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
-    const scale = Math.min(width, height) * 0.457;
-    const centerX = width * 0.51;
-    const centerY = height * 0.49;
-    const pitch = -0.13 + Math.sin(time * 0.41) * 0.038;
-    const yaw = 0.45 + Math.sin(time * 0.32) * 0.065;
-    const roll = -0.12 + Math.sin(time * 0.21) * 0.032;
-    const csY = Math.cos(yaw), snY = Math.sin(yaw);
-    const csP = Math.cos(pitch), snP = Math.sin(pitch);
-    const csR = Math.cos(roll), snR = Math.sin(roll);
+    const scale = Math.min(width, height) * 0.457 / plateRadius;
+    ctx.translate(width / 2, height / 2);
+    ctx.scale(scale, scale);
+    ctx.drawImage(plate, -plateSize / 2, -plateSize / 2);
 
-    function project(x: number, y: number, z: number): Projected {
-      const horizontal = x * csY + z * snY;
-      const depth = -x * snY + z * csY;
-      const vertical = y * csP + depth * snP;
-      return [
-        centerX + (horizontal * csR - vertical * snR) * scale,
-        centerY + (horizontal * snR + vertical * csR) * scale,
-        depth * csP - y * snP,
-      ];
-    }
-
-    const rings = drumProfile.map(({ radius, z }) =>
-      perimeter.map(([x, y]) => project(x * radius, y * radius, z))
-    );
-    const panels: { corners: Projected[]; depth: number; luma: number; patina: number }[] = [];
-    for (let tier = 1; tier < rings.length; tier++) {
-      for (let index = 0; index < edgeSteps; index++) {
-        const a = rings[tier - 1][index];
-        const b = rings[tier - 1][index + 1];
-        const c = rings[tier][index + 1];
-        const d = rings[tier][index];
-        const winding = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]);
-        if (winding < 0) continue;
-        const [nx, ny] = perimeter[index];
-        const lit = Math.max(0, -nx * 0.66 - ny * 0.47);
-        const rough = 1 + Math.sin(index * 19.81 + tier * 2.36) * 0.033;
-        const luma = (0.43 + lit * 0.69) * drumProfile[tier].tone * rough;
-        panels.push({
-          corners: [a, b, c, d],
-          depth: (a[2] + b[2] + c[2] + d[2]) / 4,
-          luma,
-          patina: (Math.sin(index * 0.19 + tier * 0.7) + 1) * 0.5,
-        });
-      }
-    }
-    panels.sort((a, b) => a.depth - b.depth);
-
-    for (const { corners, luma, patina } of panels) {
-      ctx.beginPath();
-      ctx.moveTo(corners[0][0], corners[0][1]);
-      for (let index = 1; index < corners.length; index++) ctx.lineTo(corners[index][0], corners[index][1]);
-      ctx.closePath();
-      const color = `rgb(${Math.round(158 * luma - patina * 9)}, ${Math.round(99 * luma + patina * 7)}, ${Math.round(55 * luma + patina * 6)})`;
-      ctx.fillStyle = color;
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 0.75;
-      ctx.stroke();
-      ctx.fill();
-    }
-
-    const center = project(0, 0, faceDepth);
-    const x = project(1, 0, faceDepth);
-    const y = project(0, 1, faceDepth);
-    ctx.save();
-    ctx.transform(
-      (x[0] - center[0]) / plateRadius, (x[1] - center[1]) / plateRadius,
-      (y[0] - center[0]) / plateRadius, (y[1] - center[1]) / plateRadius,
-      center[0], center[1]
-    );
-    ctx.drawImage(texture, -plateSize / 2, -plateSize / 2);
-
-    ctx.save();
-    drawCircle(ctx, plateRadius - 2);
-    ctx.clip();
-    const shineX = -290 + Math.sin(time * 0.4) * 84;
-    const shine = ctx.createRadialGradient(shineX, -250, 12, shineX, -250, 400);
-    shine.addColorStop(0, "#f8d09135");
-    shine.addColorStop(0.5, "#f4c88717");
-    shine.addColorStop(1, "transparent");
-    ctx.fillStyle = shine;
-    ctx.fillRect(-plateRadius, -plateRadius, plateRadius * 2, plateRadius * 2);
-    ctx.restore();
-
-    const highlightRings = { sun: [112, 124], birds: [232, 326], bands: [366, 388, 421] };
+    ctx.strokeStyle = "#ffd89987";
+    ctx.lineWidth = 2.1;
     for (const radius of highlightRings[motif]) {
       drawCircle(ctx, radius);
-      ctx.strokeStyle = "#ffd89987";
-      ctx.lineWidth = 2.1;
       ctx.stroke();
     }
-    ctx.restore();
-  }
+
+    ctx.rotate(-(time % flightPeriod) * turn / flightPeriod);
+    ctx.drawImage(birds, -plateSize / 2, -plateSize / 2);
+  };
 
   return { resize, draw };
 }

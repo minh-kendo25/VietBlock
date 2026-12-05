@@ -102,7 +102,6 @@ function DrumBirds() {
           d={dongSonBirdPath}
           fillRule={dongSonBirdFillRule}
           transform={"rotate(" + angle + " 280 280) translate(280 125) scale(-.48 .48)"}
-          data-etch="true"
         />
       ))}
     </g>
@@ -307,8 +306,8 @@ export function DongSonOrbit({ locale = "vi", preview = false }: DongSonOrbitPro
         >
           <g className="vb-dong-son-orbit-etching">
             <DrumEngraving />
-            <DrumBirds />
           </g>
+          <DrumBirds />
         </svg>
         {motion && <canvas ref={canvasRef} className="vb-dong-son-orbit-particles" aria-hidden="true" />}
       </div>
