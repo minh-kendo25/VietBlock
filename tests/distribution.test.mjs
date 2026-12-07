@@ -13,7 +13,7 @@ import { installBlock } from "../scripts/registry-install.mjs";
 import { installBlocks } from "../src/install-data.mjs";
 
 test("All component exports render without the catalogue or browser globals", () => {
-  assert.equal(blocks.length, 50);
+  assert.equal(blocks.length, 53);
   for (const block of blocks) {
     const html = renderToString(React.createElement(library[block.component]));
     assert.ok(html.length > 300, block.id);

@@ -19,7 +19,7 @@
   <a href="../README.md">Tiếng Việt</a>
 </p>
 
-<p align="center"><strong>50 blocks</strong> · <strong>100 style presets</strong> · React &amp; TypeScript · MIT</p>
+<p align="center"><strong>53 blocks</strong> · <strong>106 style presets</strong> · React &amp; TypeScript · MIT</p>
 
 ---
 
@@ -75,6 +75,8 @@ npx --yes --package https://vietblock.vercel.app/downloads/vietblock-0.1.0-pilot
 Supported templates are `orders-table`, `cart-drawer`, `checkout-form`, and `order-tracker`. Import the component and `styles.css` from `src/vietblock/<template>`, or from `vietblock/<template>` if your project has no `src` folder. Each uses your app's font by default. Add `--with-fonts` and import `fonts.css` after `styles.css` for the bundled Vietnamese font. Running the command again preserves your edits.
 
 ## Pick a starting point
+
+- **Latest templates** — [3D film camera](https://vietblock.vercel.app/?lang=en&demo=aperture-camera), [Type in motion](https://vietblock.vercel.app/?lang=en&demo=type-stage), and [Bento portfolio](https://vietblock.vercel.app/?lang=en&demo=bento-portfolio).
 
 - **EDM** — [Rave poster](../src/blocks/rave-poster.tsx), [step sequencer](../src/blocks/step-sequencer.tsx), [festival timetable](../src/blocks/festival-timetable.tsx), and [laser console](../src/blocks/laser-console.tsx).
 - **Technology** — [Signal desk](../src/blocks/telemetry-console.tsx), [API workbench](../src/blocks/api-workbench.tsx), [command workspace](../src/blocks/command-workspace.tsx), and [network atlas](../src/blocks/network-atlas.tsx).

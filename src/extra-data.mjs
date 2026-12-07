@@ -286,6 +286,9 @@ export function makePresets(blocks) {
     }));
   });
   const rank = [
+    "aperture-camera",
+    "type-stage",
+    "bento-portfolio",
     "christmas-tree",
     "snowman-lantern",
     "dong-son-orbit",

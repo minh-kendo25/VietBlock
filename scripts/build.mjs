@@ -94,6 +94,7 @@ const css = (
       "src/river-postcard-3d.css",
       "src/christmas-tree.css",
       "src/snowman-lantern.css",
+      "src/new-collection.css",
     ].map((path) => readFile(path, "utf8")),
   )
 ).join("\n");

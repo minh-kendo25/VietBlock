@@ -14,6 +14,19 @@ export const englishColors: Readonly<Record<string, string>> = {
 export const englishProps: Readonly<
   Record<string, Readonly<Record<string, string>>>
 > = {
+  "aperture-camera": {
+    locale: "Demo language.",
+    modelName: "Name printed on the camera body and displayed in the heading.",
+  },
+  "type-stage": {
+    locale: "Demo language.",
+    initialText: "Text shown when the typography playground opens.",
+  },
+  "bento-portfolio": {
+    locale: "Demo language.",
+    name: "The person or studio featured in the portfolio.",
+    projects: "Projects with a title, discipline, description, and illustration style.",
+  },
   "star-atlas": {
     locale: "Demo language.",
     preview: "Render a lightweight thumbnail.",

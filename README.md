@@ -21,7 +21,7 @@
   <a href="docs/README.en.md">English</a>
 </p>
 
-<p align="center"><strong>50 block</strong> · <strong>100 mẫu phối sẵn</strong> · React &amp; TypeScript · MIT</p>
+<p align="center"><strong>53 block</strong> · <strong>106 mẫu phối sẵn</strong> · React &amp; TypeScript · MIT</p>
 
 ---
 
@@ -78,6 +78,8 @@ Các mẫu hỗ trợ gồm `orders-table`, `cart-drawer`, `checkout-form` và `
 
 ## Bộ sưu tập
 
+- **Mẫu mới** — [Máy ảnh phim 3D](https://vietblock.vercel.app/?lang=vi&demo=aperture-camera), [Sân khấu chữ động](https://vietblock.vercel.app/?lang=vi&demo=type-stage) và [Portfolio Bento](https://vietblock.vercel.app/?lang=vi&demo=bento-portfolio).
+
 - **Giáng sinh** — [Cây thông Noel](https://vietblock.vercel.app/?lang=vi&demo=christmas-tree) với dây đèn đổi màu và [Người tuyết và đèn lồng](https://vietblock.vercel.app/?lang=vi&demo=snowman-lantern) với tuyết rơi.
 
 - **Bản sắc Việt** — [Trống đồng 3D](https://vietblock.vercel.app/?demo=dong-son-drum), [Trống đồng 2D tụ hạt](https://vietblock.vercel.app/?demo=dong-son-orbit), [Xưởng tre](https://vietblock.vercel.app/?demo=bamboo-atelier) và [Sông nước miền Tây](https://vietblock.vercel.app/?demo=river-postcard). Đồ họa trống lấy cảm hứng từ [trống Ngọc Lũ](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html).
@@ -96,10 +98,13 @@ Các mẫu hỗ trợ gồm `orders-table`, `cart-drawer`, `checkout-form` và `
 | **Nền toàn màn hình** | [Bản đồ sao](src/blocks/star-atlas.tsx), [dòng chảy thiên hà](src/blocks/galactic-current.tsx) |
 
 <details>
-<summary>Xem cả 50 block</summary>
+<summary>Xem cả 53 block</summary>
 
 | Block | Component | Tương tác |
 | --- | --- | --- |
+| Máy ảnh phim 3D | `ApertureCamera` | Xoay máy · Đổi kim loại · Chỉnh tiêu cự |
+| Sân khấu chữ động | `TypeStage` | Nhập chữ · Ba bố cục · Giãn chữ |
+| Portfolio Bento | `BentoPortfolio` | Chọn dự án · Đổi hình minh họa |
 | Quản lý đơn hàng | `OrdersTable` | Tìm kiếm · Lọc · Phân trang |
 | Thông tin đặt hàng | `CheckoutForm` | Form · Giỏ hàng · Callback |
 | Hành trình đơn hàng | `OrderTracker` | Timeline · Trạng thái |

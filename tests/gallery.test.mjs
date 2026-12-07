@@ -6,10 +6,10 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import * as library from "../lib/index.js";
 import { blocks, presets, styles, colors } from "../src/catalog-data.mjs";
-test("Gallery distinguishes 50 layouts from 100 curated style presets", () => {
-  assert.equal(blocks.length, 50);
-  assert.equal(presets.length, 100);
-  assert.equal(new Set(presets.map((p) => p.id)).size, 100);
+test("Gallery distinguishes 53 layouts from 106 curated style presets", () => {
+  assert.equal(blocks.length, 53);
+  assert.equal(presets.length, 106);
+  assert.equal(new Set(presets.map((p) => p.id)).size, 106);
   assert.equal(styles.length, 6);
   assert.equal(colors.length, 8);
   assert.equal(new Set(blocks.map((b) => b.category)).size, 17);

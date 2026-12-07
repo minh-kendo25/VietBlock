@@ -50,6 +50,7 @@ import "./dong-son-orbit.css";
 import "./river-postcard-3d.css";
 import "./christmas-tree.css";
 import "./snowman-lantern.css";
+import "./new-collection.css";
 type Block = {
   id: string;
   blockId: string;

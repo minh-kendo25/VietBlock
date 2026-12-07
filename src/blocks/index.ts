@@ -51,3 +51,6 @@ export * from "./bamboo-atelier";
 export * from "./river-postcard";
 export * from "./christmas-tree";
 export * from "./snowman-lantern";
+export * from "./aperture-camera";
+export * from "./type-stage";
+export * from "./bento-portfolio";
