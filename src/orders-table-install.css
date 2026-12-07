@@ -1,0 +1,307 @@
+.vb-orders-table {
+  --orders-bg: light-dark(#fff, #151e1c);
+  --orders-soft: light-dark(#f4f7f5, #1b2824);
+  --orders-ink: light-dark(#1b322a, #edf5f0);
+  --orders-muted: light-dark(#586e63, #b4c7be);
+  --orders-line: light-dark(#dce6df, #354740);
+  --orders-brand: var(--vb-orders-accent, light-dark(#176b4e, #85dbb7));
+  box-sizing: border-box;
+  min-inline-size: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  color-scheme: var(--vb-orders-color-scheme, inherit);
+  border: 1px solid var(--orders-line);
+  border-radius: 1rem;
+  background: var(--orders-bg);
+  box-shadow: 0 12px 38px #1434290d;
+  color: var(--orders-ink);
+  font: inherit;
+  font-family: var(--vb-orders-font, inherit);
+  font-size: .875rem;
+  line-height: 1.55;
+  text-align: start;
+}
+
+.vb-orders-table :where(*, *::before, *::after) { box-sizing: border-box; }
+.vb-orders-table :where(h2, h3, p) { margin: 0; }
+.vb-orders-table :where(button, input, select) {
+  color: inherit;
+  font: inherit;
+}
+
+.vb-orders-table button { cursor: pointer; }
+.vb-orders-table button:disabled { opacity: .55; cursor: default; }
+.vb-orders-table svg { flex: none; vertical-align: middle; }
+
+.vb-orders-table :is(button, select, .vb-search):focus-visible,
+.vb-orders-table .vb-search:focus-within {
+  outline: 2px solid var(--orders-brand);
+  outline-offset: 2px;
+}
+
+.vb-orders-table .vb-table-scroll:focus-visible {
+  outline: 2px solid var(--orders-brand);
+  outline-offset: -3px;
+}
+
+.vb-orders-table .vb-card-head,
+.vb-orders-table .vb-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem clamp(1rem, 4cqi, 1.6rem);
+}
+
+.vb-orders-table .vb-card-head {
+  border-bottom: 1px solid var(--orders-line);
+}
+
+.vb-orders-table > .vb-card-head > svg {
+  box-sizing: content-box;
+  padding: .65rem;
+  border: 1px solid var(--orders-line);
+  border-radius: .65rem;
+  background: var(--orders-soft);
+  color: var(--orders-brand);
+}
+
+.vb-orders-table h2 {
+  color: var(--orders-ink);
+  font-size: clamp(1.18rem, 4cqi, 1.42rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.vb-orders-table h3 {
+  color: var(--orders-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.vb-orders-table .vb-eyebrow {
+  display: block;
+  margin-block-end: .35rem;
+  color: var(--orders-muted);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.vb-orders-table .vb-count {
+  display: inline-block;
+  margin-inline-start: .35rem;
+  padding: .10rem .45rem;
+  border-radius: .4rem;
+  background: var(--orders-soft);
+  color: var(--orders-muted);
+  font-size: .75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.vb-orders-table .vb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  padding: .85rem clamp(1rem, 4cqi, 1.6rem);
+}
+
+.vb-orders-table .vb-search,
+.vb-orders-table select {
+  min-block-size: 2.65rem;
+  min-inline-size: 0;
+  border: 1px solid var(--orders-line);
+  border-radius: .55rem;
+  background: var(--orders-bg);
+}
+
+.vb-orders-table .vb-search {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 1 1 11rem;
+  padding-inline: .7rem;
+  color: var(--orders-muted);
+}
+
+.vb-orders-table .vb-search input {
+  width: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.5rem;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--orders-ink);
+}
+
+.vb-orders-table .vb-search input::placeholder { color: var(--orders-muted); opacity: 1; }
+
+.vb-orders-table select {
+  max-inline-size: 100%;
+  padding: .45rem .6rem;
+}
+
+.vb-orders-table .vb-table-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.vb-orders-table .vb-table {
+  inline-size: 100%;
+  min-inline-size: 39rem;
+  border-collapse: collapse;
+  border-spacing: 0;
+  white-space: nowrap;
+}
+
+.vb-orders-table .vb-table :is(th, td) {
+  padding-inline: clamp(.8rem, 3.1cqi, 1.35rem);
+  text-align: start;
+}
+
+.vb-orders-table .vb-table th {
+  padding-block: .62rem;
+  border-block: 1px solid var(--orders-line);
+  background: var(--orders-soft);
+  color: var(--orders-muted);
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.vb-orders-table .vb-table td {
+  padding-block: .82rem;
+  border-bottom: 1px solid var(--orders-line);
+}
+
+.vb-orders-table .vb-table tr:last-child td { border-bottom: 0; }
+.vb-orders-table .vb-table tbody tr:is(:hover, :focus-within) { background: var(--orders-soft); }
+.vb-orders-table .vb-table .vb-right { text-align: end; }
+.vb-orders-table .vb-strong { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.vb-orders-table .vb-link {
+  padding: .1rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--orders-brand);
+  font-weight: 700;
+}
+
+.vb-orders-table .vb-link:hover {
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+
+.vb-orders-table small {
+  display: block;
+  margin-block-start: .12rem;
+  color: var(--orders-muted);
+  font-size: .75rem;
+  font-weight: 450;
+}
+
+.vb-orders-table .vb-person { display: flex; align-items: center; gap: .65rem; }
+
+.vb-orders-table .vb-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--orders-soft);
+  color: var(--orders-brand);
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.vb-orders-table .vb-badge {
+  display: inline-block;
+  padding: .18rem .48rem;
+  border: 1px solid color-mix(in srgb, var(--badge-ink) 17%, transparent);
+  border-radius: .4rem;
+  background: color-mix(in srgb, var(--badge-ink) 9%, var(--orders-bg));
+  color: var(--badge-ink);
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+.vb-orders-table .vb-badge-pending { --badge-ink: light-dark(#77510d, #f3cf7a); }
+.vb-orders-table .vb-badge-processing { --badge-ink: light-dark(#624697, #cbb1fc); }
+.vb-orders-table .vb-badge-shipping { --badge-ink: light-dark(#265e91, #98caf7); }
+.vb-orders-table .vb-badge-completed { --badge-ink: light-dark(#276544, #85dbb7); }
+.vb-orders-table .vb-badge-cancelled { --badge-ink: light-dark(#8a3f3f, #f0b5b5); }
+.vb-orders-table .vb-paid { color: var(--orders-brand); font-size: .78rem; }
+.vb-orders-table .vb-muted { color: var(--orders-muted); font-size: .78rem; }
+
+.vb-orders-table .vb-card-foot {
+  flex-wrap: wrap;
+  padding-block: .78rem;
+  border-top: 1px solid var(--orders-line);
+  color: var(--orders-muted);
+  font-size: .78rem;
+}
+
+.vb-orders-table .vb-page-controls { display: flex; align-items: center; gap: .65rem; }
+
+.vb-orders-table .vb-page-controls button,
+.vb-orders-table .vb-icon-button {
+  min-block-size: 2.2rem;
+  padding: .25rem .65rem;
+  border: 1px solid var(--orders-line);
+  border-radius: .45rem;
+  background: var(--orders-bg);
+}
+
+.vb-orders-table :is(.vb-page-controls button, .vb-icon-button):hover:not(:disabled) {
+  background: var(--orders-soft);
+}
+
+.vb-orders-table .vb-empty {
+  padding: 2.5rem 1rem;
+  color: var(--orders-muted);
+  text-align: center;
+}
+
+.vb-orders-table .vb-empty h3 { margin: .5rem 0 .25rem; }
+
+.vb-orders-table .vb-dialog {
+  inline-size: min(28rem, calc(100% - 2rem));
+  max-block-size: calc(100% - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--orders-line);
+  border-radius: 1rem;
+  background: var(--orders-bg);
+  box-shadow: 0 1.5rem 5rem #081a1390;
+  color: var(--orders-ink);
+  font: inherit;
+}
+
+.vb-orders-table .vb-dialog:not([open]) { display: none; }
+.vb-orders-table .vb-dialog::backdrop { background: #10282080; backdrop-filter: blur(3px); }
+.vb-orders-table .vb-dialog-body { padding: 1.25rem; }
+.vb-orders-table .vb-dialog-body p { margin-block: .6rem; }
+
+.vb-orders-table .vb-icon-button {
+  display: inline-grid;
+  place-items: center;
+  padding-inline: .45rem;
+}
+
+.vb-orders-table .vb-price { color: var(--orders-brand); font-size: 1.55rem; font-weight: 700; }
+.vb-orders-table .vb-field { display: grid; gap: .4rem; font-weight: 600; }
+.vb-orders-table .vb-field select { width: 100%; font-weight: 450; }
+
+@container (max-width: 37rem) {
+  .vb-orders-table .vb-search { flex-basis: 100%; }
+  .vb-orders-table .vb-controls select { flex: 1; }
+}
+
+@media (forced-colors: active) {
+  .vb-orders-table .vb-link { color: LinkText; }
+  .vb-orders-table .vb-search:focus-within { outline-color: Highlight; }
+}

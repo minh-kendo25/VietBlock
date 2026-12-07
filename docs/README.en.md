@@ -62,6 +62,16 @@ npm run dev
 
 Open [127.0.0.1:5186](http://127.0.0.1:5186). The gallery has Vietnamese and English navigation and search, light and dark themes, and interactive previews with Vietnamese sample content.
 
+### Install the orders table
+
+Open the [Tiệm Mộc demo](https://vietblock.vercel.app/demo/orders-install/) to filter, inspect, and update sample orders. On the **Orders table** card, choose **Install in project** to copy this command. Run it from your React project folder with Node.js 22.12 or newer.
+
+```bash
+npx --yes --package https://vietblock.vercel.app/downloads/vietblock-0.0.0-pilot.tgz vietblock add orders-table --registry https://vietblock.vercel.app/registry/
+```
+
+Import `OrdersTable` and `styles.css` from `src/vietblock/orders-table`, or from `vietblock/orders-table` if your project has no `src` folder. The component uses your app's font by default. Add `--with-fonts` and import `fonts.css` for the bundled Vietnamese font. Running the command again preserves your edits.
+
 ## Pick a starting point
 
 - **EDM** — [Rave poster](../src/blocks/rave-poster.tsx), [step sequencer](../src/blocks/step-sequencer.tsx), [festival timetable](../src/blocks/festival-timetable.tsx), and [laser console](../src/blocks/laser-console.tsx).

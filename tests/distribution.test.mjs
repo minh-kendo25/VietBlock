@@ -1,13 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { gzipSync } from "node:zlib";
 import { unzipSync, strFromU8 } from "fflate";
 import { build } from "esbuild";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import * as library from "../lib/index.js";
 import { blocks } from "../src/catalog-data.mjs";
+import { installOrdersTable } from "../scripts/registry-install.mjs";
 
 test("All component exports render without the catalogue or browser globals", () => {
   assert.equal(blocks.length, 50);
@@ -73,6 +75,33 @@ test("Every downloadable block has actual source and a buildable standalone exam
     });
   }
 });
+test("OrdersTable pilot installs only its own files and preserves local edits", async (t) => {
+  await mkdir("work", { recursive: true });
+  const cwd = await mkdtemp(join("work", "orders-install-test-"));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  await mkdir(join(cwd, "src"));
+  const registry = resolve("dist/registry");
+  const first = await installOrdersTable({ cwd, registry });
+  assert.equal(first.location, join("src", "vietblock", "orders-table"));
+  assert.deepEqual(first.files.map(({ name, state }) => [name, state]), [
+    ["orders-table.tsx", "added"],
+    ["shared.tsx", "added"],
+    ["styles.css", "added"],
+    ["LICENSE", "added"],
+  ]);
+  const installed = join(cwd, first.location);
+  const css = await readFile(join(installed, "styles.css"));
+  assert.ok(gzipSync(css).length < 5_000);
+  assert.doesNotMatch(css.toString(), /@font-face|data:(?:font|image)/);
+  const consumerEdit = "/* Local theme override */\n" + css.toString();
+  await writeFile(join(installed, "styles.css"), consumerEdit);
+  const retry = await installOrdersTable({ cwd, registry, withFonts: true });
+  assert.equal(retry.files.find(({ name }) => name === "styles.css").state, "preserved");
+  assert.equal(await readFile(join(installed, "styles.css"), "utf8"), consumerEdit);
+  assert.match(await readFile(join(installed, "fonts.css"), "utf8"), /Vietblocks Sans/);
+  await assert.rejects(installOrdersTable({ cwd, registry, outDir: ".." }), /inside the current project/);
+});
+
 test("Source archive excludes hosting identity, Git history and user data", async () => {
   const zip = unzipSync(
     await readFile("dist/downloads/viet-ui-blocks-source.zip"),

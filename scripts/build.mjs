@@ -13,6 +13,7 @@ import { resolve, join, dirname } from "node:path";
 import { execFileSync } from "node:child_process";
 import { blocks, presets, exampleCode } from "../src/catalog-data.mjs";
 import { siteCatalogue } from "./catalog-index.mjs";
+import { buildOrdersPilot } from "./orders-pilot.mjs";
 const root = resolve(import.meta.dirname, "..");
 process.chdir(root);
 const { name: packageName, version, devDependencies } = JSON.parse(
@@ -224,6 +225,7 @@ execFileSync(
   ],
   { stdio: "inherit" },
 );
+await buildOrdersPilot(npmCli);
 const source = {};
 async function collect(folder) {
   const entries = await readdir(folder, { withFileTypes: true });
@@ -237,7 +239,7 @@ async function collect(folder) {
       source[path.replaceAll("\\", "/")] = new Uint8Array(await readFile(path));
   }
 }
-for (const dir of ["src", "scripts", "tests", "legacy", "docs"]) await collect(dir);
+for (const dir of ["src", "scripts", "tests", "legacy", "docs", "examples"]) await collect(dir);
 for (const file of [
   "package.json",
   "package-lock.json",

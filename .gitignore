@@ -10,3 +10,4 @@ dist/sources/
 dist/demo/
 dist/catalog.json
 dist/llms.txt
+dist/registry/

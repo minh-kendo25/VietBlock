@@ -54,6 +54,7 @@ export const englishProps: Readonly<
       "Called when the user changes a status. Connect your update API here.",
     onOrderClick: "Receives the order selected for inspection.",
     pageSize: "Orders per page. Defaults to 5.",
+    labels: "Customize the heading, search, status labels, and order details.",
   },
   "checkout-form": {
     items: "Cart items with unit prices and quantities.",

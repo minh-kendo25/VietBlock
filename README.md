@@ -64,6 +64,18 @@ npm run dev
 
 Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tương tác và đổi phong cách, rồi nhấn **Lấy code** hoặc **Tải mẫu ZIP**. Gallery có giao diện sáng/tối, VI/EN và tìm kiếm bằng cả hai tiếng.
 
+### Thử cài riêng OrdersTable
+
+Mở [demo Tiệm Mộc](https://vietblock.vercel.app/demo/orders-install/) để thử lọc, xem chi tiết và cập nhật trạng thái đơn hàng. Demo nhận dữ liệu từ ứng dụng React, tùy chỉnh câu chữ bằng `labels` và dùng CSS riêng của bảng.
+
+Trên thẻ **Quản lý đơn hàng**, chọn **Cài vào dự án** để sao chép lệnh. Chạy lệnh từ thư mục dự án React với Node.js 22.12 trở lên.
+
+```bash
+npx --yes --package https://vietblock.vercel.app/downloads/vietblock-0.0.0-pilot.tgz vietblock add orders-table --registry https://vietblock.vercel.app/registry/
+```
+
+CLI chép component, helper, stylesheet và giấy phép vào `src/vietblock/orders-table` nếu dự án có `src`, hoặc `vietblock/orders-table` ở thư mục gốc. Import `OrdersTable` và `styles.css` từ đó. Mặc định bảng dùng font của ứng dụng. Thêm `--with-fonts` và import `fonts.css` để dùng font Việt đi kèm. Lệnh cài lại giữ các tệp bạn đã chỉnh.
+
 ## Bộ sưu tập
 
 - **Giáng sinh** — [Cây thông Noel](https://vietblock.vercel.app/?lang=vi&demo=christmas-tree) với dây đèn đổi màu và [Người tuyết và đèn lồng](https://vietblock.vercel.app/?lang=vi&demo=snowman-lantern) với tuyết rơi.

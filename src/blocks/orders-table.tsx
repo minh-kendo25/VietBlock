@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useState, useRef } from "react";
 import {
   currency,
@@ -16,12 +18,52 @@ export interface Order {
   paid: boolean;
   date: string;
 }
+const defaultLabels = {
+  eyebrow: "MỘC STUDIO · DỮ LIỆU MẪU",
+  title: "Danh sách đơn hàng",
+  searchLabel: "Tìm đơn hàng",
+  searchPlaceholder: "Tìm mã đơn, tên khách, số điện thoại…",
+  filterLabel: "Lọc trạng thái",
+  allStatuses: "Tất cả trạng thái",
+  sortLabel: "Sắp xếp",
+  sortRecent: "Thứ tự ban đầu",
+  sortAmount: "Giá trị cao nhất",
+  orderId: "Mã đơn",
+  customer: "Khách hàng",
+  status: "Trạng thái",
+  total: "Tổng tiền",
+  payment: "Thanh toán",
+  paid: "Đã thanh toán",
+  unpaid: "Chưa thanh toán",
+  emptyTitle: "Không tìm thấy đơn hàng",
+  emptyDescription: "Thử tên khác hoặc đổi bộ lọc.",
+  orderCount: "đơn hàng",
+  previousPage: "Trước",
+  nextPage: "Sau",
+  detailsLabel: "Chi tiết đơn hàng",
+  orderPrefix: "Đơn",
+  closeDetails: "Đóng chi tiết",
+  orderStatus: "Trạng thái đơn",
+  paymentNotice: "Trạng thái thanh toán là dữ liệu mẫu; block không xác minh giao dịch.",
+};
+
+export type OrdersTableLabels = Partial<Omit<typeof defaultLabels, "eyebrow" | "paymentNotice">> & {
+  /** Pass null to hide the eyebrow above the heading. */
+  eyebrow?: string | null;
+  /** Pass null to hide the sample payment notice in order details. */
+  paymentNotice?: string | null;
+  statuses?: Partial<Record<OrderStatus, string>>;
+};
+
+const statusKeys = Object.keys(statuses) as OrderStatus[];
+
 export interface OrdersTableProps {
   orders?: Order[];
   defaultOrders?: Order[];
   onStatusChange?: (id: string, status: OrderStatus) => void;
   onOrderClick?: (order: Order) => void;
   pageSize?: number;
+  labels?: OrdersTableLabels;
 }
 export const sampleOrders: Order[] = [
   {
@@ -103,7 +145,10 @@ export function OrdersTable({
   onStatusChange,
   onOrderClick,
   pageSize = 5,
+  labels,
 }: OrdersTableProps) {
+  const label = (key: keyof typeof defaultLabels) => labels?.[key] ?? defaultLabels[key];
+  const statusLabel = (status: OrderStatus) => labels?.statuses?.[status] ?? statuses[status];
   const [local, setLocal] = useState(defaultOrders);
   const data = orders ?? local;
   const [query, setQuery] = useState("");
@@ -158,12 +203,14 @@ export function OrdersTable({
     }
   }
   return (
-    <section className="vb-root vb-card">
+    <section className="vb-root vb-card vb-orders-table">
       <div className="vb-card-head">
         <div>
-          <span className="vb-eyebrow">MỘC STUDIO · DỮ LIỆU MẪU</span>
+          {labels?.eyebrow !== null && (
+            <span className="vb-eyebrow">{label("eyebrow")}</span>
+          )}
           <h2>
-            Danh sách đơn hàng <span className="vb-count">{data.length}</span>
+            {label("title")} <span className="vb-count">{data.length}</span>
           </h2>
         </div>
         <Icon name="box" />
@@ -172,8 +219,8 @@ export function OrdersTable({
         <label className="vb-search">
           <Icon name="search" />
           <input
-            aria-label="Tìm đơn hàng"
-            placeholder="Tìm mã đơn, tên khách, số điện thoại…"
+            aria-label={label("searchLabel")}
+            placeholder={label("searchPlaceholder")}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -182,41 +229,41 @@ export function OrdersTable({
           />
         </label>
         <select
-          aria-label="Lọc trạng thái"
+          aria-label={label("filterLabel")}
           value={filter}
           onChange={(e) => {
             setFilter(e.target.value);
             setPage(1);
           }}
         >
-          <option value="all">Tất cả trạng thái</option>
-          {Object.entries(statuses).map(([key, label]) => (
-            <option key={key} value={key}>
-              {label}
+          <option value="all">{label("allStatuses")}</option>
+          {statusKeys.map((status) => (
+            <option key={status} value={status}>
+              {statusLabel(status)}
             </option>
           ))}
         </select>
         <select
-          aria-label="Sắp xếp"
+          aria-label={label("sortLabel")}
           value={sort}
           onChange={(e) => {
             setSort(e.target.value);
             setPage(1);
           }}
         >
-          <option value="recent">Thứ tự ban đầu</option>
-          <option value="amount">Giá trị cao nhất</option>
+          <option value="recent">{label("sortRecent")}</option>
+          <option value="amount">{label("sortAmount")}</option>
         </select>
       </div>
-      <div className="vb-table-scroll">
+      <div className="vb-table-scroll" role="region" aria-label={label("title")} tabIndex={0}>
         <table className="vb-table">
           <thead>
             <tr>
-              <th>Mã đơn</th>
-              <th>Khách hàng</th>
-              <th>Trạng thái</th>
-              <th className="vb-right">Tổng tiền</th>
-              <th>Thanh toán</th>
+              <th>{label("orderId")}</th>
+              <th>{label("customer")}</th>
+              <th>{label("status")}</th>
+              <th className="vb-right">{label("total")}</th>
+              <th>{label("payment")}</th>
             </tr>
           </thead>
           <tbody>
@@ -248,12 +295,12 @@ export function OrdersTable({
                   </div>
                 </td>
                 <td>
-                  <StatusBadge status={o.status} />
+                  <StatusBadge status={o.status} label={statusLabel(o.status)} />
                 </td>
                 <td className="vb-right vb-strong">{currency(o.amount)}</td>
                 <td>
                   <span className={o.paid ? "vb-paid" : "vb-muted"}>
-                    {o.paid ? "Đã thanh toán" : "Chưa thanh toán"}
+                    {label(o.paid ? "paid" : "unpaid")}
                   </span>
                 </td>
               </tr>
@@ -264,8 +311,8 @@ export function OrdersTable({
       {!rows.length && (
         <div className="vb-empty">
           <Icon name="search" size={28} />
-          <h3>Không tìm thấy đơn hàng</h3>
-          <p>Thử tên khác hoặc đổi bộ lọc.</p>
+          <h3>{label("emptyTitle")}</h3>
+          <p>{label("emptyDescription")}</p>
         </div>
       )}
       <div className="vb-card-foot">
@@ -273,7 +320,7 @@ export function OrdersTable({
           {filtered.length
             ? `${(current - 1) * safeSize + 1}–${Math.min(current * safeSize, filtered.length)}`
             : "0"}{" "}
-          / {filtered.length} đơn hàng
+          / {filtered.length} {label("orderCount")}
         </span>
         <div className="vb-page-controls">
           <button
@@ -281,7 +328,7 @@ export function OrdersTable({
             disabled={current === 1}
             onClick={() => setPage(current - 1)}
           >
-            Trước
+            {label("previousPage")}
           </button>
           <span>
             {current}/{max}
@@ -291,24 +338,24 @@ export function OrdersTable({
             disabled={current === max}
             onClick={() => setPage(current + 1)}
           >
-            Sau
+            {label("nextPage")}
           </button>
         </div>
       </div>
       <dialog
         className="vb-dialog"
         ref={dialog}
-        aria-label="Chi tiết đơn hàng"
+        aria-label={label("detailsLabel")}
         onClose={() => setActiveId(null)}
       >
         {active && (
           <>
             <div className="vb-card-head">
-              <h2>Đơn #{active.id}</h2>
+              <h2>{label("orderPrefix")} #{active.id}</h2>
               <button
                 type="button"
                 className="vb-icon-button"
-                aria-label="Đóng chi tiết"
+                aria-label={label("closeDetails")}
                 onClick={() => dialog.current?.close()}
               >
                 <Icon name="close" />
@@ -321,23 +368,22 @@ export function OrdersTable({
               </p>
               <p className="vb-price">{currency(active.amount)}</p>
               <label className="vb-field">
-                Trạng thái đơn
+                {label("orderStatus")}
                 <select
                   value={active.status}
                   disabled={!!orders && !onStatusChange}
                   onChange={(e) => update(e.target.value as OrderStatus)}
                 >
-                  {Object.entries(statuses).map(([key, label]) => (
-                    <option key={key} value={key}>
-                      {label}
+                  {statusKeys.map((status) => (
+                    <option key={status} value={status}>
+                      {statusLabel(status)}
                     </option>
                   ))}
                 </select>
               </label>
-              <p className="vb-muted">
-                Trạng thái thanh toán là dữ liệu mẫu; block không xác minh giao
-                dịch.
-              </p>
+              {labels?.paymentNotice !== null && (
+                <p className="vb-muted">{label("paymentNotice")}</p>
+              )}
             </div>
           </>
         )}

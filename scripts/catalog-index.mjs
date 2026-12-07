@@ -58,6 +58,7 @@ export const catalogueEntries = blocks.map((block) => {
     ],
     source: `./sources/${block.id}.json`,
     zip: `./downloads/${block.id}.zip`,
+    ...(block.install && { install: block.install }),
     presets: presets.filter((preset) => preset.blockId === block.id).map(variant),
     fullscreen: Boolean(block.fullscreen),
   };

@@ -59,6 +59,7 @@ type Block = {
   size: string;
   fullscreen?: boolean;
   motion?: boolean;
+  install?: { demo: string; package: string; registry: string };
   props: string[][];
   theme: UI.ThemeStyle;
   color: UI.ThemeColor;
@@ -67,6 +68,14 @@ type Source = { name: string; content: string };
 type SiteTheme = "light" | "dark";
 type SourceResult = { blockId: string; files: Source[] | null };
 type Feedback = { target: string; text: string };
+
+const installBase = window.location.protocol === "file:"
+  ? "https://vietblock.vercel.app/"
+  : window.location.href;
+
+function installCommand(block: Block, install: NonNullable<Block["install"]>) {
+  return `npx --yes --package ${new URL(install.package, installBase).href} vietblock add ${block.blockId} --registry ${new URL(install.registry, installBase).href}`;
+}
 
 function initialTemplate() {
   const id = new URLSearchParams(window.location.search).get("demo");
@@ -321,6 +330,7 @@ function App() {
   const sources = requestedSource?.files ?? [];
   const activeTarget = active ? `template:${active.id}` : "";
   const message = feedback?.target === activeTarget ? feedback.text : "";
+  const cliCommand = active?.install ? installCommand(active, active.install) : "";
 
   useEffect(() => {
     const modal = dialog.current;
@@ -1083,6 +1093,16 @@ function App() {
                           {t("Dùng với AI", "Use with AI")}
                         </button>
                       </div>
+                      {b.install && (
+                        <div className="card-install-actions">
+                          <a className="site-button small" href={new URL(b.install.demo, installBase).href} target="_blank" rel="noopener noreferrer">
+                            {t("Demo Tiệm Mộc", "Tiệm Mộc demo")}
+                          </a>
+                          <button type="button" className="site-button small solid" onClick={() => open(b, "install")}>
+                            {t("Cài vào dự án", "Install in project")}
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </article>
                 ))}
@@ -1448,8 +1468,29 @@ function App() {
               )}
               {mode === "install" && (
                 <div className="install-section">
+                  {cliCommand && (
+                    <div className="block-cli-install">
+                      <h3>{t("Cài riêng bảng đơn hàng", "Install just the orders table")}</h3>
+                      <p>{t(
+                        "Chạy lệnh trong thư mục dự án React với Node.js 22.12 trở lên.",
+                        "Run this command from your React project folder with Node.js 22.12 or newer.",
+                      )}</p>
+                      <pre><code>{cliCommand}</code></pre>
+                      <button type="button" className="site-button small solid" onClick={() => void copy(cliCommand)}>
+                        <Icon name="copy" size={15} />
+                        {t("Sao chép lệnh cài", "Copy install command")}
+                      </button>
+                      {message && <p className="dialog-feedback" role="status">{message}</p>}
+                      <p>{t("Import", "Import")} <code>OrdersTable</code> {t("và", "and")} <code>styles.css</code>{" "}
+                        {t("từ thư mục", "from")} <code>src/vietblock/orders-table</code>{" "}
+                        {t("hoặc", "or")} <code>vietblock/orders-table</code> {t("nếu dự án không có thư mục src.", "if your project has no src folder.")}
+                      </p>
+                    </div>
+                  )}
                   <h3>
-                    {t("Dùng trong dự án React", "Use in a React project")}
+                    {cliCommand
+                      ? t("Dùng gói thư viện đầy đủ", "Use the complete library")
+                      : t("Dùng trong dự án React", "Use in a React project")}
                   </h3>
                   <p>
                     {t(
@@ -1541,7 +1582,7 @@ function App() {
                   </div>
                 </section>
               )}
-              {message && mode !== "ai" && (
+              {message && mode !== "ai" && !(mode === "install" && active.install) && (
                 <p className="dialog-feedback" role="status">
                   {message}
                 </p>

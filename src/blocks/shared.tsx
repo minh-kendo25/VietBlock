@@ -88,8 +88,11 @@ export const statuses = {
   cancelled: "Đã hủy",
 };
 export type OrderStatus = keyof typeof statuses;
-export function StatusBadge({ status }: { status: OrderStatus }) {
+export function StatusBadge({ status, label = statuses[status] }: {
+  status: OrderStatus;
+  label?: string;
+}) {
   return (
-    <span className={`vb-badge vb-badge-${status}`}>{statuses[status]}</span>
+    <span className={`vb-badge vb-badge-${status}`}>{label}</span>
   );
 }
