@@ -5,6 +5,8 @@ import { dirname, join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { unzipSync, strFromU8 } from "fflate";
 import { build } from "esbuild";
+import postcss from "postcss";
+import parseSelectors from "postcss-selector-parser";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import * as library from "../lib/index.js";
@@ -76,13 +78,19 @@ test("Every downloadable block has actual source and a buildable standalone exam
     });
   }
 });
-test("Commerce templates install scoped assets and preserve local edits", async (t) => {
+test("Twenty templates install scoped assets, bundle together and preserve local edits", async (t) => {
   await mkdir("work", { recursive: true });
   const cwd = await mkdtemp(join("work", "commerce-install-test-"));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   await mkdir(join(cwd, "src"));
   const registry = resolve("dist/registry");
-  for (const [id, { root }] of Object.entries(installBlocks)) {
+  const installEntries = Object.entries(installBlocks);
+  const installedBlocks = blocks.filter(({ install }) => install);
+  assert.equal(installEntries.length, 20);
+  assert.deepEqual(installedBlocks.map(({ id }) => id).sort(), Object.keys(installBlocks).sort());
+  const imports = [];
+  const selectorParser = parseSelectors();
+  for (const [id, { root, component, demo }] of installEntries) {
     const request = { id, cwd, registry };
     const first = await installBlock(request);
     assert.equal(first.location, join("src", "vietblock", id));
@@ -95,11 +103,22 @@ test("Commerce templates install scoped assets and preserve local edits", async 
     const installed = join(cwd, first.location);
     const css = await readFile(join(installed, "styles.css"), "utf8");
     assert.ok(gzipSync(css).length < 5_000, id);
-    assert.ok(css.startsWith(`.${root} {`) || css.includes(`\n.${root} {`), id);
-    assert.doesNotMatch(css, /@font-face|data:(?:font|image)|\.vb-commerce-install/);
-    for (const other of Object.values(installBlocks)) {
-      if (other.root !== root) assert.ok(!css.includes(`.${other.root} `), id);
+    assert.doesNotMatch(css, /@font-face|data:font|data:image\/(?!svg\+xml)|\.vb-commerce-install/);
+    if (demo) {
+      assert.ok(css.startsWith(`.${root} {`) || css.includes(`\n.${root} {`), id);
+    } else {
+      const scope = `:where(.${root})`;
+      postcss.parse(css).walkRules(({ selector }) => {
+        for (const parsed of selectorParser.astSync(selector).nodes) {
+          const text = parsed.toString().trim();
+          assert.ok(text === `.${root}.vb-root` || text.includes(scope), `${id}: ${text}`);
+        }
+      });
     }
+    const installedSource = await readFile(join(installed, `${id}.tsx`), "utf8");
+    assert.equal(installedSource, await readFile(`src/blocks/${id}.tsx`, "utf8"), id);
+    imports.push(`import { ${component} } from "./vietblock/${id}/${id}.tsx";`);
+    imports.push(`import "./vietblock/${id}/styles.css";`);
     const consumerEdit = "/* Local theme override */\n" + css;
     await writeFile(join(installed, "styles.css"), consumerEdit);
     const retry = await installBlock({ ...request, withFonts: true });
@@ -110,6 +129,10 @@ test("Commerce templates install scoped assets and preserve local edits", async 
   }
   await assert.rejects(installBlock({ id: "orders-table", cwd, registry, outDir: ".." }), /inside the current project/);
   await assert.rejects(installBlock({ id: "constructor", cwd, registry }), /Unsupported VietBlock template/);
+  const consumer = join(cwd, "src", "consumer.tsx");
+  const tree = installEntries.map(([, { component }]) => `<${component} />`).join("\n");
+  await writeFile(consumer, `import React from "react";\n${imports.join("\n")}\nexport const App = () => <>${tree}</>;`);
+  await build({ entryPoints: [consumer], bundle: true, write: false, outdir: join(cwd, "dist"), jsx: "automatic" });
 });
 
 test("Source archive excludes hosting identity, Git history and user data", async () => {

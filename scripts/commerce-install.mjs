@@ -3,7 +3,10 @@ import { execFileSync } from "node:child_process";
 import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { installBlock } from "./registry-install.mjs";
-import { installBlocks, installVersion, previousInstallVersion } from "../src/install-data.mjs";
+import { installBlocks, installVersion, previousInstallVersions } from "../src/install-data.mjs";
+import { createRegistryStyles } from "./registry-styles.mjs";
+
+const dedicatedCommerceStyles = new Set(["cart-drawer", "checkout-form", "order-tracker"]);
 
 function registryFile(id, files) {
   return writeFile(`dist/registry/${id}.json`, JSON.stringify({
@@ -23,17 +26,26 @@ export async function buildCommerceInstall(npmCli) {
   const fontFaces = (await readFile("src/font-faces.css", "utf8"))
     .split(/\r?\n/).filter((line) => line.startsWith("@font-face{font-family:'Vietblocks Sans';"));
   if (!fontFaces.length) throw new Error("Vietnamese sans font definitions are missing.");
-  const [shared, license, fontLicense, commonStyles] = await Promise.all([
+  const [shared, license, fontLicense, commonStyles, baseStyles, extraStyles] = await Promise.all([
     "src/blocks/shared.tsx", "LICENSE", "src/assets/fonts/BeVietnamPro-OFL.txt", "src/commerce-install.css",
+    "src/styles.css", "src/extra.css",
   ].map((path) => readFile(path, "utf8")));
+  const registryStyles = createRegistryStyles(baseStyles + "\n" + extraStyles);
   await Promise.all(Object.entries(installBlocks).map(async ([id, { root }]) => {
     const orders = id === "orders-table";
-    const specific = await readFile(`src/${id}-install.css`, "utf8");
-    const stylesheet = orders ? specific : commonStyles.replaceAll(".vb-commerce-install", `.${root}`) + "\n" + specific;
-    const font = orders ? "--vb-orders-font" : "--vb-commerce-font";
+    const commerce = dedicatedCommerceStyles.has(id);
+    const component = await readFile(`src/blocks/${id}.tsx`, "utf8");
+    let stylesheet;
+    if (orders || commerce) {
+      const specific = await readFile(`src/${id}-install.css`, "utf8");
+      stylesheet = commerce ? commonStyles.replaceAll(".vb-commerce-install", `.${root}`) + "\n" + specific : specific;
+    } else {
+      stylesheet = registryStyles(id, root, component);
+    }
+    const font = orders ? "--vb-orders-font" : commerce ? "--vb-commerce-font" : "--vb-install-font";
     await Promise.all([
       registryFile(id, {
-        [`${id}.tsx`]: await readFile(`src/blocks/${id}.tsx`, "utf8"),
+        [`${id}.tsx`]: component,
         "shared.tsx": shared,
         "styles.css": stylesheet,
         LICENSE: license,
@@ -68,8 +80,8 @@ export async function buildCommerceInstall(npmCli) {
     for (const file of ["scripts/vietblock.mjs", "scripts/registry-install.mjs", "src/install-data.mjs", "LICENSE"]) {
       await copyFile(file, join(cli, file));
     }
-    // Keep previously copied OrdersTable commands usable.
-    for (const version of [installVersion, previousInstallVersion]) {
+    // Keep previously copied install commands usable.
+    for (const version of [installVersion, ...previousInstallVersions]) {
       await writeFile(join(cli, "package.json"), JSON.stringify({
         name: "vietblock",
         version,

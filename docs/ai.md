@@ -13,7 +13,7 @@ From the VietBlock directory, run `npm ci` with Node.js 22.12 or newer. Replace 
 ### Codex
 
 ```powershell
-codex mcp add vietblock -- node "D:/VietBlock/viet-ui-blocks/scripts/mcp.mjs"
+codex mcp add vietblock -- node (Resolve-Path ./scripts/mcp.mjs).Path
 codex mcp list
 ```
 
@@ -22,7 +22,7 @@ codex mcp list
 ### Claude Code
 
 ```powershell
-claude mcp add --scope user --transport stdio vietblock -- node "D:/VietBlock/viet-ui-blocks/scripts/mcp.mjs"
+claude mcp add --scope user --transport stdio vietblock -- node (Resolve-Path ./scripts/mcp.mjs).Path
 claude mcp list
 ```
 
@@ -39,7 +39,7 @@ In the IDE, open **MCP Servers → Manage MCP Servers → View raw config** and 
   "mcpServers": {
     "vietblock": {
       "command": "node",
-      "args": ["D:/VietBlock/viet-ui-blocks/scripts/mcp.mjs"]
+      "args": ["<absolute-path-to-vietblock>/scripts/mcp.mjs"]
     }
   }
 }

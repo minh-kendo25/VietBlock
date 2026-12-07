@@ -62,7 +62,7 @@ type Block = {
   size: string;
   fullscreen?: boolean;
   motion?: boolean;
-  install?: { demo: string; package: string; registry: string };
+  install?: { demo?: string; package: string; registry: string };
   props: string[][];
   theme: UI.ThemeStyle;
   color: UI.ThemeColor;
@@ -1102,9 +1102,11 @@ function App() {
                       </div>
                       {b.install && (
                         <div className="card-install-actions">
-                          <a className="site-button small" href={new URL(b.install.demo, installBase).href} target="_blank" rel="noopener noreferrer">
-                            {t("Demo Tiệm Mộc", "Tiệm Mộc demo")}
-                          </a>
+                          {b.install.demo && (
+                            <a className="site-button small" href={new URL(b.install.demo, installBase).href} target="_blank" rel="noopener noreferrer">
+                              {t("Demo Tiệm Mộc", "Tiệm Mộc demo")}
+                            </a>
+                          )}
                           <button type="button" className="site-button small solid" onClick={() => open(b, "install")}>
                             {t("Cài vào dự án", "Install in project")}
                           </button>

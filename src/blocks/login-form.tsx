@@ -13,7 +13,7 @@ export function LoginForm({ onLogin }: LoginFormProps) {
   const passwordId = useId();
   const submitting = useRef(false);
   return (
-    <section className="vb-root vb-card vb-auth">
+    <section className="vb-root vb-card vb-auth vb-login">
       <span className="vb-auth-logo">
         <Icon name="box" size={24} />
       </span>
