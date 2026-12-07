@@ -9,7 +9,8 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import * as library from "../lib/index.js";
 import { blocks } from "../src/catalog-data.mjs";
-import { installOrdersTable } from "../scripts/registry-install.mjs";
+import { installBlock } from "../scripts/registry-install.mjs";
+import { installBlocks } from "../src/install-data.mjs";
 
 test("All component exports render without the catalogue or browser globals", () => {
   assert.equal(blocks.length, 50);
@@ -75,31 +76,40 @@ test("Every downloadable block has actual source and a buildable standalone exam
     });
   }
 });
-test("OrdersTable pilot installs only its own files and preserves local edits", async (t) => {
+test("Commerce templates install scoped assets and preserve local edits", async (t) => {
   await mkdir("work", { recursive: true });
-  const cwd = await mkdtemp(join("work", "orders-install-test-"));
+  const cwd = await mkdtemp(join("work", "commerce-install-test-"));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   await mkdir(join(cwd, "src"));
   const registry = resolve("dist/registry");
-  const first = await installOrdersTable({ cwd, registry });
-  assert.equal(first.location, join("src", "vietblock", "orders-table"));
-  assert.deepEqual(first.files.map(({ name, state }) => [name, state]), [
-    ["orders-table.tsx", "added"],
-    ["shared.tsx", "added"],
-    ["styles.css", "added"],
-    ["LICENSE", "added"],
-  ]);
-  const installed = join(cwd, first.location);
-  const css = await readFile(join(installed, "styles.css"));
-  assert.ok(gzipSync(css).length < 5_000);
-  assert.doesNotMatch(css.toString(), /@font-face|data:(?:font|image)/);
-  const consumerEdit = "/* Local theme override */\n" + css.toString();
-  await writeFile(join(installed, "styles.css"), consumerEdit);
-  const retry = await installOrdersTable({ cwd, registry, withFonts: true });
-  assert.equal(retry.files.find(({ name }) => name === "styles.css").state, "preserved");
-  assert.equal(await readFile(join(installed, "styles.css"), "utf8"), consumerEdit);
-  assert.match(await readFile(join(installed, "fonts.css"), "utf8"), /Vietblocks Sans/);
-  await assert.rejects(installOrdersTable({ cwd, registry, outDir: ".." }), /inside the current project/);
+  for (const [id, { root }] of Object.entries(installBlocks)) {
+    const request = { id, cwd, registry };
+    const first = await installBlock(request);
+    assert.equal(first.location, join("src", "vietblock", id));
+    assert.deepEqual(first.files.map(({ name, state }) => [name, state]), [
+      [`${id}.tsx`, "added"],
+      ["shared.tsx", "added"],
+      ["styles.css", "added"],
+      ["LICENSE", "added"],
+    ]);
+    const installed = join(cwd, first.location);
+    const css = await readFile(join(installed, "styles.css"), "utf8");
+    assert.ok(gzipSync(css).length < 5_000, id);
+    assert.ok(css.startsWith(`.${root} {`) || css.includes(`\n.${root} {`), id);
+    assert.doesNotMatch(css, /@font-face|data:(?:font|image)|\.vb-commerce-install/);
+    for (const other of Object.values(installBlocks)) {
+      if (other.root !== root) assert.ok(!css.includes(`.${other.root} `), id);
+    }
+    const consumerEdit = "/* Local theme override */\n" + css;
+    await writeFile(join(installed, "styles.css"), consumerEdit);
+    const retry = await installBlock({ ...request, withFonts: true });
+    assert.equal(retry.files.find(({ name }) => name === "styles.css").state, "preserved");
+    assert.equal(await readFile(join(installed, "styles.css"), "utf8"), consumerEdit);
+    const fonts = await readFile(join(installed, "fonts.css"), "utf8");
+    assert.ok(fonts.includes(`.${root} { --vb-`) && fonts.includes("Vietblocks Sans"), id);
+  }
+  await assert.rejects(installBlock({ id: "orders-table", cwd, registry, outDir: ".." }), /inside the current project/);
+  await assert.rejects(installBlock({ id: "constructor", cwd, registry }), /Unsupported VietBlock template/);
 });
 
 test("Source archive excludes hosting identity, Git history and user data", async () => {

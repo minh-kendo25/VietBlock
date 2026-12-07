@@ -10,6 +10,8 @@ import { createAiPrompt } from "./ai-prompt.mjs";
 import { englishColors, englishProps } from "./catalog-language";
 // @ts-ignore shared with the Node catalogue tools
 import { englishBlocks, englishCategories } from "./catalog-labels.mjs";
+// @ts-ignore shared with the install CLI
+import { installOrigin } from "./install-data.mjs";
 import type { Locale } from "./catalog-language";
 // @ts-ignore build-time metadata
 import {
@@ -70,11 +72,15 @@ type SourceResult = { blockId: string; files: Source[] | null };
 type Feedback = { target: string; text: string };
 
 const installBase = window.location.protocol === "file:"
-  ? "https://vietblock.vercel.app/"
+  ? installOrigin
   : window.location.href;
 
 function installCommand(block: Block, install: NonNullable<Block["install"]>) {
-  return `npx --yes --package ${new URL(install.package, installBase).href} vietblock add ${block.blockId} --registry ${new URL(install.registry, installBase).href}`;
+  const packageUrl = new URL(install.package, installBase);
+  const registryOverride = packageUrl.origin === installOrigin
+    ? ""
+    : ` --registry ${new URL(install.registry, installBase).href}`;
+  return `npx --yes --package ${packageUrl.href} vietblock add ${block.blockId}${registryOverride}`;
 }
 
 function initialTemplate() {
@@ -1470,7 +1476,7 @@ function App() {
                 <div className="install-section">
                   {cliCommand && (
                     <div className="block-cli-install">
-                      <h3>{t("Cài riêng bảng đơn hàng", "Install just the orders table")}</h3>
+                      <h3>{t("Cài riêng mẫu này", "Install this template")}</h3>
                       <p>{t(
                         "Chạy lệnh trong thư mục dự án React với Node.js 22.12 trở lên.",
                         "Run this command from your React project folder with Node.js 22.12 or newer.",
@@ -1481,10 +1487,14 @@ function App() {
                         {t("Sao chép lệnh cài", "Copy install command")}
                       </button>
                       {message && <p className="dialog-feedback" role="status">{message}</p>}
-                      <p>{t("Import", "Import")} <code>OrdersTable</code> {t("và", "and")} <code>styles.css</code>{" "}
-                        {t("từ thư mục", "from")} <code>src/vietblock/orders-table</code>{" "}
-                        {t("hoặc", "or")} <code>vietblock/orders-table</code> {t("nếu dự án không có thư mục src.", "if your project has no src folder.")}
+                      <p>{t("Import", "Import")} <code>{active.component}</code> {t("và", "and")} <code>styles.css</code>{" "}
+                        {t("từ thư mục", "from")} <code>src/vietblock/{active.blockId}</code>{" "}
+                        {t("hoặc", "or")} <code>vietblock/{active.blockId}</code> {t("nếu dự án không có thư mục src.", "if your project has no src folder.")}
                       </p>
+                      <p>{t(
+                        "Lệnh cài dùng CSS mặc định. Chọn Tải mẫu ZIP để lấy phong cách và màu đang xem.",
+                        "The command uses the default CSS. Download the ZIP to keep the selected style and color.",
+                      )}</p>
                     </div>
                   )}
                   <h3>

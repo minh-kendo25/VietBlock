@@ -62,15 +62,17 @@ npm run dev
 
 Open [127.0.0.1:5186](http://127.0.0.1:5186). The gallery has Vietnamese and English navigation and search, light and dark themes, and interactive previews with Vietnamese sample content.
 
-### Install the orders table
+### Install an individual commerce template
 
-Open the [Tiệm Mộc demo](https://vietblock.vercel.app/demo/orders-install/) to filter, inspect, and update sample orders. On the **Orders table** card, choose **Install in project** to copy this command. Run it from your React project folder with Node.js 22.12 or newer.
+Try the [Tiệm Mộc orders dashboard](https://vietblock.vercel.app/demo/orders-install/) or go from cart to checkout and delivery tracking in the [storefront demo](https://vietblock.vercel.app/demo/commerce/). Both use sample data.
+
+Choose **Install in project** on the template card to copy its command. This example installs the checkout form. Run it from your React project folder with Node.js 22.12 or newer.
 
 ```bash
-npx --yes --package https://vietblock.vercel.app/downloads/vietblock-0.0.0-pilot.tgz vietblock add orders-table --registry https://vietblock.vercel.app/registry/
+npx --yes --package https://vietblock.vercel.app/downloads/vietblock-0.1.0-pilot.tgz vietblock add checkout-form
 ```
 
-Import `OrdersTable` and `styles.css` from `src/vietblock/orders-table`, or from `vietblock/orders-table` if your project has no `src` folder. The component uses your app's font by default. Add `--with-fonts` and import `fonts.css` for the bundled Vietnamese font. Running the command again preserves your edits.
+Supported templates are `orders-table`, `cart-drawer`, `checkout-form`, and `order-tracker`. Import the component and `styles.css` from `src/vietblock/<template>`, or from `vietblock/<template>` if your project has no `src` folder. Each uses your app's font by default. Add `--with-fonts` and import `fonts.css` after `styles.css` for the bundled Vietnamese font. Running the command again preserves your edits.
 
 ## Pick a starting point
 

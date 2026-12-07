@@ -81,7 +81,7 @@ export function CheckoutForm({
     }
   }
   return (
-    <section className="vb-root vb-card">
+    <section className="vb-root vb-card vb-checkout-card">
       <div className="vb-card-head">
         <div>
           <span className="vb-eyebrow">HOÀN TẤT ĐƠN HÀNG</span>

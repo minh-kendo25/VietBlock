@@ -49,6 +49,7 @@ export function OrderTracker({
           {steps.map(([key, title, description], index) => (
             <li
               key={key}
+              aria-current={index === current ? "step" : undefined}
               className={
                 status === "cancelled"
                   ? ""

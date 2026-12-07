@@ -1,0 +1,60 @@
+.vb-tracker { max-inline-size: 43rem; margin-inline: auto; }
+.vb-tracker .vb-badge {
+  padding: .32rem .65rem;
+  border-radius: 1rem;
+  background: var(--commerce-soft);
+  color: var(--commerce-accent);
+  font-size: .75rem;
+  font-weight: 700;
+  text-align: center;
+}
+.vb-tracker :is(.vb-badge-pending, .vb-badge-cancelled) { color: var(--commerce-muted); }
+.vb-tracker .vb-tracker-body { padding: clamp(1rem, 4cqi, 1.65rem); }
+.vb-tracker .vb-tracker-body > h3 { font-size: 1.16rem; margin-block-end: .25rem; }
+.vb-tracker .vb-timeline { list-style: none; padding: 0; margin-block: 1.45rem; }
+.vb-tracker .vb-timeline li {
+  position: relative;
+  display: flex;
+  gap: .8rem;
+  padding-block-end: 1.15rem;
+}
+.vb-tracker .vb-timeline li:last-child { padding-block-end: 0; }
+.vb-tracker .vb-timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: 1.75rem 0;
+  inset-inline-start: calc(.875rem - .5px);
+  inline-size: 1px;
+  background: var(--commerce-line);
+}
+.vb-tracker .vb-timeline li.done::before { background: var(--commerce-accent); }
+.vb-tracker .vb-step-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: 1px solid var(--commerce-line);
+  border-radius: 50%;
+  background: var(--commerce-bg);
+  color: var(--commerce-accent);
+}
+.vb-tracker .vb-step-icon > span {
+  inline-size: .4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--commerce-line);
+}
+.vb-tracker .vb-timeline .done .vb-step-icon { background: var(--commerce-soft); }
+.vb-tracker .vb-timeline .current .vb-step-icon { border-color: var(--commerce-accent); }
+.vb-tracker .vb-timeline .current .vb-step-icon > span { background: var(--commerce-accent); }
+.vb-tracker :is(.vb-timeline, .vb-delivery) p { color: var(--commerce-muted); font-size: .8rem; }
+.vb-tracker .vb-delivery {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .7rem;
+  border: 1px solid var(--commerce-line);
+  border-radius: .65rem;
+}
+.vb-tracker .vb-demo-control { margin-block-start: 1rem; }

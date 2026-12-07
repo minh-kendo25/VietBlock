@@ -1,7 +1,7 @@
 import { extraBlocks, makePresets } from "./extra-data.mjs";
 import { experimentBlocks } from "./experiments-data.mjs";
 import { themedBlocks } from "./themed-data.mjs";
-import { ordersInstall } from "./orders-install.mjs";
+import { installBlocks, installMetadata } from "./install-data.mjs";
 export { styles, colors, exampleCode } from "./extra-data.mjs";
 export const blocks = [
   {
@@ -13,7 +13,6 @@ export const blocks = [
     description:
       "Bảng đơn hàng có tìm kiếm không dấu, bộ lọc, phân trang và chi tiết đơn. Nhận dữ liệu cùng callback cập nhật từ ứng dụng của bạn.",
     size: "wide",
-    install: ordersInstall,
     props: [
       ["orders", "Order[]", "Dữ liệu được quản lý bởi ứng dụng cha."],
       [
@@ -144,5 +143,7 @@ export const blocks = [
   ...extraBlocks,
   ...experimentBlocks,
   ...themedBlocks,
-];
+].map((block) => Object.hasOwn(installBlocks, block.id)
+  ? { ...block, install: installMetadata(block.id) }
+  : block);
 export const presets = makePresets(blocks);

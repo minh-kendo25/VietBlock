@@ -13,7 +13,7 @@ import { resolve, join, dirname } from "node:path";
 import { execFileSync } from "node:child_process";
 import { blocks, presets, exampleCode } from "../src/catalog-data.mjs";
 import { siteCatalogue } from "./catalog-index.mjs";
-import { buildOrdersPilot } from "./orders-pilot.mjs";
+import { buildCommerceInstall } from "./commerce-install.mjs";
 const root = resolve(import.meta.dirname, "..");
 process.chdir(root);
 const { name: packageName, version, devDependencies } = JSON.parse(
@@ -225,7 +225,7 @@ execFileSync(
   ],
   { stdio: "inherit" },
 );
-await buildOrdersPilot(npmCli);
+await buildCommerceInstall(npmCli);
 const source = {};
 async function collect(folder) {
   const entries = await readdir(folder, { withFileTypes: true });

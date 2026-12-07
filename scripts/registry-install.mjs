@@ -1,7 +1,7 @@
 import { link, lstat, mkdir, mkdtemp, readFile, realpath, unlink, rmdir, writeFile } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
+import { installBlocks } from "../src/install-data.mjs";
 
-const blockFiles = ["orders-table.tsx", "shared.tsx", "styles.css", "LICENSE"];
 const fontFiles = ["fonts.css", "FONT-LICENSE.txt"];
 const localHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
@@ -66,19 +66,20 @@ async function existingFile(destination, content) {
   return (await readFile(destination, "utf8")) === content ? "unchanged" : "preserved";
 }
 
-export async function installOrdersTable({ cwd, registry, outDir, withFonts = false }) {
+export async function installBlock({ id, cwd, registry, outDir, withFonts = false }) {
+  if (!Object.hasOwn(installBlocks, id)) throw new Error("Unsupported VietBlock template: " + id);
   const root = await realpath(cwd);
   const source = /^https?:\/\//i.test(registry) ? registry : resolve(root, registry);
   const defaultFolder = (await statIfPresent(join(root, "src")))?.isDirectory() ? "src/vietblock" : "vietblock";
-  const target = resolve(root, outDir ?? defaultFolder, "orders-table");
+  const target = resolve(root, outDir ?? defaultFolder, id);
   const location = relative(root, target);
   if (isAbsolute(location) || location === ".." || location.startsWith(".." + sep)) {
     throw new Error("The install folder must be inside the current project.");
   }
 
-  const files = await readEntry(source, "orders-table", blockFiles);
+  const files = await readEntry(source, id, [`${id}.tsx`, "shared.tsx", "styles.css", "LICENSE"]);
   if (withFonts) {
-    for (const [name, content] of await readEntry(source, "orders-table-fonts", fontFiles)) {
+    for (const [name, content] of await readEntry(source, `${id}-fonts`, fontFiles)) {
       files.set(name, content);
     }
   }

@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
-import { installOrdersTable } from "./registry-install.mjs";
+import { installBlock } from "./registry-install.mjs";
+import { installBlocks, installOrigin, installRegistry } from "../src/install-data.mjs";
 
-const usage =
-  "Usage: vietblock add orders-table --registry <url-or-folder> [--dir <folder>] [--with-fonts]";
+const usage = "Usage: vietblock add <template> [--registry <url-or-folder>] [--dir <folder>] [--with-fonts]\n" +
+  "Templates: " + Object.keys(installBlocks).join(", ");
 
 try {
   const { values, positionals } = parseArgs({
@@ -18,18 +19,21 @@ try {
   if (values.help) {
     console.log(usage);
   } else {
-    if (positionals.length !== 2 || positionals[0] !== "add" || positionals[1] !== "orders-table" || !values.registry) {
+    const [action, id] = positionals;
+    if (positionals.length !== 2 || action !== "add") {
       throw new Error(usage);
     }
-    const installed = await installOrdersTable({
+    const installed = await installBlock({
+      id,
       cwd: process.cwd(),
-      registry: values.registry,
+      registry: values.registry ?? new URL(installRegistry, installOrigin).href,
       outDir: values.dir,
       withFonts: values["with-fonts"],
     });
-    console.log("OrdersTable: " + installed.location);
+    const { component } = installBlocks[id];
+    console.log(component + ": " + installed.location);
     for (const file of installed.files) console.log("  " + file.state + " " + file.name);
-    console.log("Import OrdersTable from orders-table.tsx and load styles.css once.");
+    console.log(`Import ${component} from ${id}.tsx and load styles.css once.`);
     if (values["with-fonts"]) console.log("Import fonts.css after styles.css to use the optional Vietnamese font.");
   }
 } catch (error) {

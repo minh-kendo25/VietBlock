@@ -1,0 +1,59 @@
+.vb-checkout-card .vb-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  border-radius: inherit;
+}
+.vb-checkout-card :is(form, .vb-summary) { padding: clamp(1rem, 4cqi, 1.65rem); }
+.vb-checkout-card .vb-summary {
+  border-inline-start: 1px solid var(--commerce-line);
+  border-end-end-radius: inherit;
+  background: var(--commerce-soft);
+}
+.vb-checkout-card .vb-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1rem;
+}
+.vb-checkout-card .vb-full { grid-column: 1 / -1; }
+.vb-checkout-card .vb-field > .vb-muted { margin-block-start: -.4rem; font-size: .8rem; font-weight: 400; }
+.vb-checkout-card textarea { resize: vertical; }
+.vb-checkout-card .vb-payment-options { display: grid; gap: .5rem; margin-block: .75rem 1rem; }
+.vb-checkout-card .vb-payment-options label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--commerce-line);
+  border-radius: .65rem;
+}
+.vb-checkout-card .vb-payment-options .is-selected {
+  border-color: var(--commerce-accent);
+  background: var(--commerce-soft);
+}
+.vb-checkout-card .vb-payment-options input { accent-color: var(--commerce-accent); }
+.vb-checkout-card .vb-summary-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  padding-block: .85rem;
+}
+.vb-checkout-card .vb-summary .vb-product-icon { background: var(--commerce-bg); }
+.vb-checkout-card .vb-totals { margin-block: .65rem .9rem; border-top: 1px solid var(--commerce-line); }
+.vb-checkout-card .vb-totals p { display: flex; justify-content: space-between; gap: .65rem; margin-block: .75rem; }
+.vb-checkout-card .vb-total { padding-block-start: .75rem; border-top: 1px dashed var(--commerce-line); }
+.vb-checkout-card .vb-total strong { color: var(--commerce-accent); font-size: 1.12rem; }
+.vb-checkout-card .vb-fine-print { color: var(--commerce-muted); font-size: .8rem; }
+
+@container vb-commerce (width < 680px) {
+  .vb-checkout-card .vb-checkout { grid-template-columns: minmax(0, 1fr); }
+  .vb-checkout-card .vb-summary {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--commerce-line);
+    border-end-start-radius: inherit;
+  }
+}
+@container vb-commerce (width < 410px) {
+  .vb-checkout-card .vb-form-grid { grid-template-columns: minmax(0, 1fr); }
+}
