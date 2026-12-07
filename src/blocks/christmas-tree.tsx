@@ -9,14 +9,14 @@ export interface ChristmasTreeProps {
 const messages = {
   vi: {
     title: "Thắp sáng đêm Noel",
-    description: "Dưới ánh sao, từng bóng đèn sáng lên giữa những nhánh thông phủ tuyết.",
+    description: "Dây đèn lấp lánh giữa tán thông, tuyết rơi quanh những hộp quà.",
     lighting: "Màu đèn cây thông",
     modes: ["Ánh vàng", "Đa sắc"],
     art: "Cây thông Noel phủ tuyết, quấn dây đèn và đặt cạnh các hộp quà.",
   },
   en: {
     title: "Light up Christmas",
-    description: "Beneath the star, little lights glow among the snow-dusted evergreen branches.",
+    description: "String lights twinkle in the evergreen branches as snow falls around the gifts.",
     lighting: "Christmas tree lighting",
     modes: ["Warm lights", "Multicolor"],
     art: "A snow-dusted Christmas tree wrapped in lights beside wrapped gifts.",
@@ -24,7 +24,7 @@ const messages = {
 };
 
 const lightingModes = ["amber", "festive"] as const;
-const forestColors = ["#0d3228", "#144034", "#1b4a3b", "#275b45", "#336d53", "#438366", "#6a9c7b", "#adc0a1"];
+const forestColors = ["#102d26", "#173b30", "#214c3b", "#2d5d48", "#3b7359", "#548770", "#7ba38b", "#c4d7c6"];
 const turn = Math.PI * 2;
 const center = 334;
 const coordinate = (value: number) => Math.round(value * 10) / 10;
@@ -36,7 +36,9 @@ function pineGeometry() {
     return seed / 4294967296;
   }
 
+  const boughs = forestColors.slice(0, 6).map((): string[] => []);
   const needles = forestColors.map((): string[] => []);
+  const frost: string[] = [];
   function line(shade: number, x: number, y: number, toX: number, toY: number) {
     const path = needles[Math.max(0, Math.min(needles.length - 1, shade))];
     path.push(`M${coordinate(x)} ${coordinate(y)}l${coordinate(toX - x)} ${coordinate(toY - y)}`);
@@ -44,40 +46,59 @@ function pineGeometry() {
 
   for (let level = 0; level < 27; level++) {
     const height = level / 26;
-    const tierY = 101 + height * 436;
-    const spread = (11 + Math.pow(height, 1.12) * 185) * (0.85 + random() * 0.24);
+    const tierY = 101 + height * 435;
+    const skirt = Math.cos(height * turn * 5.65);
+    const spread = (14 + Math.pow(height, 1.045) * 181) * (1 + skirt * .055);
     for (let arm = 0; arm < 8; arm++) {
-      const angle = (arm + level * 0.381) * turn / 8;
+      const angle = (arm + level * .37) * turn / 8;
       const depth = Math.sin(angle);
-      const reach = Math.cos(angle) * spread * (0.8 + random() * 0.26);
-      const slope = 5 + spread * (0.12 + depth * 0.21) + random() * 9;
-      const shade = Math.round(2.3 + depth * 1.5 - reach / spread * 0.85);
-      line(Math.max(0, shade - 1), center, tierY, center + reach, tierY + slope);
+      const reach = Math.cos(angle) * spread * (.87 + random() * .18);
+      const branchRise = spread * (.12 + depth * .18) + random() * 8 - 1;
+      const rootX = center + Math.sin(level * .48) * 4.5;
+      const shade = Math.max(0, Math.min(5, Math.round(2.25 + depth * 1.75 - reach / spread * .9)));
+      const needleSpan = 5 + height * 12 + random() * 5;
+
+      // Broad overlapping boughs give the thinner needle strokes a shaded volume.
+      boughs[shade].push(
+        `M${coordinate(rootX)} ${coordinate(tierY)}q${coordinate(reach * .52)} ${coordinate(-needleSpan)} ${coordinate(reach)} ${coordinate(branchRise)}q${coordinate(reach * -.22)} ${coordinate(needleSpan * .36)} ${coordinate(reach * -.44)} ${coordinate(needleSpan * .4)}q${coordinate(reach * -.34)} ${coordinate(needleSpan * .44)} ${coordinate(reach * -.56)} ${coordinate(-branchRise - needleSpan * .4)}Z`,
+      );
+      line(Math.max(0, shade - 1), rootX, tierY, rootX + reach, tierY + branchRise);
+
       for (let twig = 1; twig <= 7; twig++) {
-        const along = twig / 8;
-        const x = center + reach * along;
-        const y = tierY + slope * along;
-        const fanned = (7 + random() * 14) * (0.6 + height * 0.6) * (1 - along * 0.63);
-        const twigX = x + (reach * 0.19 + (twig % 2 ? -7 : 7)) * (0.65 + random() * 0.45);
-        const twigY = y - fanned * (twig % 2 ? 0.88 : -0.46);
+        const along = twig / 7.6;
+        const x = rootX + reach * along;
+        const y = tierY + branchRise * along - Math.sin(along * Math.PI) * needleSpan * .33;
+        const fanned = (6 + random() * 13) * (.64 + height * .55) * (1 - along * .47);
+        const twigX = x + (reach * .2 + (twig % 2 ? -5 : 5)) * (.67 + random() * .42);
+        const twigY = y - fanned * (twig % 2 ? .96 : -.48);
         line(shade, x, y, twigX, twigY);
         for (let needle = 1; needle <= 4; needle++) {
           const f = needle / 4;
           const needleX = x + (twigX - x) * f;
           const needleY = y + (twigY - y) * f;
-          const length = (2.5 + random() * 7.5) * (0.68 + height * 0.65);
-          const tone = shade + (random() > 0.72 ? 2 : 1);
-          line(tone, needleX, needleY, needleX + reach * 0.026 - length * 0.48, needleY - length);
-          line(tone, needleX, needleY, needleX + reach * 0.036 + length * 0.46, needleY + length * 0.45);
-          if (depth > 0.15 && random() > 0.87) {
-            line(7, needleX, needleY, needleX - length * 0.48, needleY - length * 0.9);
+          const length = (2.5 + random() * 7.5) * (.68 + height * .65);
+          const tone = shade + (random() > .75 ? 2 : 1);
+          line(tone, needleX, needleY, needleX + reach * .026 - length * .48, needleY - length);
+          line(tone, needleX, needleY, needleX + reach * .036 + length * .46, needleY + length * .45);
+          if (depth > .15 && random() > .89) {
+            line(7, needleX, needleY, needleX - length * .48, needleY - length * .9);
           }
         }
+      }
+
+      if (level > 1 && depth >= .08 && Math.abs(reach) > spread * .6 && random() > .32) {
+        const x = coordinate(rootX + reach * .68);
+        const y = coordinate(tierY + branchRise * .68 - needleSpan * .52);
+        frost.push(`M${x} ${y}q${coordinate(reach * .16)} -3 ${coordinate(reach * .3)} ${coordinate(branchRise * .22 + 3)}`);
       }
     }
   }
 
-  return needles.map((paths) => paths.join(""));
+  return {
+    boughs: boughs.map((paths) => paths.join("")),
+    needles: needles.map((paths) => paths.join("")),
+    frost: frost.join(""),
+  };
 }
 
 const pine = pineGeometry();
@@ -107,7 +128,9 @@ function Gift({ x, y, width, height, body, ribbon }: {
   const middle = width / 2;
   return (
     <g transform={`translate(${x} ${y})`}>
+      <ellipse cx={middle + 7} cy={height - 1} rx={middle + 19} ry="6.5" fill="#0b2119" opacity=".34" />
       <path d={`M0 0 ${width} 0 ${width + 18} -11 18 -11Z`} fill={body} />
+      <path d={`M0 0 ${width} 0 ${width + 18} -11 18 -11Z`} fill="#fff5da" opacity=".12" />
       <path d={`M0 0h${width}v${height}H0Z`} fill={body} />
       <path d={`M${width} 0l18-11v${height}l-18 11Z`} fill="#0d1815" opacity=".7" />
       <path d={`M0 ${height}h${width}V3H0Z`} fill="#080f0c" opacity=".23" />
@@ -124,15 +147,17 @@ function TreeArt({ label, preview }: { label: string; preview: boolean }) {
   const halo = `${id}-halo`;
   const star = `${id}-star`;
   const glass = `${id}-glass`;
+  const snowLight = `${id}-snow-light`;
   const floor = `${id}-floor`;
 
   return (
     <svg className="vb-christmas-tree-art" viewBox="0 0 650 695" role={preview ? undefined : "img"} aria-label={preview ? undefined : label} aria-hidden={preview || undefined}>
       <defs>
         <linearGradient id={base} x1="12%" x2="88%" y2="86%">
-          <stop stopColor="#4f8060" />
-          <stop offset=".48" stopColor="#244d3a" />
-          <stop offset="1" stopColor="#11251d" />
+          <stop stopColor="#629477" />
+          <stop offset=".4" stopColor="#315d48" />
+          <stop offset=".75" stopColor="#1c4034" />
+          <stop offset="1" stopColor="#123128" />
         </linearGradient>
         <radialGradient id={halo}>
           <stop stopColor="#e7ae67" stopOpacity=".31" />
@@ -145,10 +170,15 @@ function TreeArt({ label, preview }: { label: string; preview: boolean }) {
           <stop offset="1" stopColor="#a8622c" />
         </linearGradient>
         <radialGradient id={glass} cx="32%" cy="24%" r="77%">
-          <stop stopColor="#fff4ca" stopOpacity=".85" />
-          <stop offset=".29" stopColor="#e9bb78" stopOpacity=".48" />
-          <stop offset="1" stopColor="#37201e" stopOpacity=".55" />
+          <stop stopColor="#fff7dd" stopOpacity=".92" />
+          <stop offset=".24" stopColor="#f5dbab" stopOpacity=".37" />
+          <stop offset=".61" stopColor="#f3d9a1" stopOpacity="0" />
+          <stop offset="1" stopColor="#15241d" stopOpacity=".66" />
         </radialGradient>
+        <linearGradient id={snowLight} x2="100%" y2="100%">
+          <stop stopColor="#e0ecdc" stopOpacity=".78" />
+          <stop offset="1" stopColor="#a6bfad" stopOpacity=".29" />
+        </linearGradient>
         <radialGradient id={floor}>
           <stop stopColor="#ccae7c" stopOpacity=".49" />
           <stop offset=".68" stopColor="#9c9579" stopOpacity=".16" />
@@ -168,12 +198,16 @@ function TreeArt({ label, preview }: { label: string; preview: boolean }) {
       <path d="M329 540l-5 64m17-72 6 68" stroke="#995b36" strokeWidth="2" opacity=".6" />
 
       <path
-        d="M334 87q-7 36-41 80l18-4-48 61 14-2-52 66 20-3-52 67 27-8-62 76 24-4-66 81 29-6-24 29 83-7 28 10 61-4 31 13 37-9 46 10 39-15 63 7-21-26 29 4-54-69 25 4-52-71 24 5-55-73 21 5-49-70 13 3-41-64 13 3q-26-34-34-72Z"
+        d="M334 86C321 134 297 159 284 198Q269 234 255 244L262 236Q243 283 217 311Q209 323 201 329L221 320Q190 366 164 399L187 393Q143 444 132 467L153 463Q129 497 125 537C156 565 193 568 220 562Q258 581 290 571Q325 593 360 580Q394 593 431 567Q463 580 492 559Q522 566 538 547Q556 538 533 512L547 516Q523 492 504 461L518 470Q489 433 477 406L490 413Q468 390 447 347L463 360Q435 326 420 293L431 300Q406 265 392 231L401 239Q379 203 370 174Q346 138 334 86Z"
         fill={`url(#${base})`}
       />
-      {pine.map((path, index) => (
-        <path key={forestColors[index]} d={path} fill="none" stroke={forestColors[index]} strokeWidth={index === 7 ? 1.05 : 1.85 - index * 0.12} strokeOpacity={index === 7 ? .66 : 1} strokeLinecap="round" />
+      {pine.boughs.map((path, index) => (
+        <path key={forestColors[index]} d={path} fill={forestColors[index]} fillOpacity=".68" />
       ))}
+      {pine.needles.map((path, index) => (
+        <path key={forestColors[index]} d={path} fill="none" stroke={forestColors[index]} strokeWidth={index === 7 ? 1.1 : 1.88 - index * .115} strokeOpacity={index === 7 ? .79 : .9} strokeLinecap="round" />
+      ))}
+      <path d={pine.frost} fill="none" stroke={`url(#${snowLight})`} strokeWidth="1.65" strokeLinecap="round" />
 
       {swags.map(({ y, width, drop }, row) => (
         <g key={y}>
@@ -186,13 +220,17 @@ function TreeArt({ label, preview }: { label: string; preview: boolean }) {
             const x = center + width * (t * 2 - 1.0 - .3 * t * (1 - t));
             const bulbY = y + t * (1 - t) * drop * 5 - 3 * t;
             const color = (row * 3 + index) % 5;
-            const delay = -((row * 4 + index * 7) % 20) * .19;
+            const duration = 4.8 + ((row * 11 + index * 7) % 17) * .22;
+            const phase = ((row * 47 + index * 29) % 100) / 100;
+            const glowStyle = { animationDuration: duration + "s", animationDelay: -phase * duration + "s" };
             return (
-              <g key={index} className="vb-christmas-tree-bulb" data-tone={color} style={{ animationDelay: `${delay}s` }}>
-                <circle cx={x} cy={bulbY} r={row > 3 ? 11 : 8} opacity=".14" />
-                <circle cx={x} cy={bulbY} r={row > 3 ? 6 : 4.5} opacity=".36" />
-                <circle cx={x} cy={bulbY} r={row > 3 ? 2.6 : 2} />
-                <circle cx={x - .4} cy={bulbY - .4} r=".9" fill="#fff5d9" />
+              <g key={index} className="vb-christmas-tree-bulb" data-tone={color}>
+                <circle cx={x} cy={bulbY} r={row > 3 ? 2.4 : 1.9} opacity=".8" />
+                <g className="vb-christmas-tree-glow" style={glowStyle}>
+                  <circle cx={x} cy={bulbY} r={row > 3 ? 12 : 9} opacity=".18" />
+                  <circle cx={x} cy={bulbY} r={row > 3 ? 6.8 : 4.8} opacity=".4" />
+                  <circle cx={x - .4} cy={bulbY - .4} r="1.25" fill="#fff6dc" />
+                </g>
               </g>
             );
           })}
@@ -204,8 +242,11 @@ function TreeArt({ label, preview }: { label: string; preview: boolean }) {
           <path d={`M${x} ${y - r}v-10`} stroke="#c89d62" strokeWidth="1" />
           <rect x={x - r * .25} y={y - r - 3} width={r * .5} height="4" rx="1" fill="#c89d62" />
           <circle cx={x} cy={y} r={r} className="vb-christmas-tree-bauble-color" />
-          <circle cx={x} cy={y} r={r} fill={`url(#${glass})`} stroke="#f2d0a2" strokeOpacity=".33" />
-          <path d={`M${x - r * .55} ${y - r * .39}q${r * .19} ${-r * .31} ${r * .49} ${-r * .37}`} stroke="#fff3cf" strokeWidth="1.3" strokeOpacity=".76" fill="none" />
+          <circle cx={x} cy={y} r={r} fill={`url(#${glass})`} stroke="#f2d0a2" strokeOpacity=".41" />
+          {index % 2 === 1 && (
+            <path d={`M${x - r * .94} ${y - r * .08}q${r * .72} ${r * .65} ${r * 1.83} ${r * .21}`} stroke="#fae5bc" strokeWidth="1.15" strokeOpacity=".53" fill="none" />
+          )}
+          <path d={`M${x - r * .55} ${y - r * .39}q${r * .19} ${-r * .31} ${r * .49} ${-r * .37}`} stroke="#fff3cf" strokeWidth="1.3" strokeOpacity=".8" fill="none" />
         </g>
       ))}
 
@@ -225,16 +266,21 @@ function TreeArt({ label, preview }: { label: string; preview: boolean }) {
   );
 }
 
-const snow = Array.from({ length: 28 }, (_, index) => {
+const snow = Array.from({ length: 44 }, (_, index) => {
+  const nearby = index % 9 === 0;
+  const distance = (index * 7 % 13) / 12;
+  const duration = (nearby ? 8.5 : 13) + distance * 8;
   return {
-    left: `${(index * 631 % 97) + 1}%`,
-    "--tree-snow-y": ((index * 203 % 87) + 4) + "%",
-    "--tree-snow-drift": `${((index * 19 % 25) - 12)}vw`,
-    "--tree-snow-size": `${index % 8 === 0 ? 5 : 1.25 + (index * 7 % 6) * .48}px`,
-    "--tree-snow-duration": `${11 + index * 13 % 16}s`,
-    "--tree-snow-delay": `${-(index * 9 % 24)}s`,
+    left: ((index * 67 % 103) - 1) + "%",
+    "--tree-snow-y": (4 + (index * 23 % 89)) + "%",
+    "--tree-snow-drift": ((index * 19 % 27) - 13) * (nearby ? 1 : .56) + "vw",
+    "--tree-snow-size": ((nearby ? 3.9 : 1.25) + distance * (nearby ? 1.6 : 2.25)) + "px",
+    "--tree-snow-opacity": (nearby ? .61 : .48) + distance * .36,
+    "--tree-snow-duration": duration + "s",
+    "--tree-snow-delay": -((index * 37 % 101) / 101) * duration + "s",
   } as React.CSSProperties;
 });
+const previewSnow = snow.filter((_, index) => index % 3 === 0);
 
 export function ChristmasTree({ locale = "vi", preview = false }: ChristmasTreeProps) {
   const [lights, setLights] = useState<(typeof lightingModes)[number]>("amber");
@@ -244,7 +290,7 @@ export function ChristmasTree({ locale = "vi", preview = false }: ChristmasTreeP
   return (
     <section className="vb-root vb-christmas-tree" lang={locale} data-preview={preview} data-lights={lights} data-animate={motion}>
       <div className="vb-christmas-tree-snow" aria-hidden="true">
-        {snow.map((flake) => <span key={flake.left} style={flake} />)}
+        {(preview ? previewSnow : snow).map((flake) => <span key={flake.left} style={flake} />)}
       </div>
       <div className="vb-christmas-tree-copy">
         <h2>{text.title}</h2>

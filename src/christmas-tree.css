@@ -36,7 +36,7 @@
   --tree-subtle: #34443a;
   --tree-brass: #784525;
   --tree-arch: #4d5a3c;
-  --tree-snow: #fff;
+  --tree-snow: #fffdfa;
 }
 
 .vb-christmas-tree-copy {
@@ -172,20 +172,18 @@
   height: var(--tree-snow-size);
   border-radius: 50%;
   background: var(--tree-snow);
-  opacity: .63;
+  opacity: var(--tree-snow-opacity);
 }
 
-.vb-christmas-tree-snow span:nth-child(8n + 1) {
-  filter: blur(.75px);
+.vb-christmas-tree-snow span:nth-child(9n + 1) {
+  filter: blur(.65px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .vb-christmas-tree[data-animate="true"] .vb-christmas-tree-bulb {
-    animation: vb-christmas-tree-twinkle 3.8s ease-in-out infinite;
-  }
-
-  .vb-christmas-tree[data-animate="true"] .vb-christmas-tree-star {
-    animation: vb-christmas-tree-twinkle 5.4s ease-in-out infinite;
+  .vb-christmas-tree[data-animate="true"] .vb-christmas-tree-glow {
+    animation-name: vb-christmas-tree-twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
   }
 
   .vb-christmas-tree[data-animate="true"] .vb-christmas-tree-snow span {
@@ -195,14 +193,17 @@
 }
 
 @keyframes vb-christmas-tree-twinkle {
-  0%, 100% { opacity: 1; }
-  35% { opacity: .48; }
-  65% { opacity: .86; }
-  83% { opacity: .7; }
+  0%, 100% { opacity: .25; }
+  24% { opacity: 1; }
+  51% { opacity: .35; }
+  72% { opacity: .66; }
+  88% { opacity: .35; }
 }
 
 @keyframes vb-christmas-tree-snow {
   0% { transform: translate3d(0, -.5rem, 0); }
+  38% { transform: translate3d(calc(var(--tree-snow-drift) * .64), 38svh, 0); }
+  70% { transform: translate3d(calc(var(--tree-snow-drift) * .46), 70svh, 0); }
   100% { transform: translate3d(var(--tree-snow-drift), calc(100svh + 2rem), 0); }
 }
 
