@@ -1,0 +1,258 @@
+.vb-theme:has(> .vb-christmas-tree) {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.vb-root.vb-christmas-tree {
+  --tree-ground: #091c19;
+  --tree-mid: #0f2a22;
+  --tree-spill: #39654b;
+  --tree-ink: #fff2d4;
+  --tree-subtle: #e4e4cb;
+  --tree-brass: #e7b976;
+  --tree-arch: #dcc797;
+  --tree-snow: #fcf5dc;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  container-type: inline-size;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 74% 53%, color-mix(in srgb, var(--tree-spill), transparent 18%), transparent 62%),
+    linear-gradient(115deg, var(--tree-ground) 16%, var(--tree-mid) 100%);
+  color: var(--tree-ink);
+}
+
+.vb-theme-editorial .vb-root.vb-christmas-tree,
+.vb-theme-soft .vb-root.vb-christmas-tree {
+  --tree-ground: #eee4d3;
+  --tree-mid: #ccd4b9;
+  --tree-spill: #e6c798;
+  --tree-ink: #11291d;
+  --tree-subtle: #34443a;
+  --tree-brass: #784525;
+  --tree-arch: #4d5a3c;
+  --tree-snow: #fff;
+}
+
+.vb-christmas-tree-copy {
+  z-index: 1;
+  width: min(100%, 47rem);
+  padding: 5rem 0 5rem clamp(1.5rem, 8cqi, 8.8rem);
+}
+
+.vb-root.vb-christmas-tree .vb-christmas-tree-copy h2 {
+  max-width: 10ch;
+  margin: 0 0 .34em;
+  padding: 0;
+  color: var(--tree-ink);
+  font: 600 clamp(3rem, 7.3cqi, 7.7rem)/1.1 var(--vb-font-serif, Georgia, serif);
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+
+.vb-root.vb-christmas-tree .vb-christmas-tree-copy p {
+  max-width: 37ch;
+  margin: 0;
+  color: var(--tree-subtle);
+  font-size: clamp(1rem, 1.55cqi, 1.24rem);
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+.vb-christmas-tree-lighting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin: 1.8rem 0 0;
+}
+
+.vb-root.vb-christmas-tree .vb-christmas-tree-lighting button {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  padding: .4em .95em;
+  border: 1px solid color-mix(in srgb, var(--tree-brass), transparent 42%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tree-ground), transparent 28%);
+  color: var(--tree-ink);
+  font: 700 .87rem/1.15 var(--vb-font-sans, "Segoe UI", sans-serif);
+  cursor: pointer;
+}
+
+.vb-root.vb-christmas-tree .vb-christmas-tree-lighting button:hover {
+  border-color: var(--tree-brass);
+}
+
+.vb-root.vb-christmas-tree .vb-christmas-tree-lighting button[aria-pressed="true"] {
+  border-color: var(--tree-brass);
+  background: var(--tree-brass);
+  color: var(--tree-ground);
+}
+
+.vb-root.vb-christmas-tree .vb-christmas-tree-lighting button:focus-visible {
+  outline: 2px solid var(--tree-ink);
+  outline-offset: 4px;
+}
+
+.vb-christmas-tree-lighting button::before {
+  width: .65rem;
+  height: .65rem;
+  border-radius: 50%;
+  background: #ebad56;
+  box-shadow: 0 0 0 1px #ffc98280;
+  content: "";
+}
+
+.vb-christmas-tree-lighting button:nth-child(2)::before {
+  background: conic-gradient(#e87267, #f4c671, #82cbb3, #829fda, #e87267);
+}
+
+.vb-christmas-tree-art {
+  display: block;
+  justify-self: center;
+  width: min(100%, 48rem, 88svh);
+  min-width: 0;
+  height: auto;
+  margin-inline-end: clamp(0rem, 2.5cqi, 4rem);
+  color: var(--tree-arch);
+  overflow: visible;
+}
+
+.vb-christmas-tree-arch {
+  opacity: .23;
+}
+
+.vb-christmas-tree-bulb,
+.vb-christmas-tree-bauble-color {
+  fill: var(--tree-bulb, #fff1ac);
+}
+
+.vb-christmas-tree-bauble {
+  --tree-bulb: #9f5a36;
+}
+
+.vb-christmas-tree[data-lights="festive"] [data-tone="0"] {
+  --tree-bulb: #ff7872;
+}
+
+.vb-christmas-tree[data-lights="festive"] [data-tone="1"] {
+  --tree-bulb: #ffe3a1;
+}
+
+.vb-christmas-tree[data-lights="festive"] [data-tone="2"] {
+  --tree-bulb: #73e0bd;
+}
+
+.vb-christmas-tree[data-lights="festive"] [data-tone="3"] {
+  --tree-bulb: #a4bdfb;
+}
+
+.vb-christmas-tree[data-lights="festive"] [data-tone="4"] {
+  --tree-bulb: #fbb0c9;
+}
+
+.vb-christmas-tree-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.vb-christmas-tree-snow span {
+  position: absolute;
+  top: var(--tree-snow-y);
+  width: var(--tree-snow-size);
+  height: var(--tree-snow-size);
+  border-radius: 50%;
+  background: var(--tree-snow);
+  opacity: .63;
+}
+
+.vb-christmas-tree-snow span:nth-child(8n + 1) {
+  filter: blur(.75px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vb-christmas-tree[data-animate="true"] .vb-christmas-tree-bulb {
+    animation: vb-christmas-tree-twinkle 3.8s ease-in-out infinite;
+  }
+
+  .vb-christmas-tree[data-animate="true"] .vb-christmas-tree-star {
+    animation: vb-christmas-tree-twinkle 5.4s ease-in-out infinite;
+  }
+
+  .vb-christmas-tree[data-animate="true"] .vb-christmas-tree-snow span {
+    top: -8px;
+    animation: vb-christmas-tree-snow var(--tree-snow-duration) var(--tree-snow-delay) linear infinite;
+  }
+}
+
+@keyframes vb-christmas-tree-twinkle {
+  0%, 100% { opacity: 1; }
+  35% { opacity: .48; }
+  65% { opacity: .86; }
+  83% { opacity: .7; }
+}
+
+@keyframes vb-christmas-tree-snow {
+  0% { transform: translate3d(0, -.5rem, 0); }
+  100% { transform: translate3d(var(--tree-snow-drift), calc(100svh + 2rem), 0); }
+}
+
+@container (max-width: 620px) {
+  .vb-christmas-tree-copy {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: auto;
+    padding: max(5rem, env(safe-area-inset-top)) 7cqi .8rem;
+  }
+
+  .vb-root.vb-christmas-tree .vb-christmas-tree-copy h2 {
+    max-width: 14ch;
+    font-size: clamp(2.7rem, 10.5cqi, 4.5rem);
+  }
+
+  .vb-christmas-tree-lighting {
+    margin-top: 1.1rem;
+  }
+
+  .vb-christmas-tree-art {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: min(95%, 30rem);
+    margin: 0;
+  }
+}
+
+.vb-root.vb-christmas-tree[data-preview="true"] {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 1.5;
+}
+
+.vb-christmas-tree[data-preview="true"] .vb-christmas-tree-copy {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 0 0 0 7.5cqi;
+}
+
+.vb-root.vb-christmas-tree[data-preview="true"] .vb-christmas-tree-copy h2 {
+  margin: 0;
+  font-size: clamp(1.05rem, 7.2cqi, 2.6rem);
+}
+
+.vb-christmas-tree[data-preview="true"] .vb-christmas-tree-art {
+  grid-column: 2;
+  grid-row: 1;
+  width: 118%;
+  margin: 0;
+}

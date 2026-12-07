@@ -6,13 +6,16 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import * as library from "../lib/index.js";
 import { blocks, presets, styles, colors } from "../src/catalog-data.mjs";
-test("Gallery distinguishes 48 layouts from 96 curated style presets", () => {
-  assert.equal(blocks.length, 48);
-  assert.equal(presets.length, 96);
-  assert.equal(new Set(presets.map((p) => p.id)).size, 96);
+test("Gallery distinguishes 50 layouts from 100 curated style presets", () => {
+  assert.equal(blocks.length, 50);
+  assert.equal(presets.length, 100);
+  assert.equal(new Set(presets.map((p) => p.id)).size, 100);
   assert.equal(styles.length, 6);
   assert.equal(colors.length, 8);
-  assert.equal(new Set(blocks.map((b) => b.category)).size, 16);
+  assert.equal(new Set(blocks.map((b) => b.category)).size, 17);
+  assert.deepEqual(blocks.filter((block) => block.category === "Giáng sinh").map((block) => block.id), [
+    "christmas-tree", "snowman-lantern",
+  ]);
   assert.deepEqual(blocks.filter((block) => block.category === "Bản sắc Việt").map((block) => block.id), [
     "dong-son-drum", "dong-son-orbit", "bamboo-atelier", "river-postcard",
   ]);

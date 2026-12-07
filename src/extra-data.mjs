@@ -286,6 +286,8 @@ export function makePresets(blocks) {
     }));
   });
   const rank = [
+    "christmas-tree",
+    "snowman-lantern",
     "dong-son-orbit",
     "dong-son-drum",
     "bamboo-atelier",

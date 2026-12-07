@@ -91,6 +91,8 @@ const css = (
       "src/dong-son-feature.css",
       "src/dong-son-orbit.css",
       "src/river-postcard-3d.css",
+      "src/christmas-tree.css",
+      "src/snowman-lantern.css",
     ].map((path) => readFile(path, "utf8")),
   )
 ).join("\n");

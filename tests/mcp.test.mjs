@@ -45,6 +45,8 @@ test("VietBlock MCP searches and returns an exact preset and selected source ove
   const text = (result) => result.content[0].text;
   const matches = JSON.parse(text(await call("search_blocks", { query: "quan ly don hang" })));
   assert.equal(matches[0].id, "orders-table");
+  const christmas = JSON.parse(text(await call("search_blocks", { category: "Christmas" })));
+  assert.deepEqual(christmas.map((entry) => entry.id).sort(), ["christmas-tree", "snowman-lantern"]);
   const edm = JSON.parse(text(await call("search_blocks", { category: "edm" })));
   assert.equal(edm.length, 4);
   const result = await call("get_block", { id: "laser-console--glass--violet", locale: "en" });
@@ -93,7 +95,7 @@ test("VietBlock MCP searches and returns an exact preset and selected source ove
 test("Built catalogue gives every block a source route, a ZIP, and localized metadata", async () => {
   const catalogue = JSON.parse(await readFile("dist/catalog.json", "utf8"));
   assert.equal(catalogue.schemaVersion, 1);
-  assert.equal(catalogue.entries.length, 48);
+  assert.equal(catalogue.entries.length, 50);
   for (const entry of catalogue.entries) {
     assert.ok(entry.name.vi && entry.name.en && entry.description.en);
     assert.ok(entry.files.includes(entry.componentPath));

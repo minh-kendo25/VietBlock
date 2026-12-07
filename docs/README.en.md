@@ -19,7 +19,7 @@
   <a href="../README.md">Tiếng Việt</a>
 </p>
 
-<p align="center"><strong>48 blocks</strong> · <strong>96 style presets</strong> · React &amp; TypeScript · MIT</p>
+<p align="center"><strong>50 blocks</strong> · <strong>100 style presets</strong> · React &amp; TypeScript · MIT</p>
 
 ---
 
@@ -66,6 +66,8 @@ Open [127.0.0.1:5186](http://127.0.0.1:5186). The gallery has Vietnamese and Eng
 
 - **EDM** — [Rave poster](../src/blocks/rave-poster.tsx), [step sequencer](../src/blocks/step-sequencer.tsx), [festival timetable](../src/blocks/festival-timetable.tsx), and [laser console](../src/blocks/laser-console.tsx).
 - **Technology** — [Signal desk](../src/blocks/telemetry-console.tsx), [API workbench](../src/blocks/api-workbench.tsx), [command workspace](../src/blocks/command-workspace.tsx), and [network atlas](../src/blocks/network-atlas.tsx).
+- **Christmas** — [Christmas tree](https://vietblock.vercel.app/?lang=en&demo=christmas-tree) with color-changing lights and [Snowman and lantern](https://vietblock.vercel.app/?lang=en&demo=snowman-lantern) with falling snow.
+
 - **Vietnamese heritage** — [Dong Son bronze drum 3D](https://vietblock.vercel.app/?lang=en&demo=dong-son-drum), [Bronze drum line art with particles](https://vietblock.vercel.app/?lang=en&demo=dong-son-orbit), [Bamboo atelier](https://vietblock.vercel.app/?lang=en&demo=bamboo-atelier), and [Mekong river postcard](https://vietblock.vercel.app/?lang=en&demo=river-postcard). The illustrated bronze drum draws on the [Ngoc Lu drum](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html).
 - **Academic** — [Research reader](../src/blocks/research-reader.tsx), [learning roadmap](../src/blocks/learning-roadmap.tsx), [climate observatory](../src/blocks/climate-observatory.tsx), and [field guide](../src/blocks/field-guide.tsx).
 

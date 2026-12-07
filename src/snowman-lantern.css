@@ -1,0 +1,222 @@
+.vb-theme:has(> .vb-snowman) {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.vb-root.vb-snowman {
+  --winter-ground: #10243b;
+  --winter-sky: #2b5477;
+  --winter-text: #f5f0e6;
+  --winter-muted: #cadae6;
+  --winter-control: #ffc88e;
+  --winter-control-text: #25263a;
+  --winter-border: #f2be876b;
+  --winter-flake: #e8f2f8;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  container-type: inline-size;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 79% 39%, var(--winter-sky), transparent 63%),
+    linear-gradient(152deg, #141d31, var(--winter-ground) 82%);
+  color: var(--winter-text);
+}
+
+.vb-theme-glass .vb-root.vb-snowman,
+.vb-theme-soft .vb-root.vb-snowman {
+  --winter-ground: #d1e1ec;
+  --winter-sky: #9ebcce;
+  --winter-text: #1d3046;
+  --winter-muted: #2d4862;
+  --winter-control: #f0c5a7;
+  --winter-control-text: #45302a;
+  --winter-border: #75584280;
+  --winter-flake: #f9f9ff;
+  background:
+    radial-gradient(ellipse at 73% 46%, var(--winter-sky), transparent 60%),
+    linear-gradient(150deg, #edf2f4, var(--winter-ground) 86%);
+}
+
+.vb-snowman-art {
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: -10svh;
+  display: block;
+  width: min(74cqw, 115svh);
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 24%);
+  pointer-events: none;
+}
+
+.vb-theme-glass .vb-snowman-art,
+.vb-theme-soft .vb-snowman-art {
+  filter: saturate(.79) brightness(1.13);
+}
+
+.vb-snowman-lantern-light {
+  transition: opacity .32s ease;
+}
+
+.vb-snowman[data-lantern="off"] .vb-snowman-lantern-light {
+  opacity: 0;
+}
+
+.vb-snowman-snow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vb-snowman-snow i {
+  position: absolute;
+  top: var(--flake-y);
+  left: var(--flake-x);
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 50%;
+  background: var(--winter-flake);
+  opacity: var(--flake-opacity);
+}
+
+.vb-snowman-snow i:nth-child(4n + 1) {
+  box-shadow: 0 0 8px #ceeafa73;
+}
+
+.vb-snowman-copy {
+  width: min(46%, 43rem);
+  padding: max(6rem, env(safe-area-inset-top)) 0 max(4.5rem, env(safe-area-inset-bottom)) clamp(1.5rem, 8cqw, 9rem);
+}
+
+.vb-root.vb-snowman .vb-snowman-copy h2 {
+  max-width: 11ch;
+  margin: 0;
+  color: var(--winter-text);
+  font: 600 clamp(2.65rem, 7.4cqw, 7.6rem)/1.045 var(--vb-font-serif);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.vb-root.vb-snowman .vb-snowman-copy > p {
+  max-width: 30ch;
+  margin-block-start: 1.35rem;
+  color: var(--winter-muted);
+  font-size: clamp(.98rem, 1.5cqw, 1.17rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.vb-root.vb-snowman .vb-snowman-copy button {
+  display: inline-flex;
+  align-items: center;
+  gap: .52rem;
+  min-height: 44px;
+  margin-block-start: 1.6rem;
+  padding: .55rem .96rem;
+  border: 1px solid var(--winter-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--winter-text);
+  font-size: .86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vb-root.vb-snowman .vb-snowman-copy button[aria-pressed="true"] {
+  border-color: var(--winter-control);
+  background: var(--winter-control);
+  color: var(--winter-control-text);
+}
+
+.vb-root.vb-snowman .vb-snowman-copy button:hover {
+  box-shadow: 0 0 0 3px var(--winter-border);
+}
+
+.vb-root.vb-snowman .vb-snowman-copy button:focus-visible {
+  outline: 2px solid var(--winter-text);
+  outline-offset: 4px;
+}
+
+@container (max-width: 650px) {
+  .vb-snowman-art {
+    right: -8%;
+    bottom: -2.4rem;
+    width: min(132cqw, 83svh);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 17%);
+  }
+
+  .vb-snowman-copy {
+    align-self: start;
+    width: 100%;
+    padding: max(5.4rem, env(safe-area-inset-top)) 6cqw min(86cqw, 54svh);
+  }
+
+  .vb-root.vb-snowman .vb-snowman-copy h2 {
+    font-size: clamp(2.4rem, 11cqw, 4.2rem);
+  }
+}
+
+.vb-root.vb-snowman[data-preview="true"] {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 1.5;
+}
+
+.vb-snowman[data-preview="true"] .vb-snowman-art {
+  right: -10%;
+  bottom: -6%;
+  width: 77cqw;
+}
+
+.vb-snowman[data-preview="true"] .vb-snowman-copy {
+  align-self: center;
+  width: 45%;
+  padding: 0 0 0 6.5cqw;
+}
+
+.vb-root.vb-snowman[data-preview="true"] .vb-snowman-copy h2 {
+  font-size: clamp(.95rem, 7.4cqw, 2.28rem);
+}
+
+.vb-snowman[data-preview="true"] .vb-snowman-snow i {
+  width: calc(var(--flake-size) * .58);
+  height: calc(var(--flake-size) * .58);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vb-snowman[data-snow-motion="on"] .vb-snowman-snow i {
+    top: -8%;
+    animation: vb-snowman-fall var(--flake-duration) linear var(--flake-delay) infinite;
+  }
+
+  .vb-snowman[data-snow-motion="on"][data-lantern="on"] .vb-snowman-flame {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: vb-snowman-flicker 2.3s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-snowman-lantern-light {
+    transition: none;
+  }
+}
+
+@keyframes vb-snowman-fall {
+  from { transform: translateY(-1rem); }
+  to { transform: translate(var(--flake-drift), 118svh); }
+}
+
+@keyframes vb-snowman-flicker {
+  0%, 100% { transform: scale(.94, 1); }
+  44% { transform: scale(1.09, .88); }
+  71% { transform: scale(.82, 1.09); }
+}

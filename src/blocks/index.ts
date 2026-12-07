@@ -49,3 +49,5 @@ export * from "./dong-son-drum";
 export * from "./dong-son-orbit";
 export * from "./bamboo-atelier";
 export * from "./river-postcard";
+export * from "./christmas-tree";
+export * from "./snowman-lantern";

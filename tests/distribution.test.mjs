@@ -10,7 +10,7 @@ import * as library from "../lib/index.js";
 import { blocks } from "../src/catalog-data.mjs";
 
 test("All component exports render without the catalogue or browser globals", () => {
-  assert.equal(blocks.length, 48);
+  assert.equal(blocks.length, 50);
   for (const block of blocks) {
     const html = renderToString(React.createElement(library[block.component]));
     assert.ok(html.length > 300, block.id);

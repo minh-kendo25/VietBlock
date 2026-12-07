@@ -46,6 +46,8 @@ import "./heritage-motion.css";
 import "./dong-son-feature.css";
 import "./dong-son-orbit.css";
 import "./river-postcard-3d.css";
+import "./christmas-tree.css";
+import "./snowman-lantern.css";
 type Block = {
   id: string;
   blockId: string;
@@ -128,7 +130,7 @@ const categoryGroups = [
   {
     label: "Bộ sưu tập chủ đề",
     english: "Themed collections",
-    names: ["Bản sắc Việt", "EDM", "Công nghệ", "Học thuật"],
+    names: ["Giáng sinh", "Bản sắc Việt", "EDM", "Công nghệ", "Học thuật"],
   },
   {
     label: "Hiệu ứng",
