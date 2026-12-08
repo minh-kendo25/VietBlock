@@ -6,6 +6,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import * as library from "../lib/index.js";
 import { blocks, presets, styles, colors } from "../src/catalog-data.mjs";
+import { createSourceCache } from "../src/source-cache.mjs";
 test("Gallery distinguishes 53 layouts from 106 curated style presets", () => {
   assert.equal(blocks.length, 53);
   assert.equal(presets.length, 106);
@@ -45,4 +46,41 @@ test("Every preset archive contains its declared theme and color and a rendering
     );
     assert.ok(html.includes(`vb-theme-${p.theme}`), p.id);
   }
+});
+
+test("Source requests share an in-flight response and reuse completed files", async () => {
+  let respond;
+  const requests = [];
+  const load = createSourceCache((url) => {
+    requests.push(url);
+    return new Promise((resolve) => { respond = resolve; });
+  });
+  const started = load("orders-table");
+  assert.equal(load("orders-table"), started);
+  await Promise.resolve();
+  const files = [{ name: "orders-table.tsx", content: "export function OrdersTable() {}" }];
+  respond({ ok: true, json: async () => files });
+  assert.equal(await started, files);
+  assert.equal(await load("orders-table"), files);
+  assert.deepEqual(requests, ["./sources/orders-table.json"]);
+});
+
+test("Source cache retries failures and only retains recently opened files", async () => {
+  const requests = [];
+  const load = createSourceCache(async (url) => {
+    requests.push(url);
+    return requests.length === 1
+      ? { ok: false, status: 503 }
+      : { ok: true, json: async () => [{ name: "App.tsx", content: url }] };
+  }, 2);
+  await assert.rejects(load("orders-table"), /503/);
+  await load("orders-table");
+  await load("pricing-table");
+  await load("orders-table");
+  await load("aperture-camera");
+  await load("orders-table");
+  await load("pricing-table");
+  assert.deepEqual(requests.map((url) => url.match(/([^/]+)\.json/)[1]), [
+    "orders-table", "orders-table", "pricing-table", "aperture-camera", "pricing-table",
+  ]);
 });

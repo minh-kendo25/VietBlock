@@ -260,7 +260,54 @@
   font-size: 0.825rem;
 }
 
-@media (max-width: 900px) {
+@media (min-width: 801px) and (max-width: 1050px) {
+  .shelf-app .site-header {
+    padding-inline: clamp(16px, 3vw, 32px);
+    gap: clamp(10px, 1.5vw, 16px);
+  }
+
+  .shelf-app .site-header nav {
+    gap: clamp(9px, 1.6vw, 17px);
+  }
+
+  .shelf-app .site-header nav :is(a, button) {
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .site-header-tools {
+    gap: 8px;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 900px) {
+  .shelf-app .site-header {
+    padding-inline: 16px;
+    gap: 10px;
+  }
+
+  .shelf-app .site-header nav {
+    gap: 10px;
+  }
+
+  .site-header-tools .nav-saved {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .site-header-tools .nav-saved-label {
+    display: none;
+  }
+
+  .site-header-tools .nav-saved-icon {
+    display: inline;
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 800px) {
   .shelf-app .site-header {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: 46px auto;

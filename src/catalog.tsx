@@ -7,6 +7,8 @@ import { StudioScene } from "./studio-scene";
 import { GitHubStarLink, ProjectAbout, ProjectFooter, SiteBrand } from "./project-info";
 // @ts-ignore shared with the Node demo tools
 import { createAiPrompt } from "./ai-prompt.mjs";
+// @ts-ignore tested with the Node gallery tests
+import { loadSources } from "./source-cache.mjs";
 import { englishColors, englishProps } from "./catalog-language";
 // @ts-ignore shared with the Node catalogue tools
 import { englishBlocks, englishCategories } from "./catalog-labels.mjs";
@@ -451,23 +453,18 @@ function App() {
   }, [feedback]);
   useEffect(() => {
     if (!sourceId || requestedSource) return;
-    const controller = new AbortController();
-    fetch(`./sources/${sourceId}.json`, { signal: controller.signal })
-      .then((r) => {
-        if (!r.ok) throw Error();
-        return r.json();
-      })
+    let showingSource = true;
+    loadSources(sourceId)
       .then((data: Source[]) => {
-        if (!Array.isArray(data) || !data.length) throw Error();
-        if (controller.signal.aborted) return;
+        if (!showingSource) return;
         setSourceResult({ blockId: sourceId, files: data });
         setFile(data[0].name);
       })
       .catch(() => {
-        if (!controller.signal.aborted)
+        if (showingSource)
           setSourceResult({ blockId: sourceId, files: null });
       });
-    return () => controller.abort();
+    return () => { showingSource = false; };
   }, [sourceId, requestedSource]);
   useEffect(() => {
     const cards = document.querySelectorAll<HTMLElement>(".catalog-card");
