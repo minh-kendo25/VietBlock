@@ -24,6 +24,10 @@ const blockStyles = {
   "material-lab": ["src/experiments.css", "src/material-lab.css"],
 };
 
+export function blockStylesheets(block) {
+  return [block.stylesheet ?? blockStyles[block.id] ?? ["src/extra.css", "src/motion.css"]].flat();
+}
+
 function variant(preset) {
   return {
     id: preset.id,
@@ -38,9 +42,7 @@ export const catalogueEntries = blocks.map((block) => {
   const [name = block.name, tag = block.tag, description = block.description] =
     englishBlocks[block.id] ?? [];
   const componentPath = `src/blocks/${block.id}.tsx`;
-  const stylesheets = [
-    block.stylesheet ?? blockStyles[block.id] ?? ["src/extra.css", "src/motion.css"],
-  ].flat();
+  const stylesheets = blockStylesheets(block);
   return {
     id: block.id,
     component: block.component,

@@ -64,21 +64,17 @@ npm run dev
 
 Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tương tác và đổi phong cách, rồi nhấn **Lấy code** hoặc **Tải mẫu ZIP**. Gallery có giao diện sáng/tối, VI/EN và tìm kiếm bằng cả hai tiếng.
 
-### Cài riêng 20 mẫu bằng một lệnh
+### Cài riêng bất kỳ mẫu nào bằng một lệnh
 
 Demo Tiệm Mộc có [trang quản lý đơn hàng](https://vietblock.vercel.app/demo/orders-install/) và [luồng mua hàng](https://vietblock.vercel.app/demo/commerce/) đi từ giỏ hàng qua form đặt hàng đến theo dõi giao hàng. Cả hai dùng dữ liệu minh họa.
 
-Chọn **Cài vào dự án** trên thẻ để sao chép lệnh. Ví dụ dưới đây cài riêng bảng giá. Chạy lệnh từ thư mục dự án React với Node.js 22.12 trở lên.
+Toàn bộ **53 mẫu** có nút **Cài vào dự án** trên thẻ. Sao chép lệnh của mẫu bạn muốn và chạy từ thư mục dự án React với Node.js 22.12 trở lên. Ví dụ dưới đây cài máy ảnh phim 3D.
 
 ```bash
-npx --yes --package https://vietblock.vercel.app/downloads/vietblock-0.2.0-pilot.tgz vietblock add pricing-table
+npx --yes --package https://vietblock.vercel.app/downloads/vietblock-0.3.0-pilot.tgz vietblock add aperture-camera
 ```
 
-- **Bán hàng và dịch vụ** gồm `orders-table`, `cart-drawer`, `checkout-form`, `order-tracker`, `invoice-card`, `product-card`, `product-grid`, `booking-form`, `pricing-table`.
-- **Tài khoản và dashboard** gồm `login-form`, `signup-form`, `profile-card`, `analytics-overview`, `kanban-board`, `activity-feed`.
-- **Landing và marketing** gồm `feature-grid`, `faq-accordion`, `contact-form`, `newsletter-form`, `team-grid`.
-
-Import component và `styles.css` từ `src/vietblock/<tên-mẫu>` hoặc `vietblock/<tên-mẫu>` nếu dự án không có `src`. Mặc định mẫu dùng font của ứng dụng. Thêm `--with-fonts` và import `fonts.css` sau `styles.css` để dùng font Việt đi kèm. Lệnh cài lại giữ các tệp bạn đã chỉnh.
+Import component và `styles.css` từ `src/vietblock/<tên-mẫu>` hoặc `vietblock/<tên-mẫu>` nếu dự án không có `src`. Giữ các file dựng cảnh và ảnh đi kèm trong thư mục đó. Thêm `--with-fonts` và import `fonts.css` sau `styles.css` để dùng font Việt đi kèm. Cài lại giữ các tệp bạn đã chỉnh. Dùng **Tải mẫu ZIP** để lấy đúng bản phối đang xem cùng một dự án ví dụ chạy độc lập.
 
 ## Bộ sưu tập
 

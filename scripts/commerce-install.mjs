@@ -4,6 +4,8 @@ import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/p
 import { join, resolve } from "node:path";
 import { installBlock } from "./registry-install.mjs";
 import { installBlocks, installVersion, previousInstallVersions } from "../src/install-data.mjs";
+import { blocks } from "../src/catalog-data.mjs";
+import { blockStylesheets } from "./catalog-index.mjs";
 import { createRegistryStyles } from "./registry-styles.mjs";
 
 const dedicatedCommerceStyles = new Set(["cart-drawer", "checkout-form", "order-tracker"]);
@@ -12,7 +14,9 @@ function registryFile(id, files) {
   return writeFile(`dist/registry/${id}.json`, JSON.stringify({
     schemaVersion: 1,
     id,
-    files: Object.entries(files).map(([name, content]) => ({ name, content })),
+    files: Object.entries(files).map(([name, content]) => Buffer.isBuffer(content)
+      ? { name, content: content.toString("base64"), encoding: "base64" }
+      : { name, content }),
   }));
 }
 
@@ -23,36 +27,67 @@ export async function buildCommerceInstall(npmCli) {
   await mkdir("dist/demo/commerce", { recursive: true });
   await mkdir("work", { recursive: true });
 
-  const fontFaces = (await readFile("src/font-faces.css", "utf8"))
-    .split(/\r?\n/).filter((line) => line.startsWith("@font-face{font-family:'Vietblocks Sans';"));
-  if (!fontFaces.length) throw new Error("Vietnamese sans font definitions are missing.");
-  const [shared, license, fontLicense, commonStyles, baseStyles, extraStyles] = await Promise.all([
-    "src/blocks/shared.tsx", "LICENSE", "src/assets/fonts/BeVietnamPro-OFL.txt", "src/commerce-install.css",
+  const fontFaces = (await readFile("src/font-faces.css", "utf8")).split(/\r?\n/);
+  const sansFaces = fontFaces.filter((line) => line.startsWith("@font-face{font-family:'Vietblocks Sans';"));
+  const serifFaces = fontFaces.filter((line) => line.startsWith("@font-face{font-family:'Vietblocks Serif';"));
+  if (!sansFaces.length || !serifFaces.length) throw new Error("Vietnamese font definitions are missing.");
+  const [shared, license, fontLicense, serifLicense, commonStyles, baseStyles, extraStyles] = await Promise.all([
+    "src/blocks/shared.tsx", "LICENSE", "src/assets/fonts/BeVietnamPro-OFL.txt", "src/assets/fonts/NotoSerif-OFL.txt", "src/commerce-install.css",
     "src/styles.css", "src/extra.css",
   ].map((path) => readFile(path, "utf8")));
-  const registryStyles = createRegistryStyles(baseStyles + "\n" + extraStyles);
-  await Promise.all(Object.entries(installBlocks).map(async ([id, { root }]) => {
+  const styleCache = new Map();
+  function scopedStyles(block, theme, rich) {
+    const paths = rich
+      ? [...new Set(["src/styles.css", ...(theme ? ["src/themes.css"] : []), "src/typography.css", ...blockStylesheets(block)])]
+      : ["src/styles.css", "src/extra.css"];
+    const key = paths.join("|");
+    if (!styleCache.has(key)) {
+      const pending = rich
+        ? Promise.all(paths.map((path) => readFile(path, "utf8"))).then((sources) => sources.join("\n"))
+        : Promise.resolve(baseStyles + "\n" + extraStyles);
+      styleCache.set(key, pending.then(createRegistryStyles));
+    }
+    return styleCache.get(key);
+  }
+  await Promise.all(blocks.map(async (block) => {
+    const { id } = block;
+    const { root, dependencies = [], asset, rich = false } = installBlocks[id];
     const orders = id === "orders-table";
     const commerce = dedicatedCommerceStyles.has(id);
-    const component = await readFile(`src/blocks/${id}.tsx`, "utf8");
+    const sourceFiles = Object.fromEntries(await Promise.all([`${id}.tsx`, ...dependencies].map(async (name) =>
+      [name, await readFile(`src/blocks/${name}`, "utf8")],
+    )));
     let stylesheet;
     if (orders || commerce) {
       const specific = await readFile(`src/${id}-install.css`, "utf8");
       stylesheet = commerce ? commonStyles.replaceAll(".vb-commerce-install", `.${root}`) + "\n" + specific : specific;
     } else {
-      stylesheet = registryStyles(id, root, component);
+      const theme = Boolean(sourceFiles["theme-frame.tsx"]);
+      const generateStyles = await scopedStyles(block, theme, rich);
+      stylesheet = generateStyles(id, root, sourceFiles[`${id}.tsx`], {
+        motionScene: sourceFiles["motion-scene.tsx"], theme, rich,
+      });
+    }
+    const assets = {};
+    if (asset) {
+      assets[asset] = await readFile(`src/assets/${asset}`);
+      stylesheet = stylesheet.replaceAll(`./assets/${asset}`, `./${asset}`);
     }
     const font = orders ? "--vb-orders-font" : commerce ? "--vb-commerce-font" : "--vb-install-font";
+    const useSerif = rich && stylesheet.includes("var(--vb-font-serif");
+    const fontScope = `.${root} { ${font}: "Vietblocks Sans", system-ui, sans-serif;${useSerif ? ' --vb-install-serif: "Vietblocks Serif", Georgia, serif;' : ""} }`;
     await Promise.all([
       registryFile(id, {
-        [`${id}.tsx`]: component,
+        [`${id}.tsx`]: sourceFiles[`${id}.tsx`],
         "shared.tsx": shared,
+        ...Object.fromEntries(dependencies.map((name) => [name, sourceFiles[name]])),
         "styles.css": stylesheet,
         LICENSE: license,
+        ...assets,
       }),
       registryFile(`${id}-fonts`, {
-        "fonts.css": fontFaces.concat(`.${root} { ${font}: "Vietblocks Sans", system-ui, sans-serif; }`).join("\n"),
-        "FONT-LICENSE.txt": fontLicense,
+        "fonts.css": (useSerif ? [...sansFaces, ...serifFaces] : sansFaces).concat(fontScope).join("\n"),
+        "FONT-LICENSE.txt": useSerif ? `${fontLicense}\n\n${serifLicense}` : fontLicense,
       }),
     ]);
   }));

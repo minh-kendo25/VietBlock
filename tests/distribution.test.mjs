@@ -10,9 +10,9 @@ import parseSelectors from "postcss-selector-parser";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import * as library from "../lib/index.js";
-import { blocks } from "../src/catalog-data.mjs";
+import { blocks, presets } from "../src/catalog-data.mjs";
 import { installBlock } from "../scripts/registry-install.mjs";
-import { installBlocks } from "../src/install-data.mjs";
+import { installBlocks, installFileNames } from "../src/install-data.mjs";
 
 test("All component exports render without the catalogue or browser globals", () => {
   assert.equal(blocks.length, 53);
@@ -78,7 +78,7 @@ test("Every downloadable block has actual source and a buildable standalone exam
     });
   }
 });
-test("Twenty templates install scoped assets, bundle together and preserve local edits", async (t) => {
+test("All templates install scoped assets, bundle together and preserve local edits", async (t) => {
   await mkdir("work", { recursive: true });
   const cwd = await mkdtemp(join("work", "commerce-install-test-"));
   t.after(() => rm(cwd, { recursive: true, force: true }));
@@ -86,34 +86,36 @@ test("Twenty templates install scoped assets, bundle together and preserve local
   const registry = resolve("dist/registry");
   const installEntries = Object.entries(installBlocks);
   const installedBlocks = blocks.filter(({ install }) => install);
-  assert.equal(installEntries.length, 20);
+  assert.equal(installEntries.length, blocks.length);
+  assert.ok(presets.every(({ install }) => install));
   assert.deepEqual(installedBlocks.map(({ id }) => id).sort(), Object.keys(installBlocks).sort());
   const imports = [];
   const selectorParser = parseSelectors();
-  for (const [id, { root, component, demo }] of installEntries) {
+  for (const [id, { root, component, demo, asset }] of installEntries) {
     const request = { id, cwd, registry };
     const first = await installBlock(request);
     assert.equal(first.location, join("src", "vietblock", id));
-    assert.deepEqual(first.files.map(({ name, state }) => [name, state]), [
-      [`${id}.tsx`, "added"],
-      ["shared.tsx", "added"],
-      ["styles.css", "added"],
-      ["LICENSE", "added"],
-    ]);
+    assert.deepEqual(first.files.map(({ name, state }) => [name, state]),
+      installFileNames(id).map((name) => [name, "added"]));
     const installed = join(cwd, first.location);
     const css = await readFile(join(installed, "styles.css"), "utf8");
-    assert.ok(gzipSync(css).length < 5_000, id);
+    assert.ok(gzipSync(css).length < 6_500, id);
     assert.doesNotMatch(css, /@font-face|data:font|data:image\/(?!svg\+xml)|\.vb-commerce-install/);
     if (demo) {
       assert.ok(css.startsWith(`.${root} {`) || css.includes(`\n.${root} {`), id);
     } else {
       const scope = `:where(.${root})`;
-      postcss.parse(css).walkRules(({ selector }) => {
+      postcss.parse(css).walkRules(({ selector, parent }) => {
+        if (parent.name?.endsWith("keyframes")) return;
         for (const parsed of selectorParser.astSync(selector).nodes) {
           const text = parsed.toString().trim();
           assert.ok(text === `.${root}.vb-root` || text.includes(scope), `${id}: ${text}`);
         }
       });
+    }
+    if (asset) {
+      assert.ok(css.includes(`./${asset}`), id);
+      assert.deepEqual(await readFile(join(installed, asset)), await readFile(`src/assets/${asset}`), id);
     }
     const installedSource = await readFile(join(installed, `${id}.tsx`), "utf8");
     assert.equal(installedSource, await readFile(`src/blocks/${id}.tsx`, "utf8"), id);
@@ -126,13 +128,22 @@ test("Twenty templates install scoped assets, bundle together and preserve local
     assert.equal(await readFile(join(installed, "styles.css"), "utf8"), consumerEdit);
     const fonts = await readFile(join(installed, "fonts.css"), "utf8");
     assert.ok(fonts.includes(`.${root} { --vb-`) && fonts.includes("Vietblocks Sans"), id);
+    if (css.includes("var(--vb-font-serif")) assert.ok(fonts.includes("Vietblocks Serif"), id);
   }
   await assert.rejects(installBlock({ id: "orders-table", cwd, registry, outDir: ".." }), /inside the current project/);
   await assert.rejects(installBlock({ id: "constructor", cwd, registry }), /Unsupported VietBlock template/);
   const consumer = join(cwd, "src", "consumer.tsx");
   const tree = installEntries.map(([, { component }]) => `<${component} />`).join("\n");
   await writeFile(consumer, `import React from "react";\n${imports.join("\n")}\nexport const App = () => <>${tree}</>;`);
-  await build({ entryPoints: [consumer], bundle: true, write: false, outdir: join(cwd, "dist"), jsx: "automatic" });
+  const bundle = await build({
+    entryPoints: [consumer], bundle: true, write: false, outdir: join(cwd, "dist"),
+    jsx: "automatic", loader: { ".webp": "file" },
+  });
+  assert.ok(bundle.outputFiles.some((file) => file.path.endsWith(".webp")));
+  for (const [id, keyframe] of [["aperture-camera", "vb-camera-float"], ["material-lab", "vb-bubble-morph"], ["climate-observatory", "vb-weather-fall"]]) {
+    const css = await readFile(join(cwd, "src", "vietblock", id, "styles.css"), "utf8");
+    assert.ok(css.includes(`@keyframes ${keyframe}`), id);
+  }
 });
 
 test("Source archive excludes hosting identity, Git history and user data", async () => {

@@ -1,6 +1,6 @@
 import { link, lstat, mkdir, mkdtemp, readFile, realpath, unlink, rmdir, writeFile } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
-import { installBlocks } from "../src/install-data.mjs";
+import { installBlocks, installFileNames } from "../src/install-data.mjs";
 
 const fontFiles = ["fonts.css", "FONT-LICENSE.txt"];
 const localHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
@@ -26,11 +26,21 @@ async function readEntry(registry, id, expectedFiles) {
     throw new Error("Invalid registry entry for " + id + ".");
   }
   const files = new Map();
-  for (const { name, content } of entry.files) {
+  for (const { name, content, encoding } of entry.files) {
     if (!expectedFiles.includes(name) || files.has(name) || typeof content !== "string" || !content.length) {
       throw new Error("Unexpected or missing registry file for " + id + ".");
     }
-    files.set(name, content);
+    if (name.endsWith(".webp")) {
+      const asset = Buffer.from(content, "base64");
+      if (encoding !== "base64" || asset.toString("base64") !== content
+        || asset.toString("ascii", 0, 4) !== "RIFF" || asset.toString("ascii", 8, 12) !== "WEBP") {
+        throw new Error("Invalid WebP asset for " + id + ".");
+      }
+      files.set(name, asset);
+    } else {
+      if (encoding != null) throw new Error("Unexpected encoding for " + name + ".");
+      files.set(name, content);
+    }
   }
   return files;
 }
@@ -63,7 +73,8 @@ async function existingFile(destination, content) {
   const info = await statIfPresent(destination);
   if (!info) return undefined;
   if (!info.isFile()) throw new Error("Expected a regular file at " + destination + ".");
-  return (await readFile(destination, "utf8")) === content ? "unchanged" : "preserved";
+  const matches = (await readFile(destination)).equals(Buffer.from(content));
+  return matches ? "unchanged" : "preserved";
 }
 
 export async function installBlock({ id, cwd, registry, outDir, withFonts = false }) {
@@ -77,7 +88,7 @@ export async function installBlock({ id, cwd, registry, outDir, withFonts = fals
     throw new Error("The install folder must be inside the current project.");
   }
 
-  const files = await readEntry(source, id, [`${id}.tsx`, "shared.tsx", "styles.css", "LICENSE"]);
+  const files = await readEntry(source, id, installFileNames(id));
   if (withFonts) {
     for (const [name, content] of await readEntry(source, `${id}-fonts`, fontFiles)) {
       files.set(name, content);
