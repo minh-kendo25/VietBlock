@@ -475,6 +475,75 @@
   margin: 10px 0 0;
 }
 
+.docs-dialog .guide-quickstart {
+  padding-block-start: 10px;
+  padding-block-end: 20px;
+}
+
+.guide-quickstart .guide-intro {
+  margin: 0 0 14px;
+}
+
+.guide-steps {
+  display: grid;
+  gap: 0;
+  padding-inline-start: 1.6rem;
+  margin: 0 0 16px;
+}
+
+.guide-steps > li {
+  padding: 10px 0 11px 6px;
+  border-block-end: 1px solid var(--stroke);
+}
+
+.guide-steps > li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.guide-steps > li > strong {
+  font-size: 0.95rem;
+}
+
+.guide-quickstart .guide-steps p {
+  margin: 3px 0 0;
+  line-height: 1.55;
+}
+
+.guide-options {
+  display: grid;
+  gap: 5px;
+  padding-inline-start: 1.05rem;
+  margin-block-start: 6px;
+  color: var(--muted);
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+
+.guide-options strong {
+  color: var(--ink);
+}
+
+.guide-options code {
+  overflow-wrap: anywhere;
+}
+
+.guide-details {
+  border-block-start: 1px solid var(--stroke);
+}
+
+.guide-details > summary {
+  padding: 14px clamp(18px, 4vw, 28px);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.guide-details .install-section {
+  padding-block-start: 4px;
+}
+
 @media (min-width: 901px) and (min-height: 805px) {
   .shelf-rail {
     position: sticky;

@@ -95,6 +95,8 @@ function initialTemplate() {
   );
 }
 
+const firstGuideTemplate = (presets as Block[]).find(({ blockId }) => blockId === "orders-table");
+
 function replacePageUrl(url: URL) {
   if (url.protocol !== "file:" && url.href !== window.location.href)
     window.history.replaceState(window.history.state, "", url);
@@ -540,6 +542,12 @@ function App() {
     setFeedback(null);
     setTemplateUrl(block.id);
   }
+  function openGuide() {
+    const guide = docs.current;
+    if (!guide || guide.open) return;
+    guide.showModal();
+    guide.querySelector(".site-dialog-body")?.scrollTo({ top: 0 });
+  }
   function promptFor(
     block: Block,
     selectedTheme: UI.ThemeStyle,
@@ -683,7 +691,7 @@ function App() {
         <nav aria-label={t("Điều hướng chính", "Main navigation")}>
           <a href="#blocks">{t("Bộ sưu tập", "Collection")}</a>
           <a href="#about">{t("Giới thiệu", "About")}</a>
-          <button type="button" onClick={() => docs.current?.showModal()}>
+          <button type="button" onClick={openGuide}>
             {t("Hướng dẫn", "Guide")}
           </button>
           <GitHubStarLink locale={locale} />
@@ -792,14 +800,13 @@ function App() {
               <a className="site-button solid" href="#blocks">
                 {t("Duyệt bộ sưu tập", "Browse templates")}
               </a>
-              <a
+              <button
+                type="button"
                 className="site-button"
-                href="./downloads/viet-ui-blocks-0.4.0.tgz"
-                download
+                onClick={openGuide}
               >
-                <Icon name="download" />
-                {t("Tải thư viện", "Download library")}
-              </a>
+                {t("Xem cách dùng", "How to use VietBlock")}
+              </button>
             </div>
           </div>
           <StudioScene
@@ -1162,13 +1169,13 @@ function App() {
             </h2>
             <p>
               {t(
-                "Lấy ZIP của từng mẫu hoặc tải cả thư viện React.",
-                "Download a standalone ZIP or install the full React library.",
+                "Cài một mẫu bằng một lệnh, tải ZIP chạy riêng hoặc lấy cả thư viện React.",
+                "Install one template with a command, download a standalone ZIP, or get the full React library.",
               )}
             </p>
             <button
               className="site-button small"
-              onClick={() => docs.current?.showModal()}
+              onClick={openGuide}
             >
               {t("Xem hướng dẫn", "Read the guide")}
             </button>
@@ -1193,7 +1200,7 @@ function App() {
       </main>
       <ProjectFooter
         locale={locale}
-        openGuide={() => docs.current?.showModal()}
+        openGuide={openGuide}
       />
       <dialog
         className={`block-dialog${fullscreen ? " block-dialog-fullscreen" : ""}`}
@@ -1635,139 +1642,183 @@ function App() {
               {feedback.text}
             </p>
           )}
-          <div className="install-section">
-            <h3>
-              {t("Tải một mẫu độc lập", "Download a standalone template")}
-            </h3>
-            <p>
+          <div className="install-section guide-quickstart">
+            <p className="guide-intro">
               {t(
-                "Mở mẫu, chọn phong cách và màu rồi tải ZIP. Giải nén và chạy",
-                "Open a template, choose a style and color, then download the ZIP. Extract it and run",
-              )}{" "}
-              <code>npm install</code> {t("rồi", "followed by")}{" "}
-              <code>npm run dev</code>.{" "}
-              {t(
-                "Gói có component, CSS, ThemeFrame và hướng dẫn.",
-                "The ZIP includes the component, CSS, ThemeFrame, and a README.",
+                "VietBlock có các mẫu giao diện React. Bạn có thể thử từng mẫu ngay trên web rồi lấy mã khi cần.",
+                "VietBlock is a library of React templates. Try any template in your browser and take the code when you need it.",
               )}
             </p>
-            <h3>
-              {t(
-                "Cài cả thư viện trong dự án React",
-                "Install the full React library",
-              )}
-            </h3>
-            <a
-              className="site-button solid"
-              href="./downloads/viet-ui-blocks-0.4.0.tgz"
-              download
-            >
-              <Icon name="download" />
-              {t("Tải thư viện .tgz", "Download library (.tgz)")}
-            </a>
-            <CopyCode
-              text="npm install ./viet-ui-blocks-0.4.0.tgz"
-              copy={copy}
-              locale={locale}
-            />
-            <CopyCode
-              text={exampleCode(
-                "HeroSplit",
-                "hero-split",
-                "brutal",
-                "amber",
-                true,
-              )}
-              copy={copy}
-              locale={locale}
-            />
-            <h3>
-              {t(
-                "Typography tiếng Việt và chuyển động",
-                "Vietnamese typography and motion",
-              )}
-            </h3>
-            <p>
-              {t(
-                "Font tiếng Việt được nhúng trong CSS. Mẫu Editorial dùng font serif riêng. Truyền",
-                "Vietnamese fonts are embedded in the CSS. Editorial uses a separate serif font. Set",
-              )}{" "}
-              <code>motion={false}</code>{" "}
-              {t(
-                "vào ThemeFrame để tắt hiệu ứng. Các mẫu tôn trọng cài đặt giảm chuyển động của thiết bị.",
-                "on ThemeFrame to disable animation. Samples also respect the device's reduced motion setting.",
-              )}
-            </p>
-            <div className="font-proof" lang="vi">
-              <strong>
-                Tiếng Việt trọn vẹn dấu.
-                <br />
-                Đặng Thị Thảo · Nguyễn Minh Anh
-              </strong>
-              <strong className="serif-proof">
-                Ý tưởng tốt xứng đáng
-                <br />
-                một khởi đầu đẹp.
-              </strong>
-              <p>
-                Ắ Ằ Ẳ Ẵ Ặ · Ấ Ầ Ẩ Ẫ Ậ · Ế Ề Ể Ễ Ệ · Ố Ồ Ổ Ỗ Ộ · Ớ Ờ Ở Ỡ Ợ · Ứ Ừ
-                Ử Ữ Ự · Đ đ ₫
-              </p>
-            </div>
-            <h3>{t("Tùy chỉnh thiết kế", "Customize the design")}</h3>
-            <p>
-              <code>ThemeFrame</code>{" "}
-              {t(
-                "có 6 phong cách và 8 bảng màu. Truyền dữ liệu và callback qua props của component.",
-                "offers six styles and eight palettes. Pass your data and callbacks through the component props.",
-              )}
-            </p>
-            <h3 id="ai-guide-title">{t("Dùng VietBlock với AI", "Use VietBlock with AI")}</h3>
-            <p>
-              {t(
-                "Kết nối MCP trong Codex, Claude Code hoặc Antigravity để AI tìm mẫu theo mô tả, xem cách dùng và đọc mã nguồn từ bản clone.",
-                "Connect MCP in Codex, Claude Code, or Antigravity to search templates, get usage, and read source files from your checkout.",
-              )}
-            </p>
-            <div className="ai-guide-links">
-              <a className="site-button" href="https://github.com/minh-kendo25/VietBlock/blob/main/docs/ai.md" target="_blank" rel="noreferrer">
-                {t("Cài đặt MCP", "Set up MCP")}
-              </a>
-              <a className="site-button" href="./catalog.json" download>
-                {t("Tải danh mục JSON", "Download JSON catalogue")}
-              </a>
-              <a className="site-button" href="./llms.txt" download>llms.txt</a>
-            </div>
-            <h3>{t("Lưu mẫu yêu thích", "Save your favorites")}</h3>
-            <p>
-              {t(
-                "Nút trái tim lưu mẫu trong trình duyệt. Danh sách đã lưu chỉ có trên thiết bị này.",
-                "Use the heart button to save a template. Your saved collection is stored in this browser.",
-              )}
-            </p>
-            <p className="install-note">
-              {t(
-                "Cần React 18+. Mẫu ZIP dùng Node.js 22.12+. Ứng dụng của bạn phụ trách xác thực, thanh toán và lưu dữ liệu.",
-                "Requires React 18+. Standalone ZIPs use Node.js 22.12+. Your app handles authentication, payments, and data storage.",
-              )}
-            </p>
-            <a
-              className="site-button"
-              href="./downloads/viet-ui-blocks-source.zip"
-              download
-            >
-              <Icon name="download" />
-              {t("Tải toàn bộ mã nguồn", "Download full source")}
-            </a>
-            <a
-              className="license-link"
-              href="./LICENSE"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t("Giấy phép MIT", "MIT license")}
-            </a>
+            <ol className="guide-steps">
+              <li>
+                <strong>{t("Tìm mẫu", "Find a template")}</strong>
+                <p>{t(
+                  "Vào Bộ sưu tập, tìm theo tên hoặc lọc theo danh mục. Bấm trái tim để xem lại mẫu trong mục Đã lưu.",
+                  "Go to Collection, search by name or filter by category. Use the heart to keep a template in Saved.",
+                )}</p>
+              </li>
+              <li>
+                <strong>{t("Thử và đổi giao diện", "Try it and change the design")}</strong>
+                <p>{t(
+                  "Bấm Xem mẫu rồi thao tác trực tiếp với bản demo. Đổi Thiết kế, Màu hoặc chọn Mobile để xem trên khung điện thoại.",
+                  "Select Preview to interact with the demo. Change the style or color, or select Mobile to see it in a phone-sized frame.",
+                )}</p>
+              </li>
+              <li>
+                <strong>{t("Lấy mẫu về dùng", "Use it in your project")}</strong>
+                <ul className="guide-options">
+                  <li>
+                    <strong>{t("Cài vào dự án", "Install in project")}</strong>
+                    {t(
+                      " — Sao chép lệnh từ thẻ mẫu rồi chạy trong thư mục dự án React. Lệnh chép component và CSS riêng.",
+                      " — Copy the command from the template card and run it in your React project folder. It copies the component and its CSS.",
+                    )}
+                  </li>
+                  <li>
+                    <strong>{t("Tải mẫu ZIP", "Download ZIP")}</strong>
+                    {t(
+                      " — Giữ thiết kế và màu đang xem. Giải nén, chạy ",
+                      " — Keep the selected style and color. Unzip the file, run ",
+                    )}
+                    <code>npm install</code>{t(" rồi ", " then ")}<code>npm run dev</code>.
+                  </li>
+                  <li>
+                    <strong>{t("Dùng với AI", "Use with AI")}</strong>
+                    {t(
+                      " — Sao chép prompt của mẫu vào công cụ AI đang mở dự án React của bạn.",
+                      " — Copy the template prompt into the AI tool where your React project is open.",
+                    )}
+                  </li>
+                </ul>
+              </li>
+            </ol>
+            {firstGuideTemplate && (
+              <button
+                className="site-button"
+                type="button"
+                onClick={() => {
+                  docs.current?.close();
+                  open(firstGuideTemplate);
+                }}
+              >
+                {t("Thử mẫu Quản lý đơn hàng", "Try the orders table")}
+              </button>
+            )}
           </div>
+          <details className="guide-details">
+            <summary>{t("Thiết lập nâng cao", "Advanced setup")}</summary>
+            <div className="install-section">
+              <h3>
+                {t(
+                  "Cài cả thư viện trong dự án React",
+                  "Install the full React library",
+                )}
+              </h3>
+              <a
+                className="site-button solid"
+                href="./downloads/viet-ui-blocks-0.4.0.tgz"
+                download
+              >
+                <Icon name="download" />
+                {t("Tải thư viện .tgz", "Download library (.tgz)")}
+              </a>
+              <CopyCode
+                text="npm install ./viet-ui-blocks-0.4.0.tgz"
+                copy={copy}
+                locale={locale}
+              />
+              <CopyCode
+                text={exampleCode(
+                  "HeroSplit",
+                  "hero-split",
+                  "brutal",
+                  "amber",
+                  true,
+                )}
+                copy={copy}
+                locale={locale}
+              />
+              <h3>
+                {t(
+                  "Typography tiếng Việt và chuyển động",
+                  "Vietnamese typography and motion",
+                )}
+              </h3>
+              <p>
+                {t(
+                  "Font tiếng Việt được nhúng trong CSS. Mẫu Editorial dùng font serif riêng. Truyền",
+                  "Vietnamese fonts are embedded in the CSS. Editorial uses a separate serif font. Set",
+                )}{" "}
+                <code>motion={false}</code>{" "}
+                {t(
+                  "vào ThemeFrame để tắt hiệu ứng. Các mẫu tôn trọng cài đặt giảm chuyển động của thiết bị.",
+                  "on ThemeFrame to disable animation. Samples also respect the device's reduced motion setting.",
+                )}
+              </p>
+              <div className="font-proof" lang="vi">
+                <strong>
+                  Tiếng Việt trọn vẹn dấu.
+                  <br />
+                  Đặng Thị Thảo · Nguyễn Minh Anh
+                </strong>
+                <strong className="serif-proof">
+                  Ý tưởng tốt xứng đáng
+                  <br />
+                  một khởi đầu đẹp.
+                </strong>
+                <p>
+                  Ắ Ằ Ẳ Ẵ Ặ · Ấ Ầ Ẩ Ẫ Ậ · Ế Ề Ể Ễ Ệ · Ố Ồ Ổ Ỗ Ộ · Ớ Ờ Ở Ỡ Ợ · Ứ Ừ
+                  Ử Ữ Ự · Đ đ ₫
+                </p>
+              </div>
+              <h3>{t("Tùy chỉnh thiết kế", "Customize the design")}</h3>
+              <p>
+                <code>ThemeFrame</code>{" "}
+                {t(
+                  "có 6 phong cách và 8 bảng màu. Truyền dữ liệu và callback qua props của component.",
+                  "offers six styles and eight palettes. Pass your data and callbacks through the component props.",
+                )}
+              </p>
+              <h3 id="ai-guide-title">{t("Dùng VietBlock với AI", "Use VietBlock with AI")}</h3>
+              <p>
+                {t(
+                  "Kết nối MCP trong Codex, Claude Code hoặc Antigravity để AI tìm mẫu theo mô tả, xem cách dùng và đọc mã nguồn từ bản clone.",
+                  "Connect MCP in Codex, Claude Code, or Antigravity to search templates, get usage, and read source files from your checkout.",
+                )}
+              </p>
+              <div className="ai-guide-links">
+                <a className="site-button" href="https://github.com/minh-kendo25/VietBlock/blob/main/docs/ai.md" target="_blank" rel="noreferrer">
+                  {t("Cài đặt MCP", "Set up MCP")}
+                </a>
+                <a className="site-button" href="./catalog.json" download>
+                  {t("Tải danh mục JSON", "Download JSON catalogue")}
+                </a>
+                <a className="site-button" href="./llms.txt" download>llms.txt</a>
+              </div>
+              <p className="install-note">
+                {t(
+                  "Cần React 18+. Mẫu ZIP dùng Node.js 22.12+. Ứng dụng của bạn phụ trách xác thực, thanh toán và lưu dữ liệu.",
+                  "Requires React 18+. Standalone ZIPs use Node.js 22.12+. Your app handles authentication, payments, and data storage.",
+                )}
+              </p>
+              <a
+                className="site-button"
+                href="./downloads/viet-ui-blocks-source.zip"
+                download
+              >
+                <Icon name="download" />
+                {t("Tải toàn bộ mã nguồn", "Download full source")}
+              </a>
+              <a
+                className="license-link"
+                href="./LICENSE"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t("Giấy phép MIT", "MIT license")}
+              </a>
+            </div>
+          </details>
         </div>
       </dialog>
       {feedback?.target === "gallery" && !active && (
