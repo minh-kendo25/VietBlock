@@ -64,6 +64,8 @@ await build({
   loader: { ".webp": "dataurl" },
 });
 await copyFile("src/site.html", "dist/index.html");
+await copyFile("src/robots.txt", "dist/robots.txt");
+await copyFile("src/sitemap.xml", "dist/sitemap.xml");
 await copyFile("LICENSE", "dist/LICENSE");
 await copyFile("llms.txt", "dist/llms.txt");
 await cp("legacy/orders", "dist/demo/orders", { recursive: true });

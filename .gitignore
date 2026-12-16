@@ -11,3 +11,5 @@ dist/demo/
 dist/catalog.json
 dist/llms.txt
 dist/registry/
+dist/robots.txt
+dist/sitemap.xml
