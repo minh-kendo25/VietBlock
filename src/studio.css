@@ -68,22 +68,9 @@
 .studio-app .site-brand {
   letter-spacing: -0.065em;
 }
-.studio-app .site-brand > span:not(.site-brand-icon) {
+.studio-app .site-brand > span {
   color: var(--accent);
   font-weight: 500;
-}
-.studio-app .site-brand-icon {
-  color: #191021;
-  background: linear-gradient(145deg, #f9e7ff, #b796ff 76%);
-  box-shadow:
-    0 3px 15px #ab8bff3a,
-    inset 0 1px 1px #fff;
-}
-.studio-app .site-brand-icon i {
-  border-color: currentColor;
-}
-.studio-app .site-brand-icon i:last-child {
-  background: currentColor;
 }
 .studio-app .site-header nav,
 .studio-app .site-header nav > button {

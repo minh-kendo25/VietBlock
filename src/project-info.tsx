@@ -102,12 +102,7 @@ export function GitHubStarLink({ locale }: { locale: Locale }) {
 export function SiteBrand() {
   return (
     <a className="site-brand" href="#top" aria-label="VietBlock">
-      <span className="site-brand-icon" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
+      <img className="site-brand-icon" src="./vietblock.svg" width="32" height="32" alt="" />
       Viet<span>Block</span>
     </a>
   );

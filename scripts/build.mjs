@@ -64,6 +64,7 @@ await build({
   loader: { ".webp": "dataurl" },
 });
 await copyFile("src/site.html", "dist/index.html");
+await copyFile("src/assets/vietblock.svg", "dist/vietblock.svg");
 await copyFile("src/assets/favicon.ico", "dist/favicon.ico");
 await copyFile("src/assets/vietblock-icon.png", "dist/vietblock-icon.png");
 await copyFile("src/robots.txt", "dist/robots.txt");

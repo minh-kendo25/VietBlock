@@ -64,7 +64,7 @@ a svg {
   font-weight: 800;
   letter-spacing: -1.4px;
 }
-.site-brand > span:not(.site-brand-icon) {
+.site-brand > span {
   font-weight: 400;
 }
 .site-brand sup {
@@ -79,22 +79,8 @@ a svg {
   margin: 6px 0 0 9px;
 }
 .site-brand-icon {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-  background: #176f50;
-  width: 32px;
-  height: 32px;
-  padding: 8px;
-  border-radius: 8px;
-  margin-right: 10px;
-}
-.site-brand-icon i {
-  border: 1px solid #d9efdc;
-  border-radius: 1px;
-}
-.site-brand-icon i:last-child {
-  background: #d9efdc;
+  flex: none;
+  margin-right: 8px;
 }
 .site-header nav {
   display: flex;
@@ -1218,7 +1204,6 @@ a svg {
   .site-brand-icon {
     width: 29px;
     height: 29px;
-    padding: 7px;
   }
   .site-brand sup {
     display: none;
