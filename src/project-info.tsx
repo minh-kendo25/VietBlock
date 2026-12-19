@@ -7,6 +7,7 @@ const profileUrl = `https://github.com/${author}`;
 const repository = "VietBlock";
 const repositoryUrl = profileUrl + "/" + repository;
 const repositoryApiUrl = "https://api.github.com/repos/" + author + "/" + repository;
+const repositoryStarsBadgeUrl = "https://img.shields.io/github/stars/" + author + "/" + repository + "?style=social";
 
 export function GitHubStarLink({ locale }: { locale: Locale }) {
   const [stars, setStars] = useState<number | null>(null);
@@ -17,26 +18,58 @@ export function GitHubStarLink({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     const controller = new AbortController();
+    let pending = false;
+    let hasDirectCount = false;
 
     async function loadStarCount() {
-      try {
-        const response = await fetch(repositoryApiUrl, {
-          credentials: "omit",
-          signal: controller.signal,
-        });
-        if (!response.ok) return;
+      if (pending) return;
+      pending = true;
+      const options = { credentials: "omit" as const, signal: controller.signal };
 
-        const { stargazers_count: count } = await response.json();
-        if (!controller.signal.aborted && Number.isSafeInteger(count) && count >= 0) {
+      try {
+        let count: unknown;
+        try {
+          const response = await fetch(repositoryApiUrl, { ...options, cache: "no-cache" });
+          if (response.ok) {
+            const data = await response.json();
+            count = data.stargazers_count;
+          }
+        } catch {
+          // The badge can still be available when the GitHub API request fails.
+        }
+
+        if (controller.signal.aborted) return;
+        if (typeof count === "number" && Number.isSafeInteger(count) && count >= 0) {
+          hasDirectCount = true;
           setStars(count);
+          return;
+        }
+
+        if (hasDirectCount) return;
+        const badge = await fetch(repositoryStarsBadgeUrl, options);
+        if (!badge.ok) return;
+        // Read the numeric label without adding the external SVG to the page.
+        const svg = new DOMParser().parseFromString(await badge.text(), "image/svg+xml");
+        const label = svg.getElementById("rlink")?.textContent?.trim() ?? "";
+        const exactCount = /^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(label)
+          ? Number(label.replaceAll(",", ""))
+          : null;
+        if (!controller.signal.aborted && exactCount !== null && Number.isSafeInteger(exactCount)) {
+          setStars(exactCount);
         }
       } catch {
-        // Keep the link available when the API is unavailable.
+        // Keep the link and any displayed count available if both sources fail.
+      } finally {
+        pending = false;
       }
     }
 
     void loadStarCount();
-    return () => controller.abort();
+    window.addEventListener("focus", loadStarCount);
+    return () => {
+      controller.abort();
+      window.removeEventListener("focus", loadStarCount);
+    };
   }, []);
 
   return (
