@@ -97,7 +97,7 @@ function App() {
             </svg>
             <span>Tiệm Mộc</span>
           </div>
-          <a className="shop-back" href={location.protocol === "file:" ? "https://vietblock.vercel.app/?lang=vi#blocks" : "../../?lang=vi#blocks"}>
+          <a className="shop-back" href={location.protocol === "file:" ? "https://vietblock.io.vn/?lang=vi#blocks" : "../../?lang=vi#blocks"}>
             Về VietBlock <span aria-hidden="true">↗</span>
           </a>
         </div>

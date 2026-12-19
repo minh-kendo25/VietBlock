@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vietblock.vercel.app/sitemap.xml
+Sitemap: https://vietblock.io.vn/sitemap.xml

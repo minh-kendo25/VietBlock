@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vietblock.vercel.app/?lang=vi"><img src="docs/assets/open-website-vi.svg" width="142" height="34" alt="Mở website VietBlock"></a>
+  <a href="https://vietblock.io.vn/?lang=vi"><img src="docs/assets/open-website-vi.svg" width="142" height="34" alt="Mở website VietBlock"></a>
 </p>
 
 <p align="center">
@@ -31,29 +31,29 @@ Bấm vào ảnh để mở bản tương tác trên VietBlock.
 
 ### Trang chủ
 
-[![Trang chủ VietBlock với dải lụa tím và nút mở bộ sưu tập](docs/assets/screenshots/homepage.jpg)](https://vietblock.vercel.app/?lang=vi)
+[![Trang chủ VietBlock với dải lụa tím và nút mở bộ sưu tập](docs/assets/screenshots/homepage.jpg)](https://vietblock.io.vn/?lang=vi)
 
 ### Bộ sưu tập · Giao diện tối
 
-[![Thẻ mẫu VietBlock và bộ lọc của bộ sưu tập ở giao diện tối](docs/assets/screenshots/gallery-dark.jpg)](https://vietblock.vercel.app/?lang=vi#blocks)
+[![Thẻ mẫu VietBlock và bộ lọc của bộ sưu tập ở giao diện tối](docs/assets/screenshots/gallery-dark.jpg)](https://vietblock.io.vn/?lang=vi#blocks)
 
 Tìm bằng tiếng Việt hoặc tiếng Anh, rồi lọc theo danh mục, phong cách và màu.
 
 ### Trống đồng nét viền · 2D
 
-[![Đường bay chim Lạc, với tiêu đề bên trái và nửa mặt trống nét vàng trên nền xanh ở bên phải](docs/assets/screenshots/dong-son-2d.jpg)](https://vietblock.vercel.app/?lang=vi&demo=dong-son-orbit)
+[![Đường bay chim Lạc, với tiêu đề bên trái và nửa mặt trống nét vàng trên nền xanh ở bên phải](docs/assets/screenshots/dong-son-2d.jpg)](https://vietblock.io.vn/?lang=vi&demo=dong-son-orbit)
 
 Hạt sáng tản ra rồi tụ lại theo nét khắc, trong khi chim Lạc bay quanh tâm trống.
 
 ### Trống đồng Đông Sơn · 3D
 
-[![Âm vang Đông Sơn, với chữ bên trái và nửa mặt trống đồng chạm nổi bên phải](docs/assets/screenshots/dong-son-3d.jpg)](https://vietblock.vercel.app/?lang=vi&demo=dong-son-drum)
+[![Âm vang Đông Sơn, với chữ bên trái và nửa mặt trống đồng chạm nổi bên phải](docs/assets/screenshots/dong-son-3d.jpg)](https://vietblock.io.vn/?lang=vi&demo=dong-son-drum)
 
 Mặt trống hướng chính diện. Chọn **Mặt trời**, **Chim Lạc** hoặc **Vành khắc** để làm nổi từng họa tiết.
 
 ## Chạy thử
 
-Mở [gallery trực tuyến](https://vietblock.vercel.app/?lang=vi) hoặc chạy trên máy với **Node.js 22.12+**:
+Mở [gallery trực tuyến](https://vietblock.io.vn/?lang=vi) hoặc chạy trên máy với **Node.js 22.12+**:
 
 ```bash
 git clone https://github.com/minh-kendo25/VietBlock.git
@@ -66,23 +66,23 @@ Mở [127.0.0.1:5186](http://127.0.0.1:5186). Chọn một mẫu để thử tư
 
 ### Cài riêng bất kỳ mẫu nào bằng một lệnh
 
-Demo Tiệm Mộc có [trang quản lý đơn hàng](https://vietblock.vercel.app/demo/orders-install/) và [luồng mua hàng](https://vietblock.vercel.app/demo/commerce/) đi từ giỏ hàng qua form đặt hàng đến theo dõi giao hàng. Cả hai dùng dữ liệu minh họa.
+Demo Tiệm Mộc có [trang quản lý đơn hàng](https://vietblock.io.vn/demo/orders-install/) và [luồng mua hàng](https://vietblock.io.vn/demo/commerce/) đi từ giỏ hàng qua form đặt hàng đến theo dõi giao hàng. Cả hai dùng dữ liệu minh họa.
 
 Toàn bộ **53 mẫu** có nút **Cài vào dự án** trên thẻ. Sao chép lệnh của mẫu bạn muốn và chạy từ thư mục dự án React với Node.js 22.12 trở lên. Ví dụ dưới đây cài máy ảnh phim 3D.
 
 ```bash
-npx --yes --package https://vietblock.vercel.app/downloads/vietblock-0.3.0-pilot.tgz vietblock add aperture-camera
+npx --yes --package https://vietblock.io.vn/downloads/vietblock-0.3.0-pilot.tgz vietblock add aperture-camera
 ```
 
 Import component và `styles.css` từ `src/vietblock/<tên-mẫu>` hoặc `vietblock/<tên-mẫu>` nếu dự án không có `src`. Giữ các file dựng cảnh và ảnh đi kèm trong thư mục đó. Thêm `--with-fonts` và import `fonts.css` sau `styles.css` để dùng font Việt đi kèm. Cài lại giữ các tệp bạn đã chỉnh. Dùng **Tải mẫu ZIP** để lấy đúng bản phối đang xem cùng một dự án ví dụ chạy độc lập.
 
 ## Bộ sưu tập
 
-- **Mẫu mới** — [Máy ảnh phim 3D](https://vietblock.vercel.app/?lang=vi&demo=aperture-camera), [Sân khấu chữ động](https://vietblock.vercel.app/?lang=vi&demo=type-stage) và [Portfolio Bento](https://vietblock.vercel.app/?lang=vi&demo=bento-portfolio).
+- **Mẫu mới** — [Máy ảnh phim 3D](https://vietblock.io.vn/?lang=vi&demo=aperture-camera), [Sân khấu chữ động](https://vietblock.io.vn/?lang=vi&demo=type-stage) và [Portfolio Bento](https://vietblock.io.vn/?lang=vi&demo=bento-portfolio).
 
-- **Giáng sinh** — [Cây thông Noel](https://vietblock.vercel.app/?lang=vi&demo=christmas-tree) với dây đèn đổi màu và [Người tuyết và đèn lồng](https://vietblock.vercel.app/?lang=vi&demo=snowman-lantern) với tuyết rơi.
+- **Giáng sinh** — [Cây thông Noel](https://vietblock.io.vn/?lang=vi&demo=christmas-tree) với dây đèn đổi màu và [Người tuyết và đèn lồng](https://vietblock.io.vn/?lang=vi&demo=snowman-lantern) với tuyết rơi.
 
-- **Bản sắc Việt** — [Trống đồng 3D](https://vietblock.vercel.app/?demo=dong-son-drum), [Trống đồng 2D tụ hạt](https://vietblock.vercel.app/?demo=dong-son-orbit), [Xưởng tre](https://vietblock.vercel.app/?demo=bamboo-atelier) và [Sông nước miền Tây](https://vietblock.vercel.app/?demo=river-postcard). Đồ họa trống lấy cảm hứng từ [trống Ngọc Lũ](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html).
+- **Bản sắc Việt** — [Trống đồng 3D](https://vietblock.io.vn/?demo=dong-son-drum), [Trống đồng 2D tụ hạt](https://vietblock.io.vn/?demo=dong-son-orbit), [Xưởng tre](https://vietblock.io.vn/?demo=bamboo-atelier) và [Sông nước miền Tây](https://vietblock.io.vn/?demo=river-postcard). Đồ họa trống lấy cảm hứng từ [trống Ngọc Lũ](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html).
 
 - **EDM** — [Áp phích rave](src/blocks/rave-poster.tsx), [máy tạo nhịp](src/blocks/step-sequencer.tsx), [lịch diễn lễ hội](src/blocks/festival-timetable.tsx) và [bàn điều khiển laser](src/blocks/laser-console.tsx).
 - **Công nghệ** — [Bàn đo tín hiệu](src/blocks/telemetry-console.tsx), [xưởng API](src/blocks/api-workbench.tsx), [bảng lệnh](src/blocks/command-workspace.tsx) và [bản đồ hạ tầng](src/blocks/network-atlas.tsx).
@@ -193,7 +193,7 @@ Mở một mẫu trong gallery, chọn **Dùng với AI** rồi sao chép prompt
 
 ![Thử bản phối Glass màu Lam, sao chép prompt và chạy Bản đồ hạ tầng trong một dự án React riêng](docs/assets/network-atlas-ai-demo.gif)
 
-[Mở demo Bản đồ hạ tầng](https://vietblock.vercel.app/?lang=vi&demo=network-atlas) · [Xem mã nguồn](src/blocks/network-atlas.tsx)
+[Mở demo Bản đồ hạ tầng](https://vietblock.io.vn/?lang=vi&demo=network-atlas) · [Xem mã nguồn](src/blocks/network-atlas.tsx)
 
 </details>
 

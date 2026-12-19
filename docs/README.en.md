@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vietblock.vercel.app/?lang=en"><img src="assets/open-website-en.svg" width="142" height="34" alt="Open VietBlock website"></a>
+  <a href="https://vietblock.io.vn/?lang=en"><img src="assets/open-website-en.svg" width="142" height="34" alt="Open VietBlock website"></a>
 </p>
 
 <p align="center">
@@ -29,29 +29,29 @@ Select an image to open its live VietBlock demo.
 
 ### Homepage
 
-[![The VietBlock homepage with a purple ribbon and a button to browse the collection](assets/screenshots/homepage.jpg)](https://vietblock.vercel.app/?lang=en)
+[![The VietBlock homepage with a purple ribbon and a button to browse the collection](assets/screenshots/homepage.jpg)](https://vietblock.io.vn/?lang=en)
 
 ### Gallery · Dark mode
 
-[![VietBlock template cards and collection filters in dark mode](assets/screenshots/gallery-dark.jpg)](https://vietblock.vercel.app/?lang=en#blocks)
+[![VietBlock template cards and collection filters in dark mode](assets/screenshots/gallery-dark.jpg)](https://vietblock.io.vn/?lang=en#blocks)
 
 Search in Vietnamese or English, then filter by category, style, and color.
 
 ### Bronze drum line art · 2D
 
-[![Flight of the Lac birds, with text on the left and half of a drum in gold outlines on the right](assets/screenshots/dong-son-2d.jpg)](https://vietblock.vercel.app/?lang=en&demo=dong-son-orbit)
+[![Flight of the Lac birds, with text on the left and half of a drum in gold outlines on the right](assets/screenshots/dong-son-2d.jpg)](https://vietblock.io.vn/?lang=en&demo=dong-son-orbit)
 
 Light particles scatter and gather along the engraved lines while the Lạc birds circle the drum.
 
 ### Dong Son bronze drum · 3D
 
-[![Echoes in bronze, with text on the left and half of a bronze drum in relief on the right](assets/screenshots/dong-son-3d.jpg)](https://vietblock.vercel.app/?lang=en&demo=dong-son-drum)
+[![Echoes in bronze, with text on the left and half of a bronze drum in relief on the right](assets/screenshots/dong-son-3d.jpg)](https://vietblock.io.vn/?lang=en&demo=dong-son-drum)
 
 The bronze face stays front-on. Select **Sun**, **Lac birds**, or **Engraving** to highlight a motif.
 
 ## Quick start
 
-Open the [live gallery](https://vietblock.vercel.app/?lang=en) or start it locally with **Node.js 22.12+**:
+Open the [live gallery](https://vietblock.io.vn/?lang=en) or start it locally with **Node.js 22.12+**:
 
 ```bash
 git clone https://github.com/minh-kendo25/VietBlock.git
@@ -64,25 +64,25 @@ Open [127.0.0.1:5186](http://127.0.0.1:5186). The gallery has Vietnamese and Eng
 
 ### Install any template with one command
 
-Try the [Tiệm Mộc orders dashboard](https://vietblock.vercel.app/demo/orders-install/) or go from cart to checkout and delivery tracking in the [storefront demo](https://vietblock.vercel.app/demo/commerce/). Both use sample data.
+Try the [Tiệm Mộc orders dashboard](https://vietblock.io.vn/demo/orders-install/) or go from cart to checkout and delivery tracking in the [storefront demo](https://vietblock.io.vn/demo/commerce/). Both use sample data.
 
 All **53 templates** have an **Install in project** button on their cards. Copy the command for your template and run it from your React project folder with Node.js 22.12 or newer. This example installs the 3D film camera.
 
 ```bash
-npx --yes --package https://vietblock.vercel.app/downloads/vietblock-0.3.0-pilot.tgz vietblock add aperture-camera
+npx --yes --package https://vietblock.io.vn/downloads/vietblock-0.3.0-pilot.tgz vietblock add aperture-camera
 ```
 
 Import the component and `styles.css` from `src/vietblock/<template>`, or from `vietblock/<template>` if your project has no `src` folder. Keep any installed renderers and images in that folder. Add `--with-fonts` and import `fonts.css` after `styles.css` for the bundled Vietnamese fonts. Running the command again preserves your edits. Download the ZIP to get the selected preset and a standalone example project.
 
 ## Pick a starting point
 
-- **Latest templates** — [3D film camera](https://vietblock.vercel.app/?lang=en&demo=aperture-camera), [Type in motion](https://vietblock.vercel.app/?lang=en&demo=type-stage), and [Bento portfolio](https://vietblock.vercel.app/?lang=en&demo=bento-portfolio).
+- **Latest templates** — [3D film camera](https://vietblock.io.vn/?lang=en&demo=aperture-camera), [Type in motion](https://vietblock.io.vn/?lang=en&demo=type-stage), and [Bento portfolio](https://vietblock.io.vn/?lang=en&demo=bento-portfolio).
 
 - **EDM** — [Rave poster](../src/blocks/rave-poster.tsx), [step sequencer](../src/blocks/step-sequencer.tsx), [festival timetable](../src/blocks/festival-timetable.tsx), and [laser console](../src/blocks/laser-console.tsx).
 - **Technology** — [Signal desk](../src/blocks/telemetry-console.tsx), [API workbench](../src/blocks/api-workbench.tsx), [command workspace](../src/blocks/command-workspace.tsx), and [network atlas](../src/blocks/network-atlas.tsx).
-- **Christmas** — [Christmas tree](https://vietblock.vercel.app/?lang=en&demo=christmas-tree) with color-changing lights and [Snowman and lantern](https://vietblock.vercel.app/?lang=en&demo=snowman-lantern) with falling snow.
+- **Christmas** — [Christmas tree](https://vietblock.io.vn/?lang=en&demo=christmas-tree) with color-changing lights and [Snowman and lantern](https://vietblock.io.vn/?lang=en&demo=snowman-lantern) with falling snow.
 
-- **Vietnamese heritage** — [Dong Son bronze drum 3D](https://vietblock.vercel.app/?lang=en&demo=dong-son-drum), [Bronze drum line art with particles](https://vietblock.vercel.app/?lang=en&demo=dong-son-orbit), [Bamboo atelier](https://vietblock.vercel.app/?lang=en&demo=bamboo-atelier), and [Mekong river postcard](https://vietblock.vercel.app/?lang=en&demo=river-postcard). The illustrated bronze drum draws on the [Ngoc Lu drum](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html).
+- **Vietnamese heritage** — [Dong Son bronze drum 3D](https://vietblock.io.vn/?lang=en&demo=dong-son-drum), [Bronze drum line art with particles](https://vietblock.io.vn/?lang=en&demo=dong-son-orbit), [Bamboo atelier](https://vietblock.io.vn/?lang=en&demo=bamboo-atelier), and [Mekong river postcard](https://vietblock.io.vn/?lang=en&demo=river-postcard). The illustrated bronze drum draws on the [Ngoc Lu drum](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html).
 - **Academic** — [Research reader](../src/blocks/research-reader.tsx), [learning roadmap](../src/blocks/learning-roadmap.tsx), [climate observatory](../src/blocks/climate-observatory.tsx), and [field guide](../src/blocks/field-guide.tsx).
 
 | Build | Try |
@@ -128,7 +128,7 @@ Open a template in the gallery, select **Use with AI**, and copy the prompt into
 
 ![Previewing the glass and cyan preset, copying a prompt, and running the network atlas in a separate React project](assets/network-atlas-ai-demo.gif)
 
-[Open the network atlas demo](https://vietblock.vercel.app/?lang=en&demo=network-atlas) · [Read the source](../src/blocks/network-atlas.tsx)
+[Open the network atlas demo](https://vietblock.io.vn/?lang=en&demo=network-atlas) · [Read the source](../src/blocks/network-atlas.tsx)
 
 </details>
 

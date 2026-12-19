@@ -1,4 +1,4 @@
-export const installOrigin = "https://vietblock.vercel.app";
+export const installOrigin = "https://vietblock.io.vn";
 export const installVersion = "0.3.0-pilot";
 export const previousInstallVersions = ["0.2.0-pilot", "0.1.0-pilot", "0.0.0-pilot"];
 export const installRegistry = "./registry/";
