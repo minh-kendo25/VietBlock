@@ -43,7 +43,12 @@ Search in Vietnamese or English, then filter by category, style, and color.
 
 ### Bronze drum line art · 2D
 
-[![Flight of the Lac birds, with text on the left and half of a drum in gold outlines on the right](assets/screenshots/dong-son-2d-en.jpg)](https://vietblock.io.vn/?lang=en&demo=dong-son-orbit)
+<a href="https://vietblock.io.vn/?lang=en&amp;demo=dong-son-orbit">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/screenshots/dong-son-2d-en.jpg">
+    <img src="assets/screenshots/dong-son-orbit-en.webp" alt="Lac birds circle the Dong Son drum as particles scatter and gather along the engraving">
+  </picture>
+</a>
 
 Light particles scatter and gather along the engraved lines while the Lạc birds circle the drum.
 

@@ -45,7 +45,12 @@ Tìm bằng tiếng Việt hoặc tiếng Anh, rồi lọc theo danh mục, phon
 
 ### Trống đồng nét viền · 2D
 
-[![Đường bay chim Lạc, với tiêu đề bên trái và nửa mặt trống nét vàng trên nền xanh ở bên phải](docs/assets/screenshots/dong-son-2d.jpg)](https://vietblock.io.vn/?lang=vi&demo=dong-son-orbit)
+<a href="https://vietblock.io.vn/?lang=vi&amp;demo=dong-son-orbit">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/screenshots/dong-son-2d.jpg">
+    <img src="docs/assets/screenshots/dong-son-orbit-vi.webp" alt="Chim Lạc bay quanh mặt trống Đông Sơn trong khi hạt sáng tản ra rồi tụ lại theo nét khắc">
+  </picture>
+</a>
 
 Hạt sáng tản ra rồi tụ lại theo nét khắc, trong khi chim Lạc bay quanh tâm trống.
 
