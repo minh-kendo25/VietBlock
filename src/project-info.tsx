@@ -4,6 +4,8 @@ import { Icon } from "./blocks/shared";
 
 const author = "minh-kendo25";
 const profileUrl = `https://github.com/${author}`;
+const authorAvatarUrl = "https://avatars.githubusercontent.com/u/67198466?s=192";
+const oceanDevUrl = "https://theoceandev.com/";
 const repository = "VietBlock";
 const repositoryUrl = profileUrl + "/" + repository;
 const repositoryApiUrl = "https://api.github.com/repos/" + author + "/" + repository;
@@ -151,22 +153,29 @@ export function ProjectAbout({
         className="project-author"
         aria-labelledby="author-title"
       >
-        <div className="project-author-monogram" aria-hidden="true">
-          M
-        </div>
+        <img
+          className="project-author-avatar"
+          src={authorAvatarUrl}
+          alt=""
+          width={80}
+          height={80}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+        />
         <div className="project-author-copy">
           <p>{t("Tác giả và người duy trì", "Creator and maintainer")}</p>
-          <h3 id="author-title">Minh</h3>
+          <h3 id="author-title">Pham Hoang Bao Minh</h3>
           <span>@{author}</span>
         </div>
-        <a
-          className="site-button small"
-          href={profileUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {t("Hồ sơ GitHub", "GitHub profile")}
-        </a>
+        <div className="project-author-links">
+          <a className="site-button small solid" href={oceanDevUrl} target="_blank" rel="noreferrer">
+            The Ocean Dev <span aria-hidden="true">↗</span>
+          </a>
+          <a className="site-button small" href={profileUrl} target="_blank" rel="noreferrer">
+            {t("Hồ sơ GitHub", "GitHub profile")}
+          </a>
+        </div>
       </article>
     </section>
   );
@@ -205,6 +214,11 @@ export function ProjectFooter({
               </li>
               <li>
                 <a href="#author">{t("Tác giả", "Author")}</a>
+              </li>
+              <li>
+                <a href={oceanDevUrl} target="_blank" rel="noreferrer">
+                  The Ocean Dev <span aria-hidden="true">↗</span>
+                </a>
               </li>
             </ul>
           </nav>
