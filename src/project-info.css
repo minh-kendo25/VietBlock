@@ -63,9 +63,9 @@
 
 .project-about {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(17rem, 0.8fr);
+  grid-template-columns: minmax(0, 1fr) minmax(26.5rem, 40%);
   align-items: center;
-  gap: clamp(28px, 6vw, 96px);
+  gap: clamp(24px, 3.2vw, 48px);
   padding: clamp(25px, 5vw, 68px);
   margin: 0 0 clamp(32px, 4.4vw, 64px);
   border: 1px solid var(--stroke);
@@ -132,8 +132,8 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   place-items: center start;
-  gap: 16px;
-  padding: clamp(17px, 2.4vw, 34px);
+  gap: clamp(10px, 1.4vw, 16px);
+  padding: clamp(15px, 2vw, 26px);
   border: 1px solid var(--stroke);
   border-radius: 19px;
   background: var(--card-bg);
@@ -143,7 +143,7 @@
 
 .project-author-avatar {
   display: block;
-  width: clamp(48px, 5.6vw, 80px);
+  width: clamp(48px, 5vw, 72px);
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
@@ -345,14 +345,20 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .project-about {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .project-author {
     width: 100%;
-    max-width: 30rem;
+    max-width: 32rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .project-author {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
