@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="src/assets/vietblock-icon.png" width="68" height="68" alt="">
+</p>
+
 <h1 align="center">VietBlock</h1>
 
 <p align="center">
@@ -31,7 +35,7 @@ Bấm vào ảnh để mở bản tương tác trên VietBlock.
 
 ### Trang chủ
 
-[![Trang chủ VietBlock với dải lụa tím và nút mở bộ sưu tập](docs/assets/screenshots/homepage.jpg)](https://vietblock.io.vn/?lang=vi)
+[![Trang chủ VietBlock với logo chim Lạc mới và dải lụa tím 3D](docs/assets/screenshots/homepage.jpg)](https://vietblock.io.vn/?lang=vi)
 
 ### Bộ sưu tập · Giao diện tối
 

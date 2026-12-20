@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../src/assets/vietblock-icon.png" width="68" height="68" alt="">
+</p>
+
 <h1 align="center">VietBlock</h1>
 
 <p align="center">
@@ -29,23 +33,23 @@ Select an image to open its live VietBlock demo.
 
 ### Homepage
 
-[![The VietBlock homepage with a purple ribbon and a button to browse the collection](assets/screenshots/homepage.jpg)](https://vietblock.io.vn/?lang=en)
+[![VietBlock homepage with the new Lac bird logo and a purple 3D ribbon](assets/screenshots/homepage-en.jpg)](https://vietblock.io.vn/?lang=en)
 
 ### Gallery · Dark mode
 
-[![VietBlock template cards and collection filters in dark mode](assets/screenshots/gallery-dark.jpg)](https://vietblock.io.vn/?lang=en#blocks)
+[![VietBlock template cards and collection filters in dark mode](assets/screenshots/gallery-dark-en.jpg)](https://vietblock.io.vn/?lang=en#blocks)
 
 Search in Vietnamese or English, then filter by category, style, and color.
 
 ### Bronze drum line art · 2D
 
-[![Flight of the Lac birds, with text on the left and half of a drum in gold outlines on the right](assets/screenshots/dong-son-2d.jpg)](https://vietblock.io.vn/?lang=en&demo=dong-son-orbit)
+[![Flight of the Lac birds, with text on the left and half of a drum in gold outlines on the right](assets/screenshots/dong-son-2d-en.jpg)](https://vietblock.io.vn/?lang=en&demo=dong-son-orbit)
 
 Light particles scatter and gather along the engraved lines while the Lạc birds circle the drum.
 
 ### Dong Son bronze drum · 3D
 
-[![Echoes in bronze, with text on the left and half of a bronze drum in relief on the right](assets/screenshots/dong-son-3d.jpg)](https://vietblock.io.vn/?lang=en&demo=dong-son-drum)
+[![Echoes in bronze, with text on the left and half of a bronze drum in relief on the right](assets/screenshots/dong-son-3d-en.jpg)](https://vietblock.io.vn/?lang=en&demo=dong-son-drum)
 
 The bronze face stays front-on. Select **Sun**, **Lac birds**, or **Engraving** to highlight a motif.
 
