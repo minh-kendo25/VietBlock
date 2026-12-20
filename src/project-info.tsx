@@ -127,8 +127,8 @@ export function ProjectAbout({
         <h2 id="about-title">{t("Về VietBlock", "About VietBlock")}</h2>
         <p>
           {t(
-            "VietBlock bắt đầu từ một mẫu quản lý đơn hàng và dần thành thư viện giao diện React cho sản phẩm Việt, từ biểu mẫu và bảng điều khiển đến các hiệu ứng 3D tương tác.",
-            "VietBlock began with an order dashboard and grew into a React UI library for Vietnamese products, spanning forms, dashboards, and interactive 3D effects.",
+            "VietBlock (Viet Block) bắt đầu từ một mẫu quản lý đơn hàng và dần thành thư viện giao diện React cho sản phẩm Việt, từ biểu mẫu và bảng điều khiển đến các hiệu ứng 3D tương tác.",
+            "VietBlock (Viet Block) began with an order dashboard and grew into a React UI library for Vietnamese products, spanning forms, dashboards, and interactive 3D effects.",
           )}
         </p>
         <p>

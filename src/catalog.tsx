@@ -245,8 +245,8 @@ function App() {
       ?.setAttribute(
         "content",
         locale === "en"
-          ? "Browse interactive React blocks, customize their styles, and download source code for your project."
-          : "Xem thử, tùy chỉnh và tải mã nguồn các mẫu giao diện React để dùng trong dự án của bạn.",
+          ? "VietBlock (Viet Block) is an open-source React and TypeScript UI library. Preview, customize, and install templates with one command."
+          : "VietBlock (Viet Block) là thư viện giao diện React và TypeScript mã nguồn mở. Xem demo, tùy chỉnh và cài các mẫu giao diện vào dự án bằng một lệnh.",
       );
     try {
       localStorage.setItem("vietblocks-language", locale);
