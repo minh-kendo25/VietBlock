@@ -64,6 +64,7 @@ await build({
   loader: { ".webp": "dataurl" },
 });
 await copyFile("src/site.html", "dist/index.html");
+await copyFile("src/site-analytics.js", "dist/site-analytics.js");
 await copyFile("src/assets/vietblock.svg", "dist/vietblock.svg");
 await copyFile("src/assets/favicon.ico", "dist/favicon.ico");
 await copyFile("src/assets/vietblock-icon.png", "dist/vietblock-icon.png");
@@ -232,6 +233,12 @@ execFileSync(
   { stdio: "inherit" },
 );
 await buildCommerceInstall(npmCli);
+// Track the hosted demos without adding analytics to the offline or downloadable copies.
+for (const demo of ["orders", "orders-install", "commerce"]) {
+  const page = join("dist", "demo", demo, "index.html");
+  const html = await readFile(page, "utf8");
+  await writeFile(page, html.replace("</head>", '  <script defer src="/site-analytics.js"></script>\n</head>'));
+}
 const source = {};
 async function collect(folder) {
   const entries = await readdir(folder, { withFileTypes: true });

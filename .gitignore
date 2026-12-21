@@ -4,6 +4,7 @@ node_modules/
 work/
 lib/
 dist/catalog.js
+dist/site-analytics.js
 dist/catalog.css
 dist/downloads/
 dist/sources/
