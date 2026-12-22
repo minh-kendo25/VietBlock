@@ -52,7 +52,7 @@ test("VietBlock MCP searches and returns an exact preset and selected source ove
   const result = await call("get_block", { id: "laser-console--glass--violet", locale: "en" });
   const block = JSON.parse(text(result));
   assert.match(block.example, /theme="glass" color="violet".*\n\s*<LaserConsole locale="en"/);
-  assert.equal(block.presets.length, 2);
+  assert.equal(block.presets.length, 3);
   assert.equal(block.selected.zip, "./downloads/laser-console--glass--violet.zip");
   assert.ok(block.files.includes("src/edm-collection.css"));
 
@@ -95,12 +95,12 @@ test("VietBlock MCP searches and returns an exact preset and selected source ove
 test("Built catalogue gives every block a source route, a ZIP, and localized metadata", async () => {
   const catalogue = JSON.parse(await readFile("dist/catalog.json", "utf8"));
   assert.equal(catalogue.schemaVersion, 1);
-  assert.equal(catalogue.entries.length, 53);
+  assert.equal(catalogue.entries.length, 483);
   for (const entry of catalogue.entries) {
     assert.ok(entry.name.vi && entry.name.en && entry.description.en);
     assert.ok(entry.files.includes(entry.componentPath));
     const files = JSON.parse(await readFile(new URL(entry.source, new URL("../dist/", import.meta.url)), "utf8"));
     assert.ok(files.some(({name, content}) => name === entry.componentPath.split("/").at(-1) && content.includes(entry.component)));
-    assert.equal(entry.presets.length, 2);
+    assert.equal(entry.presets.length, 3);
   }
 });

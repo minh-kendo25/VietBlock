@@ -1,3 +1,4 @@
+import {glassBlocks} from "./liquid-data.mjs";
 export const extraBlocks = [
   [
     "hero-split",
@@ -276,8 +277,10 @@ export const curatedPairs = [
 ];
 export function makePresets(blocks) {
   const all = blocks.flatMap((block, i) => {
-    const pair = block.pair ?? curatedPairs[i % curatedPairs.length];
-    return [0, 2].map((n) => ({
+    const base = block.pair ?? curatedPairs[i % curatedPairs.length];
+    const third=[["editorial","amber"],["midnight","cyan"],["brutal","rose"],["soft","emerald"],["clean","slate"]].find(([style,tone])=>!base.includes(style)&&!base.includes(tone));
+    const pair=[...base,...third];
+    return [0, 2, 4].map((n) => ({
       ...block,
       blockId: block.id,
       theme: pair[n],
@@ -285,7 +288,7 @@ export function makePresets(blocks) {
       id: `${block.id}--${pair[n]}--${pair[n + 1]}`,
     }));
   });
-  const rank = [
+  const rank = [...glassBlocks.map(b=>b.id),"lab-sua-bien-scene","lab-phao-scene","lab-lang-kinh-scene","lab-lang-kinh-rgb","lab-can-ho-slots","lab-thien-journal","lab-thu-nang-bars","lab-xe-dien-dye","cinema-hall","local-forecast","planet-orbit","daily-feature","billboard-headline","headphone-finish","sales-spark","tea-timer","cloud-cost","rock-strata","rail-route","book-window","lantern-river","print-layers","tide-chart","brew-dial","race-pace","wave-tuner","seat-map","race-bib",
     "aperture-camera",
     "type-stage",
     "bento-portfolio",
@@ -329,13 +332,13 @@ export function makePresets(blocks) {
     "newsletter-form",
   ];
   const first = all
-    .filter((_, i) => i % 2 === 0)
+    .filter((_, i) => i % 3 === 0)
     .sort(
       (a, b) =>
         (rank.includes(a.blockId) ? rank.indexOf(a.blockId) : 99) -
         (rank.includes(b.blockId) ? rank.indexOf(b.blockId) : 99),
     );
-  return [...first, ...all.filter((_, i) => i % 2 === 1)];
+  return [...first, ...all.filter((_, i) => i % 3 !== 0)];
 }
 export function exampleCode(
   component,

@@ -7,6 +7,7 @@ export interface CartDrawerProps {
     price: number;
     quantity: number;
   }[];
+  onItemsChange?: (items: NonNullable<CartDrawerProps['initialItems']>) => void;
   onCheckout?: (
     items: { id: string; name: string; price: number; quantity: number }[],
   ) => void;
@@ -17,8 +18,14 @@ export function CartDrawer({
     { id: "b", name: "Sổ Slow Notes", price: 129000, quantity: 2 },
   ],
   onCheckout,
+  onItemsChange,
 }: CartDrawerProps) {
-  const [items, setItems] = useState(initialItems);
+  const [items, updateItems] = useState(initialItems);
+  function setItems(change: React.SetStateAction<typeof items>) {
+    const next = typeof change === 'function' ? change(items) : change;
+    updateItems(next);
+    onItemsChange?.(next);
+  }
   const [message, setMessage] = useState("");
   const total = items.reduce((s, i) => s + i.price * i.quantity, 0);
   return (

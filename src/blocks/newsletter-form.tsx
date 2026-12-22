@@ -2,10 +2,12 @@ import React, { useRef, useState } from "react";
 import { Notice } from "./shared";
 export interface NewsletterFormProps {
   title?: string;
+  description?: string;
   onSubscribe?: (email: string) => void | Promise<void>;
 }
 export function NewsletterForm({
   title = "Một chút cảm hứng, mỗi tuần.",
+  description,
   onSubscribe,
 }: NewsletterFormProps) {
   const [message, setMessage] = useState("");
@@ -19,8 +21,8 @@ export function NewsletterForm({
       <span className="vb-eyebrow">GÓC THƯ NHỎ</span>
       <h2>{title}</h2>
       <p>
-        Ý tưởng mới, câu chuyện hay và những điều đáng lưu lại. Đến hộp thư của
-        bạn.
+        {description ??
+          "Ý tưởng mới, câu chuyện hay và những điều đáng lưu lại. Đến hộp thư của bạn."}
       </p>
       <form
         onSubmit={async (e) => {

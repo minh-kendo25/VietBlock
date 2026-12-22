@@ -23,9 +23,21 @@
   <a href="../README.md">Tiếng Việt</a>
 </p>
 
-<p align="center"><strong>53 blocks</strong> · <strong>106 style presets</strong> · React &amp; TypeScript · MIT</p>
+<p align="center"><strong>483 blocks</strong> · <strong>1449 style presets</strong> · React &amp; TypeScript · MIT</p>
 
 ---
+
+## Page templates
+
+[Browse 154 pages](https://vietblock.io.vn/pages/?lang=en) with Vietnamese demo content. Try [ordering a shirt](https://vietblock.io.vn/pages/nep/?lang=en), [saving a festival schedule](https://vietblock.io.vn/pages/signal/?lang=en) or [choosing a travel destination](https://vietblock.io.vn/pages/may/?lang=en).
+
+Select a floating piece beside a template to save it, copy its prompt or download its code. Select **Customize page** to open the [builder](https://vietblock.io.vn/pages/signal/?edit=1&lang=en). Drag a piece into an empty cell or tap the piece and then the cell. Small blocks occupy one cell, wide blocks take up a full row.
+
+Select **Edit text** once, then click a heading, paragraph, menu label or button caption to type in place with the original typography. **Enter** saves the edit, **Esc** cancels it and **Tab** moves to the next text. To edit another slide, choose **Interact**, switch slides and select **Text** again. Choose **Done** to return to the builder.
+
+Text drafts stay in this browser. Export HTML or React source to share the edited copy with someone else.
+
+Choose **Preview** to try the result. Share the URL to reopen the layout or select **Export** to download React source, HTML, PNG, JPG, JSON or a TXT prompt. The **AI kit** bundles React code, a reference image, layout data and a prompt. Orders, bookings and forms use sample data.
 
 ## Screenshots and demos
 
@@ -75,7 +87,7 @@ Open [127.0.0.1:5186](http://127.0.0.1:5186). The gallery has Vietnamese and Eng
 
 Try the [Tiệm Mộc orders dashboard](https://vietblock.io.vn/demo/orders-install/) or go from cart to checkout and delivery tracking in the [storefront demo](https://vietblock.io.vn/demo/commerce/). Both use sample data.
 
-All **53 templates** have an **Install in project** button on their cards. Copy the command for your template and run it from your React project folder with Node.js 22.12 or newer. This example installs the 3D film camera.
+All **483 templates** have an **Install in project** button on their cards. Copy the command for your template and run it from your React project folder with Node.js 22.12 or newer. This example installs the 3D film camera.
 
 ```bash
 npx --yes --package https://vietblock.io.vn/downloads/vietblock-0.3.0-pilot.tgz vietblock add aperture-camera

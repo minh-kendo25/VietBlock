@@ -1,0 +1,315 @@
+.block-index .vl-directory {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: clamp(28px, 3.4vw, 60px) 0 26px;
+}
+.block-index .vl-directory h1 {
+  font: 720 clamp(46px, 5.25vw, 88px)/1.16 var(--vb-font-sans);
+  letter-spacing: -0.078em;
+  color: var(--text);
+  margin: 0;
+}
+.vl-directory sup {
+  display: inline-block;
+  font: 650 clamp(13px, 1.2vw, 19px)/1.1 var(--vb-font-sans);
+  vertical-align: top;
+  letter-spacing: -0.035em;
+  margin: 0.64em 0 0 0.7em;
+  color: var(--brand);
+}
+.block-index .vl-directory p {
+  font-size: clamp(14px, 1.1vw, 18px);
+  color: var(--quiet);
+  line-height: 1.5;
+  margin: 10px 0 0;
+}
+.block-index .vl-directory .vl-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}
+.vl-browser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  gap: 16px;
+  margin: 0;
+  padding: 16px 0 20px;
+}
+.vl-browser .topic-strip {
+  min-width: 0;
+  flex: 1;
+}
+.vl-browser .topics {
+  gap: 4px;
+  scrollbar-width: none;
+  display: flex;
+  overflow: auto;
+  align-items: center;
+}
+.vl-browser .topics button {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 9px;
+  gap: 5px;
+  padding: 10px 13px;
+  font-size: 14px;
+  font-weight: 600;
+  background: none;
+  color: var(--text);
+  border: none;
+}
+.vl-browser .topics button span {
+  font-size: 11px;
+  opacity: 0.75;
+}
+.vl-browser .topics button:hover {
+  background: var(--hover);
+}
+.vl-browser .topics button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+.vl-filters,
+.vl-filters label,
+.vl-glass-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.vl-filters label,
+.block-index button.vl-glass-filter {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 0 11px;
+  height: 40px;
+  font: 600 14px var(--vb-font-sans);
+  border-radius: 12px;
+}
+.vl-filters select {
+  width: 132px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: var(--panel);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.vl-filters svg {
+  height: 17px;
+  width: 17px;
+}
+.vl-glass-filter i {
+  border-radius: 50%;
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(
+    140deg,
+    #7674ec 8%,
+    #b4eeff 35%,
+    #ffe7ff 50%,
+    #efabf0 60%,
+    #6259d8 87%
+  );
+  box-shadow:
+    inset 0 1px 2px white,
+    0 0 0 1px #7488c266;
+}
+.block-index button.vl-glass-filter:is(:hover, [aria-pressed="true"]) {
+  background: linear-gradient(128deg, #264395, #822762);
+  border-color: transparent;
+  color: white;
+}
+.block-site
+  .block-index
+  .shelf-results
+  .gallery-stage[data-material="liquid"]
+  .mini-demo {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  transform: none !important;
+  scale: none !important;
+  zoom: 1 !important;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+}
+.block-site
+  .block-index
+  .gallery-stage[data-material="liquid"]
+  .mini-demo
+  > .vb-theme {
+  min-height: 0 !important;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  transform: none !important;
+  zoom: 1 !important;
+}
+.block-site .gallery-stage[data-material="liquid"] .vl-shell {
+  height: 100%;
+  width: 100%;
+}
+.block-site .gallery-stage[data-material="liquid"] .vl-shell .vl-area {
+  height: 100%;
+  min-height: 0;
+  gap: 1.1em;
+  padding: 5cqw;
+  font-size: clamp(11px, 3.4cqw, 18px);
+}
+.block-site .gallery-stage[data-material="liquid"] .vl-tools {
+  --key: clamp(33px, 11cqw, 62px);
+}
+.block-site .gallery-stage[data-material="liquid"] .vl-dock {
+  --key: clamp(38px, 13cqw, 72px);
+}
+.block-site .gallery-stage[data-material="liquid"] .vl-toolpanel {
+  width: 54cqw;
+}
+.block-site .gallery-stage[data-material="liquid"] .vl-tide {
+  width: 78%;
+  padding: 1em 1.3em;
+}
+.block-site .gallery-stage[data-material="liquid"] .vl-tide > svg {
+  margin-top: -1.2em;
+}
+.block-site .gallery-stage[data-material="liquid"] .vl-ticket {
+  width: 74%;
+  padding: 1em 1.3em;
+}
+.block-site .gallery-stage[data-material="liquid"] .vl-pass strong {
+  font-size: 10cqw;
+}
+.block-site .gallery-stage[data-material="liquid"] .vl-pass {
+  padding: 0.6em 0 1em;
+}
+.block-site .gallery-stage[data-material="liquid"] .vl-pulse,
+.block-site .gallery-stage[data-material="liquid"] .vl-trail {
+  margin-top: 6cqw;
+}
+@media (max-width: 1100px) {
+  .vl-browser {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .vl-browser .topic-strip {
+    flex: 1 0 100%;
+    max-width: 100%;
+  }
+}
+@media (max-width: 800px) {
+  .block-index .vl-directory {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin: 22px 0 14px;
+  }
+  .block-index .vl-directory .template-search {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+  }
+  .block-index .vl-directory .filter-trigger {
+    flex: none;
+  }
+  .vl-browser {
+    padding: 12px 0 14px;
+  }
+  .vl-filters {
+    width: 100%;
+  }
+  .vl-filters label {
+    min-width: 0;
+    flex: 1;
+  }
+  .vl-filters select {
+    flex: 1;
+    width: 0;
+  }
+  .block-index button.vl-glass-filter,
+  .vl-filters label {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .block-index .vl-directory .filter-trigger span {
+    display: none;
+  }
+}
+
+.vl-browser .topic-strip {
+  position: relative;
+}
+.vl-browser .topics button::before {
+  display: none !important;
+}
+.vl-browser .topics button {
+  padding-inline: 10px;
+}
+.vl-browser .topic-more {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  color: var(--text);
+  width: 38px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.vl-browser .topic-more.next {
+  right: 0;
+  padding-left: 10px;
+  background: linear-gradient(90deg, transparent, var(--bg) 34%);
+}
+.vl-browser .topic-more.prev {
+  left: 0;
+  padding-right: 10px;
+  background: linear-gradient(-90deg, transparent, var(--bg) 34%);
+}
+
+.vl-browser .topics button {
+  padding-inline: 8px;
+}
+.block-site dialog .vb-theme:has(> .vb-root.vl-shell) {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  min-height: 0;
+}
+
+/* Glass previews already include their own environment and responsive spacing. */
+.block-site .block-dialog .block-live-stage:has(.vl-shell) {
+  min-height: 0;
+  padding: 0;
+  background: var(--bg);
+}
+.block-site
+  .block-dialog
+  .block-live-stage:has(.vl-shell)
+  .live-frame:not(.mobile) {
+  overflow: hidden;
+}
+.block-site .block-dialog .block-live-stage:has(.vl-shell) .live-frame.mobile {
+  margin: 0 auto;
+}
+@media (max-width: 600px) {
+  .vl-browser .topics button {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+}

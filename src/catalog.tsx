@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
-import { createRoot } from "react-dom/client";
-import { zipSync, unzipSync, strToU8, strFromU8 } from "fflate";
+
+import { blockFiles } from "./pages/download";
+import { zipSync, strToU8, strFromU8 } from "fflate";
 import * as UI from "./blocks/index";
 import { Icon, normalize } from "./blocks/shared";
 import { StudioScene } from "./studio-scene";
-import { GitHubStarLink, ProjectAbout, ProjectFooter, SiteBrand } from "./project-info";
+import { ProjectAbout, ProjectFooter } from "./project-info";
 // @ts-ignore shared with the Node demo tools
 import { createAiPrompt } from "./ai-prompt.mjs";
 // @ts-ignore tested with the Node gallery tests
@@ -23,36 +24,20 @@ import {
   colors,
   exampleCode,
 } from "./catalog-data.mjs";
-import "./font-faces.css";
-import "./styles.css";
-import "./extra.css";
-import "./themes.css";
-import "./catalog.css";
-import "./gallery.css";
-import "./typography.css";
-import "./motion.css";
-import "./studio.css";
-import "./shelf.css";
-import "./experiments.css";
-import "./meme-portrait.css";
-import "./prism-pass.css";
-import "./material-lab.css";
-import "./space-scenes.css";
-import "./star-atlas.css";
-import "./galactic-current.css";
-import "./fullscreen-preview.css";
-import "./project-info.css";
-import "./edm-collection.css";
-import "./tech-collection.css";
-import "./academic-collection.css";
-import "./heritage-collection.css";
-import "./heritage-motion.css";
-import "./dong-son-feature.css";
-import "./dong-son-orbit.css";
-import "./river-postcard-3d.css";
-import "./christmas-tree.css";
-import "./snowman-lantern.css";
-import "./new-collection.css";
+import { Topics } from "./pages/library";
+import { Glyph } from "./pages/navigation";
+import {
+  blockGroups,
+  groupFor,
+  placements,
+  inPlacement,
+  placementOf,
+} from "./pages/kinds.mjs";
+const glassIds = new Set(
+  blocks.filter((b) => "slot" in b && b.slot).map((b) => b.id),
+);
+const glassAt = (slot: string) =>
+  Array.from(glassIds).some((id) => inPlacement(id, slot));
 type Block = {
   id: string;
   blockId: string;
@@ -63,6 +48,7 @@ type Block = {
   description: string;
   size: string;
   fullscreen?: boolean;
+  slot?: string;
   motion?: boolean;
   install?: { demo?: string; package: string; registry: string };
   props: string[][];
@@ -74,15 +60,17 @@ type SiteTheme = "light" | "dark";
 type SourceResult = { blockId: string; files: Source[] | null };
 type Feedback = { target: string; text: string };
 
-const installBase = window.location.protocol === "file:"
-  ? installOrigin
-  : window.location.href;
+const installBase =
+  window.location.protocol === "file:"
+    ? installOrigin
+    : window.location.origin + "/";
 
 function installCommand(block: Block, install: NonNullable<Block["install"]>) {
   const packageUrl = new URL(install.package, installBase);
-  const registryOverride = packageUrl.origin === installOrigin
-    ? ""
-    : ` --registry ${new URL(install.registry, installBase).href}`;
+  const registryOverride =
+    packageUrl.origin === installOrigin
+      ? ""
+      : ` --registry ${new URL(install.registry, installBase).href}`;
   return `npx --yes --package ${packageUrl.href} vietblock add ${block.blockId}${registryOverride}`;
 }
 
@@ -95,7 +83,9 @@ function initialTemplate() {
   );
 }
 
-const firstGuideTemplate = (presets as Block[]).find(({ blockId }) => blockId === "orders-table");
+const firstGuideTemplate = (presets as Block[]).find(
+  ({ blockId }) => blockId === "orders-table",
+);
 
 function replacePageUrl(url: URL) {
   if (url.protocol !== "file:" && url.href !== window.location.href)
@@ -145,8 +135,69 @@ const motionBlocks = new Set([
   "star-atlas",
   "galactic-current",
 ]);
-const hasMotion = (block: Block) => block.motion || motionBlocks.has(block.blockId);
+const hasMotion = (block: Block) =>
+  block.motion || motionBlocks.has(block.blockId);
 const categoryGroups = [
+  {
+    label: "Khoa học & thiên nhiên",
+    english: "Science & nature",
+    names: [
+      "Đại dương",
+      "Quang học",
+      "Năng lượng",
+      "Thực vật",
+      "Địa lý",
+      "Môi trường",
+      "Sinh học",
+      "Toán học",
+    ],
+  },
+  {
+    label: "Nghệ thuật & đời sống",
+    english: "Arts & lifestyle",
+    names: [
+      "Âm nhạc",
+      "Mỹ thuật",
+      "Nhiếp ảnh",
+      "Thời trang",
+      "Thư giãn",
+      "Thể thao",
+      "Đồ uống",
+      "Mỹ phẩm",
+      "Thú cưng",
+      "Thủ công",
+      "Lễ hội",
+      "Phụ kiện",
+      "Bếp thử nghiệm",
+      "Nhà thông minh",
+      "Trò chơi nhỏ",
+    ],
+  },
+  {
+    label: "Lĩnh vực",
+    english: "Industries",
+    names: [
+      "Kiến trúc",
+      "Robot",
+      "Năng suất",
+      "Tài chính cá nhân",
+      "Di chuyển",
+      "Ngoại ngữ",
+      "Hàng không",
+      "Điện ảnh",
+      "Báo chí",
+      "Phần mềm",
+      "Quảng cáo",
+      "Sản phẩm",
+      "Nghiên cứu",
+      "Mua sắm",
+      "Thống kê",
+      "Thời tiết",
+      "Thiên văn",
+      "Du lịch",
+      "Ẩm thực",
+    ],
+  },
   {
     label: "Bộ sưu tập chủ đề",
     english: "Themed collections",
@@ -195,7 +246,11 @@ function Demo({
     (
       UI as unknown as Record<
         string,
-        React.ComponentType<{ locale?: Locale; preview?: boolean }>
+        React.ComponentType<{
+          locale?: Locale;
+          preview?: boolean;
+          motion?: boolean;
+        }>
       >
     )[metadata.component];
   return (
@@ -203,21 +258,24 @@ function Demo({
       {id === "order-tracker" ? (
         <UI.OrderTracker status={status} onStatusChange={setStatus} />
       ) : Component ? (
-        <Component locale={locale} preview={preview} />
+        <Component
+          locale={locale}
+          preview={preview}
+          {...(metadata && "kind" in metadata && metadata.kind === "scene"
+            ? { motion }
+            : {})}
+        />
       ) : null}
     </UI.ThemeFrame>
   );
 }
-function App() {
-  const [locale, setLocale] = useState<Locale>(() => {
-    const requested = new URLSearchParams(window.location.search).get("lang");
-    if (requested === "en" || requested === "vi") return requested;
-    try {
-      return localStorage.getItem("vietblocks-language") === "en" ? "en" : "vi";
-    } catch {
-      return "vi";
-    }
-  });
+export function Catalog({
+  locale,
+  siteTheme,
+}: {
+  locale: Locale;
+  siteTheme: SiteTheme;
+}) {
   const english = locale === "en";
   const t = (vi: string, en: string) => (english ? en : vi);
   const styleName = (id: string) =>
@@ -257,36 +315,32 @@ function App() {
       replacePageUrl(url);
     }
   }, [locale]);
-  const [sitePreference, setSitePreference] = useState<SiteTheme | null>(() => {
-    try {
-      const saved = localStorage.getItem("vietblocks-site-theme");
-      return saved === "light" || saved === "dark" ? saved : null;
-    } catch {
-      return null;
-    }
-  });
-  const [systemDark, setSystemDark] = useState(
-    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
-  );
-  const siteTheme = sitePreference ?? (systemDark ? "dark" : "light");
   useEffect(() => {
-    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
-    const sync = () => setSystemDark(scheme.matches);
-    sync();
-    scheme.addEventListener("change", sync);
-    return () => scheme.removeEventListener("change", sync);
+    if (["#blocks", "#about", "#author"].includes(location.hash))
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, []);
+  const [purpose, setPurpose] = useState("all");
+  const [family, setFamily] = useState(() => {
+    const slot = new URLSearchParams(location.search).get("section");
+    if (
+      new URLSearchParams(location.search).get("material") === "glass" &&
+      slot &&
+      !glassAt(slot)
+    )
+      return "all";
+    return slot && placements.some(([id]) => id === slot) ? slot : "all";
+  });
+  const [liquid, setLiquid] = useState(
+    () => new URLSearchParams(location.search).get("material") === "glass",
+  );
   useEffect(() => {
-    document.documentElement.dataset.siteTheme = siteTheme;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", siteTheme === "dark" ? "#110e19" : "#faf8ff");
-    if (sitePreference) {
-      try {
-        localStorage.setItem("vietblocks-site-theme", sitePreference);
-      } catch {}
-    }
-  }, [siteTheme, sitePreference]);
+    const url = new URL(location.href);
+    if (family !== "all") url.searchParams.set("section", family);
+    else url.searchParams.delete("section");
+    if (liquid) url.searchParams.set("material", "glass");
+    else url.searchParams.delete("material");
+    replacePageUrl(url);
+  }, [family, liquid]);
   const [category, setCategory] = useState("Tất cả");
   const [query, setQuery] = useState("");
   const [styleFilter, setStyleFilter] = useState("all");
@@ -294,6 +348,8 @@ function App() {
   const [sort, setSort] = useState("featured");
   const [onlySaved, setOnlySaved] = useState(false);
   const [onlyMotion, setOnlyMotion] = useState(false);
+  const sceneDialog = useRef<HTMLDialogElement>(null);
+  const [sceneOpen, setSceneOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [reduced, setReduced] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -325,6 +381,7 @@ function App() {
   });
   const [active, setActive] = useState<Block | null>(initialTemplate);
   const [mode, setMode] = useState("preview");
+  const [showInfo, setShowInfo] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [theme, setTheme] = useState<UI.ThemeStyle>(active?.theme ?? "clean");
   const [color, setColor] = useState<UI.ThemeColor>(active?.color ?? "emerald");
@@ -341,7 +398,9 @@ function App() {
   const sources = requestedSource?.files ?? [];
   const activeTarget = active ? `template:${active.id}` : "";
   const message = feedback?.target === activeTarget ? feedback.text : "";
-  const cliCommand = active?.install ? installCommand(active, active.install) : "";
+  const cliCommand = active?.install
+    ? installCommand(active, active.install)
+    : "";
 
   useEffect(() => {
     const modal = dialog.current;
@@ -359,6 +418,7 @@ function App() {
         event.metaKey ||
         dialog.current?.open ||
         docs.current?.open ||
+        sceneDialog.current?.open ||
         (target instanceof HTMLElement &&
           (target.isContentEditable ||
             target.matches("input, textarea, select")))
@@ -388,14 +448,26 @@ function App() {
     },
   };
   const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
-  const categories = [
-    "Tất cả",
-    ...new Set(blocks.map((b: { category: string }) => b.category)),
-  ] as string[];
-  const countCategory = (name: string) =>
-    name === "Tất cả"
-      ? presets.length
-      : presets.filter((preset: Block) => preset.category === name).length;
+  const matchesFamily = (b: Block) =>
+    inPlacement(b.blockId, family) &&
+    (!liquid || b.slot) &&
+    (purpose === "all" || groupFor(b.blockId)?.id === purpose);
+  const familyPresets = (presets as Block[]).filter(matchesFamily);
+  const familyBlocks = Array.from(
+    new Map(familyPresets.map((b) => [b.blockId, b] as const)).values(),
+  );
+  const counts = new Map([["Tất cả", familyBlocks.length]]);
+  const countCategory = (name: string) => counts.get(name) ?? 0;
+  for (const { category } of familyBlocks) {
+    counts.set(category, countCategory(category) + 1);
+  }
+  const categories = [...counts.keys()];
+  const groups = categoryGroups
+    .map((group) => ({
+      ...group,
+      names: group.names.filter((name) => counts.has(name)),
+    }))
+    .filter((group) => group.names.length > 0);
   const knownCategories = new Set(
     categoryGroups.flatMap((group) => group.names),
   );
@@ -403,16 +475,18 @@ function App() {
     (name) => name !== "Tất cả" && !knownCategories.has(name),
   );
   const filterCount =
+    Number(category !== "Tất cả") +
+    Number(sort !== "featured") +
     Number(styleFilter !== "all") +
     Number(colorFilter !== "all") +
     Number(onlyMotion);
   const hasFilters =
+    family !== "all" ||
+    liquid ||
     filterCount > 0 ||
     onlySaved ||
-    category !== "Tất cả" ||
-    query.trim() !== "" ||
-    sort !== "featured";
-  const visible = (presets as Block[])
+    query.trim() !== "";
+  const matches = familyPresets
     .filter((b) => {
       const index = normalize(
         [
@@ -420,6 +494,9 @@ function App() {
           b.tag,
           b.category,
           b.component,
+          ...placements.filter(([key]) => inPlacement(b.blockId, key)).flat(),
+          groupFor(b.blockId)?.vi,
+          groupFor(b.blockId)?.en,
           vietnameseStyle(b.theme),
           vietnameseColor(b.color),
           ...(englishBlocks[b.blockId]?.slice(0, 2) ?? []),
@@ -440,9 +517,28 @@ function App() {
     .sort((a, b) =>
       sort === "az" ? blockName(a).localeCompare(blockName(b), locale) : 0,
     );
+  // Filter first so a matching alternate preset can represent the block.
+  const shownIds = new Set<string>();
+  const visible = matches.filter((b) => {
+    if (onlySaved) return true;
+    if (shownIds.has(b.blockId)) return false;
+    shownIds.add(b.blockId);
+    return true;
+  });
   useEffect(() => {
     setLimit(12);
-  }, [query, category, styleFilter, colorFilter, onlySaved, onlyMotion, sort]);
+  }, [
+    family,
+    liquid,
+    purpose,
+    query,
+    category,
+    styleFilter,
+    colorFilter,
+    onlySaved,
+    onlyMotion,
+    sort,
+  ]);
   useEffect(() => {
     try {
       localStorage.setItem("vietblocks-saved-v3", JSON.stringify(saved));
@@ -463,16 +559,40 @@ function App() {
         setFile(data[0].name);
       })
       .catch(() => {
-        if (showingSource)
-          setSourceResult({ blockId: sourceId, files: null });
+        if (showingSource) setSourceResult({ blockId: sourceId, files: null });
       });
-    return () => { showingSource = false; };
+    return () => {
+      showingSource = false;
+    };
   }, [sourceId, requestedSource]);
   useEffect(() => {
     const cards = document.querySelectorAll<HTMLElement>(".catalog-card");
+    // Each demo is laid out at its own design width. Fit the surrounding
+    // stage to its real height, including translations and font changes.
+    const fit = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        const demo = target as HTMLElement;
+        if (demo.classList.contains("catalog-card")) {
+          // Pack shorter previews under the previous card in their column.
+          demo.style.gridRowEnd =
+            "span " + Math.ceil((demo.offsetHeight + 32) / 6);
+          continue;
+        }
+        const stage = demo.parentElement;
+        if (!stage || !demo.offsetHeight) continue;
+        stage.style.aspectRatio = demo.offsetWidth + " / " + demo.offsetHeight;
+      }
+    });
+    cards.forEach((card) => {
+      const demo = card.querySelector(
+        ".gallery-stage:not(.scene-stage) .mini-demo",
+      );
+      fit.observe(card);
+      if (demo) fit.observe(demo);
+    });
     if (!motion || !("IntersectionObserver" in window)) {
       cards.forEach((card) => (card.dataset.visible = "true"));
-      return;
+      return () => fit.disconnect();
     }
     const observer = new IntersectionObserver(
       (entries) =>
@@ -490,8 +610,14 @@ function App() {
         observer.observe(card);
       }
     });
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      fit.disconnect();
+    };
   }, [
+    family,
+    liquid,
+    purpose,
     query,
     category,
     styleFilter,
@@ -500,6 +626,7 @@ function App() {
     onlyMotion,
     sort,
     limit,
+    saved,
     motion,
   ]);
   const demoLocale = active?.props.some(([name]) => name === "locale")
@@ -517,7 +644,15 @@ function App() {
     />
   );
   const usage = active
-    ? exampleCode(active.component, active.blockId, theme, color, true, motion, demoLocale)
+    ? exampleCode(
+        active.component,
+        active.blockId,
+        theme,
+        color,
+        true,
+        motion,
+        demoLocale,
+      )
     : "";
   const sourceText =
     file === "App.tsx" && active
@@ -541,6 +676,25 @@ function App() {
     setMobile(false);
     setFeedback(null);
     setTemplateUrl(block.id);
+  }
+  const variations = (presets as Block[]).filter(
+    (p) => p.blockId === active?.blockId,
+  );
+  const variantIndex = variations.findIndex(
+    (p) => p.theme === theme && p.color === color,
+  );
+  const variantLabel =
+    t("Đổi bản phối", "Switch preset") +
+    (variantIndex < 0
+      ? ""
+      : " · " + (variantIndex + 1) + "/" + variations.length);
+  function nextVariant() {
+    const next = variations[(variantIndex + 1) % variations.length];
+    setActive(next);
+    setTheme(next.theme);
+    setColor(next.color);
+    setFeedback(null);
+    setTemplateUrl(next.id);
   }
   function openGuide() {
     const guide = docs.current;
@@ -566,7 +720,9 @@ function App() {
       theme: selectedTheme,
       color: selectedColor,
       locale,
-      demoLocale: block.props.some(([name]) => name === "locale") ? locale : "vi",
+      demoLocale: block.props.some(([name]) => name === "locale")
+        ? locale
+        : "vi",
       motion,
     });
   }
@@ -576,6 +732,9 @@ function App() {
     );
   }
   function clear() {
+    setFamily("all");
+    setLiquid(false);
+    setPurpose("all");
     setCategory("Tất cả");
     setQuery("");
     setStyleFilter("all");
@@ -584,21 +743,16 @@ function App() {
     setOnlyMotion(false);
     setSort("featured");
   }
-  function categoryButton(name: string) {
+  function optionFor(name: string) {
     return (
-      <button
-        key={name}
-        type="button"
-        aria-pressed={category === name}
-        onClick={() => setCategory(name)}
-      >
-        <span>{categoryName(name)}</span>
-        <span>{countCategory(name)}</span>
-      </button>
+      <option key={name} value={name}>
+        {categoryName(name)} ({countCategory(name)})
+      </option>
     );
   }
   async function copy(text: string, promptTarget?: string) {
-    const target = promptTarget ??
+    const target =
+      promptTarget ??
       (docs.current?.open ? "guide" : activeTarget || "gallery");
     try {
       await navigator.clipboard.writeText(text);
@@ -612,11 +766,14 @@ function App() {
       setFeedback({
         target,
         text: promptTarget
-          ? t("Bạn có thể chọn và sao chép prompt trong ô bên dưới.", "Select and copy the prompt in the box below.")
+          ? t(
+              "Bạn có thể chọn và sao chép prompt trong ô bên dưới.",
+              "Select and copy the prompt in the box below.",
+            )
           : t(
-          "Không thể truy cập clipboard. Bạn có thể bôi đen đoạn mã để sao chép.",
-          "Clipboard unavailable. Select the code and copy it manually.",
-        ),
+              "Không thể truy cập clipboard. Bạn có thể bôi đen đoạn mã để sao chép.",
+              "Clipboard unavailable. Select the code and copy it manually.",
+            ),
       });
     }
   }
@@ -624,19 +781,13 @@ function App() {
     if (!active) return;
     setDownloading(true);
     try {
-      const response = await fetch(`./downloads/${active.blockId}.zip`);
-      if (!response.ok) throw Error();
-      const files = unzipSync(new Uint8Array(await response.arrayBuffer()));
-      files["src/App.tsx"] = strToU8(
-        exampleCode(
-          active.component,
-          active.blockId,
-          theme,
-          color,
-          false,
-          motion,
-          demoLocale,
-        ),
+      const files = await blockFiles(
+        active.component,
+        active.blockId,
+        theme,
+        color,
+        motion,
+        demoLocale,
       );
       files["SELECTED-STYLE.md"] = strToU8(
         `# ${blockName(active)}\n\n${t("Phong cách", "Style")}: ${styleName(theme)} (${theme})\n${t("Màu", "Color")}: ${colorName(color)} (${color})\n\n${t("App.tsx đã dùng đúng lựa chọn này. Có thể thay theme và color trong ThemeFrame.", "App.tsx uses the selected style and color. Change them on ThemeFrame.")}\n`,
@@ -649,7 +800,10 @@ function App() {
         files["index.html"] = strToU8(
           strFromU8(files["index.html"])
             .replace('lang="vi"', 'lang="en"')
-            .replace(/<title>[^<]*<\/title>/, `<title>${title} · VietBlock</title>`),
+            .replace(
+              /<title>[^<]*<\/title>/,
+              `<title>${title} · VietBlock</title>`,
+            ),
         );
       }
       const blob = new Blob([zipSync(files) as unknown as BlobPart], {
@@ -682,484 +836,429 @@ function App() {
   }
   return (
     <div
-      className="motion-app reveal-ready studio-app shelf-app"
+      id="top"
+      className="motion-app reveal-ready studio-app shelf-app block-site"
       data-motion={motion ? "on" : "off"}
       data-site-theme={siteTheme}
     >
-      <header id="top" className="site-header">
-        <SiteBrand />
-        <nav aria-label={t("Điều hướng chính", "Main navigation")}>
-          <a href="#blocks">{t("Bộ sưu tập", "Collection")}</a>
-          <a href="#about">{t("Giới thiệu", "About")}</a>
-          <button type="button" onClick={openGuide}>
-            {t("Hướng dẫn", "Guide")}
-          </button>
-          <GitHubStarLink locale={locale} />
-        </nav>
-        <div className="site-header-tools">
-          <button
-            className="nav-saved"
-            type="button"
-            aria-label={t(
-              `Đã lưu ${saved.length}`,
-              `Saved templates ${saved.length}`,
-            )}
-            aria-pressed={onlySaved}
-            onClick={() => {
-              clear();
-              setOnlySaved(!onlySaved);
-              document
-                .getElementById("blocks")
-                ?.scrollIntoView({ behavior: motion ? "smooth" : "instant" });
-            }}
-          >
-            <span className="nav-saved-label">{t("Đã lưu", "Saved")}</span>
-            <span className="nav-saved-icon" aria-hidden="true">
-              {onlySaved ? "♥" : "♡"}
-            </span>{" "}
-            <span className="saved-count">{saved.length}</span>
-          </button>
-          <div
-            className="site-theme-picker"
-            role="group"
-            aria-label={t("Giao diện trang", "Color scheme")}
-          >
-            <button
-              type="button"
-              className="site-theme-choice"
-              aria-pressed={siteTheme === "light"}
-              onClick={() => setSitePreference("light")}
-            >
-              {t("Sáng", "Light")}
-            </button>
-            <button
-              type="button"
-              className="site-theme-choice"
-              aria-pressed={siteTheme === "dark"}
-              onClick={() => setSitePreference("dark")}
-            >
-              {t("Tối", "Dark")}
-            </button>
-            <button
-              type="button"
-              className="site-theme-compact"
-              aria-label={
-                siteTheme === "dark"
-                  ? t("Chuyển sang nền sáng", "Switch to light mode")
-                  : t("Chuyển sang nền tối", "Switch to dark mode")
-              }
-              onClick={() =>
-                setSitePreference(siteTheme === "dark" ? "light" : "dark")
-              }
-            >
-              <span aria-hidden="true">
-                {siteTheme === "dark" ? "☀" : "☾"}
-              </span>
-            </button>
-          </div>
-          <div
-            className="site-theme-picker site-language-picker"
-            role="group"
-            aria-label={t("Ngôn ngữ", "Language")}
-          >
-            <button
-              type="button"
-              lang="vi"
-              aria-label="Tiếng Việt"
-              aria-pressed={!english}
-              onClick={() => setLocale("vi")}
-            >
-              VI
-            </button>
-            <button
-              type="button"
-              lang="en"
-              aria-label="English"
-              aria-pressed={english}
-              onClick={() => setLocale("en")}
-            >
-              EN
-            </button>
-          </div>
-        </div>
-      </header>
       <main className="library-main">
-        <section className="library-hero studio-hero">
-          <div className="hero-copy">
-            <h1>
-              {t("Thư viện", "A library of")}{" "}
-              <em>{t("giao diện React.", "React blocks.")}</em>
-            </h1>
-            <p>
-              {t(
-                `${presets.length} mẫu giao diện từ landing page đến dashboard. Thử tương tác, đổi phong cách và lấy code cho dự án của bạn.`,
-                `${presets.length} templates for everything from landing pages to dashboards. Try them, make them yours, and take the code into your project.`,
-              )}
-            </p>
-            <div className="hero-actions">
-              <a className="site-button solid" href="#blocks">
-                {t("Duyệt bộ sưu tập", "Browse templates")}
-              </a>
-              <button
-                type="button"
-                className="site-button"
-                onClick={openGuide}
-              >
-                {t("Xem cách dùng", "How to use VietBlock")}
-              </button>
-            </div>
-          </div>
-          <StudioScene
-            locale={locale}
-            motion={motion}
-            onToggleMotion={
-              reduced ? undefined : () => setMotionPaused((paused) => !paused)
-            }
-          />
-        </section>
         <section
           id="blocks"
-          className="block-library"
-          aria-labelledby="collection-title"
+          className="block-index"
+          aria-label={t("Thư viện block UI", "UI block library")}
         >
-          <div className="library-heading">
-            <h2 id="collection-title">{t("Bộ sưu tập", "Collection")}</h2>
-            <label className="catalog-search">
-              <Icon name="search" />
-              <input
-                ref={searchField}
-                aria-label={t("Tìm mẫu giao diện", "Search templates")}
-                aria-keyshortcuts="/"
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t(
-                  "Tìm mẫu, ví dụ: dashboard",
-                  "Search templates, e.g. dashboard",
-                )}
-              />
-              <kbd aria-hidden="true">/</kbd>
-            </label>
-          </div>
-          <div className="shelf-mobile-filters">
-            <select
-              aria-label={t("Lọc danh mục", "Filter by category")}
-              value={category}
-              onChange={(event) => setCategory(event.target.value)}
-            >
-              {categories.map((name) => (
-                <option key={name} value={name}>
-                  {name === "Tất cả"
-                    ? t("Mọi danh mục", "All categories")
-                    : categoryName(name)}
-                </option>
-              ))}
-            </select>
-            <button
-              className="site-button"
-              type="button"
-              aria-expanded={filtersOpen}
-              aria-controls="collection-filters"
-              onClick={() => setFiltersOpen(!filtersOpen)}
-            >
-              {t("Bộ lọc", "Filters")}
-              {filterCount > 0 && ` (${filterCount})`}
-            </button>
-          </div>
-          <div className="shelf-layout">
-            <aside
-              className="shelf-rail"
-              aria-label={t("Danh mục và bộ lọc", "Categories and filters")}
-            >
-              <div className="shelf-categories">
-                <h3>{t("Danh mục", "Categories")}</h3>
-                {categoryButton("Tất cả")}
-                {categoryGroups.map((group) => (
-                  <div
-                    className="shelf-category-group"
-                    role="group"
-                    aria-label={t(group.label, group.english)}
-                    key={group.label}
-                  >
-                    <p>{t(group.label, group.english)}</p>
-                    {group.names
-                      .filter((name) => categories.includes(name))
-                      .map(categoryButton)}
-                  </div>
-                ))}
-                {otherCategories.length > 0 && (
-                  <div className="shelf-category-group">
-                    {otherCategories.map(categoryButton)}
-                  </div>
-                )}
+          <div className="pages-index">
+            <header className="vl-directory">
+              <div>
+                <h1>
+                  {t("Block UI", "UI blocks")}
+                  <sup>{blocks.length}</sup>
+                </h1>
+                <p>
+                  {t(
+                    "Thử trực tiếp, chỉnh giao diện và lấy mã React.",
+                    "Try, customise and copy React components.",
+                  )}
+                </p>
               </div>
-              <div
-                className="gallery-filterbar shelf-filters"
-                id="collection-filters"
-                data-open={filtersOpen}
-              >
-                <label>
-                  {t("Phong cách", "Style")}
-                  <select
-                    aria-label={t("Lọc phong cách", "Filter by style")}
-                    value={styleFilter}
-                    onChange={(e) => setStyleFilter(e.target.value)}
-                  >
-                    <option value="all">
-                      {t("Tất cả phong cách", "All styles")}
-                    </option>
-                    {styles.map((s: { id: string; name: string }) => (
-                      <option key={s.id} value={s.id}>
-                        {styleName(s.id)}
-                      </option>
-                    ))}
-                  </select>
+              <div className="collection-bar vl-controls">
+                <label className="template-search">
+                  <Glyph name="search" />
+                  <input
+                    ref={searchField}
+                    aria-label={t("Tìm mẫu giao diện", "Search templates")}
+                    aria-keyshortcuts="/"
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={t("Tìm block…", "Find a block…")}
+                  />
+                  {!query && <kbd aria-hidden="true">/</kbd>}
                 </label>
-                <div className="gallery-color-filter">
-                  <span>{t("Màu sắc", "Color")}</span>
-                  <div>
-                    <button
-                      className={`all-colors ${colorFilter === "all" ? "selected" : ""}`}
-                      aria-label={t("Tất cả màu", "All colors")}
-                      aria-pressed={colorFilter === "all"}
-                      onClick={() => setColorFilter("all")}
-                    />
-                    {colors.map(
-                      (c: { id: string; name: string; hex: string }) => (
-                        <button
-                          key={c.id}
-                          title={colorName(c.id)}
-                          style={{ "--swatch": c.hex } as React.CSSProperties}
-                          className={colorFilter === c.id ? "selected" : ""}
-                          aria-label={`${t("Lọc màu", "Filter by")} ${colorName(c.id)}`}
-                          aria-pressed={colorFilter === c.id}
-                          onClick={() =>
-                            setColorFilter(colorFilter === c.id ? "all" : c.id)
-                          }
-                        />
-                      ),
-                    )}
-                  </div>
-                </div>
                 <button
-                  className="gallery-motion-filter"
-                  aria-pressed={onlyMotion}
-                  onClick={() => setOnlyMotion(!onlyMotion)}
+                  className="filter-trigger"
+                  aria-expanded={filtersOpen}
+                  aria-controls="collection-filters"
+                  onClick={() => setFiltersOpen((v) => !v)}
+                  aria-label={t("Bộ lọc", "Filters")}
                 >
-                  {t("Có chuyển động", "Animated")}{" "}
-                  <span>
-                    {
-                      presets.filter(hasMotion).length
-                    }
-                  </span>
+                  <Glyph name="filters" />
+                  <span>{t("Bộ lọc", "Filters")}</span>
+                  {filterCount > 0 && <b>{filterCount}</b>}
+                </button>
+                <button
+                  className="filter-trigger guide-trigger"
+                  onClick={openGuide}
+                  title={t("Xem cách dùng", "How to use VietBlock")}
+                  aria-label={t("Xem cách dùng", "How to use VietBlock")}
+                >
+                  <Glyph name="help" />
                 </button>
               </div>
-            </aside>
-            <div className="shelf-results">
-              <div className="gallery-results shelf-results-bar">
-                <p role="status">
-                  <strong>{visible.length}</strong>{" "}
-                  {t("mẫu", visible.length === 1 ? "template" : "templates")}
-                  {onlySaved
-                    ? t(" đã lưu", " saved")
-                    : category !== "Tất cả"
-                      ? ` · ${categoryName(category)}`
-                      : ""}
-                </p>
-                {hasFilters && (
-                  <button type="button" onClick={clear}>
-                    {t("Xóa bộ lọc", "Clear filters")}
-                  </button>
-                )}
-                <label className="gallery-sort">
-                  <span className="vb-sr-only">
-                    {t("Sắp xếp mẫu", "Sort templates")}
-                  </span>
+            </header>
+            <div className="vl-browser">
+              <Topics
+                en={english}
+                label={t("Vị trí và chức năng", "Placement and function")}
+                value={onlySaved ? "saved" : family}
+                count={visible.length}
+                options={[
+                  ["all", t("Tất cả", "All")],
+                  ...placements
+                    .filter(([slot]) => !liquid || glassAt(slot))
+                    .map(([id, vi, en]) => [id, t(vi, en)] as [string, string]),
+                  ["saved", t("Đã lưu", "Saved")],
+                ]}
+                onChange={(id) => {
+                  setPurpose("all");
+                  setOnlySaved(id === "saved");
+                  setFamily(id === "saved" ? "all" : id);
+                  setCategory("Tất cả");
+                }}
+              />
+              <div className="vl-filters">
+                <button
+                  className="vl-glass-filter"
+                  aria-pressed={liquid}
+                  onClick={() => {
+                    if (!liquid && !glassAt(family)) setFamily("all");
+                    setLiquid(!liquid);
+                    setPurpose("all");
+                    setCategory("Tất cả");
+                    setColorFilter("all");
+                    setStyleFilter("all");
+                  }}
+                >
+                  <i aria-hidden="true" />
+                  {t("Kính mờ", "Liquid glass")}
+                  {liquid && <Glyph name="check" />}
+                </button>
+                <label>
+                  <Glyph name="layers" />
                   <select
-                    aria-label={t("Sắp xếp mẫu", "Sort templates")}
-                    value={sort}
-                    onChange={(e) => setSort(e.target.value)}
+                    aria-label={t("Theo công dụng", "By purpose")}
+                    value={purpose}
+                    onChange={(e) => {
+                      setPurpose(e.target.value);
+                      setCategory("Tất cả");
+                    }}
                   >
-                    <option value="featured">{t("Đề xuất", "Featured")}</option>
-                    <option value="az">{t("Tên A–Z", "Name A–Z")}</option>
+                    <option value="all">
+                      {t("Mọi công dụng", "All uses")}
+                    </option>
+                    {blockGroups
+                      .filter((g) =>
+                        g.items.some(
+                          (id: string) =>
+                            inPlacement(id, family) &&
+                            (!liquid || glassIds.has(id)),
+                        ),
+                      )
+                      .map((g) => (
+                        <option value={g.id} key={g.id}>
+                          {t(g.vi, g.en)}
+                        </option>
+                      ))}
                   </select>
                 </label>
               </div>
-              <div className="catalog-grid gallery-grid">
-                {visible.slice(0, limit).map((b, index) => (
-                  <article
-                    className="catalog-card"
-                    key={b.id}
-                    style={
-                      {
-                        "--enter-delay": `${(index % 3) * 55}ms`,
-                      } as React.CSSProperties
-                    }
-                    onPointerMove={(e) => {
-                      if (!motion || e.pointerType !== "mouse") return;
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const x = (e.clientX - rect.left) / rect.width;
-                      const y = (e.clientY - rect.top) / rect.height;
-                      e.currentTarget.style.setProperty(
-                        "--tilt-x",
-                        `${(x - 0.5) * 9}deg`,
-                      );
-                      e.currentTarget.style.setProperty(
-                        "--tilt-y",
-                        `${(0.5 - y) * 7}deg`,
-                      );
-                      e.currentTarget.style.setProperty(
-                        "--pointer-x",
-                        `${x * 100}%`,
-                      );
-                      e.currentTarget.style.setProperty(
-                        "--pointer-y",
-                        `${y * 100}%`,
-                      );
-                    }}
-                    onPointerLeave={(e) => {
-                      e.currentTarget.style.setProperty("--tilt-x", "0deg");
-                      e.currentTarget.style.setProperty("--tilt-y", "0deg");
-                    }}
+            </div>
+          </div>
+          <div
+            id="collection-filters"
+            hidden={!filtersOpen}
+            className="block-facets"
+          >
+            <label>
+              {t("Danh mục", "Category")}
+              <select
+                value={category}
+                aria-label={t("Lọc danh mục", "Filter by category")}
+                onChange={(event) => setCategory(event.target.value)}
+              >
+                <option value="Tất cả">
+                  {t("Mọi danh mục", "All categories")}
+                </option>
+                {groups.map((group) => (
+                  <optgroup
+                    key={group.label}
+                    label={t(group.label, group.english)}
                   >
-                    <div
-                      className={`card-stage gallery-stage theme-stage-${b.theme}${b.fullscreen ? " scene-stage" : ""}`}
-                      data-block={b.blockId}
-                    >
-                      <div className="mini-demo" inert aria-hidden="true">
-                        <Demo
-                          id={b.blockId}
-                          locale={locale}
-                          theme={b.theme}
-                          color={b.color}
-                          motion={motion}
-                          preview
-                        />
-                      </div>
-                      <button
-                        className="stage-open"
-                        aria-label={`${t("Xem", "Preview")} ${blockName(b)} ${styleName(b.theme)} ${colorName(b.color)}`}
-                        onClick={() => open(b)}
-                      >
-                        <span className="preview-hover">
-                          {t("Xem & tùy chỉnh", "Preview & customize")}
-                        </span>
-                      </button>
-                      <button
-                        className={`save-card ${saved.includes(b.id) ? "is-saved" : ""}`}
-                        aria-label={`${saved.includes(b.id) ? t("Bỏ lưu", "Unsave") : t("Lưu", "Save")} ${blockName(b)} ${styleName(b.theme)}`}
-                        aria-pressed={saved.includes(b.id)}
-                        onClick={() => toggleSave(b.id)}
-                      >
-                        {saved.includes(b.id) ? "♥" : "♡"}
-                      </button>
-                    </div>
-                    <div className="catalog-card-body">
-                      <div>
-                        <span className="card-category">
-                          {categoryName(b.category)} · {styleName(b.theme)}
-                        </span>
-                        <span className="color-label">
-                          <i
-                            style={{
-                              background: colors.find(
-                                (c: { id: string }) => c.id === b.color,
-                              )?.hex,
-                            }}
-                          />
-                          {colorName(b.color)}
-                        </span>
-                      </div>
-                      <h3>
-                        <button onClick={() => open(b)}>{blockName(b)}</button>
-                      </h3>
-                      <p>{blockTag(b)}</p>
-                      <div className="card-footer">
-                        <button
-                          type="button"
-                          aria-label={`${t("Xem mẫu", "View template")} ${blockName(b)} ${styleName(b.theme)}`}
-                          onClick={() => open(b)}
-                        >
-                          {t("Xem mẫu", "Preview")}
-                        </button>
-                        <button
-                          aria-label={`${t("Lấy code", "Get code for")} ${blockName(b)} ${styleName(b.theme)}`}
-                          onClick={() => open(b, "code")}
-                        >
-                          <Icon name="code" size={15} />
-                          {t("Lấy code", "Get code")}
-                        </button>
-                        <button
-                          type="button"
-                          className="card-ai-action"
-                          aria-label={`${t("Dùng với AI", "Use with AI")} · ${blockName(b)} · ${styleName(b.theme)}`}
-                          onClick={() => {
-                            open(b, "ai");
-                            void copy(
-                              promptFor(b, b.theme, b.color),
-                              `template:${b.id}`,
-                            );
-                          }}
-                        >
-                          {t("Dùng với AI", "Use with AI")}
-                        </button>
-                      </div>
-                      {b.install && (
-                        <div className="card-install-actions">
-                          {b.install.demo && (
-                            <a className="site-button small" href={new URL(b.install.demo, installBase).href} target="_blank" rel="noopener noreferrer">
-                              {t("Demo Tiệm Mộc", "Tiệm Mộc demo")}
-                            </a>
-                          )}
-                          <button type="button" className="site-button small solid" onClick={() => open(b, "install")}>
-                            {t("Cài vào dự án", "Install in project")}
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  </article>
+                    {group.names.map(optionFor)}
+                  </optgroup>
+                ))}
+                {otherCategories.map(optionFor)}
+              </select>
+            </label>
+            <label>
+              {t("Phong cách", "Style")}
+              <select
+                aria-label={t("Lọc phong cách", "Filter by style")}
+                value={styleFilter}
+                onChange={(e) => setStyleFilter(e.target.value)}
+              >
+                <option value="all">
+                  {t("Tất cả phong cách", "All styles")}
+                </option>
+                {styles.map((s: { id: string; name: string }) => (
+                  <option key={s.id} value={s.id}>
+                    {styleName(s.id)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="gallery-color-filter">
+              <span>{t("Màu sắc", "Color")}</span>
+              <div>
+                <button
+                  className={`all-colors ${colorFilter === "all" ? "selected" : ""}`}
+                  aria-label={t("Tất cả màu", "All colors")}
+                  aria-pressed={colorFilter === "all"}
+                  onClick={() => setColorFilter("all")}
+                />
+                {colors.map((c: { id: string; name: string; hex: string }) => (
+                  <button
+                    key={c.id}
+                    title={colorName(c.id)}
+                    style={{ "--swatch": c.hex } as React.CSSProperties}
+                    className={colorFilter === c.id ? "selected" : ""}
+                    aria-label={`${t("Lọc màu", "Filter by")} ${colorName(c.id)}`}
+                    aria-pressed={colorFilter === c.id}
+                    onClick={() =>
+                      setColorFilter(colorFilter === c.id ? "all" : c.id)
+                    }
+                  />
                 ))}
               </div>
-              {visible.length > limit && (
-                <div className="load-more">
-                  <button
-                    className="site-button"
-                    onClick={() => setLimit((n) => n + 12)}
-                  >
-                    {t(
-                      `Xem thêm ${Math.min(12, visible.length - limit)} mẫu`,
-                      `Show ${Math.min(12, visible.length - limit)} more`,
-                    )}
-                  </button>
-                  <span>
-                    {t("Đang xem", "Showing")} {Math.min(limit, visible.length)}{" "}
-                    / {visible.length}
-                  </span>
-                </div>
+            </div>
+            <button
+              className="gallery-motion-filter"
+              aria-pressed={onlyMotion}
+              onClick={() => setOnlyMotion(!onlyMotion)}
+            >
+              {t("Có chuyển động", "Animated")}{" "}
+              <span>{familyBlocks.filter(hasMotion).length}</span>
+            </button>
+
+            <label className="gallery-sort">
+              <span>{t("Sắp xếp mẫu", "Sort templates")}</span>
+              <select
+                aria-label={t("Sắp xếp mẫu", "Sort templates")}
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+              >
+                <option value="featured">{t("Đề xuất", "Featured")}</option>
+                <option value="az">{t("Tên A–Z", "Name A–Z")}</option>
+              </select>
+            </label>
+          </div>
+          {(family === "assets" || hasFilters) && (
+            <div className="block-extras">
+              {family === "assets" && (
+                <button
+                  onClick={() => {
+                    setSceneOpen(true);
+                    sceneDialog.current?.showModal();
+                  }}
+                >
+                  <Glyph name="cube" />
+                  {t("Khám phá 3D", "3D playground")}
+                </button>
               )}
-              {!visible.length && (
-                <div className="catalog-empty">
-                  <Icon name="search" size={28} />
-                  <h3>
-                    {onlySaved
-                      ? t(
-                          "Chưa có mẫu đã lưu phù hợp",
-                          "No saved templates match",
-                        )
-                      : t("Chưa tìm thấy mẫu phù hợp", "No matching templates")}
-                  </h3>
-                  <p>
-                    {t(
-                      "Thử màu hoặc phong cách khác, hoặc lưu mẫu bằng nút trái tim.",
-                      "Try a different color or style, or use the heart button to save templates.",
-                    )}
-                  </p>
-                  <button className="site-button" onClick={clear}>
-                    {t("Xem tất cả mẫu", "Show all templates")}
-                  </button>
-                </div>
+              {hasFilters && (
+                <button onClick={clear}>
+                  {t("Xóa bộ lọc", "Clear filters")} <Glyph name="close" />
+                </button>
               )}
             </div>
+          )}
+          <div className="shelf-results">
+            <div className="catalog-grid gallery-grid">
+              {visible.slice(0, limit).map((b, index) => (
+                <article
+                  className="catalog-card"
+                  key={b.id}
+                  style={
+                    {
+                      "--enter-delay": `${(index % 3) * 55}ms`,
+                    } as React.CSSProperties
+                  }
+                  onPointerMove={(e) => {
+                    if (!motion || e.pointerType !== "mouse") return;
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width;
+                    const y = (e.clientY - rect.top) / rect.height;
+                    e.currentTarget.style.setProperty(
+                      "--tilt-x",
+                      `${(x - 0.5) * 9}deg`,
+                    );
+                    e.currentTarget.style.setProperty(
+                      "--tilt-y",
+                      `${(0.5 - y) * 7}deg`,
+                    );
+                    e.currentTarget.style.setProperty(
+                      "--pointer-x",
+                      `${x * 100}%`,
+                    );
+                    e.currentTarget.style.setProperty(
+                      "--pointer-y",
+                      `${y * 100}%`,
+                    );
+                  }}
+                  onPointerLeave={(e) => {
+                    e.currentTarget.style.setProperty("--tilt-x", "0deg");
+                    e.currentTarget.style.setProperty("--tilt-y", "0deg");
+                  }}
+                >
+                  <div
+                    className={`card-stage gallery-stage theme-stage-${b.theme}${b.fullscreen ? " scene-stage" : ""}`}
+                    data-material={b.slot ? "liquid" : undefined}
+                    data-block={b.blockId}
+                  >
+                    <div className="mini-demo" inert aria-hidden="true">
+                      <Demo
+                        id={b.blockId}
+                        locale={locale}
+                        theme={b.theme}
+                        color={b.color}
+                        motion={motion}
+                        preview
+                      />
+                    </div>
+                    <button
+                      className="stage-open"
+                      aria-label={`${t("Xem", "Preview")} ${blockName(b)} ${styleName(b.theme)} ${colorName(b.color)}`}
+                      onClick={() => open(b)}
+                    >
+                      <span className="preview-hover">
+                        {t("Xem & tùy chỉnh", "Preview & customize")}
+                      </span>
+                    </button>
+                    <button
+                      className={`save-card ${saved.includes(b.id) ? "is-saved" : ""}`}
+                      aria-label={`${saved.includes(b.id) ? t("Bỏ lưu", "Unsave") : t("Lưu", "Save")} ${blockName(b)} ${styleName(b.theme)}`}
+                      aria-pressed={saved.includes(b.id)}
+                      onClick={() => toggleSave(b.id)}
+                    >
+                      <Glyph name="heart" />
+                    </button>
+                  </div>
+                  <div className="block-caption">
+                    <div>
+                      <h3>
+                        <button title={blockTag(b)} onClick={() => open(b)}>
+                          {blockName(b)}
+                        </button>
+                      </h3>
+                      <p>
+                        {placements.find(
+                          ([key]) => key === placementOf(b.blockId),
+                        )?.[english ? 2 : 1] ?? categoryName(b.category)}{" "}
+                        <span>·</span> {styleName(b.theme)}
+                        <i
+                          title={colorName(b.color)}
+                          aria-label={colorName(b.color)}
+                          style={{
+                            background: colors.find(
+                              (c: { id: string }) => c.id === b.color,
+                            )?.hex,
+                          }}
+                        />
+                      </p>
+                    </div>
+                    <div className="block-quick">
+                      <button
+                        title={t("Lấy code", "Get code")}
+                        aria-label={
+                          t("Lấy code", "Get code for") +
+                          " " +
+                          blockName(b) +
+                          " " +
+                          styleName(b.theme)
+                        }
+                        onClick={() => open(b, "code")}
+                      >
+                        <Glyph name="code" />
+                      </button>
+                      <button
+                        className="card-ai-action"
+                        title={t("Dùng với AI", "Use with AI")}
+                        aria-label={
+                          t("Dùng với AI", "Use with AI") +
+                          " · " +
+                          blockName(b) +
+                          " · " +
+                          styleName(b.theme)
+                        }
+                        onClick={() => {
+                          open(b, "ai");
+                          void copy(
+                            promptFor(b, b.theme, b.color),
+                            "template:" + b.id,
+                          );
+                        }}
+                      >
+                        AI
+                      </button>
+                      {b.install && (
+                        <button
+                          title={t("Cài vào dự án", "Install in project")}
+                          aria-label={
+                            t("Cài vào dự án", "Install in project") +
+                            " · " +
+                            blockName(b) +
+                            " · " +
+                            styleName(b.theme)
+                          }
+                          onClick={() => open(b, "install")}
+                        >
+                          <Glyph name="down" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            {visible.length > limit && (
+              <div className="load-more">
+                <button
+                  className="site-button"
+                  onClick={() => setLimit((n) => n + 12)}
+                >
+                  {t(
+                    `Xem thêm ${Math.min(12, visible.length - limit)} mẫu`,
+                    `Show ${Math.min(12, visible.length - limit)} more`,
+                  )}
+                </button>
+                <span>
+                  {t("Đang xem", "Showing")} {Math.min(limit, visible.length)} /{" "}
+                  {visible.length}
+                </span>
+              </div>
+            )}
+            {!visible.length && (
+              <div className="catalog-empty">
+                <Icon name="search" size={28} />
+                <h3>
+                  {onlySaved
+                    ? t(
+                        "Chưa có mẫu đã lưu phù hợp",
+                        "No saved templates match",
+                      )
+                    : t("Chưa tìm thấy mẫu phù hợp", "No matching templates")}
+                </h3>
+                <p>
+                  {t(
+                    "Thử màu hoặc phong cách khác, hoặc lưu mẫu bằng nút trái tim.",
+                    "Try a different color or style, or use the heart button to save templates.",
+                  )}
+                </p>
+                <button className="site-button" onClick={clear}>
+                  {t("Xem tất cả mẫu", "Show all templates")}
+                </button>
+              </div>
+            )}
           </div>
         </section>
         <section className="shelf-install" aria-labelledby="install-title">
@@ -1173,10 +1272,7 @@ function App() {
                 "Install one template with a command, download a standalone ZIP, or get the full React library.",
               )}
             </p>
-            <button
-              className="site-button small"
-              onClick={openGuide}
-            >
+            <button className="site-button small" onClick={openGuide}>
               {t("Xem hướng dẫn", "Read the guide")}
             </button>
           </div>
@@ -1198,10 +1294,31 @@ function App() {
           presetCount={presets.length}
         />
       </main>
-      <ProjectFooter
-        locale={locale}
-        openGuide={openGuide}
-      />
+      <dialog
+        ref={sceneDialog}
+        className="art-dialog"
+        {...backdropHandlers}
+        onClose={() => setSceneOpen(false)}
+        aria-label={t("Khám phá 3D", "3D playground")}
+      >
+        <button
+          aria-label={t("Đóng", "Close")}
+          className="art-close"
+          onClick={() => sceneDialog.current?.close()}
+        >
+          <Glyph name="close" />
+        </button>
+        {sceneOpen && (
+          <StudioScene
+            locale={locale}
+            motion={motion}
+            onToggleMotion={
+              reduced ? undefined : () => setMotionPaused((paused) => !paused)
+            }
+          />
+        )}
+      </dialog>
+      <ProjectFooter locale={locale} openGuide={openGuide} />
       <dialog
         className={`block-dialog${fullscreen ? " block-dialog-fullscreen" : ""}`}
         ref={dialog}
@@ -1211,6 +1328,7 @@ function App() {
         onClose={(event) => {
           if (event.target !== event.currentTarget || event.currentTarget.open)
             return;
+          setShowInfo(false);
           setActive(null);
           setTemplateUrl(null);
         }}
@@ -1293,319 +1411,445 @@ function App() {
               </p>
             )}
           </>
-        ) : active && (
-          <>
-            <header className="block-dialog-head">
-              <div>
-                <span className="section-kicker">
-                  {categoryName(active.category)} / {active.component}
-                </span>
-                <h2>{blockName(active)}</h2>
-              </div>
-              <button
-                className="close-button"
-                aria-label={t("Đóng mẫu", "Close template")}
-                onClick={() => dialog.current?.close()}
-              >
-                <Icon name="close" />
-              </button>
-            </header>
-            <div
-              className="site-dialog-body"
-              tabIndex={0}
-              role="region"
-              aria-label={t("Nội dung mẫu", "Template content")}
-            >
-              <p className="block-description">{blockDescription(active)}</p>
-              <div className="block-dialog-toolbar">
-                <div className="view-tabs">
-                  {[
-                    ["preview", t("Xem thử", "Preview")],
-                    ["code", t("Mã nguồn", "Source code")],
-                    ["install", t("Cách sử dụng", "Usage")],
-                    ["ai", t("Dùng với AI", "Use with AI")],
-                  ].map(([key, label]) => (
+        ) : (
+          active && (
+            <>
+              <header className="demo-tools">
+                <div className="demo-title">
+                  <h2>{blockName(active)}</h2>
+                  <button
+                    className="demo-icon"
+                    aria-label={t("Thông tin mẫu", "About this block")}
+                    title={t("Thông tin mẫu", "About this block")}
+                    aria-expanded={showInfo}
+                    aria-controls="demo-description"
+                    onClick={() => {
+                      setShowInfo(!showInfo);
+                      if (!showInfo)
+                        dialog.current
+                          ?.querySelector(".site-dialog-body")
+                          ?.scrollTo(0, 0);
+                    }}
+                  >
+                    <Glyph name="info" />
+                  </button>
+                </div>
+                <div
+                  className="demo-modes"
+                  role="group"
+                  aria-label={t("Chế độ xem", "View mode")}
+                >
+                  {(
+                    [
+                      ["preview", "eye", t("Xem thử", "Preview")],
+                      ["code", "code", t("Mã nguồn", "Source code")],
+                      ["install", "book", t("Cách sử dụng", "Usage")],
+                      ["ai", "sparkles", t("Dùng với AI", "Use with AI")],
+                    ] as const
+                  ).map(([key, icon, label]) => (
                     <button
                       key={key}
-                      className={mode === key ? "active" : ""}
+                      className="demo-icon"
+                      aria-label={label}
+                      title={label}
                       aria-pressed={mode === key}
                       autoFocus={active.fullscreen && mode === key}
                       onClick={() => setMode(key)}
                     >
-                      {label}
+                      <Glyph name={icon} />
                     </button>
                   ))}
                 </div>
-                <button
-                  className="site-button small"
-                  onClick={download}
-                  disabled={downloading}
-                >
-                  <Icon name="download" size={16} />
-                  {downloading
-                    ? t("Đang đóng gói…", "Preparing ZIP…")
-                    : t("Tải mẫu ZIP", "Download ZIP")}
-                </button>
-              </div>
-              <div className="customize-bar">
-                <label>
-                  {t("Thiết kế", "Style")}
-                  <select
-                    aria-label={t("Phong cách mẫu đang xem", "Preview style")}
-                    value={theme}
-                    onChange={(e) => {
-                      setTheme(e.target.value as UI.ThemeStyle);
-                      setFeedback(null);
-                    }}
-                  >
-                    {styles.map((s: { id: string; name: string }) => (
-                      <option key={s.id} value={s.id}>
-                        {styleName(s.id)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <div className="customize-colors">
-                  <span>{t("Màu", "Color")}</span>
-                  {colors.map(
-                    (c: { id: string; name: string; hex: string }) => (
-                      <button
-                        key={c.id}
-                        title={colorName(c.id)}
-                        style={{ "--swatch": c.hex } as React.CSSProperties}
-                        aria-label={`${t("Dùng màu", "Use")} ${colorName(c.id)}`}
-                        aria-pressed={color === c.id}
-                        className={color === c.id ? "selected" : ""}
-                        onClick={() => {
-                          setColor(c.id as UI.ThemeColor);
-                          setFeedback(null);
-                        }}
-                      />
-                    ),
-                  )}
-                </div>
-                <span className="customize-label">
-                  {styleName(theme)} · {colorName(color)}
-                </span>
-              </div>
-              {mode === "preview" && (
-                <>
-                  <div className="preview-options">
-                    <span>
-                      {t(
-                        "Demo tương tác · Dữ liệu mẫu",
-                        demoLocale === "en"
-                          ? "Interactive preview · Sample content"
-                          : "Interactive preview · Vietnamese sample content",
-                      )}
-                    </span>
-                    <div>
-                      <button
-                        aria-pressed={!mobile}
-                        onClick={() => setMobile(false)}
-                      >
-                        Desktop
-                      </button>
-                      <button
-                        aria-pressed={mobile}
-                        onClick={() => setMobile(true)}
-                      >
-                        Mobile
-                      </button>
-                    </div>
-                  </div>
-                  <div className={`block-live-stage live-stage-${theme}`}>
-                    <div
-                      className={`live-frame ${mobile ? "mobile" : ""}`}
-                      lang={demoLocale}
+                <div className="demo-actions">
+                  {variations.length > 1 && (
+                    <button
+                      className="demo-icon demo-variant"
+                      type="button"
+                      onClick={nextVariant}
+                      aria-label={variantLabel}
+                      title={variantLabel}
                     >
-                      {liveDemo}
-                    </div>
+                      <Glyph name="layers" />
+                      <span>
+                        {variantIndex < 0 ? "–" : variantIndex + 1}/
+                        {variations.length}
+                      </span>
+                    </button>
+                  )}
+                  <button
+                    className="demo-icon demo-zip"
+                    aria-label={
+                      downloading
+                        ? t("Đang đóng gói…", "Preparing ZIP…")
+                        : t("Tải mẫu ZIP", "Download ZIP")
+                    }
+                    title={t("Tải mẫu ZIP", "Download ZIP")}
+                    onClick={download}
+                    disabled={downloading}
+                  >
+                    <Glyph name="down" />
+                    {downloading ? "…" : "ZIP"}
+                  </button>
+                  <button
+                    className="demo-icon"
+                    aria-label={t("Đóng mẫu", "Close template")}
+                    title={t("Đóng mẫu", "Close template")}
+                    onClick={() => dialog.current?.close()}
+                  >
+                    <Glyph name="close" />
+                  </button>
+                </div>
+                <div className="demo-appearance">
+                  <label title={t("Phong cách mẫu đang xem", "Preview style")}>
+                    <Glyph name="palette" />
+                    <select
+                      aria-label={t("Phong cách mẫu đang xem", "Preview style")}
+                      value={theme}
+                      onChange={(e) => {
+                        setTheme(e.target.value as UI.ThemeStyle);
+                        setFeedback(null);
+                      }}
+                    >
+                      {styles.map((s: { id: string; name: string }) => (
+                        <option key={s.id} value={s.id}>
+                          {styleName(s.id)}
+                        </option>
+                      ))}
+                    </select>
+                    <Glyph name="chevron" />
+                  </label>
+                  <div
+                    className="demo-swatches"
+                    role="group"
+                    aria-label={t("Màu", "Color")}
+                  >
+                    {colors.map(
+                      (c: { id: string; name: string; hex: string }) => (
+                        <button
+                          key={c.id}
+                          title={colorName(c.id)}
+                          style={{ "--swatch": c.hex } as React.CSSProperties}
+                          aria-label={`${t("Dùng màu", "Use")} ${colorName(c.id)}`}
+                          aria-pressed={color === c.id}
+                          onClick={() => {
+                            setColor(c.id as UI.ThemeColor);
+                            setFeedback(null);
+                          }}
+                        >
+                          {color === c.id && <Glyph name="check" />}
+                        </button>
+                      ),
+                    )}
                   </div>
-                </>
-              )}
-              {mode === "code" && (
-                <div className="code-section">
-                  {!requestedSource ? (
-                    <p role="status">
-                      {t("Đang tải mã nguồn…", "Loading source code…")}
-                    </p>
-                  ) : !requestedSource.files ? (
-                    <div>
-                      <p role="alert">
-                        {t(
-                          "Chưa tải được mã nguồn.",
-                          "Couldn't load the source code.",
-                        )}
-                      </p>
-                      <button
-                        className="site-button small"
-                        type="button"
-                        onClick={() => setSourceResult(null)}
+                </div>
+                {mode === "preview" && (
+                  <div
+                    className="demo-devices"
+                    role="group"
+                    aria-label={t("Thiết bị", "Device")}
+                  >
+                    {(["monitor", "phone"] as const).map((icon) => {
+                      const phone = icon === "phone";
+                      const label = phone
+                        ? t("Điện thoại", "Mobile")
+                        : t("Máy tính", "Desktop");
+                      return (
+                        <button
+                          key={icon}
+                          className="demo-icon"
+                          aria-label={label}
+                          title={label}
+                          aria-pressed={mobile === phone}
+                          onClick={() => setMobile(phone)}
+                        >
+                          <Glyph name={icon} />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </header>
+              <div
+                className="site-dialog-body"
+                tabIndex={0}
+                role="region"
+                aria-label={t("Nội dung mẫu", "Template content")}
+              >
+                <div id="demo-description" hidden={!showInfo}>
+                  <strong>
+                    {categoryName(active.category)} / {active.component}
+                  </strong>
+                  <p>{blockDescription(active)}</p>
+                  <small>
+                    {t(
+                      "Demo tương tác · Dữ liệu mẫu",
+                      demoLocale === "en"
+                        ? "Interactive preview · Sample content"
+                        : "Interactive preview · Vietnamese sample content",
+                    )}
+                  </small>
+                </div>
+                {mode === "preview" && (
+                  <>
+                    <div className={`block-live-stage live-stage-${theme}`}>
+                      <div
+                        className={`live-frame ${mobile ? "mobile" : ""}`}
+                        lang={demoLocale}
                       >
-                        {t("Thử lại", "Retry")}
-                      </button>
-                    </div>
-                  ) : (
-                    <>
-                      <div className="file-tabs">
-                        {sources.map((s) => (
-                          <button
-                            key={s.name}
-                            className={file === s.name ? "active" : ""}
-                            aria-pressed={file === s.name}
-                            onClick={() => setFile(s.name)}
-                          >
-                            {s.name}
-                          </button>
-                        ))}
+                        {liveDemo}
                       </div>
-                      <div className="code-actions">
-                        <span>
+                    </div>
+                  </>
+                )}
+                {mode === "code" && (
+                  <div className="code-section">
+                    {!requestedSource ? (
+                      <p role="status">
+                        {t("Đang tải mã nguồn…", "Loading source code…")}
+                      </p>
+                    ) : !requestedSource.files ? (
+                      <div>
+                        <p role="alert">
                           {t(
-                            "App.tsx cập nhật theo lựa chọn thiết kế và màu.",
-                            "App.tsx reflects the selected style and color.",
+                            "Chưa tải được mã nguồn.",
+                            "Couldn't load the source code.",
                           )}
-                        </span>
-                        <button onClick={() => copy(sourceText)}>
-                          <Icon name="copy" size={15} />
-                          {t("Sao chép file", "Copy file")}
+                        </p>
+                        <button
+                          className="site-button small"
+                          type="button"
+                          onClick={() => setSourceResult(null)}
+                        >
+                          {t("Thử lại", "Retry")}
                         </button>
                       </div>
-                      <pre className="source-code">
-                        <code>{sourceText}</code>
-                      </pre>
-                    </>
-                  )}
-                </div>
-              )}
-              {mode === "install" && (
-                <div className="install-section">
-                  {cliCommand && (
-                    <div className="block-cli-install">
-                      <h3>{t("Cài riêng mẫu này", "Install this template")}</h3>
-                      <p>{t(
-                        "Chạy lệnh trong thư mục dự án React với Node.js 22.12 trở lên.",
-                        "Run this command from your React project folder with Node.js 22.12 or newer.",
-                      )}</p>
-                      <pre><code>{cliCommand}</code></pre>
-                      <button type="button" className="site-button small solid" onClick={() => void copy(cliCommand)}>
-                        <Icon name="copy" size={15} />
-                        {t("Sao chép lệnh cài", "Copy install command")}
-                      </button>
-                      {message && <p className="dialog-feedback" role="status">{message}</p>}
-                      <p>{t("Import", "Import")} <code>{active.component}</code> {t("và", "and")} <code>styles.css</code>{" "}
-                        {t("từ thư mục", "from")} <code>src/vietblock/{active.blockId}</code>{" "}
-                        {t("hoặc", "or")} <code>vietblock/{active.blockId}</code> {t("nếu dự án không có thư mục src.", "if your project has no src folder.")}
-                      </p>
-                      <p>{t(
-                        "Lệnh cài dùng CSS mặc định. Chọn Tải mẫu ZIP để lấy phong cách và màu đang xem.",
-                        "The command uses the default CSS. Download the ZIP to keep the selected style and color.",
-                      )}</p>
-                    </div>
-                  )}
-                  <h3>
-                    {cliCommand
-                      ? t("Dùng gói thư viện đầy đủ", "Use the complete library")
-                      : t("Dùng trong dự án React", "Use in a React project")}
-                  </h3>
-                  <p>
-                    {t(
-                      "Tải gói thư viện, đặt vào thư mục dự án rồi cài đặt.",
-                      "Download the package, place it in your project folder, and install it.",
+                    ) : (
+                      <>
+                        <div className="file-tabs">
+                          {sources.map((s) => (
+                            <button
+                              key={s.name}
+                              className={file === s.name ? "active" : ""}
+                              aria-pressed={file === s.name}
+                              onClick={() => setFile(s.name)}
+                            >
+                              {s.name}
+                            </button>
+                          ))}
+                        </div>
+                        <div className="code-actions">
+                          <span>
+                            {t(
+                              "App.tsx cập nhật theo lựa chọn thiết kế và màu.",
+                              "App.tsx reflects the selected style and color.",
+                            )}
+                          </span>
+                          <button onClick={() => copy(sourceText)}>
+                            <Icon name="copy" size={15} />
+                            {t("Sao chép file", "Copy file")}
+                          </button>
+                        </div>
+                        <pre className="source-code">
+                          <code>{sourceText}</code>
+                        </pre>
+                      </>
                     )}
-                  </p>
-                  <CopyCode
-                    text="npm install ./viet-ui-blocks-0.4.0.tgz"
-                    copy={copy}
-                    locale={locale}
-                  />
-                  <CopyCode text={usage} copy={copy} locale={locale} />
-                  <h3>
-                    {t(
-                      "Tải riêng mẫu đang xem",
-                      "Run the standalone template",
+                  </div>
+                )}
+                {mode === "install" && (
+                  <div className="install-section">
+                    {cliCommand && (
+                      <div className="block-cli-install">
+                        {active.install?.demo && (
+                          <a
+                            className="site-button small"
+                            href={
+                              new URL(active.install.demo, installBase).href
+                            }
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {t("Demo Tiệm Mộc", "Tiệm Mộc demo")} ↗
+                          </a>
+                        )}
+                        <h3>
+                          {t("Cài riêng mẫu này", "Install this template")}
+                        </h3>
+                        <p>
+                          {t(
+                            "Chạy lệnh trong thư mục dự án React với Node.js 22.12 trở lên.",
+                            "Run this command from your React project folder with Node.js 22.12 or newer.",
+                          )}
+                        </p>
+                        <pre>
+                          <code>{cliCommand}</code>
+                        </pre>
+                        <button
+                          type="button"
+                          className="site-button small solid"
+                          onClick={() => void copy(cliCommand)}
+                        >
+                          <Icon name="copy" size={15} />
+                          {t("Sao chép lệnh cài", "Copy install command")}
+                        </button>
+                        {message && (
+                          <p className="dialog-feedback" role="status">
+                            {message}
+                          </p>
+                        )}
+                        <p>
+                          {t("Import", "Import")}{" "}
+                          <code>{active.component}</code> {t("và", "and")}{" "}
+                          <code>styles.css</code> {t("từ thư mục", "from")}{" "}
+                          <code>src/vietblock/{active.blockId}</code>{" "}
+                          {t("hoặc", "or")}{" "}
+                          <code>vietblock/{active.blockId}</code>{" "}
+                          {t(
+                            "nếu dự án không có thư mục src.",
+                            "if your project has no src folder.",
+                          )}
+                        </p>
+                        <p>
+                          {t(
+                            "Lệnh cài dùng CSS mặc định. Chọn Tải mẫu ZIP để lấy phong cách và màu đang xem.",
+                            "The command uses the default CSS. Download the ZIP to keep the selected style and color.",
+                          )}
+                        </p>
+                      </div>
                     )}
-                  </h3>
-                  <p>
-                    {t(
-                      "Tải ZIP và giải nén. File",
-                      "Download and unzip the template.",
-                    )}{" "}
-                    <code>App.tsx</code> {t("dùng phong cách", "uses")}{" "}
-                    <strong>{styleName(theme)}</strong> {t("và màu", "and")}{" "}
-                    <strong>{colorName(color)}</strong>. {t("Chạy", "Run")}{" "}
-                    <code>npm install</code> {t("rồi", "and then")}{" "}
-                    <code>npm run dev</code>.
-                  </p>
-                  <h3>{t("Dữ liệu và callback", "Data and callbacks")}</h3>
-                  <div className="props-scroll">
-                    <table className="props-table">
-                      <thead>
-                        <tr>
-                          <th>Prop</th>
-                          <th>{t("Kiểu", "Type")}</th>
-                          <th>{t("Công dụng", "Description")}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {active.props.map(([name, type, description]) => (
-                          <tr key={name}>
-                            <td>
-                              <code>{name}</code>
-                            </td>
-                            <td>
-                              <code>{type}</code>
-                            </td>
-                            <td>
-                              {english
-                                ? (englishProps[active.blockId]?.[name] ??
-                                  "Data or callback supplied by your app. See the TypeScript interface for the full list of props.")
-                                : description}
-                            </td>
+                    <h3>
+                      {cliCommand
+                        ? t(
+                            "Dùng gói thư viện đầy đủ",
+                            "Use the complete library",
+                          )
+                        : t("Dùng trong dự án React", "Use in a React project")}
+                    </h3>
+                    <p>
+                      {t(
+                        "Tải gói thư viện, đặt vào thư mục dự án rồi cài đặt.",
+                        "Download the package, place it in your project folder, and install it.",
+                      )}
+                    </p>
+                    <CopyCode
+                      text="npm install ./viet-ui-blocks-0.4.0.tgz"
+                      copy={copy}
+                      locale={locale}
+                    />
+                    <CopyCode text={usage} copy={copy} locale={locale} />
+                    <h3>
+                      {t(
+                        "Tải riêng mẫu đang xem",
+                        "Run the standalone template",
+                      )}
+                    </h3>
+                    <p>
+                      {t(
+                        "Tải ZIP và giải nén. File",
+                        "Download and unzip the template.",
+                      )}{" "}
+                      <code>App.tsx</code> {t("dùng phong cách", "uses")}{" "}
+                      <strong>{styleName(theme)}</strong> {t("và màu", "and")}{" "}
+                      <strong>{colorName(color)}</strong>. {t("Chạy", "Run")}{" "}
+                      <code>npm install</code> {t("rồi", "and then")}{" "}
+                      <code>npm run dev</code>.
+                    </p>
+                    <h3>{t("Dữ liệu và callback", "Data and callbacks")}</h3>
+                    <div className="props-scroll">
+                      <table className="props-table">
+                        <thead>
+                          <tr>
+                            <th>Prop</th>
+                            <th>{t("Kiểu", "Type")}</th>
+                            <th>{t("Công dụng", "Description")}</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {active.props.map(([name, type, description]) => (
+                            <tr key={name}>
+                              <td>
+                                <code>{name}</code>
+                              </td>
+                              <td>
+                                <code>{type}</code>
+                              </td>
+                              <td>
+                                {english
+                                  ? (englishProps[active.blockId]?.[name] ??
+                                    "Data or callback supplied by your app. See the TypeScript interface for the full list of props.")
+                                  : description}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="install-note">
+                      {t(
+                        "Cài thư viện từ file .tgz. Giao dịch, tài khoản và số liệu trong demo đều mô phỏng.",
+                        "Install the library from the downloaded .tgz file. Demo transactions, accounts, and metrics are simulated.",
+                      )}
+                    </p>
                   </div>
-                  <p className="install-note">
-                    {t(
-                      "Cài thư viện từ file .tgz. Giao dịch, tài khoản và số liệu trong demo đều mô phỏng.",
-                      "Install the library from the downloaded .tgz file. Demo transactions, accounts, and metrics are simulated.",
+                )}
+                {mode === "ai" && (
+                  <section
+                    className="install-section ai-prompt-panel"
+                    aria-labelledby="template-ai-title"
+                  >
+                    <h3 id="template-ai-title">
+                      {t("Prompt cho dự án của bạn", "Prompt for your project")}
+                    </h3>
+                    <p>
+                      {t(
+                        "Dán prompt vào Codex, Claude Code hoặc Antigravity khi đang mở dự án React.",
+                        "Paste this prompt into Codex, Claude Code, or Antigravity with your React project open.",
+                      )}
+                    </p>
+                    {message && (
+                      <p role="status" className="dialog-feedback">
+                        {message}
+                      </p>
                     )}
-                  </p>
-                </div>
-              )}
-              {mode === "ai" && (
-                <section className="install-section ai-prompt-panel" aria-labelledby="template-ai-title">
-                  <h3 id="template-ai-title">{t("Prompt cho dự án của bạn", "Prompt for your project")}</h3>
-                  <p>{t("Dán prompt vào Codex, Claude Code hoặc Antigravity khi đang mở dự án React.", "Paste this prompt into Codex, Claude Code, or Antigravity with your React project open.")}</p>
-                  {message && <p role="status" className="dialog-feedback">{message}</p>}
-                  <textarea
-                    className="ai-prompt-text"
-                    aria-label={t("Prompt để sao chép", "Prompt to copy")}
-                    value={promptFor(active, theme, color)}
-                    readOnly
-                    rows={8}
-                  />
-                  <div className="ai-guide-links">
-                    <button type="button" className="site-button solid" onClick={() => copy(promptFor(active, theme, color), activeTarget)}>
-                      <Icon name="copy" size={16} />
-                      {t("Sao chép prompt", "Copy prompt")}
-                    </button>
-                    <a className="site-button" href="https://github.com/minh-kendo25/VietBlock/blob/main/docs/ai.md" target="_blank" rel="noreferrer">
-                      {t("Hướng dẫn MCP", "MCP setup")}
-                    </a>
-                  </div>
-                </section>
-              )}
-              {message && mode !== "ai" && !(mode === "install" && active.install) && (
-                <p className="dialog-feedback" role="status">
-                  {message}
-                </p>
-              )}
-            </div>
-          </>
+                    <textarea
+                      className="ai-prompt-text"
+                      aria-label={t("Prompt để sao chép", "Prompt to copy")}
+                      value={promptFor(active, theme, color)}
+                      readOnly
+                      rows={8}
+                    />
+                    <div className="ai-guide-links">
+                      <button
+                        type="button"
+                        className="site-button solid"
+                        onClick={() =>
+                          copy(promptFor(active, theme, color), activeTarget)
+                        }
+                      >
+                        <Icon name="copy" size={16} />
+                        {t("Sao chép prompt", "Copy prompt")}
+                      </button>
+                      <a
+                        className="site-button"
+                        href="https://github.com/minh-kendo25/VietBlock/blob/main/docs/ai.md"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {t("Hướng dẫn MCP", "MCP setup")}
+                      </a>
+                    </div>
+                  </section>
+                )}
+                {message &&
+                  mode !== "ai" &&
+                  !(mode === "install" && active.install) && (
+                    <p className="dialog-feedback" role="status">
+                      {message}
+                    </p>
+                  )}
+              </div>
+            </>
+          )
         )}
       </dialog>
       <dialog
@@ -1645,33 +1889,41 @@ function App() {
           <div className="install-section guide-quickstart">
             <p className="guide-intro">
               {t(
-                "VietBlock có các mẫu giao diện React. Bạn có thể thử từng mẫu ngay trên web rồi lấy mã khi cần.",
-                "VietBlock is a library of React templates. Try any template in your browser and take the code when you need it.",
+                "Mở Trang mẫu để thử cả website. Chọn Ghép block để kéo thả các phần và tải trang dưới dạng ZIP. Nếu chỉ cần một phần, hãy tìm trong Block UI.",
+                "Open Pages to try a full website. Use Builder to rearrange sections and download a ZIP. For a single component, browse UI blocks.",
               )}
             </p>
             <ol className="guide-steps">
               <li>
                 <strong>{t("Tìm mẫu", "Find a template")}</strong>
-                <p>{t(
-                  "Vào Bộ sưu tập, tìm theo tên hoặc lọc theo danh mục. Bấm trái tim để xem lại mẫu trong mục Đã lưu.",
-                  "Go to Collection, search by name or filter by category. Use the heart to keep a template in Saved.",
-                )}</p>
+                <p>
+                  {t(
+                    "Trong Block UI, tìm theo tên hoặc mở Bộ lọc để chọn danh mục, kiểu và màu. Bấm trái tim để xem lại mẫu trong mục Đã lưu.",
+                    "In UI blocks, search by name or open Filters to select a category, style and color. Use the heart to keep a template in Saved.",
+                  )}
+                </p>
               </li>
               <li>
-                <strong>{t("Thử và đổi giao diện", "Try it and change the design")}</strong>
-                <p>{t(
-                  "Bấm Xem mẫu rồi thao tác trực tiếp với bản demo. Đổi Thiết kế, Màu hoặc chọn Mobile để xem trên khung điện thoại.",
-                  "Select Preview to interact with the demo. Change the style or color, or select Mobile to see it in a phone-sized frame.",
-                )}</p>
+                <strong>
+                  {t("Thử và đổi giao diện", "Try it and change the design")}
+                </strong>
+                <p>
+                  {t(
+                    "Bấm ảnh hoặc tên block để mở bản demo. Đổi Thiết kế, Màu hoặc chọn Mobile để xem trên khung điện thoại.",
+                    "Select the preview image or block name to open the demo. Change the style or color, or select Mobile to see it in a phone-sized frame.",
+                  )}
+                </p>
               </li>
               <li>
-                <strong>{t("Lấy mẫu về dùng", "Use it in your project")}</strong>
+                <strong>
+                  {t("Lấy mẫu về dùng", "Use it in your project")}
+                </strong>
                 <ul className="guide-options">
                   <li>
                     <strong>{t("Cài vào dự án", "Install in project")}</strong>
                     {t(
-                      " — Sao chép lệnh từ thẻ mẫu rồi chạy trong thư mục dự án React. Lệnh chép component và CSS riêng.",
-                      " — Copy the command from the template card and run it in your React project folder. It copies the component and its CSS.",
+                      " — Bấm nút mũi tên xuống bên cạnh tên block. Sao chép lệnh cài rồi chạy trong thư mục dự án React. Lệnh chép component và CSS riêng.",
+                      " — Select the down arrow by the block name. Copy the install command and run it in your React project folder. It copies the component and its CSS.",
                     )}
                   </li>
                   <li>
@@ -1680,7 +1932,9 @@ function App() {
                       " — Giữ thiết kế và màu đang xem. Giải nén, chạy ",
                       " — Keep the selected style and color. Unzip the file, run ",
                     )}
-                    <code>npm install</code>{t(" rồi ", " then ")}<code>npm run dev</code>.
+                    <code>npm install</code>
+                    {t(" rồi ", " then ")}
+                    <code>npm run dev</code>.
                   </li>
                   <li>
                     <strong>{t("Dùng với AI", "Use with AI")}</strong>
@@ -1767,8 +2021,8 @@ function App() {
                   một khởi đầu đẹp.
                 </strong>
                 <p>
-                  Ắ Ằ Ẳ Ẵ Ặ · Ấ Ầ Ẩ Ẫ Ậ · Ế Ề Ể Ễ Ệ · Ố Ồ Ổ Ỗ Ộ · Ớ Ờ Ở Ỡ Ợ · Ứ Ừ
-                  Ử Ữ Ự · Đ đ ₫
+                  Ắ Ằ Ẳ Ẵ Ặ · Ấ Ầ Ẩ Ẫ Ậ · Ế Ề Ể Ễ Ệ · Ố Ồ Ổ Ỗ Ộ · Ớ Ờ Ở Ỡ Ợ · Ứ
+                  Ừ Ử Ữ Ự · Đ đ ₫
                 </p>
               </div>
               <h3>{t("Tùy chỉnh thiết kế", "Customize the design")}</h3>
@@ -1779,7 +2033,9 @@ function App() {
                   "offers six styles and eight palettes. Pass your data and callbacks through the component props.",
                 )}
               </p>
-              <h3 id="ai-guide-title">{t("Dùng VietBlock với AI", "Use VietBlock with AI")}</h3>
+              <h3 id="ai-guide-title">
+                {t("Dùng VietBlock với AI", "Use VietBlock with AI")}
+              </h3>
               <p>
                 {t(
                   "Kết nối MCP trong Codex, Claude Code hoặc Antigravity để AI tìm mẫu theo mô tả, xem cách dùng và đọc mã nguồn từ bản clone.",
@@ -1787,13 +2043,20 @@ function App() {
                 )}
               </p>
               <div className="ai-guide-links">
-                <a className="site-button" href="https://github.com/minh-kendo25/VietBlock/blob/main/docs/ai.md" target="_blank" rel="noreferrer">
+                <a
+                  className="site-button"
+                  href="https://github.com/minh-kendo25/VietBlock/blob/main/docs/ai.md"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {t("Cài đặt MCP", "Set up MCP")}
                 </a>
                 <a className="site-button" href="./catalog.json" download>
                   {t("Tải danh mục JSON", "Download JSON catalogue")}
                 </a>
-                <a className="site-button" href="./llms.txt" download>llms.txt</a>
+                <a className="site-button" href="./llms.txt" download>
+                  llms.txt
+                </a>
               </div>
               <p className="install-note">
                 {t(
@@ -1852,4 +2115,3 @@ function CopyCode({
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);

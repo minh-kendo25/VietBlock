@@ -4,34 +4,50 @@ import { Icon } from "./blocks/shared";
 
 const author = "minh-kendo25";
 const profileUrl = `https://github.com/${author}`;
-const authorAvatarUrl = "https://avatars.githubusercontent.com/u/67198466?s=192";
+const authorAvatarUrl =
+  "https://avatars.githubusercontent.com/u/67198466?s=192";
 const oceanDevUrl = "https://theoceandev.com/";
 const repository = "VietBlock";
 const repositoryUrl = profileUrl + "/" + repository;
-const repositoryApiUrl = "https://api.github.com/repos/" + author + "/" + repository;
-const repositoryStarsBadgeUrl = "https://img.shields.io/github/stars/" + author + "/" + repository + "?style=social";
+const repositoryApiUrl =
+  "https://api.github.com/repos/" + author + "/" + repository;
+const repositoryStarsBadgeUrl =
+  "https://img.shields.io/github/stars/" +
+  author +
+  "/" +
+  repository +
+  "?style=social";
 
 export function GitHubStarLink({ locale }: { locale: Locale }) {
   const [stars, setStars] = useState<number | null>(null);
   const english = locale === "en";
   const label = english ? "Star on GitHub" : "Gắn sao trên GitHub";
-  const count = stars === null ? null : stars.toLocaleString(english ? "en-US" : "vi-VN");
+  const count =
+    stars === null ? null : stars.toLocaleString(english ? "en-US" : "vi-VN");
   const unit = english ? (stars === 1 ? "star" : "stars") : "sao";
 
   useEffect(() => {
     const controller = new AbortController();
     let pending = false;
+    let nextCheck = 0;
     let hasDirectCount = false;
 
     async function loadStarCount() {
-      if (pending) return;
+      if (pending || Date.now() < nextCheck) return;
+      nextCheck = Date.now() + 5 * 60_000;
       pending = true;
-      const options = { credentials: "omit" as const, signal: controller.signal };
+      const options = {
+        credentials: "omit" as const,
+        signal: controller.signal,
+      };
 
       try {
         let count: unknown;
         try {
-          const response = await fetch(repositoryApiUrl, { ...options, cache: "no-cache" });
+          const response = await fetch(repositoryApiUrl, {
+            ...options,
+            cache: "no-cache",
+          });
           if (response.ok) {
             const data = await response.json();
             count = data.stargazers_count;
@@ -41,7 +57,11 @@ export function GitHubStarLink({ locale }: { locale: Locale }) {
         }
 
         if (controller.signal.aborted) return;
-        if (typeof count === "number" && Number.isSafeInteger(count) && count >= 0) {
+        if (
+          typeof count === "number" &&
+          Number.isSafeInteger(count) &&
+          count >= 0
+        ) {
           hasDirectCount = true;
           setStars(count);
           return;
@@ -51,12 +71,19 @@ export function GitHubStarLink({ locale }: { locale: Locale }) {
         const badge = await fetch(repositoryStarsBadgeUrl, options);
         if (!badge.ok) return;
         // Read the numeric label without adding the external SVG to the page.
-        const svg = new DOMParser().parseFromString(await badge.text(), "image/svg+xml");
+        const svg = new DOMParser().parseFromString(
+          await badge.text(),
+          "image/svg+xml",
+        );
         const label = svg.getElementById("rlink")?.textContent?.trim() ?? "";
         const exactCount = /^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(label)
           ? Number(label.replaceAll(",", ""))
           : null;
-        if (!controller.signal.aborted && exactCount !== null && Number.isSafeInteger(exactCount)) {
+        if (
+          !controller.signal.aborted &&
+          exactCount !== null &&
+          Number.isSafeInteger(exactCount)
+        ) {
           setStars(exactCount);
         }
       } catch {
@@ -104,7 +131,13 @@ export function GitHubStarLink({ locale }: { locale: Locale }) {
 export function SiteBrand() {
   return (
     <a className="site-brand" href="#top" aria-label="VietBlock">
-      <img className="site-brand-icon" src="./vietblock.svg" width="32" height="32" alt="" />
+      <img
+        className="site-brand-icon"
+        src="./vietblock.svg"
+        width="32"
+        height="32"
+        alt=""
+      />
       Viet<span>Block</span>
     </a>
   );
@@ -169,10 +202,20 @@ export function ProjectAbout({
           <span>@{author}</span>
         </div>
         <div className="project-author-links">
-          <a className="site-button small solid" href={oceanDevUrl} target="_blank" rel="noreferrer">
+          <a
+            className="site-button small solid"
+            href={oceanDevUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
             The Ocean Dev <span aria-hidden="true">↗</span>
           </a>
-          <a className="site-button small" href={profileUrl} target="_blank" rel="noreferrer">
+          <a
+            className="site-button small"
+            href={profileUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
             {t("Hồ sơ GitHub", "GitHub profile")}
           </a>
         </div>
@@ -186,73 +229,99 @@ export function ProjectFooter({
   openGuide,
 }: {
   locale: Locale;
-  openGuide: () => void;
+  openGuide?: () => void;
 }) {
   const t = (vi: string, en: string) => (locale === "en" ? en : vi);
-
   return (
-    <footer className="site-footer">
-      <div className="footer-inner">
-        <div className="footer-links">
-          <div className="footer-brand">
-            <SiteBrand />
-            <p>
-              {t(
-                "Mẫu giao diện React cho sản phẩm Việt.",
-                "React UI templates for Vietnamese products.",
-              )}
-            </p>
-          </div>
-          <nav className="footer-nav" aria-labelledby="footer-gallery-title">
-            <h2 id="footer-gallery-title">{t("Khám phá", "Explore")}</h2>
-            <ul>
-              <li>
-                <a href="#blocks">{t("Bộ sưu tập", "Collection")}</a>
-              </li>
-              <li>
-                <a href="#about">{t("Về dự án", "About the project")}</a>
-              </li>
-              <li>
-                <a href="#author">{t("Tác giả", "Author")}</a>
-              </li>
-              <li>
-                <a href={oceanDevUrl} target="_blank" rel="noreferrer">
-                  The Ocean Dev <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            </ul>
-          </nav>
-          <nav className="footer-nav" aria-labelledby="footer-resources-title">
-            <h2 id="footer-resources-title">{t("Tài nguyên", "Resources")}</h2>
-            <ul>
-              <li>
-                <button type="button" onClick={openGuide}>
-                  {t("Hướng dẫn sử dụng", "Getting started")}
-                </button>
-              </li>
-              <li>
-                <a href={repositoryUrl} target="_blank" rel="noreferrer">
-                  <Icon name="code" size={16} /> {t("Mã nguồn trên GitHub", "Source on GitHub")}
-                </a>
-              </li>
-              <li>
-                <a href={`${repositoryUrl}/blob/main/docs/ai.md`} target="_blank" rel="noreferrer">
-                  {t("Kết nối với AI", "Connect to AI")}
-                </a>
-              </li>
-              <li>
-                <a href="./LICENSE" download="VietBlock-MIT.txt">
-                  {t("Giấy phép MIT", "MIT license")}
-                </a>
-              </li>
-            </ul>
-          </nav>
+    <footer className="vb-colophon">
+      <div className="vb-colophon-main">
+        <div>
+          <a className="vb-sign" data-route href={"/?lang=" + locale}>
+            <img src="/vietblock.svg" width="44" height="44" alt="" />
+            VietBlock
+          </a>
+          <p>
+            {t(
+              "Thư viện giao diện React mã nguồn mở, làm tại Việt Nam.",
+              "An open-source React library made in Vietnam.",
+            )}
+          </p>
+          <a href={oceanDevUrl} target="_blank" rel="noreferrer">
+            The Ocean Dev ↗
+          </a>
         </div>
-        <div className="footer-bottom">
-          <small>© 2026 {author}</small>
-          <a href="#top">{t("Về đầu trang", "Back to top")}</a>
-        </div>
+        <nav aria-label={t("Khám phá", "Explore")}>
+          <h2>{t("Khám phá", "Explore")}</h2>
+          <a data-route href={"/pages/?lang=" + locale}>
+            {t("Trang mẫu", "Pages")}
+          </a>
+          <a data-route href={"/?lang=" + locale}>
+            {t("Block UI", "UI blocks")}
+          </a>
+          <a data-route href={"/pages/signal/?edit=1&lang=" + locale}>
+            {t("Ghép block", "Builder")}
+          </a>
+        </nav>
+        <nav aria-label={t("Tài nguyên", "Resources")}>
+          <h2>{t("Tài nguyên", "Resources")}</h2>
+          {openGuide ? (
+            <button onClick={openGuide}>
+              {t("Hướng dẫn sử dụng", "Getting started")}
+            </button>
+          ) : (
+            <a href={repositoryUrl + "#readme"}>
+              {t("Hướng dẫn sử dụng", "Getting started")}
+            </a>
+          )}
+          <a href={repositoryUrl} target="_blank" rel="noreferrer">
+            GitHub ↗
+          </a>
+          <a href={repositoryUrl + "/blob/main/docs/ai.md"}>
+            {t("Kết nối với AI", "Connect to AI")}
+          </a>
+        </nav>
+        <nav aria-label={t("Dự án", "Project")}>
+          <h2>{t("Dự án", "Project")}</h2>
+          <a href={"/?lang=" + locale + "#about"}>
+            {t("Về VietBlock", "About VietBlock")}
+          </a>
+          <a href={"/?lang=" + locale + "#author"}>{t("Tác giả", "Author")}</a>
+          <a href={oceanDevUrl + "feedback"}>{t("Góp ý", "Feedback")} ↗</a>
+        </nav>
       </div>
+      <div className="vb-credit">
+        <small>© 2026 Pham Hoang Bao Minh</small>
+        <a href="/LICENSE" download="VietBlock-MIT.txt">
+          MIT
+        </a>
+        <button
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "instant"
+                : "smooth",
+            })
+          }
+        >
+          {t("Về đầu trang", "Back to top")} ↑
+        </button>
+      </div>
+      <svg
+        className="vb-ripples"
+        viewBox="0 0 1440 86"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        {Array.from({ length: 16 }, (_, i) => (
+          <path
+            key={i}
+            stroke={["#ff7845", "#f8be66", "#55cbb1"][Math.floor(i / 6)]}
+            fill="none"
+            d={`M-20 ${9 + i * 4}Q150 ${54 + i * 2} 350 ${27 + i * 3}T710 ${30 + i * 4}T1020 ${16 + i * 4}T1460 ${24 + i * 3}`}
+          />
+        ))}
+      </svg>
     </footer>
   );
 }

@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "noEmit": true,
+    "allowJs": true,
+    "declaration": false
+  },
+  "include": [
+    "src/pages/app.tsx",
+    "src/assets.d.ts"
+  ]
+}

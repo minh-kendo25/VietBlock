@@ -1,6 +1,6 @@
 # VietBlock
 
-VietBlock contains reusable React + TypeScript UI blocks. The main gallery is bilingual and each block has two curated presets.
+VietBlock contains reusable React + TypeScript UI blocks. The main gallery is bilingual and each block has three curated presets.
 
 - Use `src/catalog-data.mjs` for stable block IDs, props, and presets. Read the selected implementation under `src/blocks/` and the corresponding styles before adapting it. After a build, `dist/catalog.json` provides a bilingual index with routes and downloads.
 - With VietBlock MCP connected, call `search_blocks`, then `get_block` on the chosen ID or preset. Use `read_block_file` when you need the implementation. When working in a different repository, integrate there and use VietBlock as the source.

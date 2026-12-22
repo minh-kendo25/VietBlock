@@ -1,0 +1,646 @@
+.vb-root.vb-optic,
+.vb-root.vb-instrument {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  container-type: inline-size;
+  isolation: isolate;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.vb-root.vb-optic {
+  color: white;
+  background:
+    radial-gradient(
+      ellipse at 76% 23%,
+      color-mix(in srgb, var(--beam) 29%, transparent),
+      transparent 57%
+    ),
+    var(--night);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 12px;
+  gap: 2%;
+  min-height: 288px;
+}
+.vb-optic:before,
+.vb-instrument:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.vb-optic:before {
+  background: radial-gradient(circle, #fff3 0.85px, transparent 1px) 0 0/18px
+    18px;
+  mask-image: linear-gradient(119deg, #000, transparent 75%);
+}
+.vb-optic[data-mode="1"] {
+  flex-direction: row-reverse;
+  background: linear-gradient(
+    135deg,
+    var(--night) 28%,
+    color-mix(in srgb, var(--beam) 35%, var(--night))
+  );
+}
+.vb-optic[data-mode="2"]:before {
+  background: repeating-linear-gradient(
+    -28deg,
+    #fff1 0 1px,
+    transparent 1px 20px
+  );
+}
+.vb-optic[data-mode="3"] {
+  background: radial-gradient(
+    ellipse at 30% 90%,
+    color-mix(in srgb, var(--spark) 40%, var(--night)),
+    var(--night) 75%
+  );
+}
+.vb-optic[data-mode="4"]:before {
+  background: repeating-radial-gradient(
+    ellipse at 29% 52%,
+    transparent 0 19px,
+    #fff1 19px 20px
+  );
+}
+.vb-optic img {
+  display: block;
+  width: min(51%, 390px);
+  height: auto;
+  object-fit: contain;
+  aspect-ratio: 1;
+}
+.vb-optic .vb-pane {
+  position: relative;
+  box-sizing: border-box;
+  width: min(43%, 370px);
+  padding: 22px;
+  border-radius: 23px;
+  background:
+    linear-gradient(137deg, #ffffff26, #ffffff08 30%, #ffffff0c),
+    color-mix(in srgb, var(--night) 68%, transparent);
+  border: 1px solid #ffffff57;
+  box-shadow:
+    0 20px 52px #0003,
+    inset 0 1px 1px #fff5,
+    inset 0 -2px 4px #fff1;
+  backdrop-filter: blur(18px) saturate(135%);
+}
+.vb-optic small,
+.vb-instrument small {
+  font:
+    600 11px/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.vb-optic small {
+  display: block;
+  color: var(--beam);
+  padding-right: 32px;
+}
+.vb-optic label {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  color: white;
+  font-size: 16px;
+}
+.vb-optic output {
+  font-size: clamp(25px, 5.2cqi, 48px);
+  font-weight: 650;
+  line-height: 1.16;
+  letter-spacing: -0.043em;
+}
+.vb-optic button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #fff5;
+  background: #fff1;
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.vb-optic input[type="range"],
+.vb-instrument input[type="range"] {
+  appearance: auto;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  cursor: ew-resize;
+  accent-color: var(--beam);
+  padding: 0;
+  background: transparent;
+  height: 32px;
+}
+@container (max-width:505px) {
+  .vb-optic img {
+    width: min(91%, 252px);
+  }
+  .vb-optic .vb-pane {
+    width: 100%;
+    padding: 16px;
+  }
+  .vb-optic label {
+    margin-top: 14px;
+    gap: 4px;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .vb-optic input {
+    grid-column: 1/-1;
+  }
+}
+.vb-root.vb-instrument {
+  --tone: var(--vb-brand, #11775a);
+  background: var(--vb-bg, #fff);
+  color: var(--vb-ink, #18362c);
+  min-height: 260px;
+  padding: clamp(15px, 4%, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--vb-line, #c4d6cd);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.vb-instrument small {
+  color: inherit;
+  opacity: 0.8;
+}
+.vb-instrument h3 {
+  margin: 0 0 8px;
+  color: inherit;
+  line-height: 1.25;
+  font-size: clamp(20px, 6cqi, 30px);
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+.vb-instrument output {
+  font-size: clamp(20px, 7cqi, 36px);
+  line-height: 1.25;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.vb-instrument label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(24px, auto) minmax(40px, 1fr) auto;
+  gap: 12px;
+  font-size: 14px;
+  margin: 3px 0;
+}
+.vb-instrument button,
+.vb-instrument input[type="text"] {
+  border: 1px solid color-mix(in srgb, currentColor 21%, transparent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 560;
+  color: inherit;
+  padding: 10px 14px;
+  border-radius: 13px;
+  cursor: pointer;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.vb-instrument input[type="text"] {
+  cursor: text;
+}
+.vb-instrument button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.vb-instrument button:hover:not(:disabled) {
+  border-color: currentColor;
+}
+.vb-instrument button[aria-pressed="true"] {
+  background: var(--tone);
+  color: #fff;
+  box-shadow: 0 4px 12px #0001;
+}
+.vb-instrument input[type="range"],
+.vb-instrument progress {
+  accent-color: var(--tone);
+}
+.vb-instrument progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin-top: 6px;
+}
+.vb-instrument[data-face="0"]:before {
+  background: linear-gradient(
+    128deg,
+    transparent 62%,
+    color-mix(in srgb, var(--tone) 12%, transparent) 62%
+  );
+}
+.vb-instrument[data-face="1"],
+.vb-instrument[data-face="4"] {
+  --tone: var(--beam);
+  background: radial-gradient(
+    at 96% 8%,
+    color-mix(in srgb, var(--beam) 25%, var(--night)),
+    var(--night) 70%
+  );
+  color: #fff;
+}
+.vb-instrument:is([data-face="1"], [data-face="4"])
+  button[aria-pressed="true"] {
+  color: var(--night);
+}
+.vb-instrument[data-face="1"] button {
+  border-radius: 28px;
+}
+.vb-instrument[data-face="2"] {
+  border-radius: 5px;
+  border-top: 5px solid var(--tone);
+}
+.vb-instrument[data-face="2"] h3,
+.vb-instrument .vb-stamp {
+  font-family: var(--vb-font-serif, Georgia, serif);
+}
+.vb-instrument[data-face="3"]:before {
+  background: radial-gradient(
+    ellipse at top right,
+    color-mix(in srgb, var(--spark) 25%, transparent),
+    transparent 64%
+  );
+}
+.vb-instrument[data-face="4"]:before {
+  background: linear-gradient(
+    106deg,
+    transparent 59%,
+    #ffffff0d 59%,
+    transparent 69%
+  );
+}
+.vb-instrument[data-face="5"] {
+  border-radius: 12px;
+  box-shadow: inset 5px 0 var(--tone);
+}
+.vb-instrument .vb-choices,
+.vb-instrument .vb-plot,
+.vb-instrument .vb-plan,
+.vb-instrument .vb-keys {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.vb-choices span {
+  margin-right: auto;
+}
+.vb-instrument .vb-plot {
+  align-items: end;
+}
+.vb-plot button {
+  flex: 1;
+}
+.vb-plot i,
+.vb-plan i {
+  display: block;
+  background: currentColor;
+  border-radius: 6px;
+  height: 18px;
+  transition:
+    height 0.32s,
+    flex 0.24s;
+}
+.vb-plot i {
+  margin: 0 0 6px;
+}
+.vb-instrument .vb-pattern {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+.vb-pattern span {
+  grid-column: 1/-1;
+}
+.vb-instrument .vb-pattern button,
+.vb-instrument .vb-keys button {
+  padding: 4px;
+  min-height: 32px;
+  border-radius: 6px;
+}
+.vb-instrument .vb-keys button {
+  min-height: 114px;
+  flex: 1;
+}
+.vb-instrument .vb-keys {
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+.vb-instrument .vb-glint,
+.vb-instrument .vb-stamp,
+.vb-instrument .vb-sample-box,
+.vb-instrument .vb-field,
+.vb-instrument .vb-pin {
+  min-height: 86px;
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, #fff2, #fff0 33%, #fff6 36%, #fff0 60%), var(--tone);
+  box-shadow:
+    inset 0 2px 6px #fff6,
+    inset 0 -7px 18px #0002;
+}
+.vb-instrument .vb-sample-box {
+  min-height: 0;
+  align-self: center;
+  max-width: 100%;
+}
+.vb-instrument .vb-stamp,
+.vb-instrument .vb-field {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 14px;
+  color: white;
+  background: var(--night);
+}
+.vb-instrument .vb-field {
+  min-height: 142px;
+  letter-spacing: 5px;
+}
+.vb-instrument .vb-compass {
+  border-radius: 50%;
+  font-size: 56px;
+  border: 3px dotted currentColor;
+  text-align: center;
+  width: 96px;
+  line-height: 96px;
+  align-self: center;
+}
+.vb-instrument .vb-pin {
+  height: 145px;
+  position: relative;
+  background:
+    repeating-radial-gradient(
+      ellipse at 90% 76%,
+      transparent 0 10px,
+      #fff3 11px 12px
+    ),
+    var(--night);
+}
+.vb-instrument .vb-pin button {
+  position: absolute;
+  background: #fff;
+  color: #152428;
+  max-width: 34%;
+  padding: 5px;
+}
+.vb-instrument .vb-pin button[aria-pressed="true"] {
+  background: var(--beam);
+  color: var(--night);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vb-instrument button {
+    transition:
+      background-color 0.22s,
+      box-shadow 0.16s,
+      transform 0.16s;
+  }
+  .vb-instrument button:active {
+    transform: translateY(2px);
+  }
+  .vb-instrument .vb-glint {
+    transition: background-color 0.45s;
+  }
+  .vb-instrument .vb-sample-box {
+    transition:
+      width 0.23s,
+      height 0.23s;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .vb-optic .vb-pane {
+    background: var(--night);
+    backdrop-filter: none;
+  }
+}
+
+/* Refract a second rendering within a circular aperture. */
+.vb-optic .vb-inspector {
+  position: relative;
+  width: min(51%, 390px);
+  isolation: isolate;
+  cursor: crosshair;
+  user-select: none;
+}
+.vb-optic .vb-inspector > img {
+  width: 100%;
+}
+.vb-optic .vb-inspector span {
+  position: absolute;
+  left: 31%;
+  top: 31%;
+  width: 38%;
+  height: 38%;
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background: color-mix(in srgb, var(--night) 83%, transparent);
+  box-shadow:
+    0 11px 23px #0005,
+    0 0 0 1px #fff8;
+}
+.vb-optic .vb-inspector:hover span,
+.vb-optic .vb-inspector:active span {
+  opacity: 1;
+}
+.vb-optic .vb-inspector span img {
+  width: 421.05%;
+  max-width: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(
+    calc(-50% - 1.6 * var(--mx, 0px)),
+    calc(-50% - 1.6 * var(--my, 0px))
+  );
+}
+.vb-optic .vb-inspector span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    136deg,
+    #fff8,
+    transparent 38%,
+    transparent 70%,
+    #b2fff555
+  );
+  box-shadow:
+    inset 1px 2px 2px #ffffffe0,
+    inset 0 -2px 6px #fff9,
+    inset 0 0 10px #ffffff4a;
+}
+@container (max-width:505px) {
+  .vb-optic .vb-inspector {
+    width: min(91%, 252px);
+  }
+}
+.vb-root.vb-lab-phao-scene {
+  background: linear-gradient(
+    176deg,
+    #090b20 27%,
+    #371935 69%,
+    #843732 89%,
+    #150f2e
+  );
+}
+.vb-root.vb-lab-sua-bien-scene {
+  background: radial-gradient(
+    ellipse at 82% -10%,
+    #148c9e,
+    #103455 54%,
+    #070d2a
+  );
+}
+.vb-root.vb-lab-lang-kinh-scene {
+  background: linear-gradient(159deg, #101423 60%, #233157 80%, #663455);
+}
+.vb-root.vb-lab-lang-kinh-scene .vb-pane {
+  background: linear-gradient(153deg, #737fca47, #12111ebd);
+  border-radius: 8px;
+}
+.vb-root.vb-lab-phao-beat .vb-pattern {
+  gap: 6px;
+}
+.vb-root.vb-lab-phao-beat .vb-pattern button[aria-pressed="true"] {
+  background: var(--cue);
+  color: #101526;
+  box-shadow: 0 0 9px color-mix(in srgb, var(--cue) 41%, transparent);
+}
+.vb-root.vb-lab-phao-beat {
+  background: #161628;
+  color: #fff;
+  border-radius: 18px;
+  border-color: #ffffff40;
+}
+.vb-root.vb-lab-phao-beat .vb-pattern span {
+  font-size: 13px;
+  color: var(--cue);
+}
+.vb-root.vb-instrument[data-kind="rgb"] .vb-glint {
+  position: relative;
+  overflow: hidden;
+}
+.vb-root.vb-instrument[data-kind="rgb"] .vb-glint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    #0001 5%,
+    #fff2 5.6%,
+    transparent 7%
+  );
+}
+.vb-root.vb-instrument[data-kind="rgb"] input {
+  accent-color: currentColor;
+}
+.vb-root.vb-instrument[data-kind="rgb"] label {
+  font:
+    650 13px/1.3 ui-monospace,
+    monospace;
+}
+.vb-root.vb-instrument[data-kind="rgb"] b {
+  min-width: 3ch;
+}
+.vb-root.vb-instrument[data-kind="memory"] .vb-pattern {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.vb-root.vb-instrument[data-kind="memory"] button[data-card] {
+  font-size: 1.6em;
+  background: linear-gradient(135deg, #0d4151, #11635a);
+  border: 1px solid #bae6da;
+  color: white;
+  border-radius: 12px;
+  min-height: 68px;
+}
+.vb-root.vb-instrument[data-kind="memory"] button[data-card="open"] {
+  background: #fbe7ba;
+  color: #14404b;
+  opacity: 1;
+}
+.vb-root.vb-instrument[data-kind="memory"] button[data-card="found"] {
+  color: #006349;
+  background: #b7f5cb;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vb-root.vb-instrument[data-kind="memory"] button[data-card="open"] {
+    animation: vb-memory-turn 0.35s ease-out;
+  }
+  .vb-root.vb-instrument[data-kind="memory"] button[data-card="found"] {
+    animation: vb-memory-pair 0.45s ease-out;
+  }
+  @keyframes vb-memory-turn {
+    0% {
+      transform: perspective(420px) rotateY(-84deg);
+    }
+    100% {
+      transform: perspective(420px) rotateY(0);
+    }
+  }
+  @keyframes vb-memory-pair {
+    42% {
+      box-shadow: 0 0 0 6px #00c68244;
+      transform: translateY(-4px);
+    }
+  }
+}
+
+.vb-root.vb-lab-sua-bien-scene .vb-pane {
+  background: linear-gradient(152deg, #e3ffff29, #031a38a6);
+  border-color: #c6fdff70;
+}
+.vb-root.vb-lab-sua-bien-slots button[aria-pressed="true"] {
+  color: #231916;
+  background: #ffbc94;
+}
+.vb-root.vb-lab-phao-beat .vb-pattern span {
+  color: #fff;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.vb-root.vb-lab-phao-beat .vb-pattern span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--cue);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--cue);
+}
+.vb-root.vb-lab-phao-beat .vb-pattern button[aria-pressed="true"] {
+  border: 2px solid #fff;
+}
+.vb-optic button[hidden] {
+  display: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .vb-root.vb-lab-sua-bien-scene .vb-pane,
+  .vb-root.vb-lab-lang-kinh-scene .vb-pane {
+    background: #10243b;
+  }
+}

@@ -388,3 +388,12 @@
   gap: 8px;
   margin-block: 12px 20px;
 }
+
+@media (min-width:801px) and (max-width:970px), (max-width:490px) {
+  .shelf-app .site-header nav > a[href="#about"] { display:none }
+  .shelf-app .site-header nav { column-gap:8px }
+  .shelf-app .site-header nav .github-star-label {display:none}
+}
+@media (max-width:385px) {
+  .shelf-app .site-header nav :is(a,button) {font-size:.78rem}
+}

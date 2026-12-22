@@ -1,7 +1,11 @@
+import {glassBlocks} from "./liquid-data.mjs";
+import { sectorBlocks, sectors } from "./sectors.mjs";
 import { themedBlocks } from "./themed-data.mjs";
 
 /** @type {Readonly<Record<string, string>>} */
 export const englishCategories = {
+ "Kính mờ":"Frosted glass",
+  ...Object.fromEntries(sectors.map(([,vi,en])=>[vi,en])),
   "Tất cả": "All",
   Landing: "Landing pages",
   "Bán hàng": "Commerce",
@@ -21,7 +25,7 @@ export const englishCategories = {
 
 /** @type {Readonly<Record<string, readonly string[]>>} */
 export const englishBlocks = {
-  ...Object.fromEntries(themedBlocks.map(({id, english}) => [id, english])),
+  ...Object.fromEntries([...glassBlocks,...themedBlocks,...sectorBlocks].map(({id, english}) => [id, english])),
   "star-atlas": [
     "Star atlas",
     "Fullscreen background · Constellations",

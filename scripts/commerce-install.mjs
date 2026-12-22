@@ -65,7 +65,7 @@ export async function buildCommerceInstall(npmCli) {
       const theme = Boolean(sourceFiles["theme-frame.tsx"]);
       const generateStyles = await scopedStyles(block, theme, rich);
       stylesheet = generateStyles(id, root, sourceFiles[`${id}.tsx`], {
-        motionScene: sourceFiles["motion-scene.tsx"], theme, rich,
+        helpers: dependencies.filter(file=>file!=="theme-frame.tsx").map(file=>sourceFiles[file]), theme, rich,
       });
     }
     const assets = {};

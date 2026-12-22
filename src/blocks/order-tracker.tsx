@@ -38,7 +38,7 @@ export function OrderTracker({
             ? "Đơn hàng đã được hủy"
             : status === "completed"
               ? "Món đồ của bạn đã đến nơi."
-              : "Một chút Mộc đang đến với bạn."}
+              : "Đơn hàng của bạn đã được tiếp nhận."}
         </h3>
         <p className="vb-muted">
           {status === "shipping"

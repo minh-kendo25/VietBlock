@@ -6,6 +6,8 @@ lib/
 dist/catalog.js
 dist/site-analytics.js
 dist/catalog.css
+dist/fonts/
+dist/chunks/
 dist/downloads/
 dist/sources/
 dist/demo/
@@ -17,3 +19,4 @@ dist/sitemap.xml
 dist/favicon.ico
 dist/vietblock-icon.png
 dist/vietblock.svg
+dist/pages/

@@ -7,7 +7,7 @@
     "dev": "node scripts/build.mjs && node server.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test tests/domain.test.mjs tests/distribution.test.mjs tests/gallery.test.mjs tests/typography.test.mjs tests/mcp.test.mjs",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.app.json"
   },
   "description": "Copyable Vietnamese React UI blocks with interactive previews and standalone downloads",
   "license": "MIT",
@@ -43,6 +43,7 @@
     "@types/react-dom": "^19.0.0",
     "esbuild": "0.28.2",
     "fflate": "^0.8.2",
+    "html-to-image": "1.11.13",
     "postcss": "8.5.34",
     "postcss-selector-parser": "7.2.1",
     "react": "19.3.1",

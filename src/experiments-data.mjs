@@ -35,7 +35,7 @@ export const experimentBlocks = [
     tag: "Đĩa xoay · Chọn bản thu",
     description:
       "Máy đĩa than 2.5D với vân rãnh, cần kim và tem đĩa đổi màu theo bản thu được chọn.",
-    props: [["onSelect", "(title) => void", "Nhận tên bản thu được chọn."]],
+    props: [["onSelect", "(title) => void", "Nhận tên bản thu được chọn."],["selectedRecord","string","Tên bản thu đang chọn."]],
     pair: ["editorial", "amber", "midnight", "rose"],
   },
   {

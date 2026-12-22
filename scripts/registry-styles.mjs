@@ -13,7 +13,7 @@ export function createRegistryStyles(baseCss) {
   const base = postcss.parse(baseCss);
   const parser = parseSelectors();
 
-  return (id, rootClass, component, { motionScene, theme = false, rich = false } = {}) => {
+  return (id, rootClass, component, { helpers = [], theme = false, rich = false } = {}) => {
     const classes = new Set(dynamicClasses[id]);
     let rootClasses;
     function collect(source) {
@@ -38,7 +38,7 @@ export function createRegistryStyles(baseCss) {
       visit(parse(source, { sourceType: "module", plugins: ["typescript", "jsx"], attachComment: false }));
     }
     collect(component);
-    if (motionScene) collect(motionScene);
+    for (const helper of helpers) collect(helper);
     if (!rootClasses) throw new Error(`Missing .${rootClass} root for ${id}`);
 
     const scope = `:where(.${rootClass})`;

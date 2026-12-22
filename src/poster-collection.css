@@ -1,0 +1,570 @@
+.vb-root.vb-print {
+  width: 100%;
+  margin: auto;
+  max-width: 950px;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(18px, 4%, 44px);
+  border-radius: 22px;
+  background: var(--vb-bg);
+  color: var(--vb-ink);
+  box-shadow: 0 8px 28px #06282212;
+  --spot: var(--vb-brand);
+  --veil: color-mix(in srgb, currentColor 9%, transparent);
+}
+.vb-print small {
+  font: 700 12px/1.55 monospace;
+  letter-spacing: 0.14em;
+}
+.vb-print h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font: 800 clamp(25px, 6.2cqw, 62px)/1.15 var(--vb-font-sans);
+  letter-spacing: -0.055em;
+  margin: 12px 0 22px;
+}
+.vb-print h2 span {
+  font: 600 clamp(14px, 2.5cqw, 22px) var(--vb-font-sans);
+  letter-spacing: -0.01em;
+}
+.vb-print input {
+  border: 1px solid var(--veil);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--veil);
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+.vb-print input[type="range"] {
+  display: block;
+  margin: 12px 0;
+  padding: 0;
+  accent-color: var(--spot);
+  cursor: pointer;
+  min-height: 24px;
+}
+.vb-print label {
+  display: block;
+  font-weight: 600;
+}
+.vb-print button {
+  color: inherit;
+  background: var(--veil);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-size: 14px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.vb-print button:active {
+  transform: scale(0.96);
+}
+.vb-print button[aria-pressed="true"]:not(.vb-turn) {
+  background: var(--spot);
+  color: var(--vb-bg);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--spot) 28%, transparent);
+}
+.vb-print button:focus-visible,
+.vb-print input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.vb-print .vb-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block: 16px;
+}
+.vb-print.vb-lantern-river {
+  padding: 0;
+  background: #101933;
+  color: #fff0c0;
+}
+.vb-dusk {
+  position: relative;
+  overflow: hidden;
+  height: clamp(300px, 52cqw, 470px);
+  background:
+    radial-gradient(ellipse at 50% 76%, #f771396b, transparent 46%),
+    linear-gradient(#0e1936, #762941 68%, #241b37 69%, #101933);
+}
+.vb-dusk > i,
+.vb-night-moon,
+.vb-far-lamp,
+.vb-bloom,
+.vb-water-lines,
+.vb-bloom b,
+.vb-bloom i {
+  position: absolute;
+  display: block;
+}
+.vb-old-town {
+  position: absolute;
+  bottom: 31%;
+  width: 100%;
+  height: 16%;
+  left: 0;
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    transparent 46%,
+    transparent 54%,
+    #000 100%
+  );
+}
+.vb-bloom::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: -46px;
+  width: 92px;
+  height: 13px;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(#ffd05a, #b9312c);
+  box-shadow: 0 6px 19px #ff8d35;
+}
+.vb-water-lines {
+  background: radial-gradient(
+    ellipse 14% 140% at 50% 30%,
+    #ff964644,
+    transparent
+  );
+}
+.vb-dusk > i {
+  width: 2px;
+  height: 2px;
+  background: #ffcf68;
+  box-shadow: 0 0 8px 2px #ff9d46;
+}
+.vb-night-moon {
+  top: 8%;
+  left: 79%;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffde9c;
+  box-shadow: 0 0 45px #ffbb60bd;
+}
+.vb-far-lamp {
+  width: 3.2%;
+  aspect-ratio: 0.8;
+  border-radius: 45%;
+  background: radial-gradient(#fff1b1, #f84d11);
+  box-shadow: 0 0 19px #ff9430;
+}
+.vb-wish {
+  position: absolute;
+  top: 13%;
+  width: 68%;
+  left: 16%;
+  text-align: center;
+  font: 600 11px monospace;
+  letter-spacing: 0.14em;
+}
+.vb-wish h2 {
+  margin: 10px auto;
+  overflow-wrap: anywhere;
+  text-align: center;
+  display: block;
+  font: 600 clamp(19px, 4.8cqw, 42px)/1.3 var(--vb-font-serif);
+  letter-spacing: -0.04em;
+  text-shadow: 0 2px 16px #1e0a0f;
+}
+.vb-water-lines {
+  inset: 69% 0 0;
+}
+.vb-water-lines span {
+  display: block;
+  height: 1.7%;
+  margin: 0 auto 0.55%;
+  background: linear-gradient(90deg, transparent, #ffcf8799, transparent);
+}
+.vb-bloom {
+  bottom: 22%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  filter: drop-shadow(0 5px 19px #ff802d);
+}
+.vb-bloom i {
+  width: 14px;
+  height: 37px;
+  bottom: 52px;
+  left: -7px;
+  border-radius: 90% 10% 60% 40%;
+  background: #fff5a5;
+  box-shadow: 0 0 24px 8px #ffbb24;
+  transform: rotate(12deg);
+}
+.vb-bloom b {
+  bottom: 0;
+  left: -16px;
+  width: 32px;
+  height: 57px;
+  border-radius: 65% 65% 52% 52% / 90% 90% 25% 25%;
+  transform-origin: center bottom;
+  background: linear-gradient(#ffe07a, #ff572f 64%, #c11929);
+  border: 1px solid #ffc547;
+}
+.vb-lantern-river form {
+  display: flex;
+  gap: 10px;
+  padding: 16px 5% 24px;
+}
+.vb-lantern-river form input::placeholder {
+  color: #e1c9c3;
+}
+.vb-lantern-river form button {
+  background: #ffc76d;
+  color: #442524;
+  white-space: nowrap;
+}
+.vb-print.vb-print-layers,
+.vb-print.vb-brew-dial {
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.vb-plates,
+.vb-cup-stage {
+  display: grid;
+  place-items: center;
+  flex: 1.2 1 295px;
+  min-width: 0;
+  background: #ffefc4 radial-gradient(#763a202e 0.7px, transparent 0.8px) 0
+    0 /4px 4px;
+}
+.vb-plates svg {
+  width: 100%;
+  max-height: 460px;
+}
+.vb-plates g {
+  mix-blend-mode: multiply;
+  transition: transform 0.23s ease-out;
+}
+.vb-print-tools {
+  flex: 1 1 245px;
+  min-width: 0;
+  padding: 5%;
+  align-self: center;
+}
+.vb-print-tools h2 {
+  font-size: clamp(27px, 5.5cqw, 54px);
+}
+.vb-print-layers .vb-pick button {
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+}
+.vb-print-layers .vb-pick button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  color: inherit;
+}
+.vb-cup-stage {
+  background:
+    repeating-linear-gradient(65deg, #82371b 0 1px, transparent 1px 8px),
+    #964324;
+  min-height: 250px;
+}
+.vb-cup,
+.vb-cup > div {
+  position: relative;
+  width: 57%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f5dba6;
+  box-shadow:
+    -12px 15px 24px #36140877,
+    inset 0 0 0 5px #ffefcc;
+}
+.vb-cup:before {
+  content: "";
+  position: absolute;
+  left: 87%;
+  top: 30%;
+  height: 28%;
+  width: 32%;
+  border: 12px solid #ffefcc;
+  border-radius: 50px;
+  transform: rotate(-13deg);
+}
+.vb-cup > div {
+  inset: 8%;
+  width: 84%;
+  background: radial-gradient(#80330b, #b75b21 75%, #551b09);
+  box-shadow: inset 0 0 18px #411b06;
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+.vb-cup span {
+  display: block;
+  position: absolute;
+  bottom: 50%;
+  left: 41%;
+  height: 41%;
+  width: 18%;
+  border-radius: 100% 0;
+  background: #ffe4b1;
+  transform-origin: bottom;
+}
+.vb-print.vb-tide-chart {
+  background: linear-gradient(150deg, #16334f, #146e76);
+  color: #e1fff9;
+  --spot: #ffb262;
+}
+.vb-tide-chart svg,
+.vb-wave-tuner svg {
+  width: 100%;
+  display: block;
+}
+.vb-hours {
+  display: flex;
+  justify-content: space-between;
+}
+.vb-hours button {
+  padding: 6px 10px;
+}
+.vb-tide-chart .vb-hours button[aria-pressed="true"] {
+  color: #123344;
+}
+.vb-print.vb-wave-tuner {
+  background: #101d21;
+  color: #a1ffdf;
+  --spot: #84ffd4;
+}
+.vb-wave-tuner svg {
+  background:
+    repeating-linear-gradient(#6bc6b51c 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, #6bc6b51c 0 1px, transparent 1px 24px);
+  border: 1px solid #65d5aa50;
+  border-radius: 12px;
+}
+.vb-wave-tuner button[aria-pressed="true"]:not(.vb-turn) {
+  color: #123334;
+}
+.vb-wave-tuner .vb-pick {
+  margin-bottom: 0;
+}
+.vb-print.vb-race-pace {
+  background: #132748;
+  color: #edffd4;
+  --spot: #dbff55;
+}
+.vb-race-pace h2 {
+  font-variant-numeric: tabular-nums;
+  color: var(--spot);
+  font-size: clamp(50px, 11cqw, 95px);
+  font-style: italic;
+}
+.vb-race-pace button[aria-pressed="true"]:not(.vb-turn) {
+  color: #132748;
+}
+.vb-splits div {
+  padding: 7px 0;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #fff3;
+  position: relative;
+  font: 600 14px monospace;
+}
+.vb-splits b {
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  background: var(--spot);
+  box-shadow: 0 0 10px #ccff5277;
+}
+.vb-seat-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(4px, 1cqw, 12px);
+  margin: 0 auto 22px;
+  max-width: 530px;
+}
+.vb-seat-grid button {
+  padding: 10px 0;
+  border-radius: 45% 45% 7px 7px;
+  border-bottom: 4px solid var(--veil);
+  font-size: clamp(10px, 2cqw, 14px);
+}
+.vb-seat-grid button:disabled {
+  text-decoration: line-through;
+}
+.vb-seat-map output {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  text-align: center;
+}
+.vb-stage-light {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  border-top: 3px solid var(--spot);
+  border-radius: 50% 50% 0 0;
+  padding: 10px 0 20px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--spot) 20%, transparent),
+    transparent
+  );
+  margin: 22px auto 10px;
+  width: 78%;
+}
+.vb-race-bib .vb-turn {
+  display: grid;
+  width: 100%;
+  perspective: 1000px;
+  background: none;
+  padding: 0;
+}
+.vb-turn span {
+  grid-area: 1/1;
+  display: grid;
+  text-align: center;
+  gap: 14px;
+  background: #ddff56;
+  color: #112346;
+  border-radius: 16px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.vb-turn b,
+.vb-turn em {
+  padding: 12px 5%;
+  background: #142949;
+  color: white;
+  letter-spacing: 0.1em;
+  overflow-wrap: anywhere;
+}
+.vb-turn strong {
+  font: 800 clamp(44px, 15cqw, 140px)/1.16 var(--vb-font-sans);
+  letter-spacing: -0.08em;
+}
+.vb-turn span + span {
+  background: #ff9258;
+}
+.vb-turn[aria-pressed="false"] span + span,
+.vb-turn[aria-pressed="true"] span:first-child {
+  transform: rotateY(180deg);
+}
+.vb-bib-inputs {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+.vb-bib-inputs label {
+  min-width: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vb-far-lamp,
+  .vb-dusk > i:nth-of-type(4n) {
+    animation: vb-driftup 4s ease-in-out infinite alternate;
+  }
+  .vb-water-lines span:nth-child(odd) {
+    animation: vb-shimmer 3s ease-in-out infinite alternate;
+  }
+  .vb-bloom {
+    animation:
+      vb-launch 1.3s cubic-bezier(0.17, 0.8, 0.22, 1),
+      vb-driftup 5s ease-in-out infinite alternate 1.3s;
+  }
+  .vb-wish,
+  .vb-seat-grid button[aria-pressed="true"] {
+    animation: vb-inprint 0.45s ease-out;
+  }
+  .vb-splits b {
+    transform-origin: left;
+    animation: vb-run-track 0.72s ease-out;
+  }
+  .vb-bloom i {
+    animation: vb-flicker 1s ease-in-out infinite alternate;
+  }
+  @keyframes vb-flicker {
+    to {
+      rotate: -9deg;
+      scale: 0.8 1.18;
+    }
+  }
+  @keyframes vb-run-track {
+    from {
+      scale: 0 1;
+    }
+  }
+  .vb-wave-tuner svg path {
+    animation: vb-pulsewave 2s ease-in-out infinite alternate;
+  }
+  .vb-wave-tuner svg path:nth-child(even) {
+    animation-delay: -1.1s;
+  }
+  @keyframes vb-pulsewave {
+    to {
+      translate: 0 8px;
+      opacity: 0.38;
+    }
+  }
+  @keyframes vb-inprint {
+    from {
+      opacity: 0;
+      transform: scale(0.86);
+    }
+  }
+  @keyframes vb-shimmer {
+    to {
+      transform: translateX(8%) scaleX(0.64);
+      opacity: 0.4;
+    }
+  }
+  @keyframes vb-driftup {
+    to {
+      translate: 0 -12px;
+    }
+  }
+  @keyframes vb-launch {
+    from {
+      transform: translateY(130px) scale(1.8);
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vb-print * {
+    transition: none !important;
+  }
+}
+.vb-theme[data-motion="off"] .vb-print * {
+  animation: none !important;
+  transition: none !important;
+}
+@container (max-width:420px) {
+  .vb-print .vb-pick button,
+  .vb-lantern-river form button {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .vb-print .vb-pick {
+    gap: 6px;
+  }
+  .vb-print-tools {
+    padding: 22px;
+  }
+  .vb-hours button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .vb-print .vb-pick button {
+    min-height: 38px;
+  }
+}

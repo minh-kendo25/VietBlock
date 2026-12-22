@@ -12,7 +12,8 @@ import {
 import { resolve, join, dirname } from "node:path";
 import { execFileSync } from "node:child_process";
 import { blocks, presets, exampleCode } from "../src/catalog-data.mjs";
-import { siteCatalogue } from "./catalog-index.mjs";
+import { siteCatalogue, blockStylesheets } from "./catalog-index.mjs";
+import { buildPages } from "./pages.mjs";
 import { buildCommerceInstall } from "./commerce-install.mjs";
 const root = resolve(import.meta.dirname, "..");
 process.chdir(root);
@@ -53,16 +54,7 @@ await build({
   jsx: "automatic",
   target: "es2022",
 });
-await build({
-  entryPoints: ["src/catalog.tsx"],
-  outfile: "dist/catalog.js",
-  bundle: true,
-  format: "esm",
-  jsx: "automatic",
-  target: "es2022",
-  minify: true,
-  loader: { ".webp": "dataurl" },
-});
+
 await copyFile("src/site.html", "dist/index.html");
 await copyFile("src/site-analytics.js", "dist/site-analytics.js");
 await copyFile("src/assets/vietblock.svg", "dist/vietblock.svg");
@@ -75,9 +67,7 @@ await copyFile("llms.txt", "dist/llms.txt");
 await cp("legacy/orders", "dist/demo/orders", { recursive: true });
 await copyFile("legacy/orders/domain.mjs", "dist/domain.mjs");
 const license = await readFile("LICENSE", "utf8");
-const css = (
-  await Promise.all(
-    [
+const cssPaths = [
       "src/font-faces.css",
       "src/styles.css",
       "src/extra.css",
@@ -93,6 +83,10 @@ const css = (
       "src/edm-collection.css",
       "src/tech-collection.css",
       "src/academic-collection.css",
+      "src/poster-collection.css",
+      "src/sectors.css",
+      "src/editions.css",
+      "src/liquid.css",
       "src/heritage-collection.css",
       "src/heritage-motion.css",
       "src/dong-son-feature.css",
@@ -101,9 +95,20 @@ const css = (
       "src/christmas-tree.css",
       "src/snowman-lantern.css",
       "src/new-collection.css",
-    ].map((path) => readFile(path, "utf8")),
-  )
-).join("\n");
+];
+const stylesByPath=new Map(await Promise.all(cssPaths.map(async path=>[path,await readFile(path,"utf8")])));
+const css=[...stylesByPath.values()].join("\n");
+const baseStyles=["src/font-faces.css","src/styles.css","src/themes.css","src/typography.css"];
+const stylesBySet=new Map();
+function standaloneStyles(block){
+  if(block.id==="meme-caption") return memeCss;
+  const needs=new Set([...baseStyles,...blockStylesheets(block)]);
+  for (const path of needs) if(!stylesByPath.has(path)) throw new Error("Missing CSS for "+block.id+" ("+path+")");
+  const ordered=cssPaths.filter(path=>needs.has(path));
+  const key=ordered.join("|")
+  if(!stylesBySet.has(key)) stylesBySet.set(key,ordered.map(path=>stylesByPath.get(path)).join("\n"));
+  return stylesBySet.get(key);
+}
 const { outputFiles: [portraitStyles] } = await build({
   entryPoints: ["src/meme-portrait.css"],
   bundle: true,
@@ -127,12 +132,12 @@ const fontNotices = await Promise.all(
 await mkdir("lib/font-licenses", { recursive: true });
 for (const notice of fontNotices)
   await writeFile(`lib/font-licenses/${notice.name}`, notice.content);
-const dev = `import { context } from "esbuild";
+const devServer = (copyAssets = "") => `import { context } from "esbuild";
 import { mkdir, copyFile } from "node:fs/promises";
 
 await mkdir("dist", { recursive: true });
 await copyFile("index.html", "dist/index.html");
-const app = await context({
+${copyAssets}const app = await context({
   entryPoints: ["src/main.tsx"],
   outfile: "dist/app.js",
   bundle: true,
@@ -163,7 +168,7 @@ for (const block of blocks) {
     { name: "shared.tsx", content: shared },
     { name: "theme-frame.tsx", content: frame },
     { name: "motion-scene.tsx", content: motionScene },
-    { name: "styles.css", content: block.id === "meme-caption" ? memeCss : css },
+    { name: "styles.css", content: standaloneStyles(block) },
     { name: "App.tsx", content: exampleCode(block.component, block.id) },
     { name: "README.md", content: readme },
   ];
@@ -195,7 +200,7 @@ for (const block of blocks) {
       2,
     ),
   );
-  files["dev.mjs"] = strToU8(dev);
+  files["dev.mjs"] = strToU8(devServer());
   files["LICENSE"] = strToU8(license);
   for (const notice of fontNotices)
     files[`FONT-LICENSES/${notice.name}`] = strToU8(notice.content);
@@ -233,6 +238,7 @@ execFileSync(
   { stdio: "inherit" },
 );
 await buildCommerceInstall(npmCli);
+await buildPages({ devServer, devDependencies, zipOptions, fontNotices });
 // Track the hosted demos without adding analytics to the offline or downloadable copies.
 for (const demo of ["orders", "orders-install", "commerce"]) {
   const page = join("dist", "demo", demo, "index.html");
@@ -257,6 +263,7 @@ for (const file of [
   "package.json",
   "package-lock.json",
   "tsconfig.json",
+  "tsconfig.app.json",
   "README.md",
   "AGENTS.md",
   "llms.txt",

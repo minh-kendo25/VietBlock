@@ -153,7 +153,7 @@ export function BookingForm({
           </label>
         </div>
         <div className="vb-booking-summary">
-          <span>{service?.duration ?? 0} phút tư vấn</span>
+          <span>{service?.duration ?? 0} phút</span>
           <strong>{currency(service?.price ?? 0)}</strong>
         </div>
         <button

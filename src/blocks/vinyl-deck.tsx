@@ -7,13 +7,19 @@ const records = [
 ] as const;
 
 export interface VinylDeckProps {
+  selectedRecord?: string;
   locale?: "vi" | "en";
   onSelect?: (title: string) => void;
 }
 
-export function VinylDeck({ locale = "vi", onSelect }: VinylDeckProps) {
+export function VinylDeck({
+  locale = "vi",
+  onSelect,
+  selectedRecord,
+}: VinylDeckProps) {
   const en = locale === "en";
-  const [current, setCurrent] = useState<(typeof records)[number]>(records[0]);
+  const [local, setCurrent] = useState<(typeof records)[number]>(records[0]);
+  const current = records.find((r) => r.title === selectedRecord) ?? local;
   const [spinning, setSpinning] = useState(true);
   return (
     <section

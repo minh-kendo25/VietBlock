@@ -1,3 +1,5 @@
+import {glassBlocks} from "./liquid-data.mjs";
+import { sectorBlocks } from "./sectors.mjs";
 import { extraBlocks, makePresets } from "./extra-data.mjs";
 import { experimentBlocks } from "./experiments-data.mjs";
 import { themedBlocks } from "./themed-data.mjs";
@@ -143,6 +145,8 @@ export const blocks = [
   ...extraBlocks,
   ...experimentBlocks,
   ...themedBlocks,
+  ...sectorBlocks,
+  ...glassBlocks,
 ].map((block) => Object.hasOwn(installBlocks, block.id)
   ? { ...block, install: installMetadata(block.id) }
   : block);
