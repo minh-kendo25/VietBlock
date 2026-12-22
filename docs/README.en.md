@@ -1,128 +1,76 @@
 <p align="center">
-  <img src="../src/assets/vietblock-icon.png" width="68" height="68" alt="">
+  <a href="https://vietblock.io.vn/pages/?lang=en"><img src="../src/assets/vietblock.svg" width="72" height="72" alt="VietBlock"></a>
 </p>
 
 <h1 align="center">VietBlock</h1>
 
 <p align="center">
-  <strong>Reusable React UI for Vietnamese products.</strong><br>
-  Try a live template, customize its look, and take the code into your project.
+  <strong>Pick a template, arrange the blocks and export React code.</strong><br>
+  154 page templates · 483 UI blocks · 1,449 presets
 </p>
 
 <p align="center">
-  <a href="https://vietblock.io.vn/?lang=en"><img src="assets/open-website-en.svg" width="142" height="34" alt="Open VietBlock website"></a>
+  <a href="https://vietblock.io.vn/pages/?lang=en"><img src="assets/open-website-en.svg" width="164" height="40" alt="Browse templates"></a>
 </p>
 
 <p align="center">
-  <a href="#screenshots-and-demos">Screenshots</a>
-  &nbsp;·&nbsp;
-  <a href="#quick-start">Quick start</a>
-  &nbsp;·&nbsp;
-  <a href="ai.md">Use with AI</a>
-  &nbsp;·&nbsp;
+  <a href="https://vietblock.io.vn/?lang=en">UI blocks</a> ·
+  <a href="https://vietblock.io.vn/pages/signal/?lang=en&amp;edit=1">Builder</a> ·
+  <a href="#install-a-block">Install a block</a> ·
+  <a href="ai.md">MCP</a> ·
   <a href="../README.md">Tiếng Việt</a>
 </p>
 
-<p align="center"><strong>483 blocks</strong> · <strong>1449 style presets</strong> · React &amp; TypeScript · MIT</p>
+[![Trôi aquarium page beside its cover, visiting hours, ticket and lighting controls](assets/screenshots/page-pieces-en.jpg)](https://vietblock.io.vn/pages/lab-sua-bien/?lang=en)
 
----
+**[Try Trôi](https://vietblock.io.vn/pages/lab-sua-bien/?lang=en)** — Move the **Phát quang** slider to change the glow of the jellyfish. Select the ticket block on the right to try it on its own, read the source, copy a prompt or download a ZIP.
 
-## Page templates
+## Start with a page
 
-[Browse 154 pages](https://vietblock.io.vn/pages/?lang=en) with Vietnamese demo content. Try [ordering a shirt](https://vietblock.io.vn/pages/nep/?lang=en), [saving a festival schedule](https://vietblock.io.vn/pages/signal/?lang=en) or [choosing a travel destination](https://vietblock.io.vn/pages/may/?lang=en).
+[![Templates for an aquarium, a record shop, a butterfly exhibit, a movie theater, a glass house and a prism](assets/screenshots/page-library-en.jpg)](https://vietblock.io.vn/pages/?lang=en)
 
-Select a floating piece beside a template to save it, copy its prompt or download its code. Select **Customize page** to open the [builder](https://vietblock.io.vn/pages/signal/?edit=1&lang=en). Drag a piece into an empty cell or tap the piece and then the cell. Small blocks occupy one cell, wide blocks take up a full row.
+VietBlock has an English and Vietnamese interface. The templates showcase Vietnamese copy, typography and local shopping flows.
 
-Select **Edit text** once, then click a heading, paragraph, menu label or button caption to type in place with the original typography. **Enter** saves the edit, **Esc** cancels it and **Tab** moves to the next text. To edit another slide, choose **Interact**, switch slides and select **Text** again. Choose **Done** to return to the builder.
+- [Nếp](https://vietblock.io.vn/pages/nep/?lang=en) — Pick a shirt size, check out and track the order.
+- [Signal Field](https://vietblock.io.vn/pages/signal/?lang=en) — Save a festival schedule and program a beat.
+- [Rạp Đèn](https://vietblock.io.vn/pages/rap/?lang=en) — Choose a movie, showtime and seat.
+- [Dấu Lạc](https://vietblock.io.vn/pages/lac/?lang=en) — Watch Lạc birds circle a Đông Sơn bronze drum.
 
-Text drafts stay in this browser. Export HTML or React source to share the edited copy with someone else.
+The demos use sample data. Connect your own backend for authentication, storage and payments.
 
-Choose **Preview** to try the result. Share the URL to reopen the layout or select **Export** to download React source, HTML, PNG, JPG, JSON or a TXT prompt. The **AI kit** bundles React code, a reference image, layout data and a prompt. Orders, bookings and forms use sample data.
+## Customize a page
 
-## Screenshots and demos
+[![Signal Field in the builder with a page outline, festival timetable, step sequencer and an empty slot](assets/screenshots/page-builder-en.jpg)](https://vietblock.io.vn/pages/signal/?lang=en&edit=1)
 
-Select an image to open its live VietBlock demo.
+1. [Open Signal Field in the builder](https://vietblock.io.vn/pages/signal/?lang=en&edit=1) and choose **Edit text**. Click the heading and type your event name. Press `Enter` to save or `Esc` to cancel, then choose **Done**.
+2. Choose **Add block**, search for “FAQ” and place it in an empty cell. Drag a numbered handle to reorder blocks. Each row has two cells.
+3. Choose **Preview** to try the page, then **Export**.
 
-### Homepage
+**Share your work** as standalone HTML or a React and TypeScript ZIP. A link preserves the layout. Text edits stay in the current browser, so send an exported file to include your copy.
 
-[![VietBlock homepage with the new Lac bird logo and a purple 3D ribbon](assets/screenshots/homepage-en.jpg)](https://vietblock.io.vn/?lang=en)
+**Work with an AI assistant** by choosing **Export → AI kit**. The ZIP contains the React source, a full-page image in `reference.png`, the layout in `layout.json` and instructions in `prompt.txt`. PNG, JPG, JSON and TXT are also available separately.
 
-### Gallery · Dark mode
+## Install a block
 
-[![VietBlock template cards and collection filters in dark mode](assets/screenshots/gallery-dark-en.jpg)](https://vietblock.io.vn/?lang=en#blocks)
+[![Dark UI block library showing glass navigation, headers and cards](assets/screenshots/ui-blocks-en.jpg)](https://vietblock.io.vn/?lang=en)
 
-Search in Vietnamese or English, then filter by category, style, and color.
+Search [UI blocks](https://vietblock.io.vn/?lang=en) in English or Vietnamese. Choose **Download ZIP** for the preset on screen or **Install in project** for the component and its default CSS.
 
-### Bronze drum line art · 2D
-
-<a href="https://vietblock.io.vn/?lang=en&amp;demo=dong-son-orbit">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/screenshots/dong-son-2d-en.jpg">
-    <img src="assets/screenshots/dong-son-orbit-en.webp" alt="Lac birds circle the Dong Son drum as particles scatter and gather along the engraving">
-  </picture>
-</a>
-
-Light particles scatter and gather along the engraved lines while the Lạc birds circle the drum.
-
-### Dong Son bronze drum · 3D
-
-[![Echoes in bronze, with text on the left and half of a bronze drum in relief on the right](assets/screenshots/dong-son-3d-en.jpg)](https://vietblock.io.vn/?lang=en&demo=dong-son-drum)
-
-The bronze face stays front-on. Select **Sun**, **Lac birds**, or **Engraving** to highlight a motif.
-
-## Quick start
-
-Open the [live gallery](https://vietblock.io.vn/?lang=en) or start it locally with **Node.js 22.12+**:
-
-```bash
-git clone https://github.com/minh-kendo25/VietBlock.git
-cd VietBlock
-npm ci
-npm run dev
-```
-
-Open [127.0.0.1:5186](http://127.0.0.1:5186). The gallery has Vietnamese and English navigation and search, light and dark themes, and interactive previews with Vietnamese sample content.
-
-### Install any template with one command
-
-Try the [Tiệm Mộc orders dashboard](https://vietblock.io.vn/demo/orders-install/) or go from cart to checkout and delivery tracking in the [storefront demo](https://vietblock.io.vn/demo/commerce/). Both use sample data.
-
-All **483 templates** have an **Install in project** button on their cards. Copy the command for your template and run it from your React project folder with Node.js 22.12 or newer. This example installs the 3D film camera.
+For example, run this command from your React project root with Node.js 22.12 or later to add the [3D film camera](https://vietblock.io.vn/?lang=en&demo=aperture-camera).
 
 ```bash
 npx --yes --package https://vietblock.io.vn/downloads/vietblock-0.3.0-pilot.tgz vietblock add aperture-camera
 ```
 
-Import the component and `styles.css` from `src/vietblock/<template>`, or from `vietblock/<template>` if your project has no `src` folder. Keep any installed renderers and images in that folder. Add `--with-fonts` and import `fonts.css` after `styles.css` for the bundled Vietnamese fonts. Running the command again preserves your edits. Download the ZIP to get the selected preset and a standalone example project.
+Import the component and `styles.css` from `src/vietblock/aperture-camera/` or `vietblock/aperture-camera/` if the project has no `src/` folder. To include the bundled fonts, add `--with-fonts` and import `fonts.css` after `styles.css`. Running the installer again preserves edited files.
 
-## Pick a starting point
+[Block source index](blocks.md) · [Codex, Claude Code and Antigravity setup](ai.md) · [Tiệm Mộc checkout demo](https://vietblock.io.vn/demo/commerce/)
 
-- **Latest templates** — [3D film camera](https://vietblock.io.vn/?lang=en&demo=aperture-camera), [Type in motion](https://vietblock.io.vn/?lang=en&demo=type-stage), and [Bento portfolio](https://vietblock.io.vn/?lang=en&demo=bento-portfolio).
-
-- **EDM** — [Rave poster](../src/blocks/rave-poster.tsx), [step sequencer](../src/blocks/step-sequencer.tsx), [festival timetable](../src/blocks/festival-timetable.tsx), and [laser console](../src/blocks/laser-console.tsx).
-- **Technology** — [Signal desk](../src/blocks/telemetry-console.tsx), [API workbench](../src/blocks/api-workbench.tsx), [command workspace](../src/blocks/command-workspace.tsx), and [network atlas](../src/blocks/network-atlas.tsx).
-- **Christmas** — [Christmas tree](https://vietblock.io.vn/?lang=en&demo=christmas-tree) with color-changing lights and [Snowman and lantern](https://vietblock.io.vn/?lang=en&demo=snowman-lantern) with falling snow.
-
-- **Vietnamese heritage** — [Dong Son bronze drum 3D](https://vietblock.io.vn/?lang=en&demo=dong-son-drum), [Bronze drum line art with particles](https://vietblock.io.vn/?lang=en&demo=dong-son-orbit), [Bamboo atelier](https://vietblock.io.vn/?lang=en&demo=bamboo-atelier), and [Mekong river postcard](https://vietblock.io.vn/?lang=en&demo=river-postcard). The illustrated bronze drum draws on the [Ngoc Lu drum](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html).
-- **Academic** — [Research reader](../src/blocks/research-reader.tsx), [learning roadmap](../src/blocks/learning-roadmap.tsx), [climate observatory](../src/blocks/climate-observatory.tsx), and [field guide](../src/blocks/field-guide.tsx).
-
-| Build | Try |
-| --- | --- |
-| **Commerce** | [Orders table](../src/blocks/orders-table.tsx), [checkout](../src/blocks/checkout-form.tsx), [order tracking](../src/blocks/order-tracker.tsx), [cart](../src/blocks/cart-drawer.tsx) |
-| **Landing pages** | [Split hero](../src/blocks/hero-split.tsx), [feature grid](../src/blocks/feature-grid.tsx), [pricing](../src/blocks/pricing-table.tsx), [FAQ](../src/blocks/faq-accordion.tsx) |
-| **Dashboards** | [Analytics](../src/blocks/analytics-overview.tsx), [Kanban](../src/blocks/kanban-board.tsx), [activity feed](../src/blocks/activity-feed.tsx) |
-| **Accounts and community** | [Sign-in](../src/blocks/login-form.tsx), [signup](../src/blocks/signup-form.tsx), [profile card](../src/blocks/profile-card.tsx), [team grid](../src/blocks/team-grid.tsx) |
-| **Experiments** | [Meow Press](../src/blocks/meme-caption.tsx), [isometric desk](../src/blocks/isometric-desk.tsx), [vinyl deck](../src/blocks/vinyl-deck.tsx), [holographic pass](../src/blocks/prism-pass.tsx), [terrain postcards](../src/blocks/terrain-postcards.tsx), [material lab](../src/blocks/material-lab.tsx) |
-| **Fullscreen backgrounds** | [Star atlas](../src/blocks/star-atlas.tsx), [galactic current](../src/blocks/galactic-current.tsx) |
-
-## Use it in a React project
-
-**One template:** Customize it in the gallery, download its ZIP, extract it, then run `npm install` and `npm run dev`. The included `App.tsx` uses your selected style and color.
-
-**The full library:** Download `viet-ui-blocks-0.4.0.tgz` from the gallery and install it in a React 18+ project:
+<details>
+<summary>Install the full library for React 18 or later</summary>
 
 ```bash
-npm install ./viet-ui-blocks-0.4.0.tgz
+npm install https://vietblock.io.vn/downloads/viet-ui-blocks-0.4.0.tgz
 ```
 
 ```tsx
@@ -138,22 +86,34 @@ export default function App() {
 }
 ```
 
-`ThemeFrame` offers six styles, eight color palettes, and an optional `motion={false}` setting. Vietnamese fonts are bundled, and animations honor reduced motion. Components accept data and callbacks so you can connect your own API.
-
-## Use with AI
-
-Open a template in the gallery, select **Use with AI**, and copy the prompt into Codex, Claude Code, or Antigravity. The agent can look up the exact preset through VietBlock MCP or use the repository source. [Set up VietBlock MCP](ai.md)
-
-<details>
-<summary>See the network atlas in a React project</summary>
-
-![Previewing the glass and cyan preset, copying a prompt, and running the network atlas in a separate React project](assets/network-atlas-ai-demo.gif)
-
-[Open the network atlas demo](https://vietblock.io.vn/?lang=en&demo=network-atlas) · [Read the source](../src/blocks/network-atlas.tsx)
+[OrdersTable](../src/blocks/orders-table.tsx) accepts `orders` and reports status changes through `onStatusChange`. Set `motion={false}` on `ThemeFrame` to disable motion.
 
 </details>
 
-## Develop
+<details>
+<summary>Watch the animated Đông Sơn bronze drum</summary>
+
+<a href="https://vietblock.io.vn/?lang=en&amp;demo=dong-son-orbit">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/screenshots/dong-son-2d-en.jpg">
+    <img src="assets/screenshots/dong-son-orbit-en.webp" alt="Lạc birds circle the drum as glowing particles form the engraved patterns">
+  </picture>
+</a>
+
+[2D drum](https://vietblock.io.vn/?lang=en&demo=dong-son-orbit) · [3D drum](https://vietblock.io.vn/?lang=en&demo=dong-son-drum) · [Ngọc Lũ drum reference](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html)
+
+</details>
+
+## Run VietBlock locally
+
+```bash
+git clone https://github.com/minh-kendo25/VietBlock.git
+cd VietBlock
+npm ci
+npm run dev
+```
+
+Open [Pages](http://127.0.0.1:5186/pages/?lang=en) or [UI blocks](http://127.0.0.1:5186/?lang=en). The builder lives in [src/pages](../src/pages/) and the components in [src/blocks](../src/blocks/).
 
 ```bash
 npm run build
@@ -161,4 +121,4 @@ npm run typecheck
 npm test
 ```
 
-Code is [MIT licensed](../LICENSE). The bundled fonts use the [SIL Open Font License](../src/assets/fonts/).
+Built by [Pham Hoang Bao Minh](https://github.com/minh-kendo25) at [The Ocean Dev](https://theoceandev.com/). Code is available under the [MIT license](../LICENSE). Bundled fonts have [separate licenses](../src/assets/).
