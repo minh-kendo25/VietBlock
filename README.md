@@ -1,56 +1,66 @@
 <p align="center">
-  <a href="https://vietblock.io.vn/pages/?lang=vi"><img src="src/assets/vietblock.svg" width="72" height="72" alt="VietBlock"></a>
+  <a href="https://vietblock.io.vn/pages/?lang=vi"><img src="src/assets/vietblock.svg" width="64" height="64" alt="VietBlock"></a>
 </p>
 
 <h1 align="center">VietBlock</h1>
 
 <p align="center">
-  <strong>Chọn trang mẫu, ghép giao diện và tải mã React.</strong><br>
-  154 trang mẫu · 483 block · 1.449 bản phối
+  <strong>Chọn mẫu web mà bạn thích, hoặc ghép từng phần theo ý bạn rồi tải về dưới dạng HTML hoặc React.</strong>
 </p>
 
 <p align="center">
-  <a href="https://vietblock.io.vn/pages/?lang=vi"><img src="docs/assets/open-website-vi.svg" width="164" height="40" alt="Mở trang mẫu"></a>
-</p>
-
-<p align="center">
-  <a href="https://vietblock.io.vn/?lang=vi">Block UI</a> ·
-  <a href="https://vietblock.io.vn/pages/signal/?lang=vi&amp;edit=1">Ghép block</a> ·
-  <a href="#cài-một-block">Cài một block</a> ·
+  <a href="https://vietblock.io.vn/pages/?lang=vi">Mở kho mẫu</a> ·
+  <a href="https://vietblock.io.vn/pages/signal/?lang=vi&amp;edit=1">Thử ghép trang</a> ·
+  <a href="docs/blocks.md">Mã nguồn các block</a> ·
   <a href="docs/ai.md">MCP</a> ·
   <a href="docs/README.en.md">English</a>
 </p>
 
-[![Trang Trôi với bể sứa phát sáng và các mảnh bìa, suất tham quan, vé thủy cung và bộ chỉnh ánh sáng](docs/assets/screenshots/page-pieces.jpg)](https://vietblock.io.vn/pages/lab-sua-bien/?lang=vi)
+## VietBlock Studio · Xem trước
 
-**[Thử trang Trôi](https://vietblock.io.vn/pages/lab-sua-bien/?lang=vi)** — Kéo thanh **Phát quang** để thay đổi ánh sáng trong bể sứa. Chọn mảnh **Vé thủy cung** bên phải để thử riêng quầy vé, xem mã nguồn, sao chép prompt hoặc tải ZIP.
+**130 mẫu web · 26 chủ đề · 48 khối tương tác · 5 ngôn ngữ**
 
-## Chọn một trang để bắt đầu
+Ba ảnh dưới đây chụp từ bản Studio đang phát triển trên máy. Bản này chưa có trên website hay nhánh `main`. Bạn có thể [dùng bản công khai ngay](#bản-công-khai).
 
-[![Thư viện trang mẫu với các thiết kế về thủy cung, đĩa nhạc, sinh học, điện ảnh, kiến trúc và quang học](docs/assets/screenshots/page-library.jpg)](https://vietblock.io.vn/pages/?lang=vi)
+![Kho mẫu VietBlock Studio với bộ lọc chủ đề và các bản xem trước Trạm Xanh, Sóng 68 và Miền](docs/assets/screenshots/studio-gallery-vi.jpg)
 
-- [Nếp](https://vietblock.io.vn/pages/nep/?lang=vi) — Chọn cỡ áo, đặt hàng rồi theo dõi đơn.
-- [Signal Field](https://vietblock.io.vn/pages/signal/?lang=vi) — Lưu lịch diễn và thử tạo nhịp cho một đêm nhạc.
-- [Rạp Đèn](https://vietblock.io.vn/pages/rap/?lang=vi) — Chọn phim, suất chiếu và ghế ngồi.
-- [Dấu Lạc](https://vietblock.io.vn/pages/lac/?lang=vi) — Xem chim Lạc bay quanh mặt trống Đông Sơn.
+Mỗi chủ đề có **5 thiết kế**. Chọn cả trang hoặc lấy riêng phần bạn thích. Đổi ngôn ngữ để xem nội dung mẫu bằng tiếng Việt, Anh, Nhật, Hàn hoặc Trung giản thể. Nội dung bạn tự viết được giữ nguyên.
 
-Các trang dùng dữ liệu mẫu. Khi triển khai thật, bạn cần kết nối hệ thống riêng để xác thực, lưu đơn và xử lý thanh toán.
+### Ghép nhanh từ ba phần
 
-## Ghép trang theo ý bạn
+Chọn một trong **10 bản phối** rồi thử thay từng phần. Chẳng hạn, kéo thanh giờ ở **SOL / 17** để xem ánh sáng đổi theo thời gian. Khóa **Body** rồi bấm **Trộn khối** để thử đầu trang và chân trang khác mà vẫn giữ cảnh vừa chọn.
 
-[![Bàn ghép Signal Field với mục lục bên trái, lịch diễn, máy tạo nhịp và ô thêm block bên phải](docs/assets/screenshots/page-builder.jpg)](https://vietblock.io.vn/pages/signal/?lang=vi&edit=1)
+![Ghép nhanh với phòng ánh sáng SOL / 17, thanh chỉnh giờ, bảng màu và khóa từng phần](docs/assets/screenshots/studio-compose-vi.jpg)
 
-1. [Mở bàn ghép Signal Field](https://vietblock.io.vn/pages/signal/?lang=vi&edit=1) rồi chọn **Sửa chữ**. Bấm vào tiêu đề và gõ tên sự kiện của bạn. Nhấn `Enter` để lưu, `Esc` để hủy, rồi chọn **Xong**.
-2. Chọn **Thêm block**, tìm “câu hỏi thường gặp” rồi đặt vào ô trống. Kéo phần đánh số để đổi vị trí. Một hàng có hai ô.
-3. Bấm **Xem thử** để dùng trang vừa ghép, sau đó chọn **Xuất**.
+Bạn có thể kết hợp **12 mẫu đầu trang, 24 phần nội dung và 12 mẫu chân trang**. Thử ba bố cục và sáu bảng màu trước khi mở trong Studio.
 
-**Gửi trang cho người khác** bằng file HTML mở trực tiếp hoặc ZIP mã nguồn React và TypeScript. Đường dẫn lưu bố cục. Chữ bạn sửa được lưu trong trình duyệt trên máy này, nên hãy gửi file nếu muốn người nhận thấy cả nội dung mới.
+### Từ bản phối đến website
 
-**Dùng với AI** bằng cách chọn **Xuất → Gói cho AI**. ZIP gồm mã React, ảnh toàn trang `reference.png`, bố cục `layout.json` và hướng dẫn `prompt.txt`. Bạn cũng có thể tải riêng PNG, JPG, JSON hoặc TXT.
+![Trình chỉnh sửa Trạm Xanh với bản đồ quan trắc, thư viện vật liệu và công cụ xem trên nhiều thiết bị](docs/assets/screenshots/studio-editor-vi.jpg)
+
+- **Chỉnh từng lớp.** Thay ảnh, sửa chữ, đổi nền trang và sắp xếp lại các lớp. Nhấn `Ctrl + K` để tìm nhanh công cụ.
+- **Kiểm tra chuyển động.** Chọn trong 27 hiệu ứng hoặc giữ lớp ở trạng thái tĩnh. Xem thử trên máy tính, máy tính bảng và điện thoại.
+- **Giữ bản gốc.** Nhấn `Ctrl + S` để lưu dự án `.vietblock`, rồi xuất website HTML độc lập hoặc mã React + TypeScript.
+
+## Bản công khai
+
+<p>
+  154 trang mẫu · 483 block · 1.449 bản phối
+</p>
+
+| Muốn thử | Mở trên VietBlock |
+| --- | --- |
+| Xem một trang tương tác | [Chọn phim và ghế trong Rạp Đèn](https://vietblock.io.vn/pages/rap/?lang=vi) |
+| Tự ghép trang sự kiện | [Mở Signal Field](https://vietblock.io.vn/pages/signal/?lang=vi&edit=1), chọn **Sửa chữ** rồi **Thêm block** để chèn mục hỏi đáp. |
+| Lấy một thành phần React | [Tìm trong kho Block UI](https://vietblock.io.vn/?lang=vi) hoặc [xem mã nguồn từng block](docs/blocks.md). |
+
+Chọn **Xem thử** rồi **Xuất** để tải HTML hoặc ZIP React + TypeScript. Liên kết chia sẻ lưu bố cục. Chữ đã sửa chỉ lưu trong trình duyệt nên hãy gửi tệp xuất để người nhận thấy cả nội dung của bạn.
+
+**Xuất → Gói cho AI** đóng gói mã React cùng ảnh toàn trang `reference.png`, bố cục `layout.json` và hướng dẫn `prompt.txt` để bạn dùng với trợ lý lập trình.
+
+Các trang dùng dữ liệu mẫu. Khi triển khai, hãy kết nối hệ thống riêng để xác thực, lưu đơn và xử lý thanh toán.
 
 ## Cài một block
-
-[![Kho Block UI ở chế độ tối với thanh điều hướng, tiêu đề và thẻ kính mờ](docs/assets/screenshots/ui-blocks.jpg)](https://vietblock.io.vn/?lang=vi)
 
 Trong [Block UI](https://vietblock.io.vn/?lang=vi), tìm bằng tiếng Việt hoặc tiếng Anh. Chọn **Tải mẫu ZIP** để lấy đúng bản phối đang xem, hoặc **Cài vào dự án** để chép mã và CSS mặc định vào dự án React hiện có.
 
@@ -88,21 +98,9 @@ export default function App() {
 
 </details>
 
-<details>
-<summary>Xem hiệu ứng chim Lạc và hạt sáng trên mặt trống Đông Sơn</summary>
-
-<a href="https://vietblock.io.vn/?lang=vi&amp;demo=dong-son-orbit">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/screenshots/dong-son-2d.jpg">
-    <img src="docs/assets/screenshots/dong-son-orbit-vi.webp" alt="Chim Lạc bay quanh tâm trống khi các hạt sáng tụ thành nét khắc">
-  </picture>
-</a>
-
-[Trống đồng 2D](https://vietblock.io.vn/?lang=vi&demo=dong-son-orbit) · [Trống đồng 3D](https://vietblock.io.vn/?lang=vi&demo=dong-son-drum) · [Tham khảo trống Ngọc Lũ](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html)
-
-</details>
-
 ## Chạy VietBlock trên máy
+
+Các lệnh này chạy thư viện và trình ghép trang công khai trên nhánh `main`.
 
 ```bash
 git clone https://github.com/minh-kendo25/VietBlock.git

@@ -1,58 +1,66 @@
 <p align="center">
-  <a href="https://vietblock.io.vn/pages/?lang=en"><img src="../src/assets/vietblock.svg" width="72" height="72" alt="VietBlock"></a>
+  <a href="https://vietblock.io.vn/pages/?lang=en"><img src="../src/assets/vietblock.svg" width="64" height="64" alt="VietBlock"></a>
 </p>
 
 <h1 align="center">VietBlock</h1>
 
 <p align="center">
-  <strong>Pick a template, arrange the blocks and export React code.</strong><br>
-  154 page templates · 483 UI blocks · 1,449 presets
+  <strong>Pick a website template you like or build a page section by section, then download it as HTML or React.</strong>
 </p>
 
 <p align="center">
-  <a href="https://vietblock.io.vn/pages/?lang=en"><img src="assets/open-website-en.svg" width="164" height="40" alt="Browse templates"></a>
-</p>
-
-<p align="center">
-  <a href="https://vietblock.io.vn/?lang=en">UI blocks</a> ·
-  <a href="https://vietblock.io.vn/pages/signal/?lang=en&amp;edit=1">Builder</a> ·
-  <a href="#install-a-block">Install a block</a> ·
+  <a href="https://vietblock.io.vn/pages/?lang=en">Browse templates</a> ·
+  <a href="https://vietblock.io.vn/pages/signal/?lang=en&amp;edit=1">Try the builder</a> ·
+  <a href="blocks.md">Block source</a> ·
   <a href="ai.md">MCP</a> ·
   <a href="../README.md">Tiếng Việt</a>
 </p>
 
-[![Trôi aquarium page beside its cover, visiting hours, ticket and lighting controls](assets/screenshots/page-pieces-en.jpg)](https://vietblock.io.vn/pages/lab-sua-bien/?lang=en)
+## VietBlock Studio · Preview
 
-**[Try Trôi](https://vietblock.io.vn/pages/lab-sua-bien/?lang=en)** — Move the **Phát quang** slider to change the glow of the jellyfish. Select the ticket block on the right to try it on its own, read the source, copy a prompt or download a ZIP.
+**130 website templates · 26 categories · 48 interactive blocks · 5 languages**
 
-## Start with a page
+These three screenshots show a local development build of Studio. It’s not yet on the live site or the `main` branch. You can [try the public version today](#public-version).
 
-[![Templates for an aquarium, a record shop, a butterfly exhibit, a movie theater, a glass house and a prism](assets/screenshots/page-library-en.jpg)](https://vietblock.io.vn/pages/?lang=en)
+![VietBlock Studio gallery with topic filters and previews of Green Station, Wave 68 and Folded Landscapes](assets/screenshots/studio-gallery-en.jpg)
 
-VietBlock has an English and Vietnamese interface. The templates showcase Vietnamese copy, typography and local shopping flows.
+Each category has **five designs**. Start with a whole page or take one section from a template. Switch between Vietnamese, English, Japanese, Korean and Simplified Chinese to translate the sample content. Your own text stays as written.
 
-- [Nếp](https://vietblock.io.vn/pages/nep/?lang=en) — Pick a shirt size, check out and track the order.
-- [Signal Field](https://vietblock.io.vn/pages/signal/?lang=en) — Save a festival schedule and program a beat.
-- [Rạp Đèn](https://vietblock.io.vn/pages/rap/?lang=en) — Choose a movie, showtime and seat.
-- [Dấu Lạc](https://vietblock.io.vn/pages/lac/?lang=en) — Watch Lạc birds circle a Đông Sơn bronze drum.
+### Compose a page from three sections
 
-The demos use sample data. Connect your own backend for authentication, storage and payments.
+Start with one of **10 presets**. In **SOL / 17**, drag the time slider to watch daylight move across the room. Lock the **Body** section and shuffle the blocks to try new headers and footers while keeping the scene.
 
-## Customize a page
+![Quick compose with the SOL / 17 daylight simulator, time slider, color palettes and section locks](assets/screenshots/studio-compose-en.jpg)
 
-[![Signal Field in the builder with a page outline, festival timetable, step sequencer and an empty slot](assets/screenshots/page-builder-en.jpg)](https://vietblock.io.vn/pages/signal/?lang=en&edit=1)
+Choose from **12 headers, 24 body sections and 12 footers**. Try three layouts and six color palettes before opening the result in Studio.
 
-1. [Open Signal Field in the builder](https://vietblock.io.vn/pages/signal/?lang=en&edit=1) and choose **Edit text**. Click the heading and type your event name. Press `Enter` to save or `Esc` to cancel, then choose **Done**.
-2. Choose **Add block**, search for “FAQ” and place it in an empty cell. Drag a numbered handle to reorder blocks. Each row has two cells.
-3. Choose **Preview** to try the page, then **Export**.
+### Edit and export your site
 
-**Share your work** as standalone HTML or a React and TypeScript ZIP. A link preserves the layout. Text edits stay in the current browser, so send an exported file to include your copy.
+![Green Station in Studio with an interactive monitoring map, the materials library and device preview controls](assets/screenshots/studio-editor-en.jpg)
 
-**Work with an AI assistant** by choosing **Export → AI kit**. The ZIP contains the React source, a full-page image in `reference.png`, the layout in `layout.json` and instructions in `prompt.txt`. PNG, JPG, JSON and TXT are also available separately.
+- **Edit individual layers.** Replace an image, rewrite a headline, change the page background or reorder layers. Press `Ctrl + K` to find a tool.
+- **Check the motion.** Choose from 27 effects or keep a layer still. Preview your layout on desktop, tablet and mobile.
+- **Keep an editable copy.** Press `Ctrl + S` to save a `.vietblock` project, then export standalone HTML or React + TypeScript source.
+
+## Public version
+
+<p>
+  154 page templates · 483 UI blocks · 1,449 presets
+</p>
+
+| Try it | Open in VietBlock |
+| --- | --- |
+| Explore an interactive page | [Pick a film and seats in the cinema demo](https://vietblock.io.vn/pages/rap/?lang=en) |
+| Build an event page | [Open Signal Field](https://vietblock.io.vn/pages/signal/?lang=en&edit=1), choose **Edit text**, then use **Add block** to insert an FAQ. |
+| Get a React component | [Browse the UI library](https://vietblock.io.vn/?lang=en) or [open a block’s source](blocks.md). |
+
+Choose **Preview**, then **Export**, to download HTML or a React + TypeScript ZIP. Shared links preserve the layout. Text edits stay in your browser, so send an exported file to include your copy.
+
+**Export → AI kit** bundles the React source with a full-page screenshot (`reference.png`), the layout (`layout.json`) and instructions (`prompt.txt`) for your coding assistant.
+
+These demos use sample data. Connect your own services for authentication, orders and payments before going live.
 
 ## Install a block
-
-[![Dark UI block library showing glass navigation, headers and cards](assets/screenshots/ui-blocks-en.jpg)](https://vietblock.io.vn/?lang=en)
 
 Search [UI blocks](https://vietblock.io.vn/?lang=en) in English or Vietnamese. Choose **Download ZIP** for the preset on screen or **Install in project** for the component and its default CSS.
 
@@ -90,21 +98,9 @@ export default function App() {
 
 </details>
 
-<details>
-<summary>Watch the animated Đông Sơn bronze drum</summary>
-
-<a href="https://vietblock.io.vn/?lang=en&amp;demo=dong-son-orbit">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/screenshots/dong-son-2d-en.jpg">
-    <img src="assets/screenshots/dong-son-orbit-en.webp" alt="Lạc birds circle the drum as glowing particles form the engraved patterns">
-  </picture>
-</a>
-
-[2D drum](https://vietblock.io.vn/?lang=en&demo=dong-son-orbit) · [3D drum](https://vietblock.io.vn/?lang=en&demo=dong-son-drum) · [Ngọc Lũ drum reference](https://baotanglichsuquocgia.vn/vi/Articles/1001/73637/bao-vat-quoc-gia-trong-ngoc-lu.html)
-
-</details>
-
 ## Run VietBlock locally
+
+These commands run the public library and page builder from `main`.
 
 ```bash
 git clone https://github.com/minh-kendo25/VietBlock.git
