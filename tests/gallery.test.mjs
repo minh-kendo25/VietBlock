@@ -352,6 +352,10 @@ test("Studio owns the root URL and only its canonical page is indexed", async ()
   const script = home.match(/src="(\/studio\/studio-[a-f0-9]+\.js)"/)?.[1];
   assert.ok(script && (await readFile("dist" + script)).length);
   const sitemap = await readFile("dist/sitemap.xml", "utf8");
+  const { redirects } = JSON.parse(await readFile("vercel.json", "utf8"));
+  for (const source of ["/studio", "/studio/", "/studio/index.html", "/pages/:path*", "/pages/:path*/", "/demo/:path*", "/demo/:path*/"]) {
+    assert.ok(redirects.some(r => r.source === source && r.permanent && r.destination === "/"), source);
+  }
   assert.deepEqual(sitemap.match(/<loc>.*?<\/loc>/g), ["<loc>https://vietblock.io.vn/</loc>"]);
 });
 

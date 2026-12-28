@@ -24,7 +24,17 @@
       "permanent": true
     },
     {
+      "source": "/pages/:path*/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/demo/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/demo/:path*/",
       "destination": "/",
       "permanent": true
     }
