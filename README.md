@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://vietblock.io.vn/studio/?lang=vi"><img src="src/assets/vietblock.svg" width="64" height="64" alt="VietBlock"></a>
+  <a href="https://vietblock.io.vn/?lang=vi"><img src="src/assets/vietblock.svg" width="64" height="64" alt="VietBlock"></a>
 </p>
 
 <h1 align="center">VietBlock</h1>
@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://vietblock.io.vn/studio/?lang=vi">Mở VietBlock Studio</a> ·
-  <a href="https://vietblock.io.vn/pages/signal/?lang=vi&amp;edit=1">Thử ghép trang</a> ·
+  <a href="https://vietblock.io.vn/?lang=vi">Mở VietBlock Studio</a> ·
+  <a href="https://vietblock.io.vn/?lang=vi&amp;tool=new">Thử ghép trang</a> ·
   <a href="docs/blocks.md">Mã nguồn các block</a> ·
   <a href="docs/ai.md">MCP</a> ·
   <a href="docs/README.en.md">English</a>
@@ -20,7 +20,7 @@
 
 **130 mẫu web · 26 chủ đề · 48 khối tương tác · 5 ngôn ngữ**
 
-[Dùng Studio ngay](https://vietblock.io.vn/studio/?lang=vi) · [Hướng dẫn và mã nguồn](studio/) · [Kho trang mẫu phiên bản trước](https://vietblock.io.vn/pages/?lang=vi)
+[Dùng Studio ngay](https://vietblock.io.vn/?lang=vi) · [Hướng dẫn và mã nguồn](studio/)
 
 ![Kho mẫu VietBlock Studio với bộ lọc chủ đề và các bản xem trước Trạm Xanh, Sóng 68 và Miền](docs/assets/screenshots/studio-gallery-vi.jpg)
 
@@ -42,29 +42,9 @@ Bạn có thể kết hợp **12 mẫu đầu trang, 24 phần nội dung và 12
 - **Kiểm tra chuyển động.** Chọn trong 27 hiệu ứng hoặc giữ lớp ở trạng thái tĩnh. Xem thử trên máy tính, máy tính bảng và điện thoại.
 - **Giữ bản gốc.** Nhấn `Ctrl + S` để lưu dự án `.vietblock`, rồi xuất website HTML độc lập hoặc mã React + TypeScript.
 
-## Thư viện VietBlock Classic
+## Thành phần React
 
-<p>
-  154 trang mẫu · 483 block · 1.449 bản phối
-</p>
-
-| Muốn thử | Mở trên VietBlock |
-| --- | --- |
-| Xem một trang tương tác | [Chọn phim và ghế trong Rạp Đèn](https://vietblock.io.vn/pages/rap/?lang=vi) |
-| Tự ghép trang sự kiện | [Mở Signal Field](https://vietblock.io.vn/pages/signal/?lang=vi&edit=1), chọn **Sửa chữ** rồi **Thêm block** để chèn mục hỏi đáp. |
-| Lấy một thành phần React | [Tìm trong kho Block UI](https://vietblock.io.vn/?lang=vi) hoặc [xem mã nguồn từng block](docs/blocks.md). |
-
-Chọn **Xem thử** rồi **Xuất** để tải HTML hoặc ZIP React + TypeScript. Liên kết chia sẻ lưu bố cục. Chữ đã sửa chỉ lưu trong trình duyệt nên hãy gửi tệp xuất để người nhận thấy cả nội dung của bạn.
-
-**Xuất → Gói cho AI** đóng gói mã React cùng ảnh toàn trang `reference.png`, bố cục `layout.json` và hướng dẫn `prompt.txt` để bạn dùng với trợ lý lập trình.
-
-Các trang dùng dữ liệu mẫu. Khi triển khai, hãy kết nối hệ thống riêng để xác thực, lưu đơn và xử lý thanh toán.
-
-## Cài một block
-
-Trong [Block UI](https://vietblock.io.vn/?lang=vi), tìm bằng tiếng Việt hoặc tiếng Anh. Chọn **Tải mẫu ZIP** để lấy đúng bản phối đang xem, hoặc **Cài vào dự án** để chép mã và CSS mặc định vào dự án React hiện có.
-
-Ví dụ, chạy lệnh sau tại thư mục gốc của dự án với Node.js 22.12 trở lên để thêm [máy ảnh phim 3D](https://vietblock.io.vn/?lang=vi&demo=aperture-camera).
+Studio dùng vật liệu từ 483 block. Bạn có thể [xem mã nguồn từng block](docs/blocks.md) hoặc cài trực tiếp vào dự án React. Ví dụ với camera phim 3D, chạy lệnh sau từ thư mục dự án bằng Node.js 22.12 trở lên.
 
 ```bash
 npx --yes --package https://vietblock.io.vn/downloads/vietblock-0.3.0-pilot.tgz vietblock add aperture-camera
@@ -72,7 +52,7 @@ npx --yes --package https://vietblock.io.vn/downloads/vietblock-0.3.0-pilot.tgz 
 
 Import component và `styles.css` từ `src/vietblock/aperture-camera/` hoặc `vietblock/aperture-camera/` nếu dự án không có `src/`. Thêm `--with-fonts` vào lệnh và import `fonts.css` sau `styles.css` nếu muốn dùng font đi kèm. Chạy lại lệnh sẽ giữ các tệp bạn đã sửa.
 
-[Tra mã nguồn từng block](docs/blocks.md) · [Dùng với Codex, Claude Code và Antigravity](docs/ai.md) · [Thử luồng mua hàng Tiệm Mộc](https://vietblock.io.vn/demo/commerce/)
+[Tra mã nguồn từng block](docs/blocks.md) · [Dùng với Codex, Claude Code và Antigravity](docs/ai.md)
 
 <details>
 <summary>Cài cả thư viện cho React 18 trở lên</summary>
@@ -100,7 +80,7 @@ export default function App() {
 
 ## Chạy VietBlock trên máy
 
-Dùng Node.js 22.12 trở lên. Các lệnh dưới đây chạy cả Studio và thư viện Classic.
+Dùng Node.js 22.12 trở lên. Các lệnh dưới đây chạy Studio ngay tại trang chủ.
 
 ```bash
 git clone https://github.com/minh-kendo25/VietBlock.git
@@ -109,7 +89,7 @@ npm ci
 npm run dev
 ```
 
-Mở [Studio](http://127.0.0.1:5186/studio/?lang=vi), [Trang mẫu](http://127.0.0.1:5186/pages/?lang=vi) hoặc [Block UI](http://127.0.0.1:5186/?lang=vi). Mã của trình ghép trang nằm trong [src/pages](src/pages/), các component nằm trong [src/blocks](src/blocks/).
+Mở [VietBlock Studio](http://127.0.0.1:5186/?lang=vi) hoặc [tạo trang trắng](http://127.0.0.1:5186/?lang=vi&tool=new).
 
 Sau lần build đầu tiên, chạy `npm run studio:offline` để tạo `dist/downloads/VietBlock Studio.html`. Tệp này mở trực tiếp trong Chrome hoặc Edge.
 

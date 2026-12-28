@@ -20,11 +20,9 @@ function registryFile(id, files) {
   }));
 }
 
-export async function buildCommerceInstall(npmCli) {
+export async function buildCommerceInstall(npmCli, { demos = true } = {}) {
   const registry = resolve("dist/registry");
   await mkdir("dist/registry", { recursive: true });
-  await mkdir("dist/demo/orders-install", { recursive: true });
-  await mkdir("dist/demo/commerce", { recursive: true });
   await mkdir("work", { recursive: true });
 
   const fontFaces = (await readFile("src/font-faces.css", "utf8")).split(/\r?\n/);
@@ -94,20 +92,24 @@ export async function buildCommerceInstall(npmCli) {
 
   const stage = await mkdtemp(resolve("work/commerce-install-"));
   try {
-    const output = "dist/demo/orders-install";
-    await buildDemo("orders-table", ["orders-table"], output);
-    await buildDemo("commerce", ["cart-drawer", "checkout-form", "order-tracker"], "dist/demo/commerce");
-    const [html, css, js] = await Promise.all(
-      ["index.html", "app.css", "app.js"].map((name) => readFile(join(output, name), "utf8")),
-    );
-    const standalone = html
-      .replace(/<link rel="stylesheet" href="\.\/app\.css"\s*\/?\s*>/, () => "<style>" + css + "</style>")
-      .replace('<script type="module" src="./app.js"></script>',
-        () => '<script type="module">' + js.replace(/<\/script/gi, "<\\/script") + "</script>");
-    if (standalone === html || standalone.includes('src="./app.js"') || standalone.includes('href="./app.css"')) {
-      throw new Error("OrdersTable offline demo could not embed its assets.");
+    if (demos) {
+      await mkdir("dist/demo/orders-install", { recursive: true });
+      await mkdir("dist/demo/commerce", { recursive: true });
+      const output = "dist/demo/orders-install";
+      await buildDemo("orders-table", ["orders-table"], output);
+      await buildDemo("commerce", ["cart-drawer", "checkout-form", "order-tracker"], "dist/demo/commerce");
+      const [html, css, js] = await Promise.all(
+        ["index.html", "app.css", "app.js"].map((name) => readFile(join(output, name), "utf8")),
+      );
+      const standalone = html
+        .replace(/<link rel="stylesheet" href="\.\/app\.css"\s*\/?\s*>/, () => "<style>" + css + "</style>")
+        .replace('<script type="module" src="./app.js"></script>',
+          () => '<script type="module">' + js.replace(/<\/script/gi, "<\\/script") + "</script>");
+      if (standalone === html || standalone.includes('src="./app.js"') || standalone.includes('href="./app.css"')) {
+        throw new Error("OrdersTable offline demo could not embed its assets.");
+      }
+      await writeFile(output + "/standalone.html", standalone);
     }
-    await writeFile(output + "/standalone.html", standalone);
 
     const cli = join(stage, "cli");
     await mkdir(join(cli, "scripts"), { recursive: true });

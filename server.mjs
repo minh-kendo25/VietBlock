@@ -3,10 +3,16 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, extname, sep } from 'node:path';
 const root = fileURLToPath(new URL('./dist/', import.meta.url));
-const types = { '.woff2':'font/woff2', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.xml':'application/xml; charset=utf-8', '.svg':'image/svg+xml', '.ico':'image/x-icon', '.jpg':'image/jpeg', '.png':'image/png', '.zip':'application/zip', '.tgz':'application/gzip' };
+const types = { '.webp':'image/webp', '.glb':'model/gltf-binary', '.woff2':'font/woff2', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.xml':'application/xml; charset=utf-8', '.svg':'image/svg+xml', '.ico':'image/x-icon', '.jpg':'image/jpeg', '.png':'image/png', '.zip':'application/zip', '.tgz':'application/gzip' };
 const server = createServer(async (req, res) => {
   try {
-    const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    const url = new URL(req.url, 'http://localhost');
+    const pathname = decodeURIComponent(url.pathname);
+    if (/^\/(?:studio(?:\/index\.html|\/)?|(?:pages|demo)(?:\/.*)?)$/.test(pathname)) {
+      res.writeHead(308, { Location: '/' + url.search });
+      res.end();
+      return;
+    }
     const path = resolve(root, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname));
     if (!path.startsWith(root.endsWith(sep) ? root : root + sep)) { res.writeHead(403); res.end(); return; }
     const content = await readFile(path);

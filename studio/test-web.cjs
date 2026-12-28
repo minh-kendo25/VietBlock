@@ -30,22 +30,25 @@ async function test() {
     });
 
     await page.goto(origin + "/?lang=vi");
-    const link = page.locator('.vb-mast a[href^="/studio/"]');
-    await link.waitFor();
+    assert.equal(new URL(page.url()).pathname, "/");
+    await page.locator("#gallery[open] .covers article").first().waitFor();
     for (const width of [1366,1081,1024,900,801,390]) {
       await page.setViewportSize({width, height: 840});
-      const overflow = await page.locator(".vb-mast").evaluate(el=>el.scrollWidth-el.clientWidth);
-      assert(overflow <= 1, "Navigation overflow at " + width + ": " + overflow);
+      const overflow = await page.locator("#gallery").evaluate(el=>el.scrollWidth-el.clientWidth);
+      assert(overflow <= 1, "Gallery overflow at " + width + ": " + overflow);
     }
     await page.setViewportSize({width:1366,height:840});
-    await link.click();
-    await page.waitForLoadState("domcontentloaded");
+    for (const route of ["/studio", "/studio/index.html", "/pages/", "/pages/signal/", "/demo/commerce/"]) {
+      const response = await page.request.get(origin + route + "?lang=en", { maxRedirects:0 });
+      assert.equal(response.status(),308);
+      assert.equal(response.headers().location,"/?lang=en");
+    }
     console.log("Studio route",page.url(),await page.title());
     await page.locator("#gallery[open] .covers article").first().waitFor();
     assert.equal(await page.locator(".covers article").count(),130);
     await page.waitForFunction(()=>document.querySelector(".poster img").naturalWidth > 0);
     assert.equal(assets.size,0);
-    console.log("Classic navigation, gallery and lazy covers OK");
+    console.log("Home redirects, gallery and lazy covers OK");
 
     const card = key => page.locator('article[data-key="' + key + '"] [data-g=view]');
     for (const key of ["an","drift","earth"]) {
@@ -74,6 +77,7 @@ async function test() {
     console.log("All 130 templates checked. Loaded",assets.size,"editor assets");
     await page.setViewportSize({width:390,height:844});
     await page.goto(origin + "/studio/?lang=ja&mau=an");
+    assert.equal(page.url(), origin + "/?lang=ja&mau=an");
     await page.locator(".liveStage iframe").waitFor();
     await page.locator('[data-g=back]').click();
     await page.waitForFunction(()=>document.querySelector(".poster img")?.naturalWidth>0);

@@ -208,7 +208,7 @@ for (const name of await readdir(".")) {
     .map((path) => "  <url><loc>" + origin + path + "</loc></url>")
     .join("\n");
   await writeFile(
-    "dist/sitemap.xml",
+    out + "/sitemap.xml",
     (await text("src/sitemap.xml")).replace("</urlset>", urls + "\n</urlset>"),
   );
 }

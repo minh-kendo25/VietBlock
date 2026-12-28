@@ -53,8 +53,7 @@ const parts = [...unique.values()],
         name,
         en,
         category,
-        require("../dist/catalog.json").entries.find((e) => e.id === id)?.presets?.[0]
-          ?.preview,
+        "sources/" + id + ".json",
       ],
     ]),
   );
@@ -207,17 +206,34 @@ function writeWeb() {
   const js = page.slice(start + 8, end);
   const script = "studio-" + require("node:crypto").createHash("sha256").update(js).digest("hex").slice(0, 14) + ".js";
   fs.writeFileSync(path.join(out, script), js);
+  const metadata = read("../src/site.html").match(/<meta name="google-site-verification"[^>]*>/g);
+  if (!metadata?.length) throw Error("Missing Search Console verification");
   const index = (page.slice(0, start) + '<script defer src="/studio/' + script + '">' + page.slice(end))
-    .replace("</head>", '<link rel="canonical" href="https://vietblock.io.vn/studio/"><link rel="icon" href="/vietblock.svg"></head>')
+    .replace("</head>", `
+      <link rel="canonical" href="https://vietblock.io.vn/">
+      <meta name="theme-color" content="#101012">
+      ${metadata.join("\n      ")}
+      <meta property="og:site_name" content="VietBlock">
+      <meta property="og:title" content="VietBlock Studio · 130 mẫu web mã nguồn mở">
+      <meta property="og:url" content="https://vietblock.io.vn/">
+      <meta property="og:type" content="website">
+      <meta property="og:description" content="Chọn mẫu web hoặc ghép từng phần theo ý bạn rồi tải về dưới dạng HTML hoặc React.">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VietBlock","alternateName":"VietBlock Studio","url":"https://vietblock.io.vn/"}</script>
+      <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 64x64">
+      <link rel="icon" href="/vietblock.svg" type="image/svg+xml">
+      <link rel="apple-touch-icon" href="/vietblock-icon.png">
+      <script defer src="/site-analytics.js"></script>
+    </head>`)
     .replace("<body>", `<body>
       <section id="studio-start" style="position:fixed;inset:0;z-index:9999;overflow:auto;background:#101012;color:#f7f6f3;padding:8vw;font:1.1rem/1.55 system-ui">
         <h1>VietBlock Studio</h1>
         <p>Chọn mẫu web mà bạn thích hoặc ghép từng phần theo ý bạn rồi tải về dưới dạng HTML hoặc React.</p>
         <p>Chỉnh đầu trang, nội dung và chân trang. Xem trước trên máy tính, máy tính bảng và điện thoại.</p>
-        <nav><a href="/" style="color:#ff905d">Thư viện giao diện</a> · <a href="/pages/" style="color:#ff905d">Kho trang mẫu React</a></nav>
+        <p>130 mẫu mã nguồn mở · 26 chủ đề · 5 ngôn ngữ</p>
+        <nav style="color:#ff905d"><a href="/?mau=an" style="color:inherit">Xem trang mẫu</a> · <a href="/?tool=new" style="color:inherit">Tạo trang trắng</a> · <a href="https://github.com/minh-kendo25/VietBlock" style="color:inherit">GitHub</a></nav>
         <noscript>Bật JavaScript để mở trình thiết kế.</noscript>
       </section>`);
-  fs.writeFileSync(path.join(out, "index.html"), index);
+  fs.writeFileSync(path.join(vb, "dist/index.html"), index);
   fs.writeFileSync(path.join(out, "LICENSES.txt"), licenses);
   console.log("Studio web: 130 templates in 5 languages");
 }

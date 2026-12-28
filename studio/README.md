@@ -2,7 +2,7 @@
 
 Dựng website trong trình duyệt từ một trang trắng, một mẫu có sẵn hoặc ba khối bạn tự phối. Bạn có thể đổi chữ, màu, ảnh, thứ tự lớp và chuyển động, sau đó tải dự án để sửa tiếp hoặc xuất website.
 
-**[Mở VietBlock Studio](https://vietblock.io.vn/studio/?lang=vi)** · [Xem hướng dẫn từng mẫu](./HUONG-DAN-MAU.md) · [Giấy phép và nguồn tài nguyên](./LICENSES.txt)
+**[Mở VietBlock Studio](https://vietblock.io.vn/?lang=vi)** · [Xem hướng dẫn từng mẫu](./HUONG-DAN-MAU.md) · [Giấy phép và nguồn tài nguyên](./LICENSES.txt)
 
 Mở Studio trên web hoặc tạo tệp **VietBlock Studio.html** theo hướng dẫn bên dưới. Bản HTML tự chứa chạy ngoại tuyến trong Chrome hoặc Edge.
 
@@ -94,7 +94,7 @@ npm ci
 npm run dev
 ```
 
-Mở [Studio trên máy](http://127.0.0.1:5186/studio/). Sau lần build đầu, có thể dùng `npm run studio:build` để dựng riêng bản web trong `dist/studio/` hoặc `npm run studio:offline` để tạo `dist/downloads/VietBlock Studio.html`. Cả hai dùng chung mã và bản quyền tài nguyên. Bản web chỉ tải ảnh bìa theo ngôn ngữ đang dùng. Bản offline có sẵn toàn bộ ảnh và mô hình.
+Mở [Studio trên máy](http://127.0.0.1:5186/). Sau lần build đầu, có thể dùng `npm run studio:build` để dựng riêng trang chủ `dist/index.html` và tài nguyên trong `dist/studio/` hoặc `npm run studio:offline` để tạo `dist/downloads/VietBlock Studio.html`. Cả hai dùng chung mã và bản quyền tài nguyên. Bản web chỉ tải ảnh bìa theo ngôn ngữ đang dùng. Bản offline có sẵn toàn bộ ảnh và mô hình.
 
 Để chạy kiểm thử trình duyệt, máy cần Chrome và gói Playwright. Chạy lần lượt từ thư mục gốc.
 

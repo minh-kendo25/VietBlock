@@ -108,7 +108,7 @@ test("Each sector has three distinct compositions and three looks per block", ()
 
 test("Page gallery ships unique routes, artwork and sources for all compositions", async () => {
   const kit = unzipSync(await readFile("dist/pages/kit.zip"));
-  const sitemap = await readFile("dist/sitemap.xml", "utf8");
+  const sitemap = await readFile("dist/pages/sitemap.xml", "utf8");
   assert.equal(new Set(pages.map(page => page.id)).size, pages.length);
   for (const page of pages) {
     const html = await readFile("dist/pages/" + page.id + "/index.html", "utf8");
@@ -341,16 +341,22 @@ test("The aquarium time picker keeps the same wave in standalone and connected p
   assert.equal(alone, connected);
 });
 
-test("Initial HTML links the public gallery and describes each template without JavaScript", async () => {
+test("Studio owns the root URL and only its canonical page is indexed", async () => {
   const home = await readFile("dist/index.html", "utf8");
-  const studio = await readFile("dist/studio/index.html", "utf8");
+  assert.match(home, /<h1>VietBlock Studio<\/h1>/);
+  assert.match(home, /id="studio-start"/);
+  assert.match(home, /rel="canonical" href="https:\/\/vietblock\.io\.vn\/"/);
+  assert.equal(home.match(/name="google-site-verification"/g)?.length, 2);
+  assert.match(home, /src="\/site-analytics\.js"/);
+  assert.doesNotMatch(home, /href="\/pages\/|src="\/catalog\.js"/);
+  const script = home.match(/src="(\/studio\/studio-[a-f0-9]+\.js)"/)?.[1];
+  assert.ok(script && (await readFile("dist" + script)).length);
+  const sitemap = await readFile("dist/sitemap.xml", "utf8");
+  assert.deepEqual(sitemap.match(/<loc>.*?<\/loc>/g), ["<loc>https://vietblock.io.vn/</loc>"]);
+});
+
+test("Archived template HTML describes each composition without JavaScript", async () => {
   const listing = await readFile("dist/pages/index.html", "utf8");
-  for (const doc of [home, studio]) {
-    assert.match(doc, /<h1[^>]*>VietBlock/);
-    assert.match(doc, /href="\/pages\/"/);
-  }
-  assert.match(home, /href="\/studio\/"/);
-  assert.match(studio, /id="studio-start"/);
   const paths = new Set(pages.map(p => "/pages/" + p.id + "/"));
   for (const p of pages) {
     const path = "/pages/" + p.id + "/";

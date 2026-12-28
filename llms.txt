@@ -1,10 +1,14 @@
 # VietBlock
 
-> Reusable React and TypeScript UI blocks. Try the bilingual gallery, choose a preset, then use the package or the standalone source.
+> VietBlock Studio offers 130 editable website templates in 26 categories. Choose a template or start with a blank page, then export HTML or React.
+
+- [Studio](https://vietblock.io.vn/)
+- [Blank page](https://vietblock.io.vn/?tool=new)
+- [Studio guide and source](https://github.com/minh-kendo25/VietBlock/tree/main/studio)
 
 ## Find a block
 
-- [Built bilingual catalogue](./catalog.json): block IDs, supported props, React files, presets, preview routes, and ZIPs.
+- [Built bilingual catalogue](./catalog.json): block IDs, supported props, React files, presets and ZIPs.
 - [Repository metadata](https://github.com/minh-kendo25/VietBlock/blob/main/src/catalog-data.mjs): authoritative IDs and preset definitions.
 - [AI setup](https://github.com/minh-kendo25/VietBlock/blob/main/docs/ai.md): local MCP for Codex, Claude Code, and Google Antigravity.
 - [React source](https://github.com/minh-kendo25/VietBlock/tree/main/src/blocks): implementation and TypeScript interfaces.

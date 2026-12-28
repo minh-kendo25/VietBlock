@@ -18,6 +18,11 @@ import { buildPages } from "./pages.mjs";
 import { buildCommerceInstall } from "./commerce-install.mjs";
 const root = resolve(import.meta.dirname, "..");
 process.chdir(root);
+// The downloadable block archive has no Studio sources. Production must never
+// silently fall back to that archive's UI.
+const siteOnly = process.argv.includes("--site");
+const withStudio = existsSync("studio/build.cjs");
+if (siteOnly && !withStudio) throw new Error("Missing VietBlock Studio");
 const { name: packageName, version, devDependencies } = JSON.parse(
   await readFile("package.json", "utf8"),
 );
@@ -56,7 +61,7 @@ await build({
   target: "es2022",
 });
 
-await copyFile("src/site.html", "dist/index.html");
+if (!withStudio) await copyFile("src/site.html", "dist/index.html");
 await copyFile("src/site-analytics.js", "dist/site-analytics.js");
 await copyFile("src/assets/vietblock.svg", "dist/vietblock.svg");
 await copyFile("src/assets/favicon.ico", "dist/favicon.ico");
@@ -65,7 +70,7 @@ await copyFile("src/robots.txt", "dist/robots.txt");
 await copyFile("src/sitemap.xml", "dist/sitemap.xml");
 await copyFile("LICENSE", "dist/LICENSE");
 await copyFile("llms.txt", "dist/llms.txt");
-await cp("legacy/orders", "dist/demo/orders", { recursive: true });
+if (!siteOnly) await cp("legacy/orders", "dist/demo/orders", { recursive: true });
 await copyFile("legacy/orders/domain.mjs", "dist/domain.mjs");
 const license = await readFile("LICENSE", "utf8");
 const cssPaths = [
@@ -238,14 +243,9 @@ execFileSync(
   ],
   { stdio: "inherit" },
 );
-await buildCommerceInstall(npmCli);
-await buildPages({ devServer, devDependencies, zipOptions, fontNotices });
-// Track the hosted demos without adding analytics to the offline or downloadable copies.
-for (const demo of ["orders", "orders-install", "commerce"]) {
-  const page = join("dist", "demo", demo, "index.html");
-  const html = await readFile(page, "utf8");
-  await writeFile(page, html.replace("</head>", '  <script defer src="/site-analytics.js"></script>\n</head>'));
-}
+await buildCommerceInstall(npmCli, { demos: !siteOnly });
+// The classic examples are fixtures for the local package tests only.
+if (!siteOnly) await buildPages({ devServer, devDependencies, zipOptions, fontNotices });
 const source = {};
 async function collect(folder) {
   const entries = await readdir(folder, { withFileTypes: true });
@@ -316,6 +316,6 @@ console.log(
 );
 
 // The standalone UI blocks source archive omits Studio and its media.
-if (existsSync("studio/build.cjs")) {
+if (withStudio) {
   execFileSync(process.execPath, ["studio/build.cjs", "--web"], { stdio: "inherit" });
 }
