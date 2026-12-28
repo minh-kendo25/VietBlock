@@ -128,6 +128,9 @@ export function Tabs({
           }
         </a>
       ))}
+      <a href={"/studio/?lang=" + lang}>
+        <Glyph name="edit" /> Studio
+      </a>
     </nav>
   );
 }

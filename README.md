@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://vietblock.io.vn/pages/?lang=vi"><img src="src/assets/vietblock.svg" width="64" height="64" alt="VietBlock"></a>
+  <a href="https://vietblock.io.vn/studio/?lang=vi"><img src="src/assets/vietblock.svg" width="64" height="64" alt="VietBlock"></a>
 </p>
 
 <h1 align="center">VietBlock</h1>
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <a href="https://vietblock.io.vn/pages/?lang=vi">Mở kho mẫu</a> ·
+  <a href="https://vietblock.io.vn/studio/?lang=vi">Mở VietBlock Studio</a> ·
   <a href="https://vietblock.io.vn/pages/signal/?lang=vi&amp;edit=1">Thử ghép trang</a> ·
   <a href="docs/blocks.md">Mã nguồn các block</a> ·
   <a href="docs/ai.md">MCP</a> ·
   <a href="docs/README.en.md">English</a>
 </p>
 
-## VietBlock Studio · Xem trước
+## VietBlock Studio
 
 **130 mẫu web · 26 chủ đề · 48 khối tương tác · 5 ngôn ngữ**
 
-Ba ảnh dưới đây chụp từ bản Studio đang phát triển trên máy. Bản này chưa có trên website hay nhánh `main`. Bạn có thể [dùng bản công khai ngay](#bản-công-khai).
+[Dùng Studio ngay](https://vietblock.io.vn/studio/?lang=vi) · [Hướng dẫn và mã nguồn](studio/) · [Kho trang mẫu phiên bản trước](https://vietblock.io.vn/pages/?lang=vi)
 
 ![Kho mẫu VietBlock Studio với bộ lọc chủ đề và các bản xem trước Trạm Xanh, Sóng 68 và Miền](docs/assets/screenshots/studio-gallery-vi.jpg)
 
@@ -42,7 +42,7 @@ Bạn có thể kết hợp **12 mẫu đầu trang, 24 phần nội dung và 12
 - **Kiểm tra chuyển động.** Chọn trong 27 hiệu ứng hoặc giữ lớp ở trạng thái tĩnh. Xem thử trên máy tính, máy tính bảng và điện thoại.
 - **Giữ bản gốc.** Nhấn `Ctrl + S` để lưu dự án `.vietblock`, rồi xuất website HTML độc lập hoặc mã React + TypeScript.
 
-## Bản công khai
+## Thư viện VietBlock Classic
 
 <p>
   154 trang mẫu · 483 block · 1.449 bản phối
@@ -100,7 +100,7 @@ export default function App() {
 
 ## Chạy VietBlock trên máy
 
-Các lệnh này chạy thư viện và trình ghép trang công khai trên nhánh `main`.
+Dùng Node.js 22.12 trở lên. Các lệnh dưới đây chạy cả Studio và thư viện Classic.
 
 ```bash
 git clone https://github.com/minh-kendo25/VietBlock.git
@@ -109,7 +109,9 @@ npm ci
 npm run dev
 ```
 
-Mở [Trang mẫu](http://127.0.0.1:5186/pages/?lang=vi) hoặc [Block UI](http://127.0.0.1:5186/?lang=vi). Mã của trình ghép trang nằm trong [src/pages](src/pages/), các component nằm trong [src/blocks](src/blocks/).
+Mở [Studio](http://127.0.0.1:5186/studio/?lang=vi), [Trang mẫu](http://127.0.0.1:5186/pages/?lang=vi) hoặc [Block UI](http://127.0.0.1:5186/?lang=vi). Mã của trình ghép trang nằm trong [src/pages](src/pages/), các component nằm trong [src/blocks](src/blocks/).
+
+Sau lần build đầu tiên, chạy `npm run studio:offline` để tạo `dist/downloads/VietBlock Studio.html`. Tệp này mở trực tiếp trong Chrome hoặc Edge.
 
 ```bash
 npm run build

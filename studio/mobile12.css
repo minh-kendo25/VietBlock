@@ -1,0 +1,45 @@
+@container edition (aspect-ratio < 1.2){
+ .wall12{inset:5% 0 13%}
+ .web .wall12 button{width:65cqw;transform:translateY(calc(var(--side)*32%)) rotate(calc(var(--side)*9deg)) scale(.93)}
+ .wall12 strong{font-size:10cqw}
+ .exfolio aside{bottom:1%}
+ .bio12{left:6%;top:4%;width:90%}
+ .bio12 b{font-size:16.5cqw}
+ .bio12 p{font-size:5cqw}
+ .web .bio12 button{position:absolute;right:0;top:29%;font-size:2.9cqw}
+ .badge12{width:75%;top:38%;right:13%}
+ .badge12 div strong{font-size:9cqw}.badge12 div{font-size:4cqw}
+ .exminh i{right:77%;bottom:5%;font-size:20cqw}
+ .excore strong{font-size:23cqw;top:5%}
+ .excore small{top:16%;max-width:40%}
+ .excore aside,.excore footer{width:94%;left:3%;justify-content:center;gap:3cqw}
+ .excore aside{bottom:12%}.excore footer{bottom:3%}.web .excore input{width:33cqw}
+ .expaper header{height:12%;font-size:16cqw}
+ .expaper nav{height:7%;justify-content:start}
+ .web .expaper nav button{padding:.6em .55em;font-size:3.35cqw}
+ .expaper article{height:78%;display:block}
+ .web .expaper article img{height:43%;max-height:none}
+ .expaper article div{padding:3cqw 1cqw}
+ .expaper strong{font-size:8.5cqw;margin:2cqw 0!important}
+ .expaper p{font-size:4.2cqw}.expaper.large12 p{font-size:5.3cqw}
+ .exdial>strong{font-size:32cqw;top:4%}
+ .web .exdial img{width:100%;height:62%;left:0;top:18%}
+ .web .exdial aside,.web .exdial footer{width:90%;left:5%;align-items:center;justify-content:space-between;flex-direction:row;bottom:14%}
+ .web .exdial footer{bottom:4%}.exdial b,.exdial output{font-size:6cqw}.exdial aside small{display:none}
+ .gem12{inset:13% 0 auto;width:100%;height:60%;mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}
+ .web .exopal header{width:100%;left:0;align-items:center;top:4%}
+ .exopal b{font-size:14cqw;max-width:none}
+ .web .exopal aside{left:0;width:100%;bottom:3%;align-items:center;text-align:center;gap:3cqw}
+ .exopal nav{gap:2cqw;margin:2cqw 0!important}
+ .exmart header{height:11%}.exmart header strong{font-size:8.5cqw}
+ .fruit12{height:87%;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}
+ .fruit12 article{padding:0;align-items:center;gap:.4cqh;justify-content:center}
+ .fruit12 b{font-size:4.6cqw}
+ .web .fruit12 svg{position:static;height:44%;width:80%}
+ .fruit12 nav{margin:0!important}.web .fruit12 button{width:9cqw;height:9cqw}
+ .web .exmart header button{font-size:3.2cqw}
+ .excine b{font-size:12cqw}.aud12>div{width:90%;height:19%}
+ .web .aud12 .rows12{width:94%;height:72%;transform:rotateX(12deg)}
+ .web .aud12 button{font-size:2.9cqw;border-radius:3cqw 3cqw 1cqw 1cqw}
+ .excine footer{flex-direction:column;gap:2cqw;justify-content:flex-start}
+}

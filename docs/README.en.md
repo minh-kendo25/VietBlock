@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://vietblock.io.vn/pages/?lang=en"><img src="../src/assets/vietblock.svg" width="64" height="64" alt="VietBlock"></a>
+  <a href="https://vietblock.io.vn/studio/?lang=en"><img src="../src/assets/vietblock.svg" width="64" height="64" alt="VietBlock"></a>
 </p>
 
 <h1 align="center">VietBlock</h1>
@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <a href="https://vietblock.io.vn/pages/?lang=en">Browse templates</a> ·
+  <a href="https://vietblock.io.vn/studio/?lang=en">Open VietBlock Studio</a> ·
   <a href="https://vietblock.io.vn/pages/signal/?lang=en&amp;edit=1">Try the builder</a> ·
   <a href="blocks.md">Block source</a> ·
   <a href="ai.md">MCP</a> ·
   <a href="../README.md">Tiếng Việt</a>
 </p>
 
-## VietBlock Studio · Preview
+## VietBlock Studio
 
 **130 website templates · 26 categories · 48 interactive blocks · 5 languages**
 
-These three screenshots show a local development build of Studio. It’s not yet on the live site or the `main` branch. You can [try the public version today](#public-version).
+[Launch Studio](https://vietblock.io.vn/studio/?lang=en) · [Source and setup](../studio/) · [Classic template library](https://vietblock.io.vn/pages/?lang=en)
 
 ![VietBlock Studio gallery with topic filters and previews of Green Station, Wave 68 and Folded Landscapes](assets/screenshots/studio-gallery-en.jpg)
 
@@ -42,7 +42,7 @@ Choose from **12 headers, 24 body sections and 12 footers**. Try three layouts a
 - **Check the motion.** Choose from 27 effects or keep a layer still. Preview your layout on desktop, tablet and mobile.
 - **Keep an editable copy.** Press `Ctrl + S` to save a `.vietblock` project, then export standalone HTML or React + TypeScript source.
 
-## Public version
+## VietBlock Classic
 
 <p>
   154 page templates · 483 UI blocks · 1,449 presets
@@ -100,7 +100,7 @@ export default function App() {
 
 ## Run VietBlock locally
 
-These commands run the public library and page builder from `main`.
+Use Node.js 22.12 or newer to run Studio and the Classic library together.
 
 ```bash
 git clone https://github.com/minh-kendo25/VietBlock.git
@@ -109,7 +109,9 @@ npm ci
 npm run dev
 ```
 
-Open [Pages](http://127.0.0.1:5186/pages/?lang=en) or [UI blocks](http://127.0.0.1:5186/?lang=en). The builder lives in [src/pages](../src/pages/) and the components in [src/blocks](../src/blocks/).
+Open [Studio](http://127.0.0.1:5186/studio/?lang=en), [Pages](http://127.0.0.1:5186/pages/?lang=en) or [UI blocks](http://127.0.0.1:5186/?lang=en). The builder lives in [src/pages](../src/pages/) and the components in [src/blocks](../src/blocks/).
+
+After the first build, run `npm run studio:offline` to generate `dist/downloads/VietBlock Studio.html`. Open the file directly in Chrome or Edge.
 
 ```bash
 npm run build

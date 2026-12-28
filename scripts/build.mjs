@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { existsSync } from "node:fs";
 import { zipSync, strToU8 } from "fflate";
 import {
   readFile,
@@ -313,3 +314,8 @@ await writeFile(
 console.log(
   `Built ${blocks.length} components, ${presets.length} curated presets, standalone downloads and npm library.`,
 );
+
+// The standalone UI blocks source archive omits Studio and its media.
+if (existsSync("studio/build.cjs")) {
+  execFileSync(process.execPath, ["studio/build.cjs", "--web"], { stdio: "inherit" });
+}

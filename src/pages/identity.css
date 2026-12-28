@@ -528,3 +528,9 @@
     color: var(--jade);
   }
 }
+
+@media (min-width: 801px) and (max-width: 1080px) {
+  .vb-mast .vb-areas { gap: 4px; }
+  .vb-mast .vb-areas a { padding-inline: 6px; }
+  .vb-mast .vb-areas a svg { display: none; }
+}

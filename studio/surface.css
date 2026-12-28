@@ -1,0 +1,48 @@
+.surface-tools{display:flex;align-items:center;gap:3px;border:1px solid var(--edge);border-radius:10px;background:var(--panel);padding:3px;margin-bottom:8px}
+#properties .surface-tools{margin:6px 0 10px}
+.surface-tools button{font-size:12px;padding:6px;gap:5px;color:var(--ink);min-height:32px}
+.surface-tools .surface-open{flex:1;justify-content:flex-start;min-width:0}
+.surface-tools .surface-open span{overflow:hidden;text-overflow:ellipsis}
+.surface-tools .surface-open svg{width:14px;opacity:.75}
+.surface-tools i{width:15px;height:15px;flex-shrink:0;border-radius:5px;border:1px solid #8888;display:block}
+.surface-tools .surface-fast i{border-radius:50%;width:12px;height:12px;background:#000}
+.surface-tools .surface-fast:last-child i{background:#fff}
+.surface-tools .surface-fast,.surface-tools .surface-match{background:var(--sub)}
+.surface-tools button:hover{color:var(--hot);background:var(--sub)}
+#properties .layer-ink{gap:5px;white-space:nowrap}
+#properties .layer-ink input[type=color]{width:43px}
+#libFoot button{padding-inline:4px}
+#modal.surface-modal{position:fixed;inset:calc(var(--top) + 12px) 14px auto auto;margin:0;max-width:calc(100vw - 24px);max-height:calc(100dvh - var(--top) - 25px);width:316px;padding:16px;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:17px;box-shadow:0 12px 64px #0003;scrollbar-width:thin;overscroll-behavior:contain}
+@media(min-width:900px){#modal.surface-modal.surf-left{left:10px;right:auto}}
+#properties .layer-ink input.is-clear[type=color]{background:repeating-conic-gradient(#b7b7b7 0 25%,#f8f8f8 0 50%) center/12px 12px}
+#properties .layer-ink .is-clear::-webkit-color-swatch{opacity:0}
+#properties .layer-ink .is-clear::-moz-color-swatch{opacity:0}
+body #modal.surface-modal::backdrop{background:transparent}
+#modal.surface-modal h2{font-size:18px;letter-spacing:-.6px;color:var(--ink);margin:0}
+#modal.surface-modal>.row{margin:0 0 12px}
+.surf-scope,.surf-palette,.surf-presets{display:grid;gap:5px}
+.surf-scope{grid-template-columns:repeat(4,1fr);background:var(--sub);border-radius:10px;padding:4px;gap:0}
+.surf-scope button,.surf-part{font-size:12px;padding:8px 3px;color:var(--muted)}
+.surf-part{width:100%;border:1px solid var(--edge);margin-top:6px;white-space:normal}
+#modal.surface-modal [data-area-bg][aria-pressed=true]{color:var(--hot);background:var(--panel);box-shadow:0 0 0 1px var(--edge)}
+#modal.surface-modal .surf-part[aria-pressed=true]{border-color:var(--hot)}
+#surfStatus{font-size:12px;line-height:1.5;color:var(--muted);margin:12px 0}
+.surf-hex,.surf-check,.surf-actions{display:flex;align-items:center;gap:9px}
+.surf-hex button{font-size:12px;background:var(--sub);padding:10px}
+#modal.surface-modal #surfHex{min-width:0;padding:10px;font:600 14px monospace;letter-spacing:1px}
+#modal.surface-modal #surfHex[aria-invalid=true]{outline:2px solid #f1563d}
+#modal.surface-modal #solid{width:43px;flex-shrink:0;height:38px;cursor:pointer;padding:1px}
+.surf-palette{grid-template-columns:repeat(8,1fr);margin:13px 0}
+.surf-presets{grid-template-columns:repeat(5,1fr);margin:13px 0 17px}
+#modal.surface-modal :is(.surf-palette,.surf-presets) button{background:var(--ink-bg)!important;border:1px solid #8885;border-radius:7px;height:30px;padding:0}
+#modal.surface-modal .surf-presets button{height:37px}
+#modal.surface-modal :is(.surf-palette,.surf-presets) button[aria-pressed=true]{outline:2px solid var(--hot);outline-offset:1px}
+#modal.surface-modal :is(.surf-palette,.surf-presets) button:is(:hover,:focus-visible){outline:2px solid var(--ink);outline-offset:1px}
+.surf-check{font-size:12px;margin:11px 0}
+#modal.surface-modal .surf-check input{accent-color:var(--orange);width:16px;height:16px;margin:0}
+.surf-check[hidden]{display:none}
+.surf-actions{margin-top:15px;padding-top:13px;border-top:1px solid var(--edge)}
+.surf-actions button{flex:1}
+.surf-actions .primary{flex:2}
+@media(max-width:730px){#modal.surface-modal{inset:auto 0 8px 0;margin:auto;width:min(360px,96vw);max-height:72dvh}.surface-tools button{min-height:36px}}
+@media(max-height:590px){#surfaceBar{margin-bottom:3px}#surfaceBar button{min-height:25px;padding-block:2px}}

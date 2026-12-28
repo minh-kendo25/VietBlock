@@ -252,6 +252,7 @@ export function ProjectFooter({
         </div>
         <nav aria-label={t("Khám phá", "Explore")}>
           <h2>{t("Khám phá", "Explore")}</h2>
+          <a href={"/studio/?lang=" + locale}>VietBlock Studio</a>
           <a data-route href={"/pages/?lang=" + locale}>
             {t("Trang mẫu", "Pages")}
           </a>

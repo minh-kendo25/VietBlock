@@ -1,0 +1,239 @@
+Nén và bật|Spring landing|弾む着地|탄성 착지|弹跳落地
+Gập bản lề|Hinge|扉開き|경첩 회전|铰链翻开
+Mở khẩu độ|Iris|円形に開く|원형 열기|光圈打开
+Rèm lá dọc|Blinds|ブラインド|블라인드|百叶窗
+Đóng dấu|Stamp|スタンプ|도장|盖章
+Lướt phanh|Soft brake|滑り込み|슬라이드 정지|滑入刹停
+Nhiễu số|Glitch|グリッチ|글리치|数字干扰
+Xòe quạt|Fan out|扇開き|부채 펼침|扇形展开
+Lật trục ngang|Flip over|縦回転|상하 뒤집기|上下翻转
+Mở từ tâm|Center split|中央から開く|중앙 열기|从中心展开
+Con lắc|Pendulum|振り子|진자|钟摆
+Nhịp đôi|Heartbeat|鼓動|심장 박동|双脉冲
+Quỹ đạo tròn|Circular orbit|円軌道|원형 궤도|环绕
+Nhún nhảy|Hop|ホップ|점프|小跳
+Vào cảnh|Entrance|登場|등장|入场
+Lặp|Loop|ループ|반복|循环
+Tương tác|Interactive|操作|상호작용|交互
+Khối|Blocks|ブロック|블록|区块
+Khối tương tác|Interactive blocks|操作できるブロック|인터랙티브 블록|交互区块
+Chọn lớp trên trang|Select a layer|レイヤーを選択|레이어 선택|选择图层
+Gỡ chuyển động|Remove motion|動きを解除|모션 제거|移除动效
+Tìm nhanh · Ctrl K|Quick find · Ctrl K|クイック検索 · Ctrl K|빠른 검색 · Ctrl K|快速查找 · Ctrl K
+Tìm nhanh|Quick find|クイック検索|빠른 검색|快速查找
+Tìm lớp|Find a layer|レイヤーを検索|레이어 검색|查找图层
+Tên lớp, khối hoặc lệnh|Layer, block or command|レイヤー、ブロック、コマンド|레이어, 블록, 명령 검색|图层、区块或命令
+Không có kết quả|No results|該当なし|검색 결과 없음|未找到结果
+Công cụ|Tools|ツール|도구|工具
+Đổi tên lớp|Rename layer|レイヤー名を変更|레이어 이름 변경|重命名图层
+Khôi phục chữ mẫu|Restore default text|元の文章に戻す|기본 텍스트 복원|恢复默认文本
+Chép kiểu|Copy style|書式をコピー|스타일 복사|复制样式
+Dán kiểu|Paste style|書式を貼付|스타일 붙이기|粘贴样式
+Đã chép kiểu và chuyển động|Style and motion copied|書式と動きをコピーしました|스타일과 모션을 복사했어요|已复制样式与动效
+Chép kiểu trước khi dán|Copy a style first|先に書式をコピーしてください|먼저 스타일을 복사하세요|请先复制样式
+Đã dán kiểu|Style applied|書式を適用しました|스타일을 적용했어요|已应用样式
+Thêm vào trang|Add to page|ページに追加|페이지에 추가|添加到页面
+Ghim|Pin|ピン留め|고정|固定
+Đã ghim|Pinned|ピン留め済み|고정됨|已固定
+Nhấn sao trên khối để ghim vào đây.|Star a block to pin it here.|星を押すとここに固定されます。|별표로 여기에 고정하세요.|点按星标将区块固定到这里。
+Bản tin chạy|News ticker|ニュース速報|뉴스 티커|滚动快讯
+Thanh chương|Chapter bar|章ナビ|목차 표시줄|章节导航
+Ba múi giờ|World clock|世界時計|세계 시계|世界时钟
+Đường dẫn thư mục|Breadcrumbs|パンくずリスト|경로 탐색|面包屑导航
+Đèn nhận việc|Availability light|受付ランプ|작업 상태등|接单指示灯
+Ngày xuất bản|Daily edition|本日の紙面|오늘의 신문|今日版
+Bến điều hướng|Page dock|ページドック|페이지 독|页面导航栏
+Thẻ mã dự án|Project barcode|案件コード|프로젝트 바코드|项目条码
+Cuống vé|Ticket stub|チケット半券|티켓 반권|票根
+Đồng hồ nước|Water gauge|水位計|수위계|水位计
+Giá theo kỳ|Billing cycle|料金切替|요금 주기|计费周期
+Sổ công việc|Task pad|タスク帳|작업 노트|任务清单
+Biểu đồ bảy ngày|Weekly chart|週間グラフ|주간 차트|七日图表
+Lịch sân khấu|Stage schedule|公演日程|공연 일정|舞台日程
+Hành trình đơn hàng|Order tracker|注文追跡|주문 추적|订单跟踪
+Kệ đĩa than|Record shelf|レコード棚|음반 선반|黑胶唱片架
+Chọn mức đóng góp|Donation picker|寄付額の選択|기부 금액 선택|捐款金额
+Mục lục dự án|Project index|作品一覧|프로젝트 색인|项目索引
+Đồng hồ tập trung|Focus timer|集中タイマー|집중 타이머|专注计时器
+Chấm sao|Star rating|星評価|별점|星级评分
+Mẫu màu sao chép|Color swatches|配色見本|색상 견본|配色色板
+Tính phí nhanh|Cost calculator|料金計算|요금 계산|费用计算器
+Hỏi đáp nhanh|FAQ carousel|よくある質問|자주 묻는 질문|常见问题
+Giờ mở cửa|Opening hours|営業時間|영업시간|营业时间
+Lên đầu trang|Back to top|先頭へ|맨 위로|回到顶部
+Danh thiếp email|Email card|メール名刺|이메일 명함|邮箱名片
+Chính sách gọn|Policy switch|ポリシー切替|정책 전환|政策切换
+Chỉ mục cuối trang|Footer index|フッター目次|하단 색인|页脚导航
+Danh sách ê-kíp|Team credits|制作チーム|참여 명단|制作团队
+Phiếu lưu PDF|Print slip|印刷チケット|인쇄 전표|打印条
+Mở cửa hôm nay|Open today|本日営業|오늘 영업|今日营业
+Có chỗ trống|Spots available|空きあり|예약 가능|有空位
+Bộ sưu tập mới|New collection|新作コレクション|새 컬렉션|全新系列
+Mở đầu|Intro|はじめに|소개|开篇
+Bản in|Print|印刷|인쇄|印刷版
+Nhận dự án|Available|受付中|작업 가능|可接单
+Tạm nghỉ|On a break|休止中|휴식 중|休息中
+Bật|On|オン|켜기|开
+Tắt|Off|オフ|끄기|关
+Nhật báo|Daily|日報|일간지|日报
+Văn hóa|Culture|文化|문화|文化
+Đời sống|Life|暮らし|생활|生活
+Thiết kế|Design|デザイン|디자인|设计
+Chép mã|Copy ID|IDコピー|ID 복사|复制编号
+Suất tối|Evening|夜の部|저녁 공연|晚场
+Mực nước|Water level|水位|수위|水位
+Tháng|Monthly|月額|월간|每月
+Năm|Yearly|年額|연간|每年
+Gói cá nhân|Personal plan|個人プラン|개인 요금제|个人方案
+Trước khi xuất|Before export|書き出し前|내보내기 전|导出前
+Chọn màu|Pick colors|色を選ぶ|색상 선택|选择颜色
+Căn lại chữ|Align text|文字揃え|텍스트 정렬|对齐文字
+Thử trên điện thoại|Test on mobile|スマホで確認|휴대폰에서 확인|在手机上测试
+Lượt xem|Views|閲覧数|조회 수|浏览量
+Sài Gòn|Saigon|サイゴン|사이공|西贡
+Tokyo|Tokyo|東京|도쿄|东京
+Paris|Paris|パリ|파리|巴黎
+Sân A|Stage A|ステージA|무대 A|舞台 A
+T6|Fri|金|금|周五
+T7|Sat|土|토|周六
+CN|Sun|日|일|周日
+Mở màn|Opening|開演|개막|开场
+Hòa nhạc|Concert|コンサート|콘서트|音乐会
+Kết màn|Finale|終演|폐막|谢幕
+Đơn hàng|Order|注文|주문|订单
+Đã nhận|Received|受付済み|접수|已接单
+Đang giao|In transit|配送中|배송 중|配送中
+Hoàn tất|Complete|完了|완료|完成
+Đang đóng gói|Packing|梱包中|포장 중|打包中
+Đã rời kho|Dispatched|発送済み|출고 완료|已出库
+Đã giao hàng|Delivered|配達済み|배송 완료|已送达
+Bình minh|Dawn|夜明け|새벽|黎明
+Hoàng hôn|Sunset|夕暮れ|노을|黄昏
+Đêm hè|Summer|夏の夜|여름밤|夏夜
+Quỹ cây xanh|Tree fund|植樹基金|나무 기금|植树基金
+Nhận diện|Identity|ブランド|브랜딩|品牌识别
+Nhiếp ảnh|Photography|写真|사진|摄影
+Kiến trúc|Architecture|建築|건축|建筑
+Tập trung|Focus|集中|집중|专注
+Bắt đầu|Start|開始|시작|开始
+Tạm dừng|Pause|一時停止|일시정지|暂停
+Đặt lại|Reset|リセット|초기화|重置
+Bạn thấy thế nào?|How was it?|いかがでしたか？|어땠나요?|感觉如何？
+Rất tệ|Poor|とても悪い|매우 나쁨|很差
+Chưa ổn|Fair|いまひとつ|아쉬움|较差
+Tạm được|Okay|普通|보통|一般
+Tốt|Good|良い|좋음|好
+Tuyệt vời|Excellent|最高|최고|非常好
+Thuê phòng|Room rental|貸し会議室|대관|场地租赁
+Số giờ|Hours|時間|시간|小时
+Tổng cộng|Total|合計|합계|总计
+Tải xuống ở đâu?|Where can I download?|ダウンロード方法は？|어디서 다운로드하나요?|在哪里下载？
+Chọn Xuất ở góc trên.|Choose Export at the top.|画面上部の書き出しを選択。|상단의 내보내기를 선택하세요.|选择顶部的导出。
+Cần tài khoản?|Account required?|アカウントは必要？|계정이 필요한가요?|需要账号吗？
+Bạn có thể dùng ngay.|Start right away.|すぐに使えます。|바로 사용하세요.|即开即用。
+Lưu ở đâu?|Where is my work saved?|保存先は？|어디에 저장되나요?|在哪里保存？
+Bản nháp nằm trên máy.|Drafts stay on your device.|下書きは端末に保存されます。|초안은 기기에 저장돼요.|草稿保存在本机。
+Mở cửa|Hours|営業|영업|营业
+T2 – T6|Mon – Fri|月 – 金|월 – 금|周一至周五
+Nghỉ|Closed|休業|휴무|休息
+Về đầu trang|Back to top|先頭へ|맨 위로|回到顶部
+Chép|Copy|コピー|복사|复制
+Riêng tư|Privacy|プライバシー|개인정보|隐私
+Giấy phép|License|ライセンス|라이선스|许可
+Dữ liệu lưu trên máy.|Data stays on your device.|データは端末に保存されます。|데이터는 기기에 저장돼요.|数据保存在本机。
+Mã nguồn mở MIT.|Open source under MIT.|MITライセンスです。|MIT 오픈 소스입니다.|MIT 开源许可。
+Ê-kíp|Team|チーム|팀|团队
+In trang|Print page|印刷|인쇄|打印
+Kiểm tra bố cục|Check layout|配置の確認|레이아웃 검사|检查布局
+Lệch nhịp|Stagger|時間差|시차|错开播放
+Mở rộng|Expand|拡大|펼치기|展开
+Thử ngay tại đây. Bấm + để thêm vào trang.|Try a block here. Use + to add it to your page.|ここで試して、＋でページに追加できます。|여기에서 사용해 보고 +로 페이지에 추가하세요.|直接试用，点击 + 添加到页面。
+Tìm khối|Find a block|ブロックを検索|블록 검색|搜索区块
+Liên hệ|Contact|連絡先|연락처|联系
+Liên kết trong khối|Block links|ブロックのリンク|블록 링크|区块链接
+Chỉ dùng #, https, http, mailto hoặc tel.|Use #, https, http, mailto or tel.|#、https、http、mailto、tel のみ使用できます。|#, https, http, mailto, tel만 사용하세요.|仅支持 #、https、http、mailto 或 tel。
+
+Bảng chuyến bay|Departure board|出発案内|출발 안내|航班看板
+Chuyến tiếp|Next flight|次の便|다음 항공편|下一航班
+Tiến độ đọc|Reading progress|読書の進捗|읽기 진행률|阅读进度
+Số đặc biệt|Special edition|特別号|특별호|特刊
+Đã đọc|Read|既読|읽음|已读
+Đảo điều hướng|Floating dock|フローティングナビ|플로팅 메뉴|悬浮导航
+Hộp thông báo|Inbox|お知らせ|알림함|通知中心
+Bản nháp đã lưu|Draft saved|下書き保存済み|초안 저장됨|草稿已保存
+Có bình luận mới|New comment|新着コメント|새 댓글|有新评论
+Sẵn sàng xuất|Ready to export|書き出し準備完了|내보내기 준비 완료|可以导出
+Đã đọc hết|All caught up|すべて既読|모두 읽음|全部已读
+Phòng ánh sáng|Daylight lab|光の実験室|빛 연구실|日光实验室
+Đồi thông|Pine Ridge|松の丘|소나무 언덕|松林山丘
+Giờ địa phương|Local time|現地時間|현지 시간|当地时间
+Sơ đồ đường sắt|Rail map|路線図|노선도|线路图
+Ga Nam|South|南駅|남역|南站
+Bến Hồ|Lake|湖畔|호수|湖滨
+Đồi Gió|Hill|風の丘|바람 언덕|风丘
+Phố Cổ|Old Town|旧市街|구시가지|古城
+phút|min|分|분|分钟
+Xưởng pixel|Pixel workshop|ドット絵工房|픽셀 공방|像素工坊
+Xóa nét|Clear|消す|지우기|清空
+Khôi phục|Restore|復元|복원|还原
+Tai nghe đổi màu|Headphone colors|ヘッドホンの色|헤드폰 색상|耳机配色
+Cam|Orange|オレンジ|주황|橙色
+Bạc|Silver|シルバー|은색|银色
+Tím|Violet|紫|보라|紫色
+Rạp chiếu mini|Mini cinema|ミニシアター|미니 영화관|迷你影院
+Màn hình|Screen|スクリーン|스크린|银幕
+Ghế|Seats|座席|좌석|座位
+Lịch hẹn tuần|Week planner|週間予定|주간 일정|每周预约
+Đặt lịch|Book a slot|予約|예약|预约
+Nến thị trường|Candlestick chart|ローソク足|캔들 차트|K 线图
+Mở|Open|始値|시작|开盘
+Thẻ học lật|Flashcards|単語カード|단어 카드|学习卡
+Núi|Mountain|山|산|山
+Biển|Sea|海|바다|海
+Bầu trời|Sky|空|하늘|天空
+Lật thẻ|Flip|裏返す|뒤집기|翻面
+Ước tính vận chuyển|Shipping estimate|送料見積もり|배송비 계산|运费估算
+Giao hàng|Shipping|配送|배송|配送
+Nhanh|Express|速達|특급|加急
+Lát cắt kiến trúc|Architectural reveal|建築の比較|건축 비교|建筑对比
+Nhà bên đồi|Hillside house|丘の家|언덕 위 집|山间小屋
+Bản vẽ|Plan|図面|도면|图纸
+Hoàn thiện|Built|完成|완공|实景
+Soạn thư nhanh|Email draft|メール作成|메일 작성|邮件草稿
+Gửi lời nhắn|Get in touch|お問い合わせ|연락하기|联系我们
+Soạn thư|Compose|作成|작성|写信
+Tải danh thiếp|Save contact|連絡先を保存|연락처 저장|保存名片
+Con dấu phiên bản|Edition stamp|版のスタンプ|에디션 스탬프|版本印章
+Bản số|Edition|通番|번호|编号
+Dập dấu|Stamp|押す|찍기|盖章
+Dải sóng chữ ký|Signature waves|波形サイン|파형 서명|波形签名
+Đổi sóng|Switch wave|波形を変更|파형 변경|切换波形
+Ghép nhanh|Quick compose|クイック作成|빠른 조합|快速组合
+Ẩn lớp|Hide layer|レイヤーを隠す|레이어 숨기기|隐藏图层
+Hiện lớp|Show layer|レイヤーを表示|레이어 표시|显示图层
+Kéo để đổi thứ tự|Drag to reorder|ドラッグして並べ替え|드래그로 순서 변경|拖动排序
+Chọn bố cục|Pick a layout|レイアウト選択|레이아웃 선택|选择布局
+Chọn bảng màu|Choose colors|配色選択|색상 선택|选择配色
+Mở trong Studio|Open in Studio|Studioで開く|Studio에서 열기|在 Studio 中打开
+Bìa tạp chí|Cover|表紙|표지|封面
+Đối xứng|Centered|中央揃え|가운데|居中
+Trộn khối|Shuffle blocks|シャッフル|블록 섞기|随机搭配
+Tên hiển thị|Display title|表示名|표시 제목|显示标题
+Thêm thành trang mới|Add as a new page|新しいページとして追加|새 페이지로 추가|添加为新页面
+Mỗi khối là một lớp có thể chỉnh sửa.|Edit each block as a separate layer.|各ブロックを個別に編集できます。|블록별로 편집할 수 있습니다.|每个模块都可单独编辑。
+Đổi giờ để ngắm mặt hồ từ bình minh đến khi sao lên.|Move through the day, from first light to starlight.|時刻を変えて、夜明けから星空までの湖を眺めよう。|시간을 바꾸며 새벽부터 별이 뜰 때까지 호수를 감상하세요.|调整时间，欣赏从破晓到星空的湖面。
+Chọn một ga để xem thời gian đến nơi.|Pick a station to see the travel time.|駅を選んで所要時間を確認。|역을 선택해 이동 시간을 확인하세요.|选择车站查看所需时间。
+Tô từng ô vuông để vẽ biểu tượng của riêng bạn.|Paint a tiny icon, one square at a time.|マスを塗って自分だけのアイコンを描こう。|한 칸씩 색칠해 나만의 아이콘을 그려보세요.|逐格上色，画出自己的图标。
+Thử ba tông màu cho bộ tai nghe của bạn.|Try three finishes on the same pair of headphones.|ヘッドホンの3色を見比べよう。|헤드폰 세 가지 색상을 비교해 보세요.|试试耳机的三款配色。
+Chọn ghế cạnh nhau và xem tổng tiền vé.|Choose seats together and check your total.|並びの席を選んで合計金額を確認。|나란히 앉을 좌석을 고르고 합계를 확인하세요.|选择相邻的座位，查看总价。
+Chọn ngày và khung giờ bạn muốn ghé.|Pick a day and a time for your visit.|ご希望の日時をお選びください。|방문할 날짜와 시간을 선택하세요.|选择您希望到访的日期和时间。
+Chạm vào một cây nến để so sánh giá mở và đóng phiên.|Select a candle to compare the open and close.|ローソク足を選んで始値と終値を比較。|캔들을 눌러 시가와 종가를 비교하세요.|选择一根蜡烛线对比开盘和收盘价。
+Nhìn mặt chữ, đoán nghĩa rồi lật thẻ để kiểm tra.|Read the character, guess the meaning, then flip.|漢字の意味を考えてからカードをめくろう。|한자를 보고 뜻을 떠올린 뒤 카드를 뒤집으세요.|先猜汉字的含义，再翻面核对。
+Chọn tốc độ giao rồi kéo để đổi khối lượng kiện hàng.|Choose a delivery speed and adjust the parcel weight.|配送方法を選んで荷物の重さを調整。|배송 속도를 고르고 무게를 조절하세요.|选择配送速度，再调整包裹重量。
+Kéo đường chia để xem ngôi nhà bước ra từ bản vẽ.|Slide between the architectural plan and the finished house.|境界線を動かして図面と完成後の家を比較。|경계선을 움직여 도면과 완성된 집을 비교하세요.|拖动分隔线，对比图纸和建成后的房屋。
+Kéo lớp hoặc dùng Alt + ↑ ↓ để đổi thứ tự. Giữ Shift để chọn nhiều lớp.|Drag or use Alt + ↑ ↓ to reorder. Shift selects multiple layers.|ドラッグか Alt + ↑ ↓ で並べ替え。Shift で複数選択。|드래그 또는 Alt + ↑ ↓ 로 순서 변경. Shift로 여러 레이어 선택.|拖动或按 Alt + ↑ ↓ 排序。按住 Shift 多选。
+Trộn lại|Remix|再構成|다시 조합|重组
+Phối sẵn|Starting set|組み合わせ|기본 조합|预设组合
+Giữ khi trộn|Keep when shuffling|シャッフル時に固定|섞을 때 고정|随机时保留
+Tự phối|Custom mix|カスタム|직접 조합|自定义组合
+Phóng to bản xem|Expand preview|プレビュー拡大|미리보기 확대|放大预览

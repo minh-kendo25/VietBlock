@@ -1,0 +1,57 @@
+.web .face:has(>.vx){container-type:size;display:block;white-space:normal;text-align:left;letter-spacing:normal;overflow:auto;scrollbar-width:thin}
+.web .vx{font:400 clamp(12px,3.5cqw,16px)/1.45 VB,Arial,sans-serif;display:grid;align-content:center;height:100%;gap:clamp(12px,4cqw,22px);padding:clamp(12px,4cqw,32px);grid-template-columns:minmax(0,1fr)}
+.web .vx :is(p,h2){margin:0}
+.web .vx h2{font:800 clamp(26px,8cqw,47px)/1.16 VB;letter-spacing:-.05em}
+.web .vx-report{grid-template-rows:auto auto 1fr auto}
+.web .vx .vx-graph{height:auto;min-height:70px}
+@container (height < 460px){
+.web .vx{gap:2.5cqh;padding:3cqh;font-size:clamp(11px,3.6cqh,15px)}
+.web .vx button{padding:3px 1.5cqw;min-height:9cqh}
+.web .vx h2{font-size:8cqh}
+.web .vx .vx-seats button{min-height:9cqh}
+.web .vx .vx-stage{padding:1cqh}
+.web .vx-work .vx-index button{padding:3cqh 2px}
+.web .vx-work{padding:0}
+}
+.web .vx-row,.web .vx-tabs,.web .vx-axis{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.web .vx-tabs{justify-content:start}
+.web .vx button{border:1px solid color-mix(in srgb,currentColor 18%,transparent);color:inherit;background:transparent;border-radius:9px;font:inherit;cursor:pointer;min-height:39px;padding:6px clamp(6px,2cqw,17px);transition:background .15s}
+.web .vx button:focus-visible{outline:3px solid #ffa826;outline-offset:2px}
+.web .vx button:hover{border-color:currentColor}
+.web .vx button[aria-pressed=true],.web .vx button[data-pick=cart],.web .vx button[data-pick=review]{background:var(--sel,#212629);color:var(--tone,#fff)}
+.web .vx output{font-size:1.22em;font-weight:600}
+.vx-report{--sel:#99f7cf;--tone:#0a231d}
+.vx-report output{color:#99f7cf}
+.vx-graph{height:clamp(175px,23cqw,280px);background:repeating-linear-gradient(transparent 0 calc(25% - 1px),#ffffff18 calc(25% - 1px) 25%);position:relative}
+.web .vx-graph button{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;min-height:0;padding:0;border:6px solid transparent;background:#82daba;background-clip:padding-box;border-radius:50%}
+.web .vx-graph button[aria-pressed=true]{box-shadow:0 0 0 7px #62ffc326}
+.vx-axis{padding:0 2%;font-size:.78em}
+.vx-tickets{--sel:#fa683f;--tone:#181516;text-align:center}
+.vx-stage{padding:8px;letter-spacing:.22em;border-top:4px solid #ff8a66;border-radius:80%;background:linear-gradient(#ff703635,transparent);font-size:.8em}
+.vx-seats{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(3px,1cqw,10px)}
+.web .vx-seats button{padding:0;min-height:36px;font-size:.85em;border-radius:6px 6px 12px 12px;border-bottom-width:4px}
+.web .vx-seats button:nth-child(-n+16){border-color:#ff8b60}
+.web .vx button:disabled{opacity:.35;cursor:default}
+.web .vx-seats button:disabled{background:linear-gradient(45deg,transparent 47%,currentColor 48% 51%,transparent 52%)}
+.web .vx-index button{display:grid;align-items:center;width:100%;grid-template-columns:10% 48% 29% 13%;text-align:left;padding:19px 5px;border:0;border-radius:0;border-bottom:1px solid;border-top:1px solid transparent}
+.web .vx-index strong{font:600 clamp(19px,5cqw,33px) VSerif}
+.vx-index i{padding:7px;border-radius:50%;text-align:center;color:#151515;justify-self:end;width:2.2em}
+.web .vx-work{padding:0}
+.web .vx-earth{--sel:#194938}
+.web .vx-phone{--sel:#2347c2}
+.web .piece:has(.vx){max-width:100%}
+#page .vx{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.web .piece.vx-sky .face{background:radial-gradient(ellipse at 25% 27%,#ffd7bf,transparent 52%),radial-gradient(ellipse at 78% 65%,#cbabfa,transparent 48%),#fed9d9;background-size:160% 150%;animation:vxSky 14s ease-in-out infinite alternate}.web .still .piece.vx-sky .face,.web .piece.vx-sky.sleep .face{animation-play-state:paused}@keyframes vxSky{to{background-position:100% 85%}}}
+@container (min-width:610px){
+ .web .vx-earth{grid-template-columns:25% 44% 1fr;grid-template-rows:1fr 1fr;align-items:center;padding:1.8cqw;gap:1cqw;font-size:1.52cqw}
+ .web .vx-earth small{grid-area:1/1;align-self:end;font-size:1cqw}
+ .web .vx-earth h2:first-of-type{grid-area:2/1;align-self:start;font-size:2.7cqw}
+ .web .vx-earth .vx-tabs{grid-column:2}
+ .web .vx-earth h2:last-of-type{grid-area:1/3;font-size:3cqw}
+ .web .vx-earth p{grid-area:2/3;font-size:1.28cqw}
+ .web .vx-earth button{min-height:3.7cqw;padding:4px .95cqw;font-size:1.4cqw}
+ .web .vx-earth button[data-pick=csv]{grid-area:1/3;justify-self:end;font-size:1.12cqw}
+}
+.web .vx-tickets .vx-seats button{min-height:min(7.6cqh,45px)}
+@container(max-height:420px){.web .vx-tickets{gap:1.7cqh}.web .vx-tickets p{font-size:10px}}
+.web .vx-tickets p{max-height:46px;overflow:auto}

@@ -1,0 +1,49 @@
+@container vb13 (aspect-ratio < 1.2){
+ .web .scene13 button{font-size:3.6cqw;padding:.83em 1em}
+ .web .scene13 :is(output,small){font-size:3.5cqw}
+ .scene13 strong{font-size:12cqw}
+ .exorbit strong{font-size:15cqw}.scope13{top:27%;right:5%;width:90%}
+ .exorbit aside{bottom:5%;left:5%;width:90%}
+ .scope13 b{width:4cqw;height:7cqw}
+ .portrait13{inset:13% 0 14% 0}
+ .exstylex>b{font-size:12.6cqw;top:3%;letter-spacing:-.063em;transform:scaleX(.94)}
+ .exstylex>b br{display:none}
+ .exstylex aside{bottom:4%}.exstylex footer{bottom:16%;padding:3cqw}
+ .web .exrail header{flex-direction:column;justify-content:space-evenly;height:21%}
+ .web .rows13 button{padding:0;font-size:4.42cqw}
+ .web .rows13 small{font-size:3cqw;padding:0}
+ .rows13{height:65%}
+ .excare header{top:4%}.queues13{top:20%;width:90%;height:31%}
+ .web .queues13 button{font-size:4.6cqw;padding:0 4cqw}
+ .excare aside{inset:54% 5% 4%}
+ .excare aside:before{display:none}.web .excare output{font-size:16cqw}
+ .excare em{font-size:4cqw;padding-top:2cqh}.web .excare aside button{font-size:4.3cqw}
+ .web .exjet img{object-fit:cover;height:78%}
+ .exjet header{top:5%}.exjet strong{font-size:14cqw}
+ .pass13{display:grid;bottom:4%;grid-template-columns:auto auto;gap:3cqw;padding:4cqw;border-radius:3cqw}
+ .pass13 b,.pass13 span{grid-column:1/-1}
+ .pass13 b{font-size:8cqw}.pass13 span{font-size:4.5cqw}
+ .web .pass13 button{padding:.8em .52em;font-size:3.4cqw}
+ .exbun header{top:3%;z-index:1}.exbun strong{font-size:12cqw}
+ .bowl13{width:89%;height:auto;aspect-ratio:1;top:14%;right:-4%}
+ .exbun aside{width:88%;bottom:3%;gap:1.1cqh}
+ .exbun aside nav button{flex:1}
+ .web .exbun aside div button{font-size:6cqw}
+ .web .exbun output{font-size:6cqw}
+ .bill13{inset:19% 6%;padding:9%;z-index:2}
+ .bill13 b{font-size:8cqw}.bill13 pre{font-size:5cqw}
+ .exstop header{width:92%;justify-content:space-between}
+ .exstop strong{font-size:15cqw}
+ .soda13{inset:22% 3% 40% 3%}
+ .web .soda13 button{padding:0;font-size:3.7cqw}
+ .exstop i{width:19cqw;font-size:5.6cqw}
+ .exstop aside{inset:66% 4% 5%;display:grid;grid-template-columns:44% 50%;gap:6%}
+ .web .exstop output,.web .exstop aside button{font-size:4.8cqw}
+ .tray13{grid-column:2;grid-row:1/3;height:100%}.tray13 i{top:0}
+ .web .exparcel svg{position:absolute;height:57%;top:15%;width:100%}
+ .exparcel header{top:4%;width:92%;padding:3cqw}
+ .exparcel strong{font-size:9cqw}
+ .exparcel aside{width:92%;bottom:4%;padding:4cqw}
+ .web .exparcel output{font-size:5.6cqw}
+ .web .exparcel button{padding:.9em .65em;flex:1}
+}

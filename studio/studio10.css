@@ -1,0 +1,56 @@
+@media(max-width:480px){#gallery .extras{gap:5px}#gallery .extras button,#gallery #gs{padding:8px 9px;font-size:12px}#gallery .extras [data-g=mine10] svg,#gallery .extras [data-g=new] svg{display:none}}
+#modal.tools10{width:min(600px,95vw);padding:0;max-height:min(88dvh,820px);overflow:hidden;font:400 14px/1.4 VB,sans-serif}
+#modal.tools10[open]{display:flex;flex-direction:column}
+#modal.compact10{width:min(468px,95vw)}
+#modal.tools10>.row,#modal.tools10>footer{flex:none;padding:12px 18px;border-bottom:1px solid var(--edge);margin:0;display:flex;align-items:center}
+#modal.tools10 h2{font-size:18px;letter-spacing:-.6px;margin:0;color:var(--ink)}
+#modal.tools10>footer{justify-content:end;gap:10px;border-top:1px solid var(--edge)}
+#modal.tools10 .v10-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:14px 18px 18px}
+.v10-tabs{display:flex;align-items:center;gap:4px;padding:9px 14px;border-bottom:1px solid var(--edge);overflow-x:auto;flex:none}
+.v10-tabs button{font-size:13px;padding:9px;white-space:nowrap}
+.v10-tabs small{opacity:.7}
+#modal.tools10 .note{font-size:12px;margin:10px 0;line-height:1.55;color:var(--muted)}
+#vSave:not([hidden]){display:flex;gap:8px;align-items:stretch}
+#modal.tools10 input,#modal.tools10 select{background:var(--sub);border:1px solid var(--edge);min-width:0;max-width:65%;color:var(--ink);padding:8px;border-radius:8px;font:inherit}
+#modal #vSave input{flex:1;max-width:100%}
+#vSave button{white-space:nowrap}
+.tools10 article{border-top:1px solid var(--edge);padding:12px 0;display:grid;gap:6px;overflow-wrap:anywhere}
+.tools10 article:last-child{padding-bottom:0}
+.tools10 article small{font-size:12px;color:var(--muted)}
+#vList article>div{display:flex;flex-wrap:wrap;gap:4px}
+#vList button,#issues10 [data-fix10]{font-size:12px;padding:7px;gap:4px}
+#vList button svg{width:14px;height:14px}
+#vList [data-vact=open],#issues10 [data-fix10]{background:var(--sub);color:var(--hot)}
+#issues10 article{display:flex;align-items:center;padding:6px 0;justify-content:space-between}
+#issues10 [data-goto10]{flex:1;text-align:left;display:grid;gap:5px;justify-content:start;white-space:normal;padding:9px;font-size:13px}
+#issues10 [data-fix10]{flex:none}
+.v10-empty{text-align:center;padding:22px 0;color:var(--muted)}
+#assets .v10-clips{width:100%;justify-content:start;font-size:13px;margin:0 0 10px;background:var(--sub);padding:11px}
+#properties .bundle10{display:flex;gap:6px;margin:6px 0}
+#properties .bundle10 button{flex:1;padding:8px 3px;background:var(--sub);font-size:12px}
+#properties .bundle10 button:hover,#assets .v10-clips:hover{color:var(--hot)}
+#diagram10{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#diagram10 div{display:grid;gap:9px;background:var(--sub);font:500 11px VB;text-align:center;padding:10px 0;border-radius:8px}
+#diagram10 svg{width:86%;height:68px;margin:auto;color:var(--hot)}
+#modal #pack10 input{width:76px}
+#modal #pack10 button{justify-content:center}
+.measure10 i:not([hidden]){display:grid;align-items:center;justify-items:center;position:absolute;pointer-events:none;color:#f36229;z-index:12}
+.measure10 b{position:absolute;padding:2px 4px;border:1px solid #ff8c5e;font:500 11px VB;border-radius:4px;background:var(--panel);color:var(--ink)}
+#kitChips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#kitChips button{padding:5px 0;font-size:11px;display:grid;justify-content:stretch;gap:6px}
+#kitChips i{background:var(--sheet);color:var(--type);border-radius:6px;box-shadow:inset 0 -4px var(--accent);font:600 20px VB;padding:7px 1px 10px}
+#kitSample{padding:18px;border:1px solid var(--edge);border-radius:10px;display:grid;gap:5px;margin:7px 0;overflow-wrap:anywhere}
+#kitSample b{font-size:26px;letter-spacing:-.04em}
+#kitSample i{font:600 12px VB;width:fit-content;padding:9px 14px;margin-top:6px}
+#modal #ink10{display:flex;gap:5px;justify-content:space-between}
+#modal #ink10 input{width:48px;padding:1px;height:31px}
+#modal #ink10 label{gap:4px}
+@media(max-width:500px){
+ #modal.tools10 .v10-scroll{padding:12px}
+ #modal.tools10 .kit{font-size:13px}
+ #modal #ink10 input{width:37px}
+ .v10-tabs{padding-inline:6px}
+ .v10-tabs button{font-size:11px;padding:7px 5px;gap:3px}
+ #modal.tools10 article select{max-width:100%}
+ #diagram10 div{font-size:10px}
+}

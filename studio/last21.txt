@@ -1,0 +1,90 @@
+circus
+Big Top|Pick an act|Juggling|Balance|Finale|19:00 · Overture|19:25 · High wire|20:00 · Stars|Under the tent|Beyond the striped gate, seats surround the ring. The north stand faces the stage.
+大サーカス|演目を選択|曲芸|綱渡り|閉幕|19:00 · 序曲|19:25 · 綱の上|20:00 · 星空|テントの下|赤い縞の門を抜けると円形舞台へ。北側の席は正面です。
+서커스|공연 선택|저글링|줄타기|피날레|19:00 · 서곡|19:25 · 줄타기|20:00 · 별빛|천막 아래|줄무늬 문 너머로 원형 무대가 보입니다. 북쪽 좌석은 무대 정면입니다.
+大马戏|选择节目|杂耍|走钢丝|谢幕|19:00 · 序曲|19:25 · 高空走索|20:00 · 星幕|帐篷下|穿过红色条纹大门，环形舞台尽收眼底。北侧座位正对表演台。
+puzzle
+Shape play|Pick an image to assemble|Fish|House|Boat|Triangle tail|Red roof · Blue door|Square sail|Three pictures|Cut colored paper into simple shapes. Rotate each piece to make a new object.
+形あそび|絵を選んで組み立てる|小魚|家|船|三角の尾|赤い屋根と青い扉|四角い帆|三つの絵|色紙を切って見本に合わせて回し、新しい形を作りましょう。
+조각 놀이|그림을 골라 맞춰 보세요|물고기|집|배|삼각 꼬리|빨간 지붕과 파란 문|네모난 돛|세 가지 그림|색종이를 자르고 조각을 돌려 새 모양을 만드세요.
+拼图|选择图案查看拼法|小鱼|房屋|小船|三角鱼尾|红顶蓝门|方帆|三幅画|把彩纸剪成简单的形状。按示例旋转每一片，拼出新物件。
+solar
+Eclipse|Move the moon across the sun|Start|Peak|End|09:10 · Partial|10:15 · Ring|11:20 · Partial|A passing shadow|These times illustrate an eclipse. The ring narrows as the two centers align.
+日食|月を太陽の前へ動かす|開始|最大|終了|09:10 · 部分食|10:15 · 金環|11:20 · 部分食|太陽を横切る影|時刻は日食の一例です。二つの中心が近づくと光の輪が細くなります。
+일식|달을 태양 앞으로 이동하세요|시작|최대|끝|09:10 · 부분식|10:15 · 빛의 고리|11:20 · 부분식|태양을 지나는 그림자|시각은 예시입니다. 두 중심이 가까워질수록 빛의 고리가 가늘어집니다.
+日食|移动月亮遮挡太阳|开始|食甚|结束|09:10 · 偏食|10:15 · 光环|11:20 · 偏食|掠过太阳的影子|时间仅为演示。两个中心逐渐靠近时，光环随之变细。
+stars
+Star chart|Connect stars into constellations|Ursa Major|Cassiopeia|Cygnus|Seven · Dipper|Five · W shape|Six · Wide wings|Looking up|Lines draw familiar shapes between points of light. Star positions are simplified for learning.
+星図|光を結び星座を描く|おおぐま座|カシオペヤ座|はくちょう座|七星 · ひしゃく|五星 · W字|六星 · 翼|夜空を見上げて|星を線で結ぶと見慣れた形が浮かびます。学習用に位置を簡略化しています。
+별자리|별을 연결하세요|큰곰자리|카시오페이아|백조자리|일곱 별 · 국자|다섯 별 · W|여섯 별 · 날개|밤하늘 보기|별을 이으면 익숙한 모양이 보입니다. 학습용으로 위치를 단순화했습니다.
+星图|连接亮点组成星座|大熊座|仙后座|天鹅座|七星 · 勺子|五星 · W形|六星 · 展翅|仰望夜空|连线让星光勾勒出熟悉的形状。星体位置为教学而简化。
+launch
+Liftoff|Select a launch stage|Prepare|Liftoff|Ascent|T − 10 · Fueling|T + 03 · Ignition|T + 40 · Accelerating|Flight log|Three stages illustrate the ascent. Altitude changes with each scene. All data is simulated.
+打ち上げ|飛行段階を選択|準備|離昇|上昇|T − 10 · 燃料補給|T + 03 · 点火|T + 40 · 加速|飛行日誌|三つの場面で高度の変化を示します。すべて模擬データです。
+발사|발사 단계 선택|준비|이륙|상승|T − 10 · 급유|T + 03 · 점화|T + 40 · 가속|비행 기록|세 장면으로 고도 변화를 보여 줍니다. 모든 데이터는 모의 값입니다.
+升空|选择发射阶段|准备|离台|上升|T − 10 · 加注|T + 03 · 点火|T + 40 · 加速|飞行日志|模型用三个场景展示高度的变化。数据均为模拟。
+mars
+Red planet|Switch terrain layers|Valley|Crater|Peak|Point A · −820 m|Point B · −240 m|Point C · 760 m|Rover tracks|Elevations start at the landing site. Markers show the base of a slope, a crater rim and a ridge.
+赤い惑星|地形を切り替える|谷|クレーター|山頂|地点A · −820 m|地点B · −240 m|地点C · 760 m|探査車の軌跡|着陸地点を基準とし、斜面の下、クレーターの縁、尾根を順に示します。
+붉은 행성|지형 전환|계곡|분화구|산봉우리|지점 A · −820 m|지점 B · −240 m|지점 C · 760 m|탐사차 경로|착륙 지점 기준입니다. 표시점은 비탈 아래, 분화구 가장자리와 능선입니다.
+红色星球|切换地形图层|峡谷|陨石坑|山顶|点A · −820 m|点B · −240 m|点C · 760 m|探测车路线|高度以着陆点为基准。标记依次显示坡脚、坑缘和山脊。
+wing
+Seat 18A|Change the light outside|Dawn|Sunset|Late night|05:45 · Bay|17:50 · Horizon|21:20 · City lights|Row 18|The last light grazes the aluminum wing. I write each city’s name on the back of my boarding pass.
+座席18A|窓辺の光を変える|夜明け|日没|深夜|05:45 · 湾の上|17:50 · 地平線|21:20 · 街の灯|18列目の物語|夕日が翼をかすめる。搭乗券の裏に街の名前を書き留める。
+좌석 18A|창밖의 빛 바꾸기|새벽|노을|심야|05:45 · 바다 위|17:50 · 지평선|21:20 · 도시 불빛|18열 이야기|마지막 햇빛이 날개를 스친다. 탑승권 뒷면에 도시 이름을 적는다.
+座位18A|切换窗外光线|黎明|黄昏|深夜|05:45 · 海湾上空|17:50 · 天际|21:20 · 城市灯火|第18排的故事|落日余晖掠过铝制机翼。我在登机牌背面写下每座城市的名字。
+tower
+Airspace|Track a flight on the demo radar|VB101|VB212|VB303|090° · 4,000 ft|225° · 7,500 ft|315° · 6,200 ft|At the tower|Each dot is a simulated flight. Select its call sign to draw a line from the tower.
+空域|模擬レーダーで追跡|VB101|VB212|VB303|090° · 4,000 ft|225° · 7,500 ft|315° · 6,200 ft|管制塔にて|各点は模擬飛行を示します。便名を選ぶと管制塔から機体へ線が伸びます。
+공역|모의 레이더로 추적|VB101|VB212|VB303|090° · 4,000 ft|225° · 7,500 ft|315° · 6,200 ft|관제탑에서|각 점은 모의 항공편입니다. 편명을 고르면 관제탑에서 비행기까지 선이 이어집니다.
+空域|用模拟雷达跟踪航班|VB101|VB212|VB303|090° · 4,000 ft|225° · 7,500 ft|315° · 6,200 ft|在塔台|每个点代表一架模拟航班。选择呼号，查看塔台到飞机的连线。
+seats
+Cabin A|Pick a seat on the plan|Seat 2A|Seat 4C|Seat 6F|Left window|Front aisle|Right window|Before takeoff|The aisle separates two groups of seats. The highlighted seat is your selection in this demo cabin.
+客室A|座席表から選ぶ|座席2A|座席4C|座席6F|左の窓側|前方の通路側|右の窓側|離陸前に|中央の通路が座席を左右に分けます。模擬客室で選んだ席が強調されます。
+객실 A|배치도에서 좌석 선택|좌석 2A|좌석 4C|좌석 6F|왼쪽 창가|앞쪽 통로|오른쪽 창가|이륙 전|두 좌석 구역 사이에 통로가 있습니다. 선택한 좌석이 강조됩니다.
+A舱|在图上选择座位|座位2A|座位4C|座位6F|左侧靠窗|前排过道|右侧靠窗|起飞前|两组座位之间是过道。高亮座位代表当前的模拟选择。
+cases
+Packing|Estimate luggage weight|Tote|Small case|Large case|3.2 kg · Carry-on|6.8 kg · Carry-on|18 kg · Checked|Packing desk|Weigh each bag and record its weight. These figures are examples, not airline rules.
+荷造り|荷物の重さを確認|布袋|小型ケース|大型ケース|3.2 kg · 機内|6.8 kg · 機内|18 kg · 預け入れ|梱包台|一つずつ量り、重さを控えます。数値は画面の例で、航空会社の規定とは異なります。
+짐 싸기|수하물 무게 확인|천 가방|작은 가방|큰 가방|3.2 kg · 기내|6.8 kg · 기내|18 kg · 위탁|포장대|가방을 하나씩 달아 기록하세요. 수치는 화면 예시이며 항공사 규정과 무관합니다.
+整理行李|估算行李重量|布袋|小箱|大箱|3.2 kg · 随身|6.8 kg · 随身|18 kg · 托运|打包台|将行李逐件称重并记录。数字仅供界面演示，不代表航空公司规定。
+onigiri
+Quick bite|Pick a filling to see the price|Seaweed|Tuna|Egg|16,000 ₫ · Green|22,000 ₫ · Gold|18,000 ₫ · Orange|Breakfast bar|Rice is shaped into triangles with seaweed wrapped separately. Tear along the guide to open.
+おにぎり|具を選んで値段を確認|海苔|ツナ|卵|16,000 ₫ · 緑|22,000 ₫ · 黄|18,000 ₫ · 橙|朝食コーナー|ご飯は三角に握り、海苔を別に包みました。袋の線に沿って開けてください。
+간편식|속재료와 가격 선택|김|참치|달걀|16,000 ₫ · 초록|22,000 ₫ · 노랑|18,000 ₫ · 주황|아침 식사대|밥을 삼각형으로 빚고 김을 따로 포장했습니다. 표시선을 따라 뜯으세요.
+快餐|选择饭团馅料查看价格|海苔|金枪鱼|鸡蛋|16,000 ₫ · 绿包|22,000 ₫ · 黄包|18,000 ₫ · 橙包|早餐柜台|三角饭团和海苔分开包装，请沿指示线撕开。
+locker
+Locker|Find a locker by code|Code 104|Code 210|Code 308|04 · Top row|10 · Middle row|08 · Middle row|Self service|Selecting a sample code lights up its locker. The help desk is next to the last row.
+ロッカー|番号で探す|番号104|番号210|番号308|04 · 上段|10 · 中段|08 · 中段|セルフサービス|番号を選ぶと対応する扉が光ります。案内所は最後の列の隣です。
+보관함|코드로 칸 찾기|코드 104|코드 210|코드 308|04 · 위쪽|10 · 가운데|08 · 가운데|셀프 서비스|예시 코드를 고르면 해당 칸이 켜집니다. 마지막 줄 옆에 안내 데스크가 있습니다.
+开柜|按取件码找柜格|码104|码210|码308|04 · 上排|10 · 中排|08 · 中排|自助区|选择示例码后，对应柜格亮起。服务台位于最后一排柜子旁。
+fastpay
+Scan|Preview a scan by item|Water|Cake|Milk|893001 · 8,000 ₫|893002 · 15,000 ₫|893003 · 12,000 ₫|Express checkout|Face the barcode toward the beam. Check the name and price before moving on.
+スキャン|商品ごとの明細を見る|水|ケーキ|牛乳|893001 · 8,000 ₫|893002 · 15,000 ₫|893003 · 12,000 ₫|簡単会計|バーコードを光に向け、商品名と価格を確認してから次に進みます。
+스캔|상품별 내역 확인|물|빵|우유|893001 · 8,000 ₫|893002 · 15,000 ₫|893003 · 12,000 ₫|빠른 계산|바코드를 빛에 대고 이름과 가격을 확인한 후 다음 상품으로 넘어가세요.
+扫码|查看各商品的扫码单|水|糕点|牛奶|893001 · 8,000 ₫|893002 · 15,000 ₫|893003 · 12,000 ₫|快速结账|将条码对准横向光带。核对品名和价格后再扫下一件。
+ice
+Iced drinks|Adjust the amount of ice|Light|Medium|Extra|20% · 3 cubes|50% · 6 cubes|80% · 9 cubes|Mix your own|Select the ice level and place your cup under the tap. Lids and straws are to the right.
+氷の量|カップの氷を調整|少なめ|普通|多め|20% · 3個|50% · 6個|80% · 9個|セルフドリンク|氷の量を選び、カップを注ぎ口の下へ。蓋とストローは右側です。
+얼음|컵의 얼음 양 조절|적게|보통|많이|20% · 3개|50% · 6개|80% · 9개|셀프 음료|얼음 양을 고른 뒤 컵을 노즐 아래 놓으세요. 뚜껑과 빨대는 오른쪽에 있습니다.
+冰饮|调节杯中冰量|少冰|适中|多冰|20% · 3块|50% · 6块|80% · 9块|自助调饮|先选冰量，再将杯子放到出水口下。纸盖和吸管在右侧。
+crate
+Box fit|Compare parcel sizes|Box S|Box M|Box L|20 × 16 × 8 cm|30 × 24 × 14 cm|44 × 38 × 25 cm|Packing sizes|Measure all three sides after adding padding. Leave room for paper on all four edges.
+箱選び|荷物の大きさを比べる|箱 S|箱 M|箱 L|20 × 16 × 8 cm|30 × 24 × 14 cm|44 × 38 × 25 cm|梱包の寸法|緩衝材を巻いてから三辺を測り、四方に紙を詰められる箱を選びます。
+상자 맞춤|크기 비교|상자 S|상자 M|상자 L|20 × 16 × 8 cm|30 × 24 × 14 cm|44 × 38 × 25 cm|포장 규격|완충재를 두른 뒤 세 변을 재세요. 사방에 종이를 넣을 공간을 남기세요.
+选箱|比较包裹大小|小箱|中箱|大箱|20 × 16 × 8 cm|30 × 24 × 14 cm|44 × 38 × 25 cm|包装尺寸|包好衬垫后测量长宽高。选用四周留有塞纸空间的箱子。
+port
+Port|Check container schedules|Pier 01|Pier 02|Pier 03|05:30 · Unload 18|12:00 · Unload 24|18:45 · Unload 30|Unloading shifts|Colors help crews find each batch. The example schedule covers three shifts.
+港|入港予定を確認|埠頭01|埠頭02|埠頭03|05:30 · 18個|12:00 · 24個|18:45 · 30個|荷下ろしの交替|色分けで荷物の集積場所を見分けます。運航例は一日三交替です。
+항구|입항 일정 보기|부두 01|부두 02|부두 03|05:30 · 18개|12:00 · 24개|18:45 · 30개|하역 교대|색상으로 화물 위치를 찾습니다. 예시 일정은 하루 세 교대로 나뉩니다.
+码头|查看集装箱船期|泊位01|泊位02|泊位03|05:30 · 卸18件|12:00 · 卸24件|18:45 · 卸30件|装卸班次|各批次用颜色标注集货位置。示例船期分为每天三班。
+tape
+Express|Select a distance for a quote|2 km|5 km|10 km|15,000 ₫ · 20 min|26,000 ₫ · 35 min|46,000 ₫ · 60 min|City rates|Sample prices cover one small parcel per trip. Match the number on the label at pickup.
+速達|距離を選んで料金を確認|2 km|5 km|10 km|15,000 ₫ · 20分|26,000 ₫ · 35分|46,000 ₫ · 60分|市内の料金|小包一つの配送を想定した料金例です。受取時にラベルの番号を確認します。
+특급 배송|거리별 요금 확인|2 km|5 km|10 km|15,000 ₫ · 20분|26,000 ₫ · 35분|46,000 ₫ · 60분|시내 요금|소형 소포 하나의 예시 요금입니다. 수령 시 라벨 번호를 대조하세요.
+极速寄件|选择距离计算费用|2 km|5 km|10 km|15,000 ₫ · 20分钟|26,000 ₫ · 35分钟|46,000 ₫ · 60分钟|市内运费|示例价格按单次运送一个小包裹计算。取件时请核对标签序号。
+route
+Rest stops|Choose a stop along the way|Km 10|Km 84|Km 155|Dong Ha · 07:30|Hue · 09:05|Lang Co · 11:20|Truck log|This route includes time for breaks and pickups. Distances start at the first depot.
+休憩所|途中の休憩所を選択|10 km|84 km|155 km|ドンハ · 07:30|フエ · 09:05|ランコー · 11:20|運行日誌|休憩と集荷の時間を含む行程例です。距離は出発倉庫から測っています。
+휴게소|경유지 선택|10 km|84 km|155 km|동하 · 07:30|후에 · 09:05|랑꼬 · 11:20|운행 일지|휴식과 추가 집하 시간을 포함한 예시입니다. 거리는 출발 창고에서 계산합니다.
+停靠站|选择沿途休息点|10公里|84公里|155公里|东河 · 07:30|顺化 · 09:05|陵姑 · 11:20|货车日志|示例行程留出了休息和收货时间。各站距离从起点仓库计算。

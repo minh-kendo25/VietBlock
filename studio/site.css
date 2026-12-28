@@ -1,0 +1,552 @@
+* {
+  box-sizing: border-box;
+}
+.web {
+  font:
+    400 16px VB,
+    Arial,
+    sans-serif;
+  margin: auto;
+  width: 100%;
+  overflow: clip;
+  background: white;
+  isolation: isolate;
+  color: #181b21;
+}
+.web section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.web .back {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.web .piece[hidden] {
+  display: none !important;
+}
+.web .piece {
+  position: absolute;
+  display: block;
+  transform: rotate(var(--r));
+  text-decoration: none;
+  color: inherit;
+}
+.web .inside,
+.web .face,
+.web .fx {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.web .face {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  isolation: isolate;
+}
+.web .face svg,
+.web canvas,
+.web img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.web canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.web .failed:after {
+  content: "3D · Cần WebGL 2 hoặc GLB hợp lệ";
+  font: 13px VB;
+}
+.web .face input {
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  padding: 0 1em;
+  border-radius: inherit;
+}
+.web input::placeholder {
+  color: inherit;
+  opacity: 0.8;
+}
+.web .glass {
+  backdrop-filter: blur(var(--blur)) saturate(155%);
+  box-shadow:
+    inset 0 1px 2px #fff,
+    inset 0 -1px 2px #ffffff95,
+    0 8px 24px #15233814;
+  background-image: linear-gradient(135deg, #ffffff55, transparent 55%, #ffffff24);
+}
+.web .chrome {
+  background: linear-gradient(
+    170deg,
+    #484a59,
+    #eaf7ff 25%,
+    #979ab0 46%,
+    #3a3947 50%,
+    #fcf8f4 77%,
+    #adaaba
+  ) !important;
+  text-shadow: 0 1px 3px #ffffff44;
+}
+.web .shadow {
+  box-shadow: 0 12px 22px -8px #26254d4a;
+}
+.web .outline {
+  border: 1.5px solid currentColor;
+}
+.web .liveLink {
+  cursor: pointer;
+}
+.web .inside {
+  animation-duration: var(--time);
+  animation-delay: var(--delay);
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.22, 1);
+}
+.web .float,
+.web .showcase {
+  animation-name: vbFloat;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+.web .pop {
+  animation-name: vbPop;
+}
+.web .up {
+  animation-name: vbUp;
+}
+.web .spin {
+  animation-name: vbSpin;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+.web .wave {
+  animation-name: vbWave;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+.web .shimmer {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.web .shimmer:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 32%, #ffffffa3, transparent 63%);
+  animation: vbRay var(--time) var(--delay) infinite;
+  pointer-events: none;
+}
+.web .fx {
+  transition: transform 0.28s cubic-bezier(0.2, 0.75, 0.22, 1);
+}
+.web .vb-glint .face {
+  overflow: hidden;
+}
+.web .vb-glint .face:after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  inset: 0;
+  transform: translateX(-110%);
+  background: linear-gradient(110deg, transparent 25%, #fff9, transparent 75%);
+}
+.web .vb-glint:hover .face:after {
+  animation: vbRay 0.88s ease-out;
+}
+.web .vb-hoverlift:hover .fx {
+  transform: translateY(calc(-8px * var(--power))) scale(1.04);
+}
+.web .ripple .face {
+  overflow: hidden;
+}
+.web .ripple i {
+  width: 220%;
+  aspect-ratio: 1;
+  position: absolute;
+  pointer-events: none;
+  background: currentColor;
+  border-radius: 50%;
+  animation: vbRipple var(--time) forwards;
+}
+.web .letters span {
+  display: inline-block;
+  animation: vbUp var(--time) both;
+  animation-delay: calc(var(--delay) + 38ms * var(--i));
+}
+.web .sleep *,
+.web .sleep:after {
+  animation-play-state: paused !important;
+}
+@keyframes vbFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(-18px * var(--power)));
+  }
+}
+@keyframes vbPop {
+  0% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  58% {
+    transform: scale(1.11);
+  }
+  80% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes vbUp {
+  from {
+    opacity: 0;
+    transform: translateY(calc(36px * var(--power)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vbSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes vbWave {
+  0%,
+  100% {
+    transform: scale(1.05);
+  }
+  50% {
+    transform: scale(1.28) translate(-6%, 5%) rotate(4deg);
+  }
+}
+@keyframes vbRay {
+  0%,
+  14% {
+    transform: translateX(-110%);
+  }
+  70%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+@keyframes vbRipple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web *,
+  .web *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.web.still *,
+.web.still *:after {
+  animation: none !important;
+  transition: none !important;
+}
+.web .links,
+.web .side {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  white-space: nowrap;
+  font-size: inherit;
+}
+.web .side {
+  flex-direction: column;
+  align-items: start;
+}
+.web nav a {
+  color: inherit;
+  text-decoration: none;
+}
+.web nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.web .switchdot {
+  position: absolute;
+  left: 8%;
+  height: 77%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: currentColor;
+  transition: left 0.23s;
+}
+.web .checked .switchdot {
+  left: 50%;
+  background: #aaffaa;
+}
+.vb-pop {
+  background: white;
+  color: #202026;
+  border: none;
+  font:
+    14px VB,
+    Arial,
+    sans-serif;
+  box-shadow: 0 10px 50px #1113;
+  border-radius: 22px;
+  width: min(400px, 90vw);
+  padding: 24px;
+}
+.vb-pop::backdrop {
+  background: #16162577;
+}
+.vb-pop button,
+.vb-pop input {
+  background: #eeeef0;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px;
+  font: inherit;
+  width: 100%;
+  text-align: left;
+  margin: 4px 0;
+  cursor: pointer;
+}
+.vb-pop button:hover {
+  background: #dddcdf;
+}
+.vb-pop > button {
+  float: right;
+  width: auto;
+  padding: 5px 12px;
+  font-size: 20px;
+}
+.vb-pop h2 {
+  margin: 5px 0 20px;
+}
+.web .vb-choices,
+.web .vb-mark,
+.web .vb-range,
+.web .face select,
+.web .face textarea,
+.web .face details {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  padding: 0.5em 1em;
+  background: none;
+  color: inherit;
+  border-radius: inherit;
+  border: 0;
+  margin: 0;
+}
+.web .vb-choices,
+.web .vb-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.web .vb-mark input {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  accent-color: var(--accent);
+}
+.web .vb-choices {
+  padding: 0.32em;
+  gap: 0.16em;
+}
+.web .vb-choices button {
+  flex: 1;
+  height: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: inherit;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  padding: 0 0.45em;
+  white-space: normal;
+  min-width: 0;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.web .vb-choices button[aria-pressed="true"] {
+  background: #fff;
+  color: #25262b;
+  box-shadow: 0 2px 5px #13182722;
+}
+.web .vb-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.15em;
+}
+.web .vb-range span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.web .vb-range :is(input, progress) {
+  width: 100%;
+  min-height: 0.7em;
+  grid-column: 1/-1;
+  accent-color: var(--accent);
+  padding: 0;
+  margin: 0;
+}
+.web .face details {
+  overflow: auto;
+  padding: 1em;
+}
+.web .face details p {
+  font-weight: 400;
+  line-height: 1.45;
+  margin: 0.6em 0;
+}
+.web .face summary {
+  cursor: pointer;
+}
+.web .face select {
+  cursor: pointer;
+}
+.web .face textarea {
+  resize: none;
+}
+.web .piece[aria-pressed="true"] .face {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.web .piece[aria-pressed="true"].vb-toggle .face:after {
+  content: " ✓";
+  margin-left: 0.4em;
+}
+.web .back:is(.vb-silk, .vb-stars, .vb-bloom):before,
+.web .back:is(.vb-silk, .vb-stars, .vb-bloom):after {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  animation: vbFlow 11s ease-in-out infinite alternate;
+}
+.web .back.vb-silk:before {
+  background:
+    repeating-radial-gradient(ellipse at 28% 35%, transparent 0 25px, #e7deff44 26px, transparent 28px),
+    radial-gradient(ellipse at 26% 30%, #ff73d3, transparent 50%);
+}
+.web .back.vb-silk:after {
+  background: radial-gradient(ellipse at 72% 78%, #8dd6ff, transparent 43%);
+  animation-duration: 14s;
+}
+.web .back.vb-stars:before {
+  background-image:
+    radial-gradient(#ffe4cf 1px, transparent 1.4px), radial-gradient(#fffd 1px, transparent 1.5px),
+    radial-gradient(#d6f5ff77 0.9px, transparent 1px);
+  background-size:
+    172px 158px,
+    117px 93px,
+    47px 49px;
+  animation-duration: 26s;
+}
+.web .back.vb-stars:after {
+  background: radial-gradient(ellipse at 72% 27%, #97acf944, transparent 34%);
+  animation-direction: alternate-reverse;
+}
+.web .back.vb-bloom:before {
+  background:
+    radial-gradient(ellipse at 58% 78%, #ff7764, transparent 41%),
+    radial-gradient(ellipse at 18% 60%, #ffbb00, transparent 30%);
+}
+.web .back.vb-bloom:after {
+  background:
+    radial-gradient(ellipse at 52% 32%, #f6e7fe, transparent 34%),
+    radial-gradient(ellipse at 83% 54%, #5db8e7aa, transparent 32%);
+  animation-direction: alternate-reverse;
+  animation-duration: 9s;
+}
+.web .back.still-layer:before,
+.web .back.still-layer:after,
+.web .back.sleep:before,
+.web .back.sleep:after {
+  animation-play-state: paused !important;
+}
+.web.still *:before,
+.web.still *:after {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .web *:before,
+  .web *:after {
+    animation: none !important;
+  }
+}
+@keyframes vbFlow {
+  from {
+    transform: translate(-4%, 4%) rotate(-7deg);
+  }
+  to {
+    transform: translate(6%, -5%) rotate(5deg);
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+.web .piece.enter-wipe{animation-name:vbWipe}
+.web .piece.enter-iris{animation-name:vbIris}
+.web .piece.enter-swing{animation-name:vbSwing}
+.web .piece.enter-rise{animation-name:vbRise}
+.web .piece.enter-split{animation-name:vbSplit}
+.web .piece[class*="enter-"]{animation-duration:auto;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.7,.25,1);animation-timeline:view();animation-range:entry 0% entry 95%}
+}}
+@keyframes vbWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes vbIris{from{clip-path:circle(4%);scale:.94}to{clip-path:circle(73%);scale:1}}
+@keyframes vbSwing{from{rotate:-17deg;translate:-15% 0;scale:.76}to{rotate:0deg;translate:0 0;scale:1}}
+@keyframes vbRise{from{translate:0 60px;opacity:0}to{translate:0 0}}
+@keyframes vbSplit{from{clip-path:inset(50% 0);scale:1.08}to{clip-path:inset(0);scale:1}}
+.web [id^=layer-]{scroll-margin-top:5vh}
+.web .face.failed{background:var(--fallback,none) center/contain no-repeat}
+.web .face.failed[style*="--fallback"]:after{display:none}
+.web .face.failed canvas{display:none}
+.web a:focus-visible,.web canvas:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+html:has(>body>main.web){scroll-behavior:smooth}
+@supports(animation-timeline:view()){
+.web .piece.enter-depth{animation-name:vbDepth}
+.web .piece.enter-curtain{animation-name:vbCurtain}
+.web .piece.enter-pan{animation-name:vbPan}
+}}
+@keyframes vbDepth{from{scale:.84;opacity:.4}to{scale:1}}
+@keyframes vbCurtain{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes vbPan{from{translate:7% 0;opacity:0}to{translate:0 0}}
+.web .size-row{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:100%;height:100%}
+.web .size-row button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;cursor:pointer;padding:0}
+.web .size-row button[aria-pressed=true],.web .size-row button:hover{background:var(--accent,#171718);color:white}
+.web .face[style*="VSerif"]{text-wrap:balance}
+.web .face img{color:transparent}
+.web .piece:focus-visible{z-index:1}
+.web .piece:has(canvas){touch-action:pan-y}
+.web canvas{touch-action:pan-y}

@@ -1,0 +1,42 @@
+/* One-shot entrances use the same duration, delay and strength as the original motions. */
+.web .inside.spring22{animation-name:vbSpring22;transform-origin:50% 100%;animation-timing-function:linear}
+.web .inside.fold22{animation-name:vbFold22;transform-origin:0 50%}
+.web .inside.iris22{animation-name:vbIris22}
+.web .inside.blinds22{animation-name:vbBlinds22}
+.web .inside.stamp22{animation-name:vbStamp22;animation-timing-function:cubic-bezier(.48,0,.64,1)}
+.web .inside.glide22{animation-name:vbGlide22}
+.web .inside.jolt22{animation-name:vbJolt22;animation-timing-function:steps(2,end)}
+.web .inside.sail22{animation-name:vbSail22;transform-origin:0% 100%}
+.web .inside.prism22{animation-name:vbPrism22}
+.web .inside.flare22{animation-name:vbFlare22}
+.web .inside.pendulum22{animation-name:vbPendulum22;transform-origin:50% 0}
+.web .inside.pulse22{animation-name:vbPulse22}
+.web .inside.loop22{animation-name:vbLoop22;animation-timing-function:linear}
+.web .inside.bob22{animation-name:vbBob22;transform-origin:50% 100%}
+.web .inside:is(.pendulum22,.pulse22,.bob22,.loop22){animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.web .inside.loop22{animation-timing-function:linear}
+@keyframes vbSpring22{
+ 0%{transform:translateY(calc(-55px * var(--power)));opacity:0}
+ 28%{transform:translateY(0);opacity:1}
+ 35%{transform:scale(1.075,.85)}54%{transform:scale(.98,1.04) translateY(calc(-15px * var(--power)))}
+ 72%{transform:scale(1.025,.95)}87%{transform:translateY(calc(-4px * var(--power)))}100%{transform:none}
+}
+@keyframes vbFold22{0%{transform:perspective(850px) rotateY(-86deg);opacity:0}72%{transform:perspective(850px) rotateY(calc(8deg * var(--power)))}100%{transform:none;opacity:1}}
+@keyframes vbIris22{0%{clip-path:circle(0 at 50% 50%);scale:calc(1 + .13 * var(--power))}100%{clip-path:circle(72% at 50% 50%);scale:1}}
+@keyframes vbBlinds22{
+ 0%{clip-path:polygon(0 0,0 0,0 100%,25% 100%,25% 0,25% 0,25% 100%,50% 100%,50% 0,50% 0,50% 100%,75% 100%,75% 0,75% 0,75% 100%,0 100%)}
+ 100%{clip-path:polygon(0 0,25% 0,25% 100%,25% 100%,25% 0,50% 0,50% 100%,50% 100%,50% 0,75% 0,75% 100%,75% 100%,75% 0,100% 0,100% 100%,0 100%)}
+}
+@keyframes vbStamp22{0%{opacity:0;transform:scale(calc(1 + .45 * var(--power))) rotate(-12deg)}44%{opacity:1;transform:scale(.95) rotate(2deg)}63%{transform:scale(1.045) rotate(-1deg)}100%{transform:none}}
+@keyframes vbGlide22{0%{opacity:0;transform:translateX(calc(-68px * var(--power))) skewX(-18deg)}65%{transform:translateX(4px) skewX(4deg)}100%{opacity:1;transform:none}}
+@keyframes vbJolt22{0%{opacity:0;transform:translateX(calc(17px * var(--power)))}18%{opacity:1;clip-path:inset(35% 0 45%);transform:translateX(-6px)}32%{clip-path:inset(2% 0 48%);transform:translateX(7px)}54%{clip-path:inset(0);transform:translateX(-3px)}74%{transform:translateX(2px)}100%{transform:none}}
+@keyframes vbSail22{0%{opacity:0;transform:rotate(calc(18deg * var(--power))) translateY(36px)}70%{transform:rotate(-2deg)}100%{transform:none;opacity:1}}
+@keyframes vbPrism22{0%{opacity:0;transform:perspective(750px) rotateX(-95deg) translateY(20%)}70%{transform:perspective(750px) rotateX(calc(12deg * var(--power)))}100%{transform:none;opacity:1}}
+@keyframes vbFlare22{0%{clip-path:inset(48% 49%);opacity:.2}32%{clip-path:inset(48% 0);opacity:1}100%{clip-path:inset(0)}}
+@keyframes vbPendulum22{0%,100%{rotate:calc(-7deg * var(--power))}50%{rotate:calc(7deg * var(--power))}}
+@keyframes vbPulse22{0%,65%,100%{scale:1}12%,39%{scale:calc(1 + .085 * var(--power))}24%{scale:.985}}
+@keyframes vbLoop22{0%{transform:rotate(0deg) translateX(calc(12px * var(--power))) rotate(0deg)}100%{transform:rotate(360deg) translateX(calc(12px * var(--power))) rotate(-360deg)}}
+@keyframes vbBob22{0%,65%,100%{transform:none}15%{transform:scale(1.05,.89)}35%{transform:translateY(calc(-16px * var(--power))) rotate(-4deg)}54%{transform:scale(1.02,.96)}}
+.web .piece.sleep .inside{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.web .inside{animation:none!important}}
+.web .inside:is(.iris22,.blinds22,.jolt22,.flare22){animation-fill-mode:backwards}

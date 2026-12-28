@@ -1,0 +1,182 @@
+
+.web .vbAtlas{
+  --pa:#fff9df;--ink:#172c22;--red:#eb4720;
+  position:relative;container:vb-map/size;width:100%;height:100%;isolation:isolate;
+  color:var(--ink);background:#d8dcb1;white-space:normal;overflow:clip;overflow-wrap:normal;
+  font:400 16px/1.35 VB,Arial,sans-serif;letter-spacing:normal;text-align:left;
+}
+#page .vbAtlas{pointer-events:none}
+.web .vbAtlas button{
+  font:inherit;color:inherit;letter-spacing:inherit;border:0;background:transparent;
+  cursor:pointer;padding:0;display:grid;place-items:center;min-height:0;border-radius:0;
+}
+.web .vbAtlas button:focus-visible,.vbAtlas .va-field:focus-visible{outline:3px solid #3a39dc;outline-offset:2px}
+.vbAtlas .va-field:focus-visible{outline-offset:-5px}
+.vbAtlas .va-field,.vbAtlas .va-map,.web .vbAtlas .va-map>svg,.web .vbAtlas .va-map>img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:fill;
+}
+.vbAtlas .va-field{user-select:none;overflow:clip;touch-action:pan-y pinch-zoom}
+.vbAtlas .va-map :is(.va-pin,.va-town,.va-peak,.va-range){left:var(--pl);top:var(--pt)}
+.vbAtlas .va-map{container-type:size;transform-origin:0 0;--va-inverse:1}
+.vbAtlas .va-map>*:not(button){pointer-events:none}
+.vbAtlas.va-detail .va-field{cursor:grab;touch-action:none}
+.vbAtlas.va-drag .va-field{cursor:grabbing}
+.vbAtlas .va-range,.vbAtlas .va-peak,.vbAtlas .va-town,.vbAtlas .va-river{
+  font:600 clamp(9px,1.03cqw,18px)/1.32 VSerif,Georgia,serif;
+  color:#253c25;white-space:nowrap;text-shadow:-1px -1px 1px #f4f9d0,1px 1px 1px #ffffd1,0 0 3px white;
+  position:absolute;translate:-50% -50%;scale:var(--va-inverse);
+}
+.vbAtlas .va-range{letter-spacing:.23em}
+.vbAtlas .va-peak,.vbAtlas .va-town{font:600 clamp(9px,.91cqw,16px)/1.25 VB,sans-serif}
+.vbAtlas .va-peak{font:600 clamp(8px,.82cqw,13px)/1.2 monospace}
+.vbAtlas .va-river{left:42%;top:58%;rotate:-8deg;color:#0e566c;font-style:italic;letter-spacing:.05em}
+.web .vbAtlas .va-pin{
+  position:absolute;translate:-50% -50%;scale:var(--va-inverse);width:44px;height:44px;
+  border-radius:50%;font:600 clamp(12px,1.1cqw,18px)/1.2 VB,sans-serif;
+}
+.vbAtlas .va-pin i{
+  width:20px;height:20px;box-shadow:0 2px 9px #0c271a66;
+  border-radius:50%;border:4px solid var(--pa);background:var(--ink);
+}
+.vbAtlas .va-pin span{
+  position:absolute;top:91%;padding:.48em .8em;white-space:nowrap;background:var(--pa);
+  box-shadow:0 2px 8px #23352933;border-radius:20px;
+}
+.vbAtlas .va-pin:is(:hover,[aria-pressed=true]) i{background:var(--red);width:26px;height:26px}
+.vbAtlas .va-pin:is(:hover,[aria-pressed=true]) span{color:var(--pa);background:var(--ink)}
+.vbAtlas .va-pin[aria-pressed=true] i:before{
+  content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--red);background:#ee371721;
+}
+.vbAtlas .va-title,.vbAtlas .va-rose,.vbAtlas .va-sheet,.vbAtlas .va-tools,.vbAtlas .va-scale{position:absolute}
+.vbAtlas .va-title{isolation:isolate;left:3.3cqw;top:5cqh;pointer-events:none;color:var(--pa);text-shadow:0 2px 10px #14251a75}
+.vbAtlas .va-title:before{
+  content:"";position:absolute;inset:-5cqh -10cqw -13cqh -3.3cqw;z-index:-1;
+  background:radial-gradient(ellipse 100% 100% at top left,#071a11f7,#0b2a19aa 42%,transparent 96%);
+}
+.vbAtlas .va-id{font:600 clamp(11px,1cqw,16px)/1.2 'Courier New',monospace;letter-spacing:.09em}
+.vbAtlas .va-title h1{color:inherit;font:600 clamp(26px,min(4.55cqw,7.4cqh),94px)/1.29 VSerif,Georgia,serif;letter-spacing:-.057em;margin:.06em 0 0}
+.vbAtlas .va-rose{
+ top:5cqh;right:3cqw;width:clamp(42px,5.2cqw,92px);font:600 clamp(11px,1.13cqw,17px) 'Courier New',monospace;
+ text-align:center;filter:drop-shadow(0 0 3px #ffffd8);pointer-events:none;
+}
+.vbAtlas .va-tools,.vbAtlas .va-sheet{
+  background:var(--pa);box-shadow:0 10px 20px #0b241b2e,0 1px 1px #0718105e;
+  border:1px solid var(--ink);border-radius:4px;
+}
+.vbAtlas .va-tools{right:3.35cqw;bottom:5cqh}
+.web .vbAtlas .va-tools button{
+  width:clamp(38px,4.2cqw,61px);aspect-ratio:1;padding:23%;
+}
+.web .vbAtlas .va-tools button+button{border-top:1px solid #11261b50}
+.web .vbAtlas .va-tools button[aria-disabled=true]{opacity:.47}
+.web .vbAtlas :is(.va-tools,.va-counter) button:hover{background:var(--ink);color:var(--pa)}
+.vbAtlas .va-sheet{
+ left:3.35cqw;bottom:5cqh;padding:0 1.55em;width:clamp(310px,min(29cqw,68cqh),485px);
+ font-size:clamp(12px,min(1.1cqw,2.3cqh),18px);
+}
+.vbAtlas .va-line{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+.vbAtlas .va-sheet>.va-line:first-child{border-bottom:1px solid;padding:.35em 0}
+.vbAtlas .va-counter{display:flex}
+.web .vbAtlas .va-counter button{width:2em;min-height:1.8em;font-size:1.45em}
+.vbAtlas .va-read{padding:1.35em 0;white-space:nowrap}
+.vbAtlas .va-read strong{display:block;font:600 1.75em/1.35 VSerif,Georgia,serif;letter-spacing:-.055em}
+.vbAtlas .va-read small{font:.89em/1.25 'Courier New',monospace}
+.vbAtlas output{font:600 2.48em/1 VB,sans-serif;color:#b53314;letter-spacing:-.07em}
+.vbAtlas .va-metrics{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid}
+.web .vbAtlas .va-metrics button{font-weight:600;min-height:3.1em}
+.web .vbAtlas .va-metrics button+button{border-left:1px solid}
+.web .vbAtlas .va-metrics button:is(:hover,[aria-pressed=true]){background:var(--ink);color:var(--pa)}
+.vbAtlas .va-download{font-size:.91em;min-height:4em}
+.web .vbAtlas .va-download button{font-size:1.08em;min-height:3em;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.vbAtlas .va-scale{bottom:5cqh;right:calc(5cqw + clamp(38px,4.2cqw,61px));width:9cqw;border-bottom:4px solid;text-align:right;filter:drop-shadow(0 0 2px #fff9db)}
+.vbAtlas .va-scale span{display:block;font:600 clamp(11px,1cqw,18px)/1.45 monospace}
+.vbAtlas .va-scale:after{content:"";position:absolute;left:0;top:100%;width:50%;border-bottom:4px solid var(--pa)}
+@container vb-map (width < 880px){
+ .vbAtlas .va-range,.vbAtlas .va-peak,.vbAtlas .va-town{font-size:9px}
+ .vbAtlas .va-read{padding:.65em 0}
+ .vbAtlas .va-sheet{padding:0 1em;width:clamp(293px,35cqw,315px);bottom:3.5cqh}
+ .vbAtlas .va-peak,.vbAtlas .va-river{display:none}
+}
+@container vb-map (width < 660px) or (aspect-ratio < 6/5){
+ .vbAtlas .va-title{top:3cqh;left:4.5cqw}
+ .vbAtlas .va-title h1{font-size:min(6.75cqw,4.5cqh)}
+ .vbAtlas .va-title:before{inset:-3cqh -14cqw -15cqh -4.5cqw}
+ .vbAtlas .va-rose{top:2.75cqh;right:4cqw}
+ .vbAtlas .va-town,.vbAtlas .va-peak,.vbAtlas .va-river{display:none}
+ .vbAtlas .va-range{font-size:8px;letter-spacing:.07em}
+ .vbAtlas .va-range:nth-of-type(odd){display:none}
+ .web .vbAtlas .va-pin{font-size:11px}
+ .vbAtlas .va-pin span{top:85%;padding:.5em .8em}
+ .vbAtlas .va-scale{display:none}
+ .vbAtlas .va-tools{right:4cqw;bottom:calc(183px + 6cqh);display:flex}
+ .web .vbAtlas .va-tools button{width:40px;height:40px;padding:9px}
+ .web .vbAtlas .va-tools button+button{border:0;border-left:1px solid #11261b50}
+ .vbAtlas .va-sheet{left:4cqw;bottom:3cqh;width:92cqw;padding:0 1.2em;font-size:12px}
+ .vbAtlas .va-field{height:calc(100% - 133px)}
+ .vbAtlas .va-map :is(.va-pin,.va-town,.va-peak,.va-range){left:calc(100% - var(--pt));top:var(--pl)}
+ .web .vbAtlas .va-map>img,.web .vbAtlas .va-map>svg{transform-origin:top left;inset:auto 0 auto 100%;top:0;width:100cqh;height:100cqw;transform:rotate(90deg)}
+ .vbAtlas .va-rose{rotate:90deg}
+ .vbAtlas .va-rose b{display:block;rotate:-90deg}
+ .vbAtlas .va-read{padding:.7em 0}
+ .vbAtlas .va-download{min-height:3.1em}
+ .vbAtlas .va-counter button{min-width:42px}
+}
+@container vb-map (width < 660px) and (height < 645px){
+ .vbAtlas .va-pin[data-pick="r2"] span{top:auto;bottom:90%}
+ .vbAtlas .va-range{display:none}
+ .vbAtlas .va-sheet .va-id{font-size:10px}
+}
+@container vb-map (width >= 660px) and (height < 499px){
+ .vbAtlas .va-sheet{bottom:2.5cqh;left:2.8cqw;padding:0 .9em;font-size:12px;width:292px}
+ .vbAtlas .va-read{padding:.48em 0}
+ .vbAtlas .va-download{min-height:3em}
+ .vbAtlas .va-title{top:2.5cqh}
+ .vbAtlas .va-title h1{font-size:min(4cqw,7.5cqh)}
+}
+@container vb-map (aspect-ratio > 2/1){
+ .vbAtlas .va-title{top:3cqh}
+ .vbAtlas .va-town,.vbAtlas .va-peak{display:none}
+ .web .vbAtlas .va-pin{font-size:min(1.5cqw,3.25cqh)}
+}
+@container vb-map (660px <= width < 736px) and (height < 490px){
+ .vbAtlas .va-sheet{width:269px}
+}
+@container vb-map (aspect-ratio < 6/5) and (width >= 660px){
+ .vbAtlas .va-rose{width:6.4cqw}
+ .vbAtlas .va-title h1{font-size:min(6.8cqw,5.6cqh)}
+ .vbAtlas .va-sheet{max-width:480px}
+ .vbAtlas .va-tools{right:4cqw}
+}
+@media (prefers-reduced-motion:no-preference){
+ .web:not(.still) .vbAtlas:not(.va-drag) .va-map{transition:transform .46s cubic-bezier(.17,.74,.2,1)}
+ .web:not(.still) .vbAtlas .va-current{animation:vaStream 2.4s linear infinite}
+ .web:not(.still) .vbAtlas .va-pin[aria-pressed=true] i:before{animation:vaPing 2.4s ease-out infinite}
+ .web .piece.sleep .vbAtlas *,.web .piece.sleep .vbAtlas *:before,#page .vbAtlas *,#page .vbAtlas *:before{animation-play-state:paused!important}
+ @keyframes vaPing{from{opacity:1;transform:scale(.63)}to{opacity:0;transform:scale(1.2)}}
+ @keyframes vaStream{to{stroke-dashoffset:-34}}
+}
+
+.vbAtlas .va-scene{position:absolute;inset:0;overflow:hidden}
+.vbAtlas .va-scene[hidden],.vbAtlas .va-guide[hidden],.vbAtlas.va-flying :is(.va-scale,.va-title,.va-rose){display:none}
+.web .vbAtlas .va-scene canvas{cursor:grab;touch-action:pan-y;outline-offset:-3px}
+.web .vbAtlas .va-scene canvas:active{cursor:grabbing}
+.vbAtlas .va-guide{position:absolute;inset:4cqh 3.35cqw auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.web .vbAtlas .va-guide button,.vbAtlas .va-guide span{font:600 clamp(12px,1.1cqw,17px)/1.2 VB,sans-serif;border:1px solid var(--ink);background:var(--pa);color:var(--ink);padding:.9em 1.25em;border-radius:42px;box-shadow:0 3px 9px #12172925}
+.web .vbAtlas .va-guide button{pointer-events:auto;min-height:42px}
+.vbAtlas .va-guide span,.web .vbAtlas .va-guide button:hover{background:var(--ink);color:var(--pa)}
+@media(prefers-reduced-motion:no-preference){
+ .web:not(.still) .vbAtlas.va-flying .va-map{transition:transform .8s cubic-bezier(.74,.02,.25,1)}
+ .web:not(.still) .vbAtlas.va-flying .va-scene{animation:vaEnter .46s .34s ease-in-out both}
+ .web:not(.still) .vbAtlas.va-flying .va-guide{animation:vaEnter .26s .6s ease-out both}
+ @keyframes vaEnter{from{opacity:0}to{opacity:1}}
+}
+
+
+.web .vbAtlas .va-guide button[data-view=pause]{width:42px;height:42px;padding:11px;border-radius:50%;margin-left:8px}
+.web .vbAtlas .va-guide button[hidden]{display:none}
+.vbAtlas .va-guide span{margin-left:auto}
+.vbAtlas.va-flying .va-current,.vbAtlas.va-flying .va-pin i:before{animation-play-state:paused!important}
+@container vb-map (width < 390px) {
+ .web .vbAtlas .va-guide span,.web .vbAtlas .va-guide button[data-view=leave]{padding-inline:11px;font-size:11px}
+ .web .vbAtlas .va-guide button[data-view=pause]{margin-left:4px}
+}

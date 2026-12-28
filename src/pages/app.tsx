@@ -114,7 +114,7 @@ function Shell({ Studio }: { Studio: StudioRoute }) {
       )
         return;
       const next = new URL(link.href);
-      if (next.origin !== location.origin) return;
+      if (next.origin !== location.origin || next.pathname.startsWith("/studio/")) return;
       e.preventDefault();
       if (next.href === location.href) return;
       scrolls.set(positionKey(), scrollY);

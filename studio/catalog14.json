@@ -1,0 +1,1927 @@
+{
+ "amber": {
+  "n": "Hương Gỗ",
+  "g": "Sản phẩm",
+  "l": 0,
+  "p": [
+   "#ffe9c1",
+   "#432113",
+   "#ad3715"
+  ],
+  "t": "Tháp hương",
+  "h": "Mộc 05",
+  "hint": "Đổi tầng hương nước hoa",
+  "o": [
+   "Hương đầu",
+   "Cốt hương",
+   "Hương cuối"
+  ],
+  "r": [
+   "Vỏ cam · 15 phút",
+   "Hoa mộc · 2 giờ",
+   "Gỗ tuyết tùng · 6 giờ"
+  ],
+  "title": "Mùi hương trên da",
+  "body": "Một giọt mở ra bằng vị chua của cam rồi lắng xuống lớp gỗ khô. Chai hổ phách giữ mùi tránh ánh sáng."
+ },
+ "lamp": {
+  "n": "Nấm Đỏ",
+  "g": "Sản phẩm",
+  "l": 6,
+  "p": [
+   "#200b14",
+   "#ffd7b3",
+   "#ff5836"
+  ],
+  "t": "Đèn bàn",
+  "h": "Độ ấm",
+  "hint": "Chọn ánh đèn trong phòng",
+  "o": [
+   "Đọc sách",
+   "Thư giãn",
+   "Đèn đêm"
+  ],
+  "r": [
+   "75% · ấm nhẹ",
+   "45% · hổ phách",
+   "12% · đỏ trầm"
+  ],
+  "title": "Chụp đèn hai lớp",
+  "body": "Lớp nhựa trong tan ánh sáng thành quầng tròn trên bàn. Núm xoay nằm dưới chân đèn để không phá đường cong."
+ },
+ "pool": {
+  "n": "Nắng Hồng",
+  "g": "Lưu trú",
+  "l": 1,
+  "p": [
+   "#f9c9be",
+   "#34252b",
+   "#f68461"
+  ],
+  "t": "Khách sạn",
+  "h": "Ở lại đây",
+  "hint": "Tính giá phòng cạnh hồ",
+  "o": [
+   "1 đêm",
+   "2 đêm",
+   "3 đêm"
+  ],
+  "r": [
+   "1.200.000 đ",
+   "2.400.000 đ",
+   "3.600.000 đ"
+  ],
+  "title": "Một ngày bên hồ",
+  "body": "Mở cửa phòng là tới mặt nước. Quầy bữa sáng dọn bánh mì từ bảy giờ và sân thượng lên đèn khi nắng tắt."
+ },
+ "tent": {
+  "n": "Trên Mây",
+  "g": "Lưu trú",
+  "l": 4,
+  "p": [
+   "#272e21",
+   "#ffeece",
+   "#fca441"
+  ],
+  "t": "Bãi trại",
+  "h": "Cắm trại",
+  "hint": "Chọn điểm dựng lều",
+  "o": [
+   "Sườn đồi",
+   "Rừng thông",
+   "Đỉnh gió"
+  ],
+  "r": [
+   "A1 · ngắm mây",
+   "B4 · có mái che",
+   "C2 · đón bình minh"
+  ],
+  "title": "Đêm ngoài trời",
+  "body": "Lều đã có sẵn đệm và túi ngủ. Xe trung chuyển dừng ở bìa rừng, từ đó đi bộ mười phút tới trại."
+ },
+ "inn": {
+  "n": "Hiên Gỗ",
+  "g": "Lưu trú",
+  "l": 7,
+  "p": [
+   "#f0efe6",
+   "#2b291c",
+   "#995b31"
+  ],
+  "t": "Nhà trọ",
+  "h": "Gian tĩnh",
+  "hint": "Xem từng hạng phòng",
+  "o": [
+   "Hiên nhỏ",
+   "Sân trong",
+   "Gác mái"
+  ],
+  "r": [
+   "18 m² · một khách",
+   "30 m² · hai khách",
+   "42 m² · bốn khách"
+  ],
+  "title": "Trà bên hiên",
+  "body": "Một khoảng sân khuất sau cửa gỗ. Khách chọn bộ trà ở quầy và dùng dép mềm khi bước lên sàn."
+ },
+ "capsule": {
+  "n": "Kén Đêm",
+  "g": "Lưu trú",
+  "l": 10,
+  "p": [
+   "#0d2046",
+   "#e4faff",
+   "#b8ff39"
+  ],
+  "t": "Khoang ngủ",
+  "h": "Kén số",
+  "hint": "Chọn khoang còn trống",
+  "o": [
+   "Kén 08",
+   "Kén 15",
+   "Kén 22"
+  ],
+  "r": [
+   "Tầng 1 · cửa sổ",
+   "Tầng 2 · cuối dãy",
+   "Tầng 2 · gần thang"
+  ],
+  "title": "Nghỉ giữa hai chuyến",
+  "body": "Tủ khóa theo số khoang nằm ở lối vào. Mỗi kén có đèn đọc, ổ cắm và rèm kéo riêng."
+ },
+ "rice": {
+  "n": "Nấc Xanh",
+  "g": "Du lịch",
+  "l": 11,
+  "p": [
+   "#fbffcf",
+   "#193d2c",
+   "#e5d930"
+  ],
+  "t": "Ruộng bậc thang",
+  "h": "Mùa vàng",
+  "hint": "Xem lịch đi bộ bản cao",
+  "o": [
+   "Ngày 01",
+   "Ngày 02",
+   "Ngày 03"
+  ],
+  "r": [
+   "Bản Dền · 4 km",
+   "Đèo Mây · 8 km",
+   "Chợ phiên · 3 km"
+  ],
+  "title": "Theo đường nước",
+  "body": "Đi cùng người dẫn đường qua những bờ ruộng nối nhau. Bữa trưa được gói trong lá, ăn ở chòi giữa thung lũng."
+ },
+ "snow": {
+  "n": "Ga Tuyết",
+  "g": "Du lịch",
+  "l": 8,
+  "p": [
+   "#daeafe",
+   "#13233e",
+   "#da3636"
+  ],
+  "t": "Tàu ngắm cảnh",
+  "h": "Tàu tuyết",
+  "hint": "Đổi chặng tàu xuyên núi",
+  "o": [
+   "Điểm đầu",
+   "Đường đèo",
+   "Sân ga cuối"
+  ],
+  "r": [
+   "07:40 · hồ băng",
+   "09:20 · cầu đá",
+   "11:05 · rừng tuyết"
+  ],
+  "title": "Chuyến sáng mùa đông",
+  "body": "Toa kính ở cuối đoàn tàu có cửa sổ mở rộng lên trần. Đổi bên ngồi ở trạm giữa để nhìn xuống hồ."
+ },
+ "reef": {
+  "n": "Đảo San Hô",
+  "g": "Du lịch",
+  "l": 2,
+  "p": [
+   "#00494e",
+   "#fff6cb",
+   "#ff8e7e"
+  ],
+  "t": "La bàn đảo",
+  "h": "Ra khơi",
+  "hint": "Xoay hướng khám phá đảo",
+  "o": [
+   "Hướng Bắc",
+   "Hướng Đông",
+   "Hướng Tây"
+  ],
+  "r": [
+   "Bãi cát · 2 hải lý",
+   "Rạn cạn · 4 hải lý",
+   "Vịnh nhỏ · 3 hải lý"
+  ],
+  "title": "Một vòng quanh đảo",
+  "body": "Ca nô neo ngoài vùng san hô. Từ bãi cát có thể đi theo lối mòn qua rừng dứa dại tới vịnh nhỏ."
+ },
+ "trace": {
+  "n": "Xung Nhịp",
+  "g": "Công nghệ",
+  "l": 6,
+  "p": [
+   "#080907",
+   "#d6ffd6",
+   "#87fd56"
+  ],
+  "t": "Đo kết nối",
+  "h": "Ping",
+  "hint": "Đổi máy chủ đo độ trễ mô phỏng",
+  "o": [
+   "Hà Nội",
+   "Hồ Chí Minh",
+   "Tokyo"
+  ],
+  "r": [
+   "14 ms · ổn định",
+   "29 ms · ổn định",
+   "82 ms · đường xa"
+  ],
+  "title": "Dấu vết tín hiệu",
+  "body": "Mỗi đường là một lượt gửi và nhận gói tin thử. Độ trễ được tính bằng thời gian khứ hồi trong bộ dữ liệu mẫu."
+ },
+ "vaultx": {
+  "n": "Khối Mở",
+  "g": "Công nghệ",
+  "l": 15,
+  "p": [
+   "#eaedff",
+   "#1a1441",
+   "#6140ed"
+  ],
+  "t": "Lưu trữ",
+  "h": "Ổ đám mây",
+  "hint": "Thử mức dung lượng tệp",
+  "o": [
+   "Cá nhân",
+   "Nhóm nhỏ",
+   "Xưởng phim"
+  ],
+  "r": [
+   "50 GB · 2 thiết bị",
+   "500 GB · 8 thiết bị",
+   "4 TB · 32 thiết bị"
+  ],
+  "title": "Không gian làm việc",
+  "body": "Chia tệp theo dự án để nhóm cùng xem bản mới nhất. Thư mục lưu trữ tách riêng bản nháp và bản đã duyệt."
+ },
+ "puff": {
+  "n": "Nếp Bơ",
+  "g": "Ẩm thực",
+  "l": 9,
+  "p": [
+   "#ffc446",
+   "#38201b",
+   "#fff5d9"
+  ],
+  "t": "Lò bánh",
+  "h": "Mẻ sáng",
+  "hint": "Chọn giờ đặt bánh mới ra lò",
+  "o": [
+   "07:00",
+   "09:30",
+   "11:00"
+  ],
+  "r": [
+   "Bơ mặn · 6 chiếc",
+   "Hạnh nhân · 8 chiếc",
+   "Sô cô la · 4 chiếc"
+  ],
+  "title": "Một đêm ủ lạnh",
+  "body": "Bột nghỉ qua đêm trước khi được cán xen bơ. Tiệm giữ bánh trong túi giấy thoáng và hẹn lấy ngay lúc vỏ còn giòn."
+ },
+ "tea": {
+  "n": "Lá Khuấy",
+  "g": "Ẩm thực",
+  "l": 2,
+  "p": [
+   "#fbc6df",
+   "#14432b",
+   "#b6ef44"
+  ],
+  "t": "Pha trà",
+  "h": "Matcha",
+  "hint": "Chọn độ đậm của ly trà",
+  "o": [
+   "Thanh",
+   "Vừa",
+   "Đậm"
+  ],
+  "r": [
+   "2 g · sữa yến mạch",
+   "3 g · sữa tươi",
+   "5 g · kem lạnh"
+  ],
+  "title": "Từ chổi tre đến ly đá",
+  "body": "Rây bột mịn rồi đánh chổi theo nét chữ W. Rót trà sau cùng để giữ ranh giới xanh và trắng trong ly."
+ },
+ "steps": {
+  "n": "Đếm Bước",
+  "g": "Sức khỏe",
+  "l": 3,
+  "p": [
+   "#e8f9da",
+   "#122d27",
+   "#17a16b"
+  ],
+  "t": "Nhật ký vận động",
+  "h": "Bước chân",
+  "hint": "Xem quãng đường trong tuần",
+  "o": [
+   "Hôm nay",
+   "Hôm qua",
+   "Chủ nhật"
+  ],
+  "r": [
+   "6.280 bước · 4 km",
+   "8.100 bước · 5 km",
+   "3.476 bước · 2 km"
+  ],
+  "title": "Những vòng đi bộ",
+  "body": "Ghi lại cung đường quen thuộc quanh khu phố. Mỗi cột đại diện cho lượng vận động của một khoảng thời gian mẫu."
+ },
+ "rest": {
+  "n": "Ru Đêm",
+  "g": "Sức khỏe",
+  "l": 14,
+  "p": [
+   "#1d1841",
+   "#f4e7ff",
+   "#afa0fa"
+  ],
+  "t": "Đồng hồ ngủ",
+  "h": "Ngủ yên",
+  "hint": "Đặt mặt đồng hồ cho giờ nghỉ",
+  "o": [
+   "21:30",
+   "22:00",
+   "23:00"
+  ],
+  "r": [
+   "Thức lúc 05:30",
+   "Thức lúc 06:00",
+   "Thức lúc 07:00"
+  ],
+  "title": "Chuyện trước giờ ngủ",
+  "body": "Mẫu lịch cá nhân dành một khoảng trống trước khi tắt đèn. Thử các mốc để xem giờ thức tương ứng sau tám giờ."
+ },
+ "lensx": {
+  "n": "Mắt Trong",
+  "g": "Sức khỏe",
+  "l": 12,
+  "p": [
+   "#fafaf6",
+   "#202422",
+   "#2773d6"
+  ],
+  "t": "Thị giác",
+  "h": "Tiêu cự",
+  "hint": "Thử hiệu ứng mờ trên bảng chữ",
+  "o": [
+   "Gần",
+   "Vừa",
+   "Xa"
+  ],
+  "r": [
+   "0,5 m · mô phỏng",
+   "2 m · mô phỏng",
+   "5 m · mô phỏng"
+  ],
+  "title": "Trò chơi tiêu cự",
+  "body": "So sánh cách các đường thẳng và khoảng trống hiện ra ở ba mức mờ. Đây là hiệu ứng đồ họa, không phải bài kiểm tra y tế."
+ },
+ "atom": {
+  "n": "Vườn Nguyên Tử",
+  "g": "Giáo dục",
+  "l": 2,
+  "p": [
+   "#072451",
+   "#fff4d6",
+   "#ff8855"
+  ],
+  "t": "Mô hình nguyên tử",
+  "h": "Hạt nhỏ",
+  "hint": "Đổi sơ đồ electron minh họa",
+  "o": [
+   "Hiđrô",
+   "Heli",
+   "Liti"
+  ],
+  "r": [
+   "H · 1 electron",
+   "He · 2 electron",
+   "Li · 3 electron"
+  ],
+  "title": "Quan sát lớp vỏ",
+  "body": "Sơ đồ tròn giúp đếm hạt ở mỗi lớp. Khoảng cách và kích thước trên hình được phóng đại để dễ quan sát."
+ },
+ "notes": {
+  "n": "Nhịp Đầu",
+  "g": "Giáo dục",
+  "l": 5,
+  "p": [
+   "#f9e9ca",
+   "#161513",
+   "#e24130"
+  ],
+  "t": "Nhạc lý",
+  "h": "Đồ rê mi",
+  "hint": "Tìm vị trí nốt trên phím đàn",
+  "o": [
+   "Đô",
+   "Mi",
+   "Sol"
+  ],
+  "r": [
+   "C4 · phím 1",
+   "E4 · phím 3",
+   "G4 · phím 5"
+  ],
+  "title": "Ba nốt trong hợp âm",
+  "body": "Đặt các ngón cách một phím trắng để tạo thế hợp âm Đô trưởng. Màu đỏ đánh dấu phím đang học trên bàn phím."
+ },
+ "kana": {
+  "n": "Bảng Kana",
+  "g": "Giáo dục",
+  "l": 7,
+  "p": [
+   "#f7e5e1",
+   "#310f12",
+   "#f56552"
+  ],
+  "t": "Thẻ tiếng Nhật",
+  "h": "Học chữ",
+  "hint": "Lật thẻ từ vựng theo âm",
+  "o": [
+   "あ",
+   "い",
+   "う"
+  ],
+  "r": [
+   "あめ · mưa",
+   "いぬ · chó",
+   "うみ · biển"
+  ],
+  "title": "Ba âm đầu",
+  "body": "Tập đọc từng thẻ trước khi nhìn phần nghĩa. Thử viết lại một dòng bằng bút chì rồi so với nét mẫu."
+ },
+ "concrete": {
+  "n": "Góc Cạnh",
+  "g": "Tạp chí",
+  "l": 13,
+  "p": [
+   "#e4e1d7",
+   "#191918",
+   "#ff6529"
+  ],
+  "t": "Kiến trúc",
+  "h": "Khoảng âm",
+  "hint": "Đổi mục đọc về không gian",
+  "o": [
+   "Vật liệu",
+   "Ánh sáng",
+   "Kết cấu"
+  ],
+  "r": [
+   "Bê tông · 5 phút",
+   "Bóng nắng · 8 phút",
+   "Thang nổi · 4 phút"
+  ],
+  "title": "Kiến trúc của khoảng trống",
+  "body": "Tường bê tông dày tạo ra một khe sáng hẹp. Mỗi buổi chiều vệt nắng dịch qua ba bậc thang, biến hành lang thành đồng hồ."
+ },
+ "city": {
+  "n": "Ngoài Phố",
+  "g": "Tạp chí",
+  "l": 1,
+  "p": [
+   "#291826",
+   "#ffddc5",
+   "#f66939"
+  ],
+  "t": "Phóng sự ảnh",
+  "h": "Sau mưa",
+  "hint": "Đọc nhật ký thành phố về đêm",
+  "o": [
+   "18:20",
+   "20:45",
+   "23:10"
+  ],
+  "r": [
+   "Mưa đầu giờ · 01",
+   "Đèn đỏ · 02",
+   "Chuyến cuối · 03"
+  ],
+  "title": "Một đêm bên cửa kính",
+  "body": "Tiếng mưa lẫn vào tiếng động cơ. Người tài xế đưa chúng tôi qua những con phố vừa lên đèn rồi dừng tại quán ăn đêm."
+ },
+ "cutbar": {
+  "n": "Tiệm Kéo",
+  "g": "Dịch vụ",
+  "l": 5,
+  "p": [
+   "#fc5829",
+   "#181619",
+   "#f8e5ab"
+  ],
+  "t": "Lịch cắt tóc",
+  "h": "Cắt gọn",
+  "hint": "Chọn thợ để xem lịch trống",
+  "o": [
+   "Anh Tư",
+   "Lam",
+   "Khoa"
+  ],
+  "r": [
+   "09:30 · ghế 01",
+   "13:45 · ghế 02",
+   "17:15 · ghế 03"
+  ],
+  "title": "Theo dáng tóc",
+  "body": "Tiệm dành mười phút đầu để xem nếp tóc và bàn về độ dài. Gội đầu và sấy tạo kiểu đã gồm trong buổi hẹn."
+ },
+ "laundry": {
+  "n": "Xoáy",
+  "g": "Dịch vụ",
+  "l": 2,
+  "p": [
+   "#b3e9ff",
+   "#12295b",
+   "#2753ed"
+  ],
+  "t": "Giặt sấy",
+  "h": "Giặt đồ",
+  "hint": "Chọn chu trình của máy giặt",
+  "o": [
+   "Đồ mỏng",
+   "Đồ màu",
+   "Chăn mền"
+  ],
+  "r": [
+   "25 phút · 35.000 đ",
+   "42 phút · 48.000 đ",
+   "65 phút · 90.000 đ"
+  ],
+  "title": "Gửi đồ ở tủ",
+  "body": "Gắn nhãn lên túi trước khi đóng cửa tủ. Khi giặt xong, tiệm gấp từng món và trả về đúng ngăn."
+ },
+ "printx": {
+  "n": "Tách Mực",
+  "g": "Dịch vụ",
+  "l": 10,
+  "p": [
+   "#f1eede",
+   "#131419",
+   "#ff3182"
+  ],
+  "t": "In lụa",
+  "h": "In hai màu",
+  "hint": "Lồng hai lớp mực in thử",
+  "o": [
+   "Mực lam",
+   "Mực hồng",
+   "In chồng"
+  ],
+  "r": [
+   "Lưới 01 · Cyan",
+   "Lưới 02 · Magenta",
+   "Hai lượt · tím"
+  ],
+  "title": "Lệch một chút",
+  "body": "Từng lớp màu được kéo qua khuôn lụa riêng. Sai số nhỏ ở mép mực là dấu tay của người thợ in."
+ },
+ "paws": {
+  "n": "Dấu Chân",
+  "g": "Dịch vụ",
+  "l": 0,
+  "p": [
+   "#ffedaa",
+   "#531d21",
+   "#fa7348"
+  ],
+  "t": "Chăm thú cưng",
+  "h": "Nhà cún",
+  "hint": "Chọn kích cỡ để xem gói tắm",
+  "o": [
+   "Cún nhỏ",
+   "Cún vừa",
+   "Cún lớn"
+  ],
+  "r": [
+   "Dưới 5 kg · 80.000 đ",
+   "Dưới 15 kg · 140.000 đ",
+   "Từ 15 kg · 220.000 đ"
+  ],
+  "title": "Một buổi làm quen",
+  "body": "Cún có sân nghỉ riêng trước giờ tắm. Sau khi chải lông, tiệm gửi ảnh để bạn tới đón đúng giờ."
+ },
+ "cans": {
+  "n": "Âm Vòm",
+  "g": "Điện tử",
+  "l": 4,
+  "p": [
+   "#cff1ff",
+   "#101b35",
+   "#3071ef"
+  ],
+  "t": "Tai nghe",
+  "h": "Chất âm",
+  "hint": "Đổi chế độ tai nghe",
+  "o": [
+   "Phòng thu",
+   "Bản nhạc",
+   "Đi tàu"
+  ],
+  "r": [
+   "Cân bằng · 32 giờ",
+   "Trầm sâu · 27 giờ",
+   "Chống ồn · 21 giờ"
+  ],
+  "title": "Đệm tai dạng vòng",
+  "body": "Gọng nhôm thu gọn khi bỏ túi. Hai miếng đệm gắn nam châm có thể tháo rời để thay mới."
+ },
+ "keysx": {
+  "n": "Phím Cơ",
+  "g": "Điện tử",
+  "l": 3,
+  "p": [
+   "#1d2029",
+   "#e7edf4",
+   "#ffa54d"
+  ],
+  "t": "Bàn phím",
+  "h": "Gõ thử",
+  "hint": "Đổi cách phối phím cơ",
+  "o": [
+   "Than",
+   "Hồ đào",
+   "Kẹo bạc hà"
+  ],
+  "r": [
+   "Đen xám · 67 phím",
+   "Nâu cam · 67 phím",
+   "Xanh nhạt · 67 phím"
+  ],
+  "title": "Bộ phím riêng",
+  "body": "Bộ vỏ nhôm có thanh kê chân chỉnh góc. Các phím điều hướng được tách màu để dễ tìm trong bóng tối."
+ },
+ "watchx": {
+  "n": "Mặt Số",
+  "g": "Điện tử",
+  "l": 14,
+  "p": [
+   "#171619",
+   "#f9fcfa",
+   "#f35520"
+  ],
+  "t": "Đồng hồ số",
+  "h": "Mặt số",
+  "hint": "Thay màn hình đồng hồ",
+  "o": [
+   "Giờ",
+   "Chạy bộ",
+   "Pin"
+  ],
+  "r": [
+   "08:42 · thứ bảy",
+   "3,2 km · 18 phút",
+   "86% · 4 ngày"
+  ],
+  "title": "Thông tin ở cổ tay",
+  "body": "Chọn mặt số dễ nhìn trong từng hoàn cảnh. Khi chạy, quãng đường chiếm trọn màn hình và giờ thu về một dòng."
+ },
+ "camera": {
+  "n": "Chớp 72",
+  "g": "Điện tử",
+  "l": 11,
+  "p": [
+   "#130f0e",
+   "#fce8c0",
+   "#ff641a"
+  ],
+  "t": "Máy ảnh phim",
+  "h": "Chớp",
+  "hint": "Chọn gói phim đi kèm",
+  "o": [
+   "Máy trần",
+   "Phim màu",
+   "Đen trắng"
+  ],
+  "r": [
+   "Thân máy · 950.000 đ",
+   "36 kiểu · 1.150.000 đ",
+   "24 kiểu · 1.080.000 đ"
+  ],
+  "title": "Ống kính bỏ túi",
+  "body": "Máy lấy nét theo vùng với ba biểu tượng trên vòng xoay. Bao da cất vừa một cuộn phim dự phòng."
+ },
+ "windx": {
+  "n": "Trạm Gió",
+  "g": "Môi trường",
+  "l": 6,
+  "p": [
+   "#071d28",
+   "#e9fffe",
+   "#70ecda"
+  ],
+  "t": "Trường gió",
+  "h": "Hướng gió",
+  "hint": "Đổi lớp mô phỏng vận tốc gió",
+  "o": [
+   "Mặt đất",
+   "50 mét",
+   "100 mét"
+  ],
+  "r": [
+   "Đông · 3,4 m mỗi giây",
+   "Nam · 5,7 m mỗi giây",
+   "Tây · 8,1 m mỗi giây"
+  ],
+  "title": "Đọc dòng khí",
+  "body": "Vệt dài cho biết gió đi xa hơn trong cùng khoảng thời gian. Các lớp độ cao dùng chung một lưới đo minh họa."
+ },
+ "tree": {
+  "n": "Tuổi Rừng",
+  "g": "Môi trường",
+  "l": 9,
+  "p": [
+   "#e8dfb7",
+   "#2a442d",
+   "#d26c26"
+  ],
+  "t": "Vòng cây",
+  "h": "Vân gỗ",
+  "hint": "Đếm các vòng tăng trưởng",
+  "o": [
+   "Cây non",
+   "Trưởng thành",
+   "Lâu năm"
+  ],
+  "r": [
+   "6 mùa mưa",
+   "18 mùa mưa",
+   "36 mùa mưa"
+  ],
+  "title": "Trong thân cây",
+  "body": "Các vệt sẫm và nhạt trên mặt cắt kể lại những mùa sinh trưởng. Mẫu gỗ trưng bày được lấy từ thân cây đổ."
+ },
+ "busx": {
+  "n": "Trạm Chờ",
+  "g": "Giao thông",
+  "l": 10,
+  "p": [
+   "#ffe438",
+   "#181c20",
+   "#ff8028"
+  ],
+  "t": "Xe buýt",
+  "h": "Trạm 12",
+  "hint": "Chọn tuyến để xem giờ xe tới",
+  "o": [
+   "Tuyến 03",
+   "Tuyến 08",
+   "Tuyến 27"
+  ],
+  "r": [
+   "03 phút · Bến Tây",
+   "08 phút · Đại học",
+   "15 phút · Công viên"
+  ],
+  "title": "Đón xe đúng làn",
+  "body": "Bảng mẫu xếp tuyến theo thứ tự xe đến. Cửa trước dành cho khách lên xe, làn sát vỉa hè dành cho xe dừng."
+ },
+ "bike": {
+  "n": "Vòng Phố",
+  "g": "Giao thông",
+  "l": 15,
+  "p": [
+   "#e7efd8",
+   "#103733",
+   "#45aa70"
+  ],
+  "t": "Xe đạp",
+  "h": "Đạp xe",
+  "hint": "Xem xe trống tại bến",
+  "o": [
+   "Bờ sông",
+   "Nhà hát",
+   "Chợ cũ"
+  ],
+  "r": [
+   "7 xe · 3 chỗ trả",
+   "4 xe · 6 chỗ trả",
+   "2 xe · 8 chỗ trả"
+  ],
+  "title": "Một vòng ven sông",
+  "body": "Bến xe nằm dưới cầu và có đường dẫn riêng ra công viên. Chọn bến cuối trước khi lên xe để có chỗ trả."
+ },
+ "ferry": {
+  "n": "Bến Ngang",
+  "g": "Giao thông",
+  "l": 3,
+  "p": [
+   "#1558ba",
+   "#fff7e2",
+   "#ffdf58"
+  ],
+  "t": "Phà sông",
+  "h": "Qua sông",
+  "hint": "Đổi loại vé phà",
+  "o": [
+   "Đi bộ",
+   "Xe máy",
+   "Ô tô"
+  ],
+  "r": [
+   "5.000 đ · cửa A",
+   "12.000 đ · cửa B",
+   "45.000 đ · cửa C"
+  ],
+  "title": "Đường ra cầu phao",
+  "body": "Phà cập hai bờ mỗi hai mươi phút. Hành khách đi bộ lên cầu phía trên, tách khỏi lối dành cho xe."
+ },
+ "silver": {
+  "n": "Bạc Hạt",
+  "g": "Nhiếp ảnh",
+  "l": 7,
+  "p": [
+   "#151515",
+   "#f2f2ed",
+   "#d6ac78"
+  ],
+  "t": "Chân dung",
+  "h": "Dấu thời gian",
+  "hint": "So độ tương phản bản in",
+  "o": [
+   "Mềm",
+   "Vừa",
+   "Gắt"
+  ],
+  "r": [
+   "Giấy mờ · 01",
+   "Giấy lụa · 02",
+   "Giấy bóng · 03"
+  ],
+  "title": "Sau ánh mắt",
+  "body": "Một cửa sổ duy nhất tạo vệt sáng trên gương mặt. Bản in thử được treo cạnh nhau để chọn sắc độ cho triển lãm."
+ },
+ "pin": {
+  "n": "Lỗ Kim",
+  "g": "Nhiếp ảnh",
+  "l": 12,
+  "p": [
+   "#651512",
+   "#ffecc8",
+   "#f46943"
+  ],
+  "t": "Máy hộp",
+  "h": "Lỗ kim",
+  "hint": "Khép khẩu độ mô phỏng",
+  "o": [
+   "Mở lớn",
+   "Vừa",
+   "Hẹp"
+  ],
+  "r": [
+   "Vùng sáng rộng",
+   "Viền tối nhẹ",
+   "Vùng sáng nhỏ"
+  ],
+  "title": "Căn phòng tối",
+  "body": "Xoay vòng giấy đục lỗ để thấy đường kính vùng sáng thu dần. Cách làm này gợi lại những máy ảnh hộp đầu tiên."
+ },
+ "noir": {
+  "n": "Đồng Muối",
+  "g": "Nhiếp ảnh",
+  "l": 8,
+  "p": [
+   "#ebe6dc",
+   "#121d26",
+   "#d65e32"
+  ],
+  "t": "Khung hình",
+  "h": "Đường chân trời",
+  "hint": "Thử tỉ lệ cắt ảnh biển",
+  "o": [
+   "Vuông",
+   "Toàn cảnh",
+   "Dọc"
+  ],
+  "r": [
+   "1 × 1 · bìa ảnh",
+   "2 × 1 · khổ dài",
+   "4 × 5 · bản in"
+  ],
+  "title": "Khoảng trắng ven bờ",
+  "body": "Giữ đường chân trời trong khung rồi thay tỷ lệ cạnh. Phần cát ở tiền cảnh thay đổi cảm giác về khoảng cách."
+ },
+ "sprint": {
+  "n": "Bám Đuổi",
+  "g": "Thể thao",
+  "l": 1,
+  "p": [
+   "#222326",
+   "#eaf739",
+   "#fe6f2f"
+  ],
+  "t": "Đua xe đạp",
+  "h": "Nước rút",
+  "hint": "Đọc thành tích theo chặng",
+  "o": [
+   "Vòng 1",
+   "Vòng 2",
+   "Vòng 3"
+  ],
+  "r": [
+   "01:28 · hạng 4",
+   "01:22 · hạng 2",
+   "01:19 · hạng 1"
+  ],
+  "title": "Vào khúc cua",
+  "body": "Khán đài nhìn thẳng xuống đoạn đường cuối. Vòng quyết định bắt đầu khi tiếng chuông vang lên ở vạch đích."
+ },
+ "court": {
+  "n": "Nửa Sân",
+  "g": "Thể thao",
+  "l": 5,
+  "p": [
+   "#fc7747",
+   "#1a1525",
+   "#ffea9a"
+  ],
+  "t": "Bóng rổ",
+  "h": "Ném rổ",
+  "hint": "Xem thống kê vị trí ném",
+  "o": [
+   "Trong sơn",
+   "Góc sân",
+   "Đỉnh cung"
+  ],
+  "r": [
+   "8 trúng · 10 lần",
+   "4 trúng · 8 lần",
+   "3 trúng · 9 lần"
+  ],
+  "title": "Bản đồ tay ném",
+  "body": "Từng khu vực được tách theo khoảng cách tới rổ. Chọn một điểm để so hiệu suất gần và xa ở trận mẫu."
+ },
+ "swim": {
+  "n": "Làn Xanh",
+  "g": "Thể thao",
+  "l": 11,
+  "p": [
+   "#002d67",
+   "#f0fafe",
+   "#44e0df"
+  ],
+  "t": "Bể bơi",
+  "h": "Bơi sớm",
+  "hint": "Kiểm tra làn bơi theo giờ",
+  "o": [
+   "06:00",
+   "07:30",
+   "09:00"
+  ],
+  "r": [
+   "Làn 2 · còn 4 chỗ",
+   "Làn 4 · còn 1 chỗ",
+   "Làn 1 · còn 6 chỗ"
+  ],
+  "title": "Ca bơi đầu ngày",
+  "body": "Bể dài năm mươi mét chia làn theo tốc độ. Phòng thay đồ mở trước mỗi ca mười lăm phút."
+ },
+ "palettex": {
+  "n": "Vệt Màu",
+  "g": "Công cụ",
+  "l": 3,
+  "p": [
+   "#fff7e5",
+   "#201428",
+   "#952bff"
+  ],
+  "t": "Bảng màu",
+  "h": "Phối sắc",
+  "hint": "Chọn bảng màu để lấy mã HEX",
+  "o": [
+   "Ngày hè",
+   "Đêm rừng",
+   "Mực tím"
+  ],
+  "r": [
+   "#FF5238 · #FFD737",
+   "#165345 · #ABDA7C",
+   "#512196 · #DBB7FB"
+  ],
+  "title": "Màu đi cùng nhau",
+  "body": "Mỗi bảng có một màu chủ đạo và một sắc sáng hơn. Dùng các mã bên trên làm điểm bắt đầu cho bìa sách hoặc nhãn dán."
+ },
+ "curve": {
+  "n": "Nảy",
+  "g": "Công cụ",
+  "l": 16,
+  "p": [
+   "#121217",
+   "#f3efff",
+   "#c2ff3a"
+  ],
+  "t": "Chuyển động",
+  "h": "Đường cong",
+  "hint": "Thử nhịp chuyển động của chấm",
+  "o": [
+   "Đều",
+   "Êm",
+   "Nảy"
+  ],
+  "r": [
+   "linear · 1,2 giây",
+   "ease-in-out · 1,2 giây",
+   "overshoot · 1,2 giây"
+  ],
+  "title": "Cùng một quãng đường",
+  "body": "Đổi đường cong để thấy thời điểm vật tăng tốc và dừng lại. Ở chế độ giảm chuyển động, đồ thị hiển thị trạng thái tĩnh."
+ },
+ "pleat": {
+  "n": "Gấp Nếp",
+  "g": "Thời trang",
+  "l": 5,
+  "p": [
+   "#1529ad",
+   "#fcf7e7",
+   "#d2ff54"
+  ],
+  "t": "Couture",
+  "h": "Nếp gấp",
+  "hint": "Khám phá đường cắt bộ váy",
+  "o": [
+   "Toàn thân",
+   "Cổ áo",
+   "Thân váy"
+  ],
+  "r": [
+   "Bộ 01 · chàm",
+   "Đường xếp tay · 12 nếp",
+   "Dập ly · 48 nếp"
+  ],
+  "title": "Tạo hình từ vải",
+  "body": "Mỗi đường gấp được hơ nhiệt trước khi lên phom. Lớp vải mỏng bung ra khi người mặc chuyển hướng."
+ },
+ "denim": {
+  "n": "Phố Mặc",
+  "g": "Thời trang",
+  "l": 4,
+  "p": [
+   "#e6e1cd",
+   "#202420",
+   "#bd4d23"
+  ],
+  "t": "Thời trang phố",
+  "h": "Ngày nghỉ",
+  "hint": "Ghép bộ đồ và xem giá",
+  "o": [
+   "Áo thun",
+   "Quần jeans",
+   "Cả bộ"
+  ],
+  "r": [
+   "Cotton · 290.000 đ",
+   "Denim · 610.000 đ",
+   "Bộ đôi · 850.000 đ"
+  ],
+  "title": "Áo rộng quần thẳng",
+  "body": "Vải thun dày giữ được vai ngang. Quần có đường may lật gấu để thay chiều dài theo đôi giày."
+ },
+ "bag": {
+  "n": "Nâu Đỏ",
+  "g": "Thời trang",
+  "l": 0,
+  "p": [
+   "#431620",
+   "#ffdfc3",
+   "#ca9074"
+  ],
+  "t": "Túi da",
+  "h": "Túi số 4",
+  "hint": "Xem chiều dài dây đeo",
+  "o": [
+   "Cầm tay",
+   "Đeo vai",
+   "Đeo chéo"
+  ],
+  "r": [
+   "24 cm · quai ngắn",
+   "62 cm · dây vừa",
+   "108 cm · dây dài"
+  ],
+  "title": "Mép da khâu tay",
+  "body": "Chiếc túi có đáy cong và khóa đồng mờ. Quai gài vào hai móc ẩn nên có thể đổi từ cầm tay sang đeo vai."
+ },
+ "jazz": {
+  "n": "Đêm Jazz",
+  "g": "Cá nhân",
+  "l": 1,
+  "p": [
+   "#380a12",
+   "#ffe7d2",
+   "#fe715a"
+  ],
+  "t": "Nhạc sống",
+  "h": "Đêm Jazz",
+  "hint": "Xem lịch diễn nhạc jazz",
+  "o": [
+   "Thứ sáu",
+   "Thứ bảy",
+   "Chủ nhật"
+  ],
+  "r": [
+   "Phòng Đỏ · 20:00",
+   "Sân thượng · 19:30",
+   "Đêm mộc · 21:00"
+  ],
+  "title": "Sau ánh đèn",
+  "body": "Một giọng hát, một cây đại dương cầm và những bản tình ca cũ. Mỗi tuần, phòng trà mở cửa một buổi tập cho những ai muốn nghe từ hàng ghế đầu."
+ },
+ "carve": {
+  "n": "Tay Mộc",
+  "g": "Cá nhân",
+  "l": 13,
+  "p": [
+   "#e6dac0",
+   "#3c2012",
+   "#b05b29"
+  ],
+  "t": "Nghệ nhân",
+  "h": "Ông Lâm",
+  "hint": "Xem từng công đoạn chạm gỗ",
+  "o": [
+   "Phác nét",
+   "Đục thô",
+   "Tỉa nền"
+  ],
+  "r": [
+   "Chì than · 2 giờ",
+   "Đục bẹ · 1 ngày",
+   "Dao cong · 3 ngày"
+  ],
+  "title": "Gỗ và người",
+  "body": "Tôi giữ vân tự nhiên của khúc gỗ để tìm hướng cánh hoa. Học trò bắt đầu từ việc mài đục và quan sát ánh sáng trên vết cắt."
+ },
+ "mailx": {
+  "n": "Thư Của Nhi",
+  "g": "Cá nhân",
+  "l": 4,
+  "p": [
+   "#fff0dd",
+   "#582434",
+   "#d94b30"
+  ],
+  "t": "Nhật ký",
+  "h": "Gửi bạn",
+  "hint": "Mở thư theo dấu bưu điện",
+  "o": [
+   "Hội An",
+   "Huế",
+   "Đà Lạt"
+  ],
+  "r": [
+   "Phố vắng · 12 tháng 3",
+   "Mưa dài · 28 tháng 5",
+   "Đồi thông · 6 tháng 8"
+  ],
+  "title": "Ghi chép đi xa",
+  "body": "Tôi hay gửi bưu thiếp về nhà trước khi rời một thành phố. Ở mặt sau là tên người vừa gặp và món ăn cả hai đã gọi."
+ },
+ "devx": {
+  "n": "Khoa Trần",
+  "g": "Cá nhân",
+  "l": 16,
+  "p": [
+   "#101819",
+   "#dcffdf",
+   "#43ee9b"
+  ],
+  "t": "Lập trình viên",
+  "h": "khoa.dev",
+  "hint": "Chạy lệnh hồ sơ cá nhân",
+  "o": [
+   "whoami",
+   "stack",
+   "status"
+  ],
+  "r": [
+   "Khoa · kỹ sư web",
+   "Rust · JS · SQLite",
+   "Nhận việc từ tháng 9"
+  ],
+  "title": "Mã nguồn nhỏ",
+  "body": "Tôi làm công cụ cho người viết và nhóm phát triển độc lập. Cuối tuần tôi sửa lỗi trình đọc sách chạy ngoại tuyến."
+ },
+ "emerald": {
+  "n": "Lục Bảo",
+  "g": "Trang sức",
+  "l": 14,
+  "p": [
+   "#08291e",
+   "#f0ead3",
+   "#caba7f"
+  ],
+  "t": "Nhẫn đá",
+  "h": "Lục Bảo",
+  "hint": "Chọn cỡ nhẫn theo đường kính mẫu",
+  "o": [
+   "Cỡ 10",
+   "Cỡ 12",
+   "Cỡ 14"
+  ],
+  "r": [
+   "15,9 mm · vàng 18K",
+   "16,6 mm · vàng 18K",
+   "17,2 mm · vàng 18K"
+  ],
+  "title": "Tám cạnh đá",
+  "body": "Viên đá được mài bậc để lộ những lớp màu sâu dần. Bốn góc vát được giữ bằng viền vàng mảnh."
+ },
+ "pearl": {
+  "n": "Vỏ Ngọc",
+  "g": "Trang sức",
+  "l": 0,
+  "p": [
+   "#f0ebe3",
+   "#412719",
+   "#b57a50"
+  ],
+  "t": "Hoa tai",
+  "h": "Ngọc đôi",
+  "hint": "Soi từng bên đôi hoa tai",
+  "o": [
+   "Cả đôi",
+   "Bên trái",
+   "Bên phải"
+  ],
+  "r": [
+   "Hai dáng · 4,8 g",
+   "Ngọc thả · 2,6 g",
+   "Ngọc sát · 2,2 g"
+  ],
+  "title": "Một đôi lệch",
+  "body": "Hai hạt khác đường kính được ghép bằng một sắc ánh sữa. Chiếc dài đung đưa khi nghiêng đầu, chiếc nhỏ ôm sát tai."
+ },
+ "chain": {
+  "n": "Mắt Xích",
+  "g": "Trang sức",
+  "l": 8,
+  "p": [
+   "#212124",
+   "#f2efec",
+   "#bddeff"
+  ],
+  "t": "Dây bạc",
+  "h": "Liên kết",
+  "hint": "So độ dài dây chuyền",
+  "o": [
+   "Sát cổ",
+   "Tiêu chuẩn",
+   "Dáng dài"
+  ],
+  "r": [
+   "38 cm · 84 mắt",
+   "45 cm · 100 mắt",
+   "54 cm · 120 mắt"
+  ],
+  "title": "Bạc trên nền đá",
+  "body": "Mắt xích dẹt phản chiếu ánh sáng theo nhiều hướng. Khóa móc liền mạch nằm ở vị trí thấp sau gáy."
+ },
+ "prism": {
+  "n": "Diện Cắt",
+  "g": "Trang sức",
+  "l": 6,
+  "p": [
+   "#180f23",
+   "#fbf1dc",
+   "#eb9cfc"
+  ],
+  "t": "Đá quý",
+  "h": "Lăng kính",
+  "hint": "Xoay sơ đồ các giác cắt",
+  "o": [
+   "Tròn",
+   "Vuông",
+   "Lục giác"
+  ],
+  "r": [
+   "12 hướng · tròn",
+   "4 hướng · vuông",
+   "6 hướng · lục giác"
+  ],
+  "title": "Phòng thiết kế",
+  "body": "Bắt đầu từ mặt nhìn trên để so tính đối xứng của từng dáng đá. Bản vẽ dùng màu tách các tam giác phản sáng."
+ },
+ "tomato": {
+  "n": "Vườn Đỏ",
+  "g": "Tạp hóa",
+  "l": 1,
+  "p": [
+   "#750f10",
+   "#ffe9a8",
+   "#daff50"
+  ],
+  "t": "Rau theo cân",
+  "h": "Cà chua",
+  "hint": "Đặt phần theo cân",
+  "o": [
+   "Nửa ký",
+   "Một ký",
+   "Hai ký"
+  ],
+  "r": [
+   "24.000 đ · túi giấy",
+   "48.000 đ · một hộp",
+   "90.000 đ · thùng nhỏ"
+  ],
+  "title": "Thu hoạch sáng nay",
+  "body": "Vườn tách riêng quả mềm để nấu sốt và quả chắc để trộn rau. Cà được xếp một lớp trên khay lót giấy."
+ },
+ "fruit": {
+  "n": "Giỏ Tím",
+  "g": "Tạp hóa",
+  "l": 9,
+  "p": [
+   "#debaf2",
+   "#421948",
+   "#fff0a1"
+  ],
+  "t": "Trái cây",
+  "h": "Măng cụt",
+  "hint": "Chọn hộp trái cây theo mùa",
+  "o": [
+   "Ăn thử",
+   "Gia đình",
+   "Quà tặng"
+  ],
+  "r": [
+   "6 quả · 65.000 đ",
+   "15 quả · 150.000 đ",
+   "20 quả · 235.000 đ"
+  ],
+  "title": "Quà từ miền vườn",
+  "body": "Chọn trái vừa chín có cuống còn xanh. Hộp quà kèm thiệp trắng và túi vải đựng riêng."
+ },
+ "eggs": {
+  "n": "Ổ Rơm",
+  "g": "Tạp hóa",
+  "l": 10,
+  "p": [
+   "#fff5cf",
+   "#4a211c",
+   "#fda62e"
+  ],
+  "t": "Trứng tươi",
+  "h": "Vỉ trứng",
+  "hint": "Xếp trứng vào khay",
+  "o": [
+   "Vỉ sáu",
+   "Vỉ mười",
+   "Nguyên vỉ"
+  ],
+  "r": [
+   "6 quả · 22.000 đ",
+   "10 quả · 35.000 đ",
+   "12 quả · 40.000 đ"
+  ],
+  "title": "Chuyến giao đầu ngày",
+  "body": "Sạp đóng từng khay theo số lượng và ghi ngày nhận trên nhãn. Đổi vỉ giấy cũ để lấy vỉ mới tại quầy."
+ },
+ "grain": {
+  "n": "Hũ Đầy",
+  "g": "Tạp hóa",
+  "l": 3,
+  "p": [
+   "#eae6d1",
+   "#232a16",
+   "#93ad52"
+  ],
+  "t": "Thực phẩm khô",
+  "h": "Đong hạt",
+  "hint": "Thử mức đong hạt vào hũ",
+  "o": [
+   "250 g",
+   "500 g",
+   "750 g"
+  ],
+  "r": [
+   "Hũ nhỏ · 32.000 đ",
+   "Nửa lít · 64.000 đ",
+   "Hũ lớn · 96.000 đ"
+  ],
+  "title": "Tự mang hộp",
+  "body": "Đặt hộp rỗng lên cân và ghi lại khối lượng vỏ. Khách chỉ trả tiền phần hạt đã đong thêm."
+ },
+ "dice": {
+  "n": "Lắc Lư",
+  "g": "Giải trí",
+  "l": 4,
+  "p": [
+   "#6c28ed",
+   "#fff4cb",
+   "#feaee3"
+  ],
+  "t": "Trò xúc xắc",
+  "h": "Lắc nào",
+  "hint": "Chọn số viên, bấm hình để gieo",
+  "o": [
+   "Một viên",
+   "Hai viên",
+   "Ba viên"
+  ],
+  "r": [
+   "Một lượt đơn",
+   "Gieo theo cặp",
+   "Bộ ba may mắn"
+  ],
+  "title": "Một trò giữa giờ",
+  "body": "Mỗi người chọn số viên như nhau rồi gieo một lần. So tổng số chấm để chọn người mở đầu lượt chơi tiếp theo."
+ },
+ "mix": {
+  "n": "Bàn Nhịp",
+  "g": "Giải trí",
+  "l": 16,
+  "p": [
+   "#10122c",
+   "#ffefe4",
+   "#ef4d7c"
+  ],
+  "t": "Bộ trộn",
+  "h": "Beat Lab",
+  "hint": "Bật tắt nhịp trên bàn phối hình ảnh",
+  "o": [
+   "Chậm",
+   "Disco",
+   "Nhanh"
+  ],
+  "r": [
+   "72 BPM · nhịp đôi",
+   "112 BPM · nhịp đều",
+   "144 BPM · nhịp dồn"
+  ],
+  "title": "Đèn sân khấu",
+  "body": "Dải đèn mô phỏng nhịp trống bằng chuyển động. Mẫu thị giác này không phát nhạc hay dùng micro."
+ },
+ "circus": {
+  "n": "Xiếc Đêm",
+  "g": "Giải trí",
+  "l": 0,
+  "p": [
+   "#db322f",
+   "#fff2bd",
+   "#212f83"
+  ],
+  "t": "Rạp xiếc",
+  "h": "Đại hội",
+  "hint": "Chọn tiết mục trong đêm xiếc",
+  "o": [
+   "Tung hứng",
+   "Thăng bằng",
+   "Kết màn"
+  ],
+  "r": [
+   "19:00 · nhạc mở",
+   "19:25 · trên dây",
+   "20:00 · màn sao"
+  ],
+  "title": "Dưới mái bạt",
+  "body": "Qua cánh cổng sọc đỏ là sàn tròn nhìn được từ mọi phía. Hàng ghế phía bắc nhìn thẳng vào bục biểu diễn."
+ },
+ "puzzle": {
+  "n": "Xếp Hình",
+  "g": "Giải trí",
+  "l": 15,
+  "p": [
+   "#ffce49",
+   "#251838",
+   "#e84630"
+  ],
+  "t": "Trò ghép",
+  "h": "Ghép khối",
+  "hint": "Chọn hình để xem cách ghép",
+  "o": [
+   "Cá nhỏ",
+   "Mái nhà",
+   "Thuyền"
+  ],
+  "r": [
+   "Đuôi tam giác",
+   "Mái đỏ · cửa xanh",
+   "Cánh buồm vuông"
+  ],
+  "title": "Ba bức tranh",
+  "body": "Cắt giấy màu thành những mảnh đơn giản. Xoay từng mảnh theo mẫu để ghép thành một vật mới."
+ },
+ "solar": {
+  "n": "Nhật Hoa",
+  "g": "Vũ trụ",
+  "l": 1,
+  "p": [
+   "#180901",
+   "#ffe4c4",
+   "#ff7116"
+  ],
+  "t": "Mặt trời",
+  "h": "Nhật thực",
+  "hint": "Di chuyển mặt trăng qua đĩa sáng",
+  "o": [
+   "Bắt đầu",
+   "Cực đại",
+   "Kết thúc"
+  ],
+  "r": [
+   "09:10 · một phần",
+   "10:15 · vành sáng",
+   "11:20 · một phần"
+  ],
+  "title": "Bóng qua mặt trời",
+  "body": "Các mốc là kịch bản minh họa cho chuyển động che khuất. Lớp sáng mảnh dần khi hai tâm tiến lại gần nhau."
+ },
+ "stars": {
+  "n": "Nối Sao",
+  "g": "Vũ trụ",
+  "l": 12,
+  "p": [
+   "#111a39",
+   "#d0e8ff",
+   "#f6de81"
+  ],
+  "t": "Đài sao",
+  "h": "Bản đồ sao",
+  "hint": "Nối điểm sáng thành chòm sao",
+  "o": [
+   "Gấu lớn",
+   "Thiên hậu",
+   "Thiên nga"
+  ],
+  "r": [
+   "Bảy điểm · gáo nước",
+   "Năm điểm · chữ W",
+   "Sáu điểm · cánh rộng"
+  ],
+  "title": "Đêm nhìn lên",
+  "body": "Các đường nối gợi hình quen thuộc giữa những điểm sáng rời rạc. Vị trí đã được giản lược cho bản đồ học tập."
+ },
+ "launch": {
+  "n": "Bệ 07",
+  "g": "Vũ trụ",
+  "l": 15,
+  "p": [
+   "#ebe9df",
+   "#10276b",
+   "#ff5227"
+  ],
+  "t": "Phóng tên lửa",
+  "h": "Rời đất",
+  "hint": "Chọn giai đoạn chuyến phóng",
+  "o": [
+   "Chuẩn bị",
+   "Rời bệ",
+   "Bay cao"
+  ],
+  "r": [
+   "T − 10 · tiếp nhiên liệu",
+   "T + 03 · khai hỏa",
+   "T + 40 · tăng tốc"
+  ],
+  "title": "Nhật ký bay",
+  "body": "Mô hình chia hành trình thành ba khoảnh khắc. Độ cao thay đổi theo từng cảnh, toàn bộ dữ liệu là giả lập."
+ },
+ "mars": {
+  "n": "Cát Đỏ",
+  "g": "Vũ trụ",
+  "l": 3,
+  "p": [
+   "#c74927",
+   "#ffefc6",
+   "#521a16"
+  ],
+  "t": "Địa hình sao Hỏa",
+  "h": "Hành tinh đỏ",
+  "hint": "Chuyển lớp địa hình giả lập",
+  "o": [
+   "Thung lũng",
+   "Miệng hố",
+   "Đỉnh núi"
+  ],
+  "r": [
+   "Mốc A · −820 m",
+   "Mốc B · −240 m",
+   "Mốc C · 760 m"
+  ],
+  "title": "Đường xe tự hành",
+  "body": "Thước độ cao lấy bãi đáp làm gốc. Dấu mốc lần lượt chỉ chân dốc, bờ hố và sống núi trên đường đi."
+ },
+ "wing": {
+  "n": "Bên Cửa Sổ",
+  "g": "Hàng không",
+  "l": 7,
+  "p": [
+   "#ffe4ce",
+   "#142644",
+   "#fc7e46"
+  ],
+  "t": "Nhật ký bay",
+  "h": "Ghế 18A",
+  "hint": "Đổi ánh sáng bên cửa sổ",
+  "o": [
+   "Rạng sáng",
+   "Hoàng hôn",
+   "Đêm muộn"
+  ],
+  "r": [
+   "05:45 · trên vịnh",
+   "17:50 · chân mây",
+   "21:20 · đèn thành phố"
+  ],
+  "title": "Chuyện ở hàng 18",
+  "body": "Ánh sáng cuối ngày lướt trên cánh nhôm trước khi mặt trời khuất. Tôi ghi tên từng thành phố vào trang sau của thẻ bay."
+ },
+ "tower": {
+  "n": "Kiểm Soát",
+  "g": "Hàng không",
+  "l": 6,
+  "p": [
+   "#081e19",
+   "#c8f7c2",
+   "#54ff98"
+  ],
+  "t": "Radar bay",
+  "h": "Vùng trời",
+  "hint": "Theo dõi chuyến trên radar mẫu",
+  "o": [
+   "VB101",
+   "VB212",
+   "VB303"
+  ],
+  "r": [
+   "090° · 4.000 ft",
+   "225° · 7.500 ft",
+   "315° · 6.200 ft"
+  ],
+  "title": "Tại đài quan sát",
+  "body": "Mỗi dấu chấm đại diện một chuyến bay giả lập. Chọn mã hiệu để thấy đường dẫn từ tâm đài đến vị trí tương ứng."
+ },
+ "seats": {
+  "n": "Hàng Ghế",
+  "g": "Hàng không",
+  "l": 10,
+  "p": [
+   "#16235a",
+   "#fafafd",
+   "#c1e659"
+  ],
+  "t": "Sơ đồ ghế",
+  "h": "Khoang A",
+  "hint": "Chọn hàng ghế trên sơ đồ",
+  "o": [
+   "Ghế 2A",
+   "Ghế 4C",
+   "Ghế 6F"
+  ],
+  "r": [
+   "Cửa sổ · bên trái",
+   "Lối đi · phía trước",
+   "Cửa sổ · bên phải"
+  ],
+  "title": "Trước giờ cất cánh",
+  "body": "Lối đi nằm giữa hai cụm ghế. Ghế có đánh dấu là lựa chọn hiện tại trên khoang bay minh họa."
+ },
+ "cases": {
+  "n": "Gọn Hành Lý",
+  "g": "Hàng không",
+  "l": 4,
+  "p": [
+   "#f5dcee",
+   "#332438",
+   "#ff774d"
+  ],
+  "t": "Cân hành lý",
+  "h": "Xếp vali",
+  "hint": "Ước lượng khối lượng hành lý mẫu",
+  "o": [
+   "Túi vải",
+   "Vali nhỏ",
+   "Vali lớn"
+  ],
+  "r": [
+   "3,2 kg · hành lý tay",
+   "6,8 kg · hành lý tay",
+   "18 kg · ký gửi"
+  ],
+  "title": "Bàn đóng gói",
+  "body": "Đặt từng kiện lên cân và ghi lại cân nặng. Số liệu minh họa cho giao diện, không phải quy định của hãng bay."
+ },
+ "onigiri": {
+  "n": "Góc Cơm",
+  "g": "Tiện lợi",
+  "l": 5,
+  "p": [
+   "#008b91",
+   "#fffff1",
+   "#ffce40"
+  ],
+  "t": "Cơm nắm",
+  "h": "Ăn nhanh",
+  "hint": "Chọn nhân cơm và xem giá",
+  "o": [
+   "Rong biển",
+   "Cá ngừ",
+   "Trứng"
+  ],
+  "r": [
+   "16.000 đ · gói xanh",
+   "22.000 đ · gói vàng",
+   "18.000 đ · gói cam"
+  ],
+  "title": "Quầy thức ăn sáng",
+  "body": "Cơm được nắm thành tam giác và bọc lá rong biển riêng. Xé theo đường chỉ trên bao khi dùng."
+ },
+ "locker": {
+  "n": "Ô Nhận",
+  "g": "Tiện lợi",
+  "l": 12,
+  "p": [
+   "#2862d3",
+   "#fffdf4",
+   "#fdb91f"
+  ],
+  "t": "Tủ nhận hàng",
+  "h": "Mở tủ",
+  "hint": "Tìm ngăn theo mã nhận mẫu",
+  "o": [
+   "Mã 104",
+   "Mã 210",
+   "Mã 308"
+  ],
+  "r": [
+   "Ngăn 04 · hàng trên",
+   "Ngăn 10 · hàng giữa",
+   "Ngăn 08 · hàng giữa"
+  ],
+  "title": "Khu tự phục vụ",
+  "body": "Màn hình chỉ sáng ô tương ứng khi chọn đúng mã mẫu. Quầy hỗ trợ nằm cạnh dãy tủ cuối cửa hàng."
+ },
+ "fastpay": {
+  "n": "Quét Đi",
+  "g": "Tiện lợi",
+  "l": 16,
+  "p": [
+   "#131616",
+   "#eafbef",
+   "#55ffac"
+  ],
+  "t": "Quầy tự tính",
+  "h": "Quét mã",
+  "hint": "Xem phiếu quét thử theo mặt hàng",
+  "o": [
+   "Nước",
+   "Bánh",
+   "Sữa"
+  ],
+  "r": [
+   "893001 · 8.000 đ",
+   "893002 · 15.000 đ",
+   "893003 · 12.000 đ"
+  ],
+  "title": "Qua quầy nhanh",
+  "body": "Đặt mã vạch hướng về dải sáng ngang. Đối chiếu tên và giá trên màn hình trước khi chuyển sang món khác."
+ },
+ "ice": {
+  "n": "Ly Đá",
+  "g": "Tiện lợi",
+  "l": 9,
+  "p": [
+   "#d0e9fa",
+   "#1e2651",
+   "#eb565a"
+  ],
+  "t": "Đồ uống lạnh",
+  "h": "Đá xay",
+  "hint": "Chỉnh lượng đá trong cốc",
+  "o": [
+   "Ít đá",
+   "Vừa",
+   "Nhiều đá"
+  ],
+  "r": [
+   "20% · 3 viên",
+   "50% · 6 viên",
+   "80% · 9 viên"
+  ],
+  "title": "Tự pha tại quầy",
+  "body": "Chọn lượng đá trước rồi đặt ly dưới vòi. Nắp giấy và ống hút ở bên phải khu pha chế."
+ },
+ "crate": {
+  "n": "Đóng Kiện",
+  "g": "Vận chuyển",
+  "l": 15,
+  "p": [
+   "#ebd4aa",
+   "#352912",
+   "#e45422"
+  ],
+  "t": "Chọn thùng",
+  "h": "Vừa hộp",
+  "hint": "So kích thước kiện hàng",
+  "o": [
+   "Hộp S",
+   "Hộp M",
+   "Hộp L"
+  ],
+  "r": [
+   "20 × 16 × 8 cm",
+   "30 × 24 × 14 cm",
+   "44 × 38 × 25 cm"
+  ],
+  "title": "Quy cách bao gói",
+  "body": "Đo chiều dài, rộng và cao sau khi bọc lớp lót. Chọn hộp có đủ khoảng trống để chèn giấy vào bốn cạnh."
+ },
+ "port": {
+  "n": "Bến Cảng",
+  "g": "Vận chuyển",
+  "l": 3,
+  "p": [
+   "#002d43",
+   "#fcffd7",
+   "#f45432"
+  ],
+  "t": "Tàu hàng",
+  "h": "Cầu cảng",
+  "hint": "Xem lịch tàu container",
+  "o": [
+   "Bến 01",
+   "Bến 02",
+   "Bến 03"
+  ],
+  "r": [
+   "05:30 · dỡ 18 kiện",
+   "12:00 · dỡ 24 kiện",
+   "18:45 · dỡ 30 kiện"
+  ],
+  "title": "Theo ca bốc dỡ",
+  "body": "Màu của mỗi lô giúp đội kho tìm đúng vị trí tập kết. Lịch tàu minh họa được chia thành ba ca trong ngày."
+ },
+ "tape": {
+  "n": "Gửi Nhanh",
+  "g": "Vận chuyển",
+  "l": 10,
+  "p": [
+   "#ff5727",
+   "#221714",
+   "#fff4c9"
+  ],
+  "t": "Phí giao hàng",
+  "h": "Gửi hỏa tốc",
+  "hint": "Chọn quãng đường tính cước",
+  "o": [
+   "2 km",
+   "5 km",
+   "10 km"
+  ],
+  "r": [
+   "15.000 đ · 20 phút",
+   "26.000 đ · 35 phút",
+   "46.000 đ · 60 phút"
+  ],
+  "title": "Cước nội thành",
+  "body": "Giá minh họa áp dụng cho gói nhỏ trong một chuyến đi. Nhãn gửi kèm số thứ tự để đối chiếu ở điểm nhận."
+ },
+ "route": {
+  "n": "Đường Dài",
+  "g": "Vận chuyển",
+  "l": 6,
+  "p": [
+   "#181925",
+   "#fffce7",
+   "#f6c543"
+  ],
+  "t": "Đội xe",
+  "h": "Trạm dừng",
+  "hint": "Chọn điểm nghỉ dọc hành trình",
+  "o": [
+   "Km 10",
+   "Km 84",
+   "Km 155"
+  ],
+  "r": [
+   "Đông Hà · 07:30",
+   "Huế · 09:05",
+   "Lăng Cô · 11:20"
+  ],
+  "title": "Nhật trình xe tải",
+  "body": "Lịch mẫu dành thời gian để đội xe nghỉ và nhận thêm hàng. Các điểm dừng được tính theo chiều đi từ kho đầu tuyến."
+ }
+}

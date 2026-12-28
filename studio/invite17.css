@@ -1,0 +1,327 @@
+#gallery .starInvite {
+  box-sizing:border-box;
+  position: fixed;
+  z-index: 31;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  width: min(368px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  align-items: center;
+  gap: 16px 12px;
+  padding: 21px 19px 17px;
+  color: #faf9f2;
+  border-radius: 24px;
+  --core: 50px 55px;
+  isolation: isolate;
+}
+.starInvite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform-origin: var(--core);
+  background:
+    radial-gradient(ellipse at 9% 5%, #ff702642, transparent 48%),
+    linear-gradient(140deg, #262630ed, #101015f5);
+  border: 1px solid #ffffff36;
+  box-shadow:
+    inset 0 1px #fff4,
+    0 12px 48px #0004,
+    0 2px 6px #0003;
+  backdrop-filter: blur(20px) saturate(145%);
+}
+body:not(.night) #gallery .starInvite {
+  color: #211c13;
+}
+body:not(.night) #gallery .starInvite::before {
+  background:
+    radial-gradient(ellipse at 4% 5%, #ff863e55, transparent 48%),
+    linear-gradient(125deg, #fffdf3ef, #fffefaf5);
+  border-color: #fff9;
+}
+.starInvite .starClose {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  opacity: 0.78;
+}
+.starInvite .starClose:hover,
+.starActions button:hover {
+  background: #9992;
+  opacity: 1;
+}
+.starJewel {
+  position: relative;
+  display: block;
+  perspective: 220px;
+}
+#gallery .starJewel .starGem,
+#gallery .starTrail .starGem {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 10px #ff650066);
+}
+.starJewel i {
+  position: absolute;
+  right: 4%;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  background: #fff6bb;
+  clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 62%, 50% 100%, 37% 62%, 0 50%, 37% 36%);
+}
+.starJewel i:nth-child(3) {
+  left: 0;
+  top: 76%;
+  width: 9px;
+  height: 9px;
+}
+.starJewel i:nth-child(4) {
+  right: -3%;
+  top: 55%;
+  width: 7px;
+  height: 7px;
+}
+.starCopy strong {
+  display: block;
+  padding-right: 19px;
+  font: 650 19px/1.18 VSerif,Georgia,serif;
+  letter-spacing: -0.035em;
+}
+.starCopy p {
+  margin: 6px 0 0;
+  font: 500 13px/1.45 VB,system-ui;
+  opacity: 0.85;
+}
+.starActions {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.starActions a,
+.starActions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  min-height: 44px;
+  font: 650 13px/1.25 VB,system-ui;
+  padding: 8px 10px;
+  text-align: center;
+}
+.starActions a {
+  flex: 1;
+  gap: 7px;
+  color: #241b05;
+  background: linear-gradient(170deg, #ffb958, #ff7e31);
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px #fff9,
+    0 3px 10px #d49a141f;
+}
+.starActions a:hover {
+  filter: brightness(1.06);
+}
+.starActions a span {
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid #3c250655;
+  padding-left: 8px;
+}
+.starActions button {
+  opacity: 0.85;
+}
+.starTrail {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  overflow: hidden;
+}
+.starTrail > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-120%, -120%);
+  visibility: hidden;
+}
+.starTrail > *:first-child {
+  z-index: 1;
+}
+#gallery .starTrail .starGem {
+  width: 60px;
+}
+.starTrail i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff6bc;
+  box-shadow: 0 0 10px 3px #ff711e;
+}
+@media (max-width: 480px) {
+  .starInvite {
+    --core: 36px 46px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: calc(100vw - 24px);
+    grid-template-columns: 45px 1fr;
+    padding: 16px 14px 13px;
+    gap: 10px;
+  }
+  .starCopy strong {
+    font-size: 17px;
+  }
+  .starActions a,
+  .starActions button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .starActions a {
+    gap: 5px;
+  }
+  .starActions a svg {
+    flex: none;
+  }
+  .starActions button {
+    max-width: 30%;
+  }
+}
+@media (max-height: 440px) {
+  .starInvite {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Let the jewel land and compress before releasing the panel. */
+  .starInvite[data-enter] {
+    pointer-events: none;
+  }
+  .starInvite[data-enter]::before {
+    animation: inviteBloom 720ms 610ms cubic-bezier(0.38, 0.06, 0.26, 1) backwards;
+    pointer-events: auto;
+  }
+  .starInvite[data-enter] .starJewel .starGem {
+    animation: inviteBounce 1080ms linear;
+  }
+  .starInvite[data-enter] .starJewel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffbe0 4%, #ffdb7199 36%, transparent 70%);
+    opacity: 0;
+    animation: invitePulse 540ms 520ms ease-out;
+  }
+  .starInvite[data-enter] .starJewel i {
+    animation: inviteGlimmer 600ms 650ms backwards;
+  }
+  .starInvite[data-enter] .starJewel i:nth-child(3) {
+    animation-delay: 750ms;
+  }
+  .starInvite[data-enter] .starJewel i:nth-child(4) {
+    animation-delay: 820ms;
+  }
+  .starInvite[data-enter] :is(.starCopy, .starActions, .starClose) {
+    pointer-events: auto;
+    animation: inviteReveal 460ms 860ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .starInvite[data-enter] .starActions {
+    animation-delay: 950ms;
+  }
+}
+@keyframes inviteBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(124px) rotate(-34deg) scale(0.45);
+    animation-timing-function: cubic-bezier(0.18, 0.8, 0.38, 1);
+  }
+  18% {
+    opacity: 1;
+  }
+  36% {
+    transform: translateY(-22px) rotate(12deg) scale(1.12);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.55);
+  }
+  56% {
+    transform: translateY(3px) rotate(-5deg) scale(0.91, 0.8);
+    animation-timing-function: ease-out;
+  }
+  69% {
+    transform: translateY(-4px) rotate(4deg) scale(1.15);
+    animation-timing-function: ease-in-out;
+  }
+  87% {
+    transform: translateY(1px) rotate(-2deg) scale(0.98);
+  }
+}
+@keyframes invitePulse {
+  0% {
+    transform: scale(0.15);
+  }
+  22% {
+    opacity: 0.94;
+  }
+  100% {
+    transform: scale(2.7);
+    opacity: 0;
+  }
+}
+@keyframes inviteBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.055, 0.12);
+    border-radius: 50%;
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1.025, 1.045);
+  }
+  81% {
+    transform: scale(0.994, 0.99);
+  }
+}
+@keyframes inviteReveal {
+  from {
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-9px, 4px);
+  }
+}
+@keyframes inviteGlimmer {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.1);
+  }
+  60% {
+    transform: rotate(12deg) scale(1.6);
+  }
+}
+
+#gallery .starInvite{font-family:VB,system-ui;letter-spacing:-.02em;text-align:left}
+#gallery .starInvite strong{font-family:VSerif,Georgia,serif;letter-spacing:-.046em}
+#gallery .starInvite .starCopy p{font:500 13px/1.45 VB,system-ui;color:inherit;margin:6px 0 0;opacity:.78;letter-spacing:-.015em}
+#gallery .starInvite button{padding:0;border:0;background:none;color:inherit;font:650 13px/1.2 VB,system-ui}
+#gallery .starInvite .starActions button{padding:8px 9px;border-radius:12px}
+#gallery .starInvite .starClose{border-radius:50%;padding:0}
+#gallery .starInvite button:hover{background:#9992}
+#gallery .starInvite .starActions a{color:#311607;font:650 13px/1.25 VB,system-ui}
+#gallery .starInvite .starActions a svg{width:15px;height:15px;flex:none}
+#gallery .starInvite .starGem{width:100%;height:auto}
+#gallery .starTrail .starGem{width:60px;height:auto}
+#gallery .starInvite .starJewel{pointer-events:none}
+#gallery .starInvite .starActions span{padding-left:7px}
+body:has(dialog[open]:not(#gallery)) .starInvite{display:none!important}
+@media(max-width:480px){
+ #gallery .starInvite{--core:36px 46px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100vw - 24px);grid-template-columns:45px 1fr;padding:16px 14px 13px;gap:10px}
+ #gallery .starInvite .starActions :is(a,button){font-size:12px;padding:7px}
+}
+@media(max-height:440px){#gallery .starInvite{display:none}}

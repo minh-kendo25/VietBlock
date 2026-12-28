@@ -1,0 +1,55 @@
+.web .face>img.back8{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:brightness(.82)}
+:is(.web,.trim8) [data-skin] .face{font-weight:600;gap:.6em;isolation:isolate;line-height:1.15;white-space:nowrap}
+[data-skin] .face:before,[data-skin] .face:after{display:block;flex-shrink:0;pointer-events:none;line-height:1}
+[data-skin=rails] .face{border-radius:9px!important}
+[data-skin=rails] .face:before{content:"";width:1.6em;height:.9em;background:linear-gradient(currentColor 0 14%,transparent 14% 43%,currentColor 43% 57%,transparent 57% 86%,currentColor 86%);transition:transform .36s ease}
+[data-skin=rails]:hover .face:before{transform:scaleX(.65) skew(-25deg)}
+[data-skin=rails] .face:after{content:"";border:.25em solid #ffa73d;border-radius:50%;margin-left:.25em}
+[data-skin=lens] .face{border-radius:4em!important;box-shadow:inset 0 0 .26em #fff,inset 0 -.18em .5em #0d6faa55;border:1px solid #fff}
+[data-skin=lens] .face:before{content:"";width:1.55em;height:1.55em;border-radius:50%;background:radial-gradient(circle at 38% 36%,white 6%,transparent 15%),radial-gradient(#001221 15%,#287c91 32%,#0a2b4b 45%,#8699b3 66%,white);outline:2px solid #102857;transition:scale .35s}
+[data-skin=lens]:hover .face:before{scale:1.23}
+[data-skin=tone] .face{border-radius:5px!important}
+[data-skin=tone] .face:after{content:"";height:1.5em;width:1.8em;background:repeating-linear-gradient(90deg,currentColor 0 8%,transparent 8% 16%);clip-path:polygon(0 45%,16% 20%,32% 34%,48% 0,64% 43%,80% 13%,100% 44%,100% 55%,80% 85%,64% 53%,48% 100%,32% 65%,16% 78%,0 55%)}
+[data-skin=tone]:hover .face:after{animation:tone8 .4s alternate infinite}
+@keyframes tone8{to{scale:1 .48}}
+[data-skin=file] .face{clip-path:polygon(0 0,45% 0,52% 17%,100% 17%,100% 100%,0 100%);padding-top:.52em;border-radius:.45em!important;box-shadow:inset 0 -.3em #0002}
+[data-skin=file] .face:before{content:"";width:.6em;height:.6em;border:2px solid;border-radius:50%}
+[data-skin=orbit] .face{border-radius:20em!important;font-family:monospace!important}
+[data-skin=orbit] .face:before{content:"";width:1.4em;height:1.4em;border-radius:50%;border:.12em solid;background:linear-gradient(transparent 44%,currentColor 44% 54%,transparent 54%),radial-gradient(ellipse 32% 70%,transparent 70%,currentColor 72% 87%,transparent 89%);rotate:-22deg}
+[data-skin=orbit]:hover .face:before,[data-skin=star]:hover .face:after{animation:spin8 1.3s linear infinite}
+@keyframes spin8{to{rotate:338deg}}
+[data-skin=corner] .face{clip-path:polygon(0 0,100% 0,100% 60%,88% 100%,0 100%);border-radius:.4em!important}
+[data-skin=corner] .face:before{content:"♡";font-size:1.4em}
+[data-skin=corner] .face:after{content:"";position:absolute;bottom:0;right:0;width:12%;height:40%;background:currentColor;opacity:.46}
+[data-skin=press] .face{border:.12em solid;border-radius:.58em!important;box-shadow:inset 0 -.35em #aaa797,inset 0 0 0 .25em white;padding-bottom:.28em}
+[data-skin=press] .face:before{content:"⌘";font-size:1.33em}
+:is([data-skin=railpass],[data-skin=tear]) .face{mask:radial-gradient(circle at 0 50%,transparent .48em,black .51em) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent .48em,black .51em) right/51% 100% no-repeat;border-radius:.4em!important}
+:is([data-skin=railpass],[data-skin=tear]) .face:before{content:"";width:1.35em;height:72%;background:repeating-linear-gradient(90deg,currentColor 0 .1em,transparent .1em .27em,currentColor .27em .48em,transparent .48em .6em);border-right:.1em dashed currentColor;padding-right:.55em;background-clip:content-box}
+[data-skin=tear] .face:after{content:"✳"}
+[data-skin=swing] .face{border-radius:50%!important;border:3px double;outline:1px dashed;outline-offset:-.65em;flex-direction:column;rotate:-9deg;transition:rotate .4s}
+[data-skin=swing] .face:before{content:"↘";font-size:1.6em}
+[data-skin=swing]:hover .face{rotate:8deg}
+[data-skin=punch] .face{mask:conic-gradient(from 135deg at 50% 0,transparent 90deg,#000 0) top/12px 6px repeat-x,linear-gradient(black,black) center/100% calc(100% - 11px) no-repeat,conic-gradient(from -45deg at 50% 100%,transparent 90deg,#000 0) bottom/12px 6px repeat-x;font-family:monospace!important}
+[data-skin=punch] .face:before{content:"▤";font-size:1.6em}
+[data-skin=tabs] .face{clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);box-shadow:inset 1.75em 0 #ffa6ac,inset 2.1em 0 #fff3dc;padding-left:1.6em}
+[data-skin=tabs] .face:after{content:"≡";font-size:1.6em}
+[data-skin=stamp] .face{mask:radial-gradient(circle,transparent 30%,#000 35%) -5px -5px/10px 10px,linear-gradient(black,black) center/calc(100% - 10px) calc(100% - 10px) no-repeat;outline:1px solid;outline-offset:-.64em}
+[data-skin=stamp] .face:before{content:"✈";font-size:1.3em}
+[data-skin=stampcard] .face{border:.25em double;outline:1px dashed;outline-offset:-.53em;border-radius:10em!important;rotate:-3deg}
+[data-skin=stampcard] .face:after{content:"↓"}
+[data-skin=rocket] .face,[data-skin=call] .face{border-radius:10em!important}
+[data-skin=rocket] .face:before{content:"↑";background:#81fdcf;color:#24193e;font-size:1.4em;padding:.36em .54em;border-radius:50%;transition:translate .3s}
+[data-skin=rocket]:hover .face:before{translate:0 -5px}
+[data-skin=port] .face{border-radius:12px!important;border:1px solid}
+[data-skin=port] .face:before{content:"";height:.61em;width:1.5em;border:3px solid;border-radius:1em;box-shadow:.52em .48em 0 -.11em #d2f6fc,.52em .48em 0 .07em;margin-right:.6em;rotate:-35deg}
+[data-skin=mail] .face{border:.27em solid transparent;border-image:repeating-linear-gradient(135deg,#d2231e 0 8px,#fff 8px 15px,#183f9d 15px 23px,#fff 23px 30px) 5}
+[data-skin=mail] .face:before{content:"✉";font-size:1.3em}
+[data-skin=call] .face{border:2px solid}
+[data-skin=call] .face:before{content:"☎";font-size:1.6em}
+[data-skin=call]:hover .face:before{animation:ring8 .15s infinite alternate}
+@keyframes ring8{from{rotate:-15deg}to{rotate:15deg}}
+[data-skin=copy] .face{border:1px solid;border-radius:.42em!important;box-shadow:.22em .22em 0 currentColor}
+[data-skin=copy] .face:before{content:"";width:.84em;height:1.1em;border:2px solid;box-shadow:-.23em -.23em}
+[data-skin=star] .face{border-radius:.25em!important;clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%)}
+[data-skin=star] .face:after{content:"✳";font-size:1.7em;rotate:-22deg}
+@media(prefers-reduced-motion:reduce){[data-skin] .face:before,[data-skin] .face:after,[data-skin] .face{animation:none!important;transition:none!important}}
