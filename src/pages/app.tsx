@@ -139,7 +139,8 @@ function Shell({ Studio }: { Studio: StudioRoute }) {
       ?.setAttribute("href", "https://vietblock.io.vn" + url.pathname);
     if (area !== "blocks") {
       document.title =
-        (base?.name ?? t("Trang mẫu React", "React templates")) +
+        (base ? base.name + t(" · Mẫu web React", " · React website template")
+          : t("Trang mẫu React", "React templates")) +
         " | VietBlock";
       document
         .querySelector('meta[name="description"]')
@@ -147,7 +148,7 @@ function Shell({ Studio }: { Studio: StudioRoute }) {
           "content",
           base?.intro ??
             t(
-              "Thử trang mẫu và lấy mã React.",
+              "Dùng thử các trang web React, phối lại từng phần và tải mã nguồn.",
               "Try a template and get its React code.",
             ),
         );

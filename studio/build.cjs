@@ -209,7 +209,14 @@ function writeWeb() {
   fs.writeFileSync(path.join(out, script), js);
   const index = (page.slice(0, start) + '<script defer src="/studio/' + script + '">' + page.slice(end))
     .replace("</head>", '<link rel="canonical" href="https://vietblock.io.vn/studio/"><link rel="icon" href="/vietblock.svg"></head>')
-    .replace("<body>", '<body><noscript><h1>VietBlock Studio</h1><p>Bật JavaScript để ghép trang và xuất HTML hoặc React.</p><a href="/pages/">Kho trang mẫu</a></noscript>');
+    .replace("<body>", `<body>
+      <section id="studio-start" style="position:fixed;inset:0;z-index:9999;overflow:auto;background:#101012;color:#f7f6f3;padding:8vw;font:1.1rem/1.55 system-ui">
+        <h1>VietBlock Studio</h1>
+        <p>Chọn mẫu web mà bạn thích hoặc ghép từng phần theo ý bạn rồi tải về dưới dạng HTML hoặc React.</p>
+        <p>Chỉnh đầu trang, nội dung và chân trang. Xem trước trên máy tính, máy tính bảng và điện thoại.</p>
+        <nav><a href="/" style="color:#ff905d">Thư viện giao diện</a> · <a href="/pages/" style="color:#ff905d">Kho trang mẫu React</a></nav>
+        <noscript>Bật JavaScript để mở trình thiết kế.</noscript>
+      </section>`);
   fs.writeFileSync(path.join(out, "index.html"), index);
   fs.writeFileSync(path.join(out, "LICENSES.txt"), licenses);
   console.log("Studio web: 130 templates in 5 languages");

@@ -534,3 +534,16 @@
   .vb-mast .vb-areas a { padding-inline: 6px; }
   .vb-mast .vb-areas a svg { display: none; }
 }
+
+.vb-start {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 72px);
+  font: 1rem/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.vb-start p { max-width: 68ch; }
+.vb-start h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.15; }
+.vb-start ul { columns: 18rem; padding-left: 1.25rem; }
+.vb-start li { break-inside: avoid; padding-block: .3rem; }
+.vb-start a { color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }

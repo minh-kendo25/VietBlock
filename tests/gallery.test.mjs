@@ -340,3 +340,28 @@ test("The aquarium time picker keeps the same wave in standalone and connected p
   assert.match(alone, /<svg/);
   assert.equal(alone, connected);
 });
+
+test("Initial HTML links the public gallery and describes each template without JavaScript", async () => {
+  const home = await readFile("dist/index.html", "utf8");
+  const studio = await readFile("dist/studio/index.html", "utf8");
+  const listing = await readFile("dist/pages/index.html", "utf8");
+  for (const doc of [home, studio]) {
+    assert.match(doc, /<h1[^>]*>VietBlock/);
+    assert.match(doc, /href="\/pages\/"/);
+  }
+  assert.match(home, /href="\/studio\/"/);
+  assert.match(studio, /id="studio-start"/);
+  const paths = new Set(pages.map(p => "/pages/" + p.id + "/"));
+  for (const p of pages) {
+    const path = "/pages/" + p.id + "/";
+    assert.ok(listing.includes('href="' + path + '"'), p.id);
+    const doc = await readFile("dist" + path + "index.html", "utf8");
+    assert.ok(doc.includes('rel="canonical" href="https://vietblock.io.vn' + path + '"'));
+    assert.equal(doc.match(/<h1>/g)?.length, 1);
+    assert.match(doc, /<article>[\s\S]*<h2>.+<\/h2>[\s\S]*<p>.+<\/p>/);
+    assert.doesNotMatch(doc, /undefined|\[object Object\]/);
+    const more = Array.from(doc.matchAll(/href="(\/pages\/[^"]+\/)"/g), m => m[1]);
+    assert.equal(new Set(more).size, 3);
+    assert.ok(more.every(url => paths.has(url) && url !== path));
+  }
+});

@@ -1503,6 +1503,7 @@ async function boot() {
   } catch {
     saveFail();
   }
+  document.getElementById("studio-start")?.remove();
   if(location.hash!=="#studio" || (DATA.covers21===null && !await studioMedia())){
     openGallery();
     const params=new URLSearchParams(location.search),k=params.get("mau"),tool=params.get("tool");

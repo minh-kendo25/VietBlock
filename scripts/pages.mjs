@@ -1,3 +1,4 @@
+import { templateHtml } from "./template-html.mjs";
 import { build } from "esbuild";
 import { mkdir, readFile, writeFile, cp } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -12,14 +13,7 @@ const text = (file) => readFile(file, "utf8");
 const contents = async (paths) =>
   (await Promise.all(paths.map(text))).join("\n");
 const origin = "https://vietblock.io.vn/pages/";
-const html = (p) => `<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${p ? p.name + " · " + p.category[0] : "Trang mẫu React"} | VietBlock</title>
-<meta name="description" content="${p?.intro ?? "Dùng thử các trang web React, phối lại từng phần và tải mã nguồn."}">
-<link rel="canonical" href="${origin}${p ? p.id + "/" : ""}">
-<link rel="icon" href="/vietblock.svg"><link rel="stylesheet" href="/catalog.css">
-<script defer src="/site-analytics.js"></script></head>
-<body data-page="${p?.id ?? ""}"><div id="root"></div><script type="module" src="/catalog.js"></script></body></html>`;
+const html = (p) => templateHtml(p, origin);
 
 export async function buildPages({
   devServer,
